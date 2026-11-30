@@ -10,10 +10,9 @@ export const metadata: Metadata = withSeo("/refund-and-return-policy/", {
 });
 
 const tiers = [
-  { when: "Window 1 (Within 4 Hours):", what: "You may cancel your order within four (4) hours of proof approval for a full refund, provided manufacturing has not physically commenced.", cls: "ip-fee-0", fee: "Full refund" },
-  { when: "Window 2 (Standard Processing / 5% Fee):", what: "If production prepress or material staging has begun, a 5% cancellation fee will be assessed to cover administrative and operational processing.", cls: "ip-fee-1", fee: "5% fee" },
-  { when: "Window 3 (12 to 24 Hours / 50% Fee):", what: "Cancellation requests submitted between 12 and 24 hours after proof approval are subject to a 50% cancellation charge. This fee covers dedicated raw materials, allocated press time, and manufacturing labor that cannot be recovered.", cls: "ip-fee-2", fee: "50% fee" },
-  { when: "After 24 Hours:", what: "Orders cannot be canceled or modified more than 24 hours after proof approval.", cls: "ip-fee-3", fee: "No cancellation" },
+  { when: "Within 4 Hours of Approval:", what: "Cancellation is allowed with a 5% fee of the total order amount.", cls: "ip-fee-1", fee: "5% fee" },
+  { when: "4 to 24 Hours After Approval:", what: "A 50% fee of the total payment will be charged to cover time and resource costs incurred.", cls: "ip-fee-2", fee: "50% fee" },
+  { when: "More Than 24 Hours After Approval:", what: "Cancellation is not guaranteed, and requests may not be processed depending on the order status.", cls: "ip-fee-3", fee: "Not guaranteed" },
 ];
 
 const sections = [
