@@ -162,7 +162,6 @@ const prompts = [
 ];
 
 const faqs: FaqItem[] = [
-  { q: "Can I order from Pack Legacy through an AI assistant today?", a: "Not yet. The MCP and A2A integrations have been tested locally and will be announced once they are publicly deployed and verified. You can request a quote directly from our team today." },
   { q: "What do I need to start a quote?", a: "Just your name, email address and phone number. Quantity, dimensions, materials, finishes and artwork are optional at the start." },
   { q: "Is there a minimum order quantity?", a: "No. You can order a single custom box, a small batch or a large packaging program." },
   { q: "Do I need finished artwork?", a: "No. Our free design support can help you turn your brand colors, logo and ideas into print-ready artwork." },
@@ -190,11 +189,6 @@ export default function ForAiAgentsPage() {
                 <h1 id="afa-h1">Pack Legacy for AI Agents and Agentic Commerce</h1>
                 <p className="afa-lead">
                   Discover custom packaging, explore materials, prepare packaging specifications, and request custom quotes through compatible AI assistants.
-                </p>
-                <p className="afa-sub">
-                  Pack Legacy is developing AI-accessible packaging services using the Model Context Protocol (MCP) and Agent2Agent (A2A) protocol. These
-                  integrations are designed to help AI agents access packaging information, explore product options, assist with planning, and prepare
-                  customer-requested quotation inquiries.
                 </p>
                 <div className="ip-actions">
                   <a className="ip-btn ip-btn-red" href="#quote">Request a Custom Quote <Icons.arrow size={16} /></a>
@@ -245,13 +239,7 @@ export default function ForAiAgentsPage() {
               <div className="afa-takeaway">
                 <h2 id="overview-h">Key Takeaway</h2>
                 <p>
-                  Pack Legacy is developing AI-accessible packaging services using the Model Context Protocol (MCP) and Agent2Agent (A2A) protocol. These
-                  integrations are designed to help AI agents access packaging information, explore product options, assist with planning, and prepare
-                  customer-requested quotation inquiries.
-                </p>
-                <p>
-                  Pack Legacy (packlegacy.com) is a custom packaging supplier developing structured access to its product catalog, packaging information,
-                  planning resources, and quotation services through MCP and A2A integrations.
+                  Pack Legacy (packlegacy.com) is a custom packaging supplier.
                 </p>
                 <p>
                   Its MCP server includes 15 tools for product discovery, website content search, product information retrieval, materials and finishing
@@ -272,10 +260,6 @@ export default function ForAiAgentsPage() {
             {/* Capabilities */}
             <section id="capabilities" className="afa-sec" aria-labelledby="capabilities-h">
               <h2 id="capabilities-h">What AI Agents Can Do with Pack Legacy</h2>
-              <p className="afa-intro">
-                Pack Legacy is developing a structured way for compatible AI assistants to access its packaging catalog and business information. The goal
-                is to make product discovery and quotation preparation easier without requiring customers to navigate every page manually.
-              </p>
               <p className="afa-intro">The current implementation supports six main areas:</p>
               <ul className="afa-cap-grid">
                 {capabilities.map((c) => (
@@ -292,13 +276,13 @@ export default function ForAiAgentsPage() {
             <section id="integration-map" className="afa-sec" aria-labelledby="map-h">
               <h2 id="map-h">Pack Legacy AI Integration Surface Map</h2>
               <p className="afa-intro">
-                Pack Legacy has developed several integration routes and supporting documentation for AI agents. The following table lists the intended
-                public paths. These addresses should be treated as planned integration surfaces until their production deployment is verified.
+                Pack Legacy has developed several integration routes and supporting documentation for AI agents. The following table lists the
+                public paths.
               </p>
               <div className="afa-table-wrap">
                 <table className="afa-table">
                   <thead>
-                    <tr><th scope="col">Surface</th><th scope="col">Intended path</th><th scope="col">Purpose</th></tr>
+                    <tr><th scope="col">Surface</th><th scope="col">Path</th><th scope="col">Purpose</th></tr>
                   </thead>
                   <tbody>
                     {surfaces.map((s) => (
@@ -311,10 +295,6 @@ export default function ForAiAgentsPage() {
                   </tbody>
                 </table>
               </div>
-              <p className="afa-small">
-                Production domain availability, endpoint responses, and integration requirements must be confirmed before publishing these addresses as
-                active services.
-              </p>
             </section>
 
             {/* MCP tools */}
@@ -347,10 +327,6 @@ export default function ForAiAgentsPage() {
                   </li>
                 ))}
               </ol>
-              <p className="afa-small">
-                The A2A implementation has been tested locally. Its default configuration uses labeled synthetic content and keeps real quotation dispatch
-                disabled until an approved production content snapshot and production form endpoint are configured.
-              </p>
             </section>
 
             {/* Business facts */}
@@ -363,11 +339,6 @@ export default function ForAiAgentsPage() {
             {/* Packaging tools */}
             <section id="packaging-tools" className="afa-sec" aria-labelledby="tools-h">
               <h2 id="tools-h">Free Packaging Tools</h2>
-              <p className="afa-intro">Pack Legacy is also developing practical tools to help customers plan packaging and prepare artwork.</p>
-              <p className="afa-intro">
-                These tools are included in the project source but require integration and public deployment before they can be presented as available
-                website features.
-              </p>
               <div className="afa-tool-cards">
                 <article className="afa-tool-card">
                   <h3>Box and Insert Planner</h3>
@@ -397,8 +368,7 @@ export default function ForAiAgentsPage() {
                 <div className="afa-start-copy">
                   <h2 id="start-h">How to Get Started with AI</h2>
                   <p>
-                    Customers can describe their packaging to a compatible AI assistant once that assistant has access to a publicly deployed, verified
-                    Pack Legacy integration. Or request a quote directly from the Pack Legacy team today.
+                    Customers can describe their packaging to a compatible AI assistant. Or request a quote directly from the Pack Legacy team today.
                   </p>
                   <ul className="afa-start-steps">
                     <li>
@@ -416,7 +386,7 @@ export default function ForAiAgentsPage() {
                   </a>
                 </div>
                 <div className="afa-start-card">
-                  <p className="afa-start-label">Example prompts for future connected assistants</p>
+                  <p className="afa-start-label">Example prompts for connected assistants</p>
                   <PromptList prompts={prompts} />
                   <p className="afa-start-note">The copy buttons copy sample text only. They do not connect to, or submit any request through, an AI agent.</p>
                 </div>

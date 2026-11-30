@@ -27,7 +27,7 @@ const perks = ["No minimum order", "Free design support", "No die or plate charg
 const faqs = [
   { q: "How much does a custom box cost?", a: "The price depends on the material, box size, quantity and the printing and finishing you choose. Our pricing is affordable and competitive, and every quote is built for your exact box." },
   { q: "What is the minimum number of boxes I can order?", a: "We have no minimum order quantity requirement; you can order as many boxes as you need." },
-  { q: "In which file format should I send my artwork for the box?", a: "You can send your artwork to us in AI, PSD, or PDF format." },
+  { q: "In which file format should I send my artwork for the box?", a: "You can send your artwork to us in PDF, PNG, or JPG format. Upload files up to 4 MB with your quote request, or email larger files to sales@packlegacy.com." },
   { q: "Can my box be printed on the inside and outside?", a: "Yes, we can print your box on the inside, outside, and both (inside & outside)." },
   { q: "Can I order a sample before placing a bulk order for my custom box?", a: "Yes, you can contact our customer representative to order a box sample." },
   { q: "Are there hidden fees, or die and plate costs?", a: "No. There are no hidden fees, and you never pay for dies or printing plates." },

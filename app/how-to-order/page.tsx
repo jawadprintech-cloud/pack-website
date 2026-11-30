@@ -48,8 +48,8 @@ const steps: OrderStep[] = [
     id: "step-5",
     title: "Upload Your Artwork",
     image: `/images/5.-upload-your-artwork.webp`,
-    text: "Now, the only thing left to do is to upload your artwork file, if you have any. Submit your artwork in the following file formats: TIFF, PDF, PSD, and AI (for vector files), and to print images, you can send them in PNG or JPEG formats. Once you have successfully filled out the quote form, you can submit it to get an instant cost-free quote for your order!",
-    tags: ["AI", "PDF", "PSD", "TIFF", "PNG / JPEG"],
+    text: "Now, the only thing left to do is to upload your artwork file, if you have any. Submit your artwork in PDF, PNG, or JPG format. Upload files up to 4 MB with your quote request, or email larger files to sales@packlegacy.com. Once you have successfully filled out the quote form, you can submit it to get an instant cost-free quote for your order!",
+    tags: ["PDF", "PNG", "JPG"],
     tip: "Use CMYK color at 300 DPI or higher for the sharpest print.",
     link: { label: "Get a free dieline template", href: "/free-dieline-templates/" },
   },
@@ -167,11 +167,11 @@ export default function HowToOrderPage() {
               <p>Vector files keep your logo sharp at any size.</p>
               <div className="hto-file-group">
                 <span className="hto-file-label">Vector (best)</span>
-                <ul>{["AI", "PDF", "PSD", "TIFF"].map((f) => <li key={f} className="is-vector">.{f.toLowerCase()}</li>)}</ul>
+                <ul>{["PDF"].map((f) => <li key={f} className="is-vector">.{f.toLowerCase()}</li>)}</ul>
               </div>
               <div className="hto-file-group">
                 <span className="hto-file-label">Images</span>
-                <ul>{["PNG", "JPEG"].map((f) => <li key={f}>.{f.toLowerCase()}</li>)}</ul>
+                <ul>{["PNG", "JPG"].map((f) => <li key={f}>.{f.toLowerCase()}</li>)}</ul>
               </div>
               <ul className="hto-specs">
                 <li><Icons.check size={16} /> CMYK color mode</li>

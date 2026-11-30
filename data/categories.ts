@@ -390,7 +390,7 @@ export const categories: Record<string, CategoryData> = {
     specs: baseSpecs,
     faqs: [
       { q: "What is the minimum order quantity for custom food boxes?", a: "We have no minimum order quantity (no MOQ). Order as few or as many boxes as your business needs." },
-      { q: "What file format should I send my artwork in?", a: "Send artwork as AI, PSD, or PDF in CMYK colour mode at 300 DPI. Need help? Download our [free dieline templates](/free-dieline-templates/) or our design team will assist you for free." },
+      { q: "What file format should I send my artwork in?", a: "Send artwork as PDF, PNG, or JPG in CMYK colour mode at 300 DPI. Upload files up to 4 MB with your quote request, or email larger files to sales@packlegacy.com. Need help? Download our [free dieline templates](/free-dieline-templates/) or our design team will assist you for free." },
       { q: "Are your food boxes FDA-compliant and food-safe?", a: "Yes. All our food boxes are made from FDA-compliant, food-grade materials that are safe for direct and indirect food contact." },
       { q: "Can I get a sample before placing a bulk order?", a: "Yes. Request a free sample kit before committing to a bulk run. [Contact us](/contact-us/) or visit our [sample kits page](/sample-kits/) to get started." },
       { q: "How long does delivery take?", a: "Standard delivery takes 8 to 10 business days after proof approval and payment, including shipping. Rush orders are available contact us with your deadline." },

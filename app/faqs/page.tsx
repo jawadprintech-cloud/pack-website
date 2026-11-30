@@ -12,7 +12,7 @@ export const metadata: Metadata = withSeo("/faqs/", {
 const faqs = [
   { q: "How much is the price for a custom box? And what factors affect the pricing?", a: "The price of a custom box varies depending on factors such as the material, size, and customization. However, our custom boxes are affordable and competitive." },
   { q: "How many minimum boxes should I order?", a: "We have no minimum order quantity requirement; you can order as many boxes as you need." },
-  { q: "In which file format should I send my artwork for the box?", a: "You can send your artwork to us in AI, PSD, or PDF format." },
+  { q: "In which file format should I send my artwork for the box?", a: "You can send your artwork to us in PDF, PNG, or JPG format. Upload files up to 4 MB with your quote request, or email larger files to sales@packlegacy.com." },
   { q: "Can my box be printed on the inside and outside?", a: "Yes, we can print your box on the inside, outside, and both (inside & outside)." },
   { q: "How do I choose the right packaging material for my product?", a: "To choose the right packaging material, consider your product’s size, shape, weight, fragility, and shelf life. Cardboard is typically a flexible choice for custom packaging due to its strength, affordability, and recyclability." },
   { q: "Can I order a sample before placing a bulk order for my custom box?", a: "Yes, you can contact our customer representative to order a box sample." },

@@ -432,7 +432,7 @@
   "faqs": [
    {
     "q": "In which file format should I send my artwork for the box?",
-    "a": "You can send your artwork to us in AI, PSD, or PDF format."
+    "a": "You can send your artwork to us in PDF, PNG, or JPG format. Upload files up to 4 MB with your quote request, or email larger files to sales@packlegacy.com."
    },
    {
     "q": "Can my box be printed on the inside and outside?",
@@ -12349,7 +12349,7 @@
    },
    {
     "t": "p",
-    "html": "For the best printing result, provide vector artwork in AI, PDF, or EPS format whenever possible. Use CMYK or specified Pantone colors, outline fonts, embed linked images, and extend background artwork into the required bleed area."
+    "html": "For the best printing result, provide vector artwork in PDF format whenever possible. Use CMYK or specified Pantone colors, outline fonts, embed linked images, and extend background artwork into the required bleed area."
    },
    {
     "t": "p",
@@ -16262,7 +16262,7 @@
    },
    {
     "q": "Can I provide my own artwork for customized French fry boxes?",
-    "a": "Yes, you can send us your artwork in AI, PDF, PSD, or PNG/JPEG formats for printing on custom French fry boxes."
+    "a": "Yes, you can send us your artwork in PDF, PNG, or JPG format for printing on custom French fry boxes."
    },
    {
     "q": "Do you provide a dieline template for French fry packaging boxes?",

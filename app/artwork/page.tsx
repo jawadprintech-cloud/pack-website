@@ -38,7 +38,7 @@ const sections = [
     title: "File formats",
     body: (
       <>
-        <p>Artwork files should be submitted in high-resolution, print-ready formats such as PDF, TIFF, or EPS to preserve their quality and integrity during printing. If your design includes images or non-vector elements, you can provide them as high-resolution JPEG or PNG files with a minimum resolution of 300 dots per inch (DPI) to ensure optimal print clarity.</p>
+        <p>Artwork files should be submitted in high-resolution, print-ready PDF format to preserve their quality and integrity during printing. If your design includes images or non-vector elements, you can provide them as high-resolution JPG or PNG files with a minimum resolution of 300 dots per inch (DPI) to ensure optimal print clarity. Upload files up to 4 MB with your quote request, or email larger files to <a href="mailto:sales@packlegacy.com">sales@packlegacy.com</a>.</p>
       </>
     ),
   },
