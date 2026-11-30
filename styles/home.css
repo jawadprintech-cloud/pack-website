@@ -389,6 +389,18 @@
 .plh .h-quote input:focus, .plh .h-quote select:focus, .plh .h-quote textarea:focus { outline: none; border-color: var(--h-green); background: #fff; box-shadow: 0 0 0 3px rgba(11, 135, 67, 0.15); }
 .plh .h-quote .h-btn { margin-top: 12px; border-radius: 6px; }
 .plh .h-quote .h-btn:disabled { opacity: 0.7; cursor: wait; }
+.plh .h-upload { display: flex; flex-direction: column; gap: 8px; }
+.plh .h-quote .h-upload-box { position: relative; flex-direction: row; align-items: center; gap: 12px; padding: 14px; border: 1px dashed #9cb89e; border-radius: 6px; background: #fbfcfa; color: var(--h-green); transition: border-color 0.2s, background-color 0.2s; }
+.plh .h-upload-box svg { flex-shrink: 0; }
+.plh .h-upload-box span { min-width: 0; overflow-wrap: anywhere; }
+.plh .h-upload-box strong { display: block; font-size: 0.9rem; font-weight: 600; }
+.plh .h-upload-box small { display: block; margin-top: 2px; font-size: 0.75rem; color: var(--h-muted); }
+/* The file input covers the whole box, so files can also be dropped on it. */
+.plh .h-quote .h-upload-box input { position: absolute; inset: 0; height: 100%; min-height: 0; padding: 0; opacity: 0; cursor: pointer; }
+.plh .h-quote .h-upload-box:hover, .plh .h-quote .h-upload-box:focus-within { border-color: var(--h-green); background: #f1f7ef; }
+.plh .h-upload-box:focus-within { box-shadow: 0 0 0 3px rgba(11, 135, 67, 0.15); }
+.plh .h-upload-remove { align-self: flex-start; min-height: 24px; padding: 0; border: 0; background: none; font: inherit; font-size: 0.8rem; color: var(--h-muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.plh .h-upload-remove:hover { color: var(--h-ink); }
 .plh .h-quote-error { padding: 10px 12px; border-radius: 6px; background: #fff0f0; color: #b42318; font-size: 0.88rem; }
 
 /* Help desk */

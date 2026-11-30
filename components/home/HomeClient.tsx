@@ -477,8 +477,62 @@ export function FinishingStudio() {
 }
 
 /* ---------- Quote form ---------- */
-/** `anchorId` is the form's id (default "quote"); pass null when a wrapper already carries the #quote anchor. */
-export function QuoteBox({ anchorId = "quote" }: { anchorId?: string | null } = {}) {
+/** Optional artwork upload. The limits match app/api/quote/route.ts. */
+function ArtworkField({ disabled }: { disabled: boolean }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [fileName, setFileName] = useState("");
+  const [error, setError] = useState("");
+  const clear = () => {
+    if (input.current) input.current.value = "";
+    setFileName("");
+  };
+  return (
+    <div className="h-upload">
+      <label className="h-upload-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 16V4" />
+          <path d="m7 9 5-5 5 5" />
+          <path d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4" />
+        </svg>
+        <span>
+          <strong aria-live="polite">{fileName || "Upload your artwork"}</strong>
+          <small id="artwork-help">PDF, PNG or JPG, up to 4 MB · Optional</small>
+        </span>
+        <input
+          ref={input}
+          type="file"
+          name="artwork"
+          accept=".pdf,.png,.jpg,.jpeg"
+          aria-label="Upload your artwork"
+          aria-describedby={error ? "artwork-help artwork-error" : "artwork-help"}
+          aria-invalid={!!error}
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            setError("");
+            if (file && (file.size > 4 * 1024 * 1024 || !/\.(pdf|png|jpe?g)$/i.test(file.name))) {
+              clear();
+              setError("Choose a PDF, PNG or JPG file up to 4 MB.");
+            } else {
+              setFileName(file?.name || "");
+            }
+          }}
+        />
+      </label>
+      {fileName && (
+        <button className="h-upload-remove" type="button" disabled={disabled} onClick={() => { clear(); input.current?.focus(); }}>
+          Remove file
+        </button>
+      )}
+      {error && <p className="h-quote-error" id="artwork-error" role="alert">{error}</p>}
+    </div>
+  );
+}
+
+/**
+ * `anchorId` is the form's id (default "quote"); pass null when a wrapper already carries the #quote anchor.
+ * `artwork` adds the artwork upload. Pages that use it must be in ARTWORK_ONLY in lib/enquiryFields.ts.
+ */
+export function QuoteBox({ anchorId = "quote", artwork = false }: { anchorId?: string | null; artwork?: boolean } = {}) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   return (
@@ -555,6 +609,7 @@ export function QuoteBox({ anchorId = "quote" }: { anchorId?: string | null } = 
         Project Details / Special Instructions
         <textarea rows={3} name="details" placeholder="Tell us about your product, finish, and ideal delivery date..." />
       </label>
+      {artwork && <ArtworkField disabled={sending} />}
       {error && <p className="h-quote-error" role="alert">{error}</p>}
       <button className="h-btn h-btn-red h-btn-block" type="submit" disabled={sending}>
         {sending ? "Sending…" : "Submit"}

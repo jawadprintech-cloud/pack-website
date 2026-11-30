@@ -79,7 +79,7 @@ export default function GetAQuotePage() {
               ))}
             </ol>
           </div>
-          <QuoteBox />
+          <QuoteBox artwork />
         </section>
 
         <section className="h-wrap h-section h-ruled" aria-labelledby="gq-help-title">

@@ -20,7 +20,9 @@ const FORMS: Record<string, string[]> = {
   "sample-kit": ["sample_type", "name", "email", "phone", "address", "message"],
 };
 /** These pages' quote form (QuoteBox) has no design or artwork choice; every other full quote form does. */
-const NO_ARTWORK = ["/", "/get-a-quote/", "/about-us/"];
+const NO_ARTWORK = ["/", "/about-us/"];
+/** QuoteBox with the artwork upload, but still no design choice. */
+const ARTWORK_ONLY = ["/get-a-quote/"];
 
 /** The saved fields by name. Two forms call the project details "details" and the others call them "notes". */
 export function fieldValues(fields: [string, string][]) {
@@ -45,7 +47,8 @@ export function allFields(e: { form: string; page: string; fields: [string, stri
     // Short quote forms only ask for contact details. Full ones always send at least the unit.
     if (SPECS.some((k) => values.has(k)) || values.has("design")) {
       keys = [...keys, ...SPECS];
-      if (!NO_ARTWORK.includes(e.page)) keys = ["design", ...keys, "artwork"];
+      if (ARTWORK_ONLY.includes(e.page)) keys = [...keys, "artwork"];
+      else if (!NO_ARTWORK.includes(e.page)) keys = ["design", ...keys, "artwork"];
     }
   }
   if (e.file && !keys.includes("artwork")) keys = [...keys, "artwork"];

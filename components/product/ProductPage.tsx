@@ -4,7 +4,7 @@
 import type { ReactNode } from "react";
 import ExtraBlock from "@/components/blocks/ExtraBlock";
 import type { Align, Extra } from "@/lib/blocks";
-import quotePanelMarkup from "@/components/quote/quotePanelMarkup";
+import { BAG_MATERIALS, isBagCategory, quotePanelFor } from "@/components/quote/quoteMaterials";
 import FaqCards from "@/components/FaqCards";
 import products from "@/data/products.json";
 import { categoryPageFor } from "@/data/categories";
@@ -101,7 +101,7 @@ const MATERIAL_IMAGES: [RegExp, string][] = [
   [/cardboard/i, "/images/ccnb.webp"],
 ];
 
-/** The product's materials, read from its "Material" spec so the cards and quote form always match the spec table. */
+/** The product's materials, read from its "Material" spec so the cards always match the spec table. The quote form uses them too, except for bags (BAG_MATERIALS). */
 function materialsFor(p: Product) {
   const names = (spec(p, /^materials?$/i) || "")
     .split(/\s*(?:,|\.\s|\band\b)\s*/)
@@ -109,12 +109,6 @@ function materialsFor(p: Product) {
     .map((n) => n[0].toUpperCase() + n.slice(1));
   return names.length ? names : DEFAULT_MATERIALS;
 }
-const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const quotePanelFor = (materials: string[]) =>
-  quotePanelMarkup.replace(
-    /(<select name="material">\s*<option[^>]*>[^<]*<\/option>)[\s\S]*?(<\/select>)/,
-    (_, start: string, end: string) => start + materials.map((m) => `<option>${escapeHtml(m)}</option>`).join("") + end
-  );
 const finishOptions = [
   ["/images/gloss-lamination-sample-card.webp", "Gloss", OPTION_NOTE],
   ["/images/matte-lamination-product-banner.webp", "Matte", OPTION_NOTE],
@@ -313,7 +307,7 @@ export default function ProductPage({ product: p }: { product: Product }) {
                 <div><img src={"/images/shipping.webp"} alt="" width={39} height={39} /><div><strong>Free Shipping</strong><small>From our team<br />to your doorstep</small></div></div>
               </div>
             </div>
-            <div className="quote-rail" id="quote" tabIndex={-1} dangerouslySetInnerHTML={{ __html: quotePanelFor(materials) }} />
+            <div className="quote-rail" id="quote" tabIndex={-1} dangerouslySetInnerHTML={{ __html: quotePanelFor(isBagCategory(categoryOf(p)) ? BAG_MATERIALS : materials) }} />
           </div>
         </div>
 

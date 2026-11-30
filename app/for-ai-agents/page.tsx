@@ -374,7 +374,6 @@ export default function ForAiAgentsPage() {
               </p>
               <div className="afa-tool-cards">
                 <article className="afa-tool-card">
-                  <span className="afa-pill">In development</span>
                   <h3>Box and Insert Planner</h3>
                   <p className="afa-tool-sub">Explore preliminary packaging layouts for multiple products.</p>
                   <p>
@@ -383,7 +382,6 @@ export default function ForAiAgentsPage() {
                   </p>
                 </article>
                 <article className="afa-tool-card">
-                  <span className="afa-pill">In development</span>
                   <h3>Box Size Planner</h3>
                   <p className="afa-tool-sub">Reduce unnecessary packaging variations for businesses shipping different products.</p>
                   <p>The tool uses product dimensions to explore whether a smaller family of box sizes could accommodate separate shipments.</p>

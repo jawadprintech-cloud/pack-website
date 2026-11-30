@@ -7,6 +7,7 @@ import type { Article, ArticleBlock } from "@/data/blog-articles/types";
 import { categorySections } from "@/lib/blocks";
 import Footer from "@/components/Footer";
 import quotePanelMarkup from "@/components/quote/quotePanelMarkup";
+import { BAG_MATERIALS, isBagCategory, quotePanelFor } from "@/components/quote/quoteMaterials";
 import MagneticBoxesScript from "@/components/magnetic/MagneticBoxesScript";
 import MaterialTabs from "@/components/custom-boxes/MaterialTabs";
 import ReviewsSection from "@/components/home/ReviewsSection";
@@ -170,7 +171,7 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
               )}
             </section>
 
-            <div className="plmb cb-quote" id="quote" tabIndex={-1} dangerouslySetInnerHTML={{ __html: quotePanelMarkup }} suppressHydrationWarning />
+            <div className="plmb cb-quote" id="quote" tabIndex={-1} dangerouslySetInnerHTML={{ __html: isBagCategory(crumb) ? quotePanelFor(BAG_MATERIALS) : quotePanelMarkup }} suppressHydrationWarning />
 
             {hasGrid && <section className="cb-categories" id="categories" aria-labelledby="cb-cat-title">
               <div className="cb-section-head">
