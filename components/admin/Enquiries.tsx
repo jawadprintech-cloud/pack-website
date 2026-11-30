@@ -2,16 +2,13 @@
 // Enquiries screen of the dashboard: every form sent from the site (lib/enquiries.ts).
 import { useEffect, useState } from "react";
 import type { Enquiry, EnquiryRow, Status } from "@/lib/enquiries";
+import { allFields } from "@/lib/enquiryFields";
 import { Head, Loading, Modal, api, msg, useApp } from "./Dashboard";
 
 type List = { ready: false } | { ready: true; rows: EnquiryRow[]; total: number; forms: { form: string; n: number }[]; fresh: number; offset: number; page: number };
 
 const STATUS: Record<Status, string> = { new: "New", read: "Read", replied: "Replied", closed: "Closed" };
 const FORMS: Record<string, string> = { quote: "Quote", contact: "Contact", dieline: "Dieline", "sample-kit": "Sample kit", review: "Review" };
-const LABELS: Record<string, string> = {
-  design: "Design option", finish: "Special finishes", notes: "Project details", details: "Project details", sample_type: "Sample kit",
-  kit: "Sample kit", referral: "How they found us", source: "How they found us", address: "Shipping address",
-};
 const title = (s: string) => s.replace(/[-_]+/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 const formName = (f: string) => FORMS[f] || title(f);
 const when = (s: string) => new Date(s).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
@@ -96,20 +93,7 @@ export default function Enquiries() {
       </div>
       {error && <p className="ad-error" role="alert">{error}</p>}
       {value.rows.length ? (
-        <table className="ad-table ad-enq">
-          <thead><tr><th>Received</th><th>Customer</th><th>Form</th><th>Page</th><th>Status</th></tr></thead>
-          <tbody>
-            {value.rows.map((r) => (
-              <tr key={r.id} className={r.status === "new" ? "new" : ""}>
-                <td>{when(r.created)}</td>
-                <td><button className="ad-link strong" onClick={() => setOpen(r.id)}>{r.name || r.email || "No name"}</button><br /><span className="ad-muted">{[r.name && r.email, r.phone].filter(Boolean).join(" · ")}</span></td>
-                <td>{formName(r.form)}{r.file && <span title={r.file}> 📎</span>}</td>
-                <td className="ad-muted">{r.page}</td>
-                <td><span className={"ad-tag st-" + r.status}>{STATUS[r.status]}</span>{r.emailed === false && <span className="ad-tag warn">Email not sent</span>}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <Table rows={value.rows} onOpen={setOpen} />
       ) : (
         <div className="ad-empty"><strong>{filtered ? "Nothing matches" : "No enquiries yet"}</strong><p className="ad-muted">{filtered ? "Try another search or filter." : "Forms sent from the site will appear here. Earlier ones are in your email inbox."}</p></div>
       )}
@@ -122,6 +106,54 @@ export default function Enquiries() {
       )}
       {open && <Modal title="Enquiry" onClose={() => setOpen(null)}><Detail id={open} onChanged={reload} onDeleted={() => { setOpen(null); reload(); }} /></Modal>}
     </>
+  );
+}
+
+function Table({ rows, onOpen }: { rows: EnquiryRow[]; onOpen: (id: string) => void }) {
+  return (
+    <table className="ad-table ad-enq">
+      <thead><tr><th>Received</th><th>Customer</th><th>Form</th><th>Page</th><th>Status</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.id} className={r.status === "new" ? "new" : ""}>
+            <td>{when(r.created)}</td>
+            <td><button className="ad-link strong" onClick={() => onOpen(r.id)}>{r.name || r.email || "No name"}</button><br /><span className="ad-muted">{[r.name && r.email, r.phone].filter(Boolean).join(" · ")}</span></td>
+            <td>{formName(r.form)}{r.file && <span title={r.file}> 📎</span>}</td>
+            <td className="ad-muted">{r.page}</td>
+            <td><span className={"ad-tag st-" + r.status}>{STATUS[r.status]}</span>{r.emailed === false && <span className="ad-tag warn">Email not sent</span>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** The newest enquiries, for the Dashboard. It loads by itself, so a database problem never affects the rest. */
+export function LatestEnquiries() {
+  const [value, setValue] = useState<List | null>(null);
+  const [error, setError] = useState("");
+  const [open, setOpen] = useState<string | null>(null);
+  useEffect(() => {
+    let current = true;
+    const load = () => {
+      if (document.hidden) return;
+      api("enquiries", { limit: 5 }).then((v: List) => { if (current) { setValue(v); setError(""); } }).catch((e) => { if (current) setError(msg(e)); });
+    };
+    load();
+    const t = setInterval(load, 120_000);
+    addEventListener("pl-enquiries", load);
+    return () => { current = false; clearInterval(t); removeEventListener("pl-enquiries", load); };
+  }, []);
+  return (
+    <section className="ad-card ad-latest">
+      <div className="ad-head"><h2>Latest enquiries {value?.ready && value.fresh > 0 && <span className="ad-count">{value.fresh} new</span>}</h2><a className="ad-btn" href="#enquiries">See all{value?.ready && value.total > 0 && ` (${value.total})`}</a></div>
+      {error && <p className="ad-error" role="alert">{error}</p>}
+      {!value ? !error && <p className="ad-muted">Loading…</p>
+        : !value.ready ? <p className="ad-muted">Customer enquiries are only shown in the <a className="ad-link" href="https://packlegacy.com/admin/" target="_blank" rel="noreferrer">live dashboard ↗</a></p>
+        : value.rows.length ? <Table rows={value.rows} onOpen={setOpen} />
+        : <p className="ad-muted">No enquiries yet. Forms sent from the site will appear here.</p>}
+      {open && <Modal title="Enquiry" onClose={() => setOpen(null)}><Detail id={open} onChanged={changed} onDeleted={() => { setOpen(null); changed(); }} /></Modal>}
+    </section>
   );
 }
 
@@ -160,7 +192,14 @@ function Detail({ id, onChanged, onDeleted }: { id: string; onChanged: () => voi
     setBusy(true);
     try { await api("deleteEnquiry", { id }); toast("Enquiry deleted"); onDeleted(); } catch (x) { toast(msg(x), true); setBusy(false); }
   };
-  const rest = e.fields.filter(([k]) => !["name", "email", "phone", "page", "form"].includes(k));
+  const show = (key: string, v: string) => {
+    if (key === "artwork" && e.file) return e.file.saved ? <a href={`/admin/api/?file=${e.id}`} download>{e.file.name} ({fileSize(e.file.size)})</a> : <>{e.file.name} <span className="ad-muted">(only in your email inbox: file storage is full)</span></>;
+    if (!v) return <span className="ad-blank">{key === "artwork" ? "No file attached" : "Not provided"}</span>;
+    if (key === "email") return <a href={"mailto:" + encodeURIComponent(v)}>{v}</a>;
+    if (key === "phone") return <a href={"tel:" + v.replace(/[^\d+]/g, "")}>{v}</a>;
+    if (key === "rating" && /^[1-5]$/.test(v)) return `${v} out of 5`;
+    return v;
+  };
   const subject = encodeURIComponent(`Your Pack Legacy enquiry ${e.reference}`.trim());
   return (
     <div className="ad-enquiry">
@@ -171,11 +210,7 @@ function Detail({ id, onChanged, onDeleted }: { id: string; onChanged: () => voi
         <dt>Reference</dt><dd>{e.reference}</dd>
         <dt>Form</dt><dd>{formName(e.form)}</dd>
         {e.page && <><dt>Page</dt><dd>{/^\/(?!\/)/.test(e.page) ? <a href={e.page} target="_blank" rel="noreferrer">{e.page}</a> : e.page}</dd></>}
-        {e.name && <><dt>Name</dt><dd>{e.name}</dd></>}
-        {e.email && <><dt>Email</dt><dd><a href={"mailto:" + encodeURIComponent(e.email)}>{e.email}</a></dd></>}
-        {e.phone && <><dt>Phone</dt><dd><a href={"tel:" + e.phone.replace(/[^\d+]/g, "")}>{e.phone}</a></dd></>}
-        {rest.map(([k, v], i) => <div key={i} className="ad-pair"><dt>{LABELS[k] || title(k)}</dt><dd>{v}</dd></div>)}
-        {e.file && <><dt>File</dt><dd>{e.file.saved ? <a href={`/admin/api/?file=${e.id}`} download>{e.file.name} ({fileSize(e.file.size)})</a> : <>{e.file.name} <span className="ad-muted">(only in your email inbox: file storage is full)</span></>}</dd></>}
+        {allFields(e).map(({ key, label, value }) => <div key={key} className="ad-pair"><dt>{label}</dt><dd>{show(key, value)}</dd></div>)}
       </dl>
       <div className="ad-bar">
         {e.email && <a className="ad-btn primary" href={`mailto:${encodeURIComponent(e.email)}?subject=${subject}`}>Reply by email</a>}

@@ -11,7 +11,7 @@ export type EnquiryRow = {
   status: Status; emailed: boolean | null; file: string | null;
 };
 export type Enquiry = Omit<EnquiryRow, "file"> & { fields: [string, string][]; file: (EnquiryFile & { saved: boolean }) | null };
-export type Filter = { q?: string; form?: string; status?: string; offset?: number };
+export type Filter = { q?: string; form?: string; status?: string; offset?: number; limit?: number };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = Record<string, any>;
@@ -80,13 +80,14 @@ const rowOf = (r: Row): EnquiryRow => ({
 export async function listEnquiries(filter: Filter) {
   const w = where(filter);
   const offset = Number.isInteger(filter.offset) && filter.offset! > 0 ? Math.min(filter.offset!, 1_000_000) : 0;
+  const limit = Number.isInteger(filter.limit) && filter.limit! > 0 ? Math.min(filter.limit!, PAGE) : PAGE;
   const [rows, totals, forms, fresh] = await Promise.all([
-    query(`SELECT ${COLUMNS} FROM enquiries ${w.sql} ORDER BY created_at DESC, id LIMIT ${PAGE} OFFSET ${offset}`, w.params),
+    query(`SELECT ${COLUMNS} FROM enquiries ${w.sql} ORDER BY created_at DESC, id LIMIT ${limit} OFFSET ${offset}`, w.params),
     query(`SELECT COUNT(*)::int AS n FROM enquiries ${w.sql}`, w.params),
     query("SELECT form, COUNT(*)::int AS n FROM enquiries GROUP BY form ORDER BY n DESC"),
     countNew(),
   ]);
-  return { rows: rows.map(rowOf), total: totals[0].n as number, forms: forms.map((f) => ({ form: f.form as string, n: f.n as number })), fresh, offset, page: PAGE };
+  return { rows: rows.map(rowOf), total: totals[0].n as number, forms: forms.map((f) => ({ form: f.form as string, n: f.n as number })), fresh, offset, page: limit };
 }
 export const countNew = async () => (await query("SELECT COUNT(*)::int AS n FROM enquiries WHERE status = 'new'"))[0].n as number;
 

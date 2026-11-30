@@ -143,3 +143,6 @@ details.ad-card:hover { border-color: #b9cdbf; box-shadow: 0 4px 14px rgb(16 60 
   .ad-enq, .ad-enq tbody, .ad-enq tr, .ad-enq td { display: block; width: 100%; } .ad-enq tr { padding: 8px 0; border-bottom: 1px solid var(--ln); } .ad-enq td { padding: 3px 14px; border: 0; }
   .ad-enquiry dl { grid-template-columns: minmax(0, 1fr); } .ad-enquiry dt { padding-bottom: 0; } .ad-enquiry dd { padding-top: 2px; }
 }
+.ad-blank { color: #8b958f; font-style: italic; }
+.ad-latest .ad-head { margin-bottom: 12px; } .ad-latest h2 { display: flex; align-items: center; gap: 10px; } .ad-latest .ad-count { margin: 0; }
+.ad-latest p:last-child { margin: 0; }

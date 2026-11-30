@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 
 import BlockEditor from "./editor/BlockEditor";
 import PageEditor from "./editor/PageEditor";
-import Enquiries from "./Enquiries";
+import Enquiries, { LatestEnquiries } from "./Enquiries";
 import Login, { Account } from "./Login";
 import Snippets from "./Snippets";
 
@@ -231,6 +231,7 @@ function Home() {
         <a href="#media"><i><Icon id="media" /></i><strong>{value.media}</strong>Media files</a>
         <a href="#seo"><i><Icon id="seo" /></i><strong>{problems.length}</strong>Pages with SEO suggestions</a>
       </div>
+      <LatestEnquiries />
       <section className="ad-card">
         <h2>Quick actions</h2>
         <div className="ad-quick">{[["enquiries", "See enquiries"], ["posts", "Write a post"], ["products", "Manage products"], ["media", "Upload images"], ["seo", "Improve SEO"], ["snippets", "Add a code snippet"], ["menus", "Edit header & footer"]].map(([k, t]) => <a key={k} href={"#" + k}><Icon id={k} />{t}</a>)}</div>

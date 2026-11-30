@@ -1,5 +1,6 @@
 // Dashboard access to form submissions (lib/enquiries.ts). Every caller has already checked the login.
 import * as store from "@/lib/enquiries";
+import { COLUMNS, fieldLabel, fieldValues } from "@/lib/enquiryFields";
 import { AdminError } from "./store";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -53,15 +54,14 @@ export const file = (id: unknown) => safely(async () => {
 
 /** A spreadsheet (CSV) of the enquiries that match. */
 export const csv = (filter: store.Filter) => safely(async () => {
-  const rows = await store.exportEnquiries(filter);
+  const rows = (await store.exportEnquiries(filter)).map((r) => ({ ...r, values: fieldValues(r.fields) }));
   // Text that starts like a formula would run when the file is opened in Excel, so it gets a leading quote mark.
   const cell = (v: string) => `"${(/^[\s]*[=+\-@\t\r]/.test(v) ? "'" + v : v).replace(/"/g, '""')}"`;
-  const known = new Set(["name", "email", "phone", "page", "form"]);
-  const extra = [...new Set(rows.flatMap((r) => r.fields.map(([k]) => k)))].filter((k) => !known.has(k));
-  const lines = [["Date", "Reference", "Form", "Page", "Name", "Email", "Phone", "Status", "Emailed", "File", ...extra]];
+  const known = new Set(["name", "email", "phone", ...COLUMNS]);
+  const extra = [...COLUMNS, ...new Set(rows.flatMap((r) => [...r.values.keys()]).filter((k) => !known.has(k)))];
+  const lines = [["Date", "Reference", "Form", "Page", "Name", "Email", "Phone", "Status", "Emailed", ...extra.map(fieldLabel), "Artwork"]];
   for (const r of rows) {
-    const f = new Map(r.fields);
-    lines.push([r.created, r.reference, r.form, r.page, r.name, r.email, r.phone, r.status, r.emailed === null ? "" : r.emailed ? "Yes" : "No", r.file ?? "", ...extra.map((k) => f.get(k) ?? "")]);
+    lines.push([r.created, r.reference, r.form, r.page, r.name, r.email, r.phone, r.status, r.emailed === null ? "" : r.emailed ? "Yes" : "No", ...extra.map((k) => r.values.get(k) ?? ""), r.file ?? ""]);
   }
   return "﻿" + lines.map((l) => l.map(cell).join(",")).join("\r\n");
 });
