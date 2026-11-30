@@ -4,7 +4,7 @@
 import type { ReactNode } from "react";
 import ExtraBlock from "@/components/blocks/ExtraBlock";
 import type { Align, Extra } from "@/lib/blocks";
-import { BAG_MATERIALS, isBagCategory, quotePanelFor } from "@/components/quote/quoteMaterials";
+import { bagQuotePanel, isBagCategory, quotePanelFor } from "@/components/quote/quoteMaterials";
 import FaqCards from "@/components/FaqCards";
 import products from "@/data/products.json";
 import { categoryPageFor } from "@/data/categories";
@@ -87,9 +87,8 @@ function brief(html: string, max = 200, skip = 0) {
 const pad = (n: number) => String(n).padStart(2, "0");
 const spec = (p: Product, re: RegExp) => p.specs.find(([k]) => re.test(k))?.[1];
 
-// Labels and the shared subtitle follow the packlegacy.com option cards.
-const OPTION_NOTE = "A sturdy foundation for custom artwork";
 const DEFAULT_MATERIALS = ["Grey Chipboard", "Thick Cardstock", "Duplex Chipboard"];
+const materialNote = (name: string) => MATERIAL_NOTES.find(([re]) => re.test(name))?.[1];
 // Photos for the material cards, first match wins. Anything else (mylar film, foam...) shows the product's own photo.
 const MATERIAL_IMAGES: [RegExp, string][] = [
   [/grey chipboard|rigid/i, "/images/grey-chipboard.webp"],
@@ -101,6 +100,25 @@ const MATERIAL_IMAGES: [RegExp, string][] = [
   [/cardboard/i, "/images/ccnb.webp"],
 ];
 
+// Text under each material card, first match wins, so specific names come before general ones. Add a line for each new
+// material; one that isn't listed shows no text.
+const MATERIAL_NOTES: [RegExp, string][] = [
+  [/eva foam/i, "Lightweight, flexible foam that absorbs shock and helps hold products in place."],
+  [/polyester|bopet|mylar/i, "Lightweight polyester film that resists punctures and tears."],
+  [/waterproof/i, "Moisture-resistant paper that helps protect the packaging from liquids."],
+  [/foil-lined/i, "Paper with a foil lining that helps keep food warm."],
+  [/food-(grade|safe) paperboard/i, "Printable paperboard made for food packaging."],
+  [/sbs/i, "Bleached white paperboard with a smooth surface for sharp, detailed printing."],
+  [/grey chipboard/i, "Thick board made from recycled materials, well suited to rigid boxes."],
+  [/duplex/i, "Two-layer board known for its strength and cost-effectiveness."],
+  [/rigid/i, "Thick, dense board that holds its shape and gives boxes a premium feel."],
+  [/corrugated/i, "Fluted board that provides structure and helps protect products during handling."],
+  [/kraft/i, "Strong, recyclable paper material that suits natural-looking packaging."],
+  [/cardstock/i, "Thick paper stock that folds neatly into lightweight boxes."],
+  [/paperboard/i, "Lightweight, printable board for folding cartons and retail boxes."],
+  [/cardboard/i, "Versatile board that can be cut and folded into many box styles."],
+];
+
 /** The product's materials, read from its "Material" spec so the cards always match the spec table. The quote form uses them too, except for bags (BAG_MATERIALS). */
 function materialsFor(p: Product) {
   const names = (spec(p, /^materials?$/i) || "")
@@ -110,14 +128,14 @@ function materialsFor(p: Product) {
   return names.length ? names : DEFAULT_MATERIALS;
 }
 const finishOptions = [
-  ["/images/gloss-lamination-sample-card.webp", "Gloss", OPTION_NOTE],
-  ["/images/matte-lamination-product-banner.webp", "Matte", OPTION_NOTE],
-  ["/images/gloss.webp", "Spot UV", OPTION_NOTE],
-  ["/images/embossing-magnetic.webp", "Embossing", OPTION_NOTE],
-  ["/images/debossing.webp", "Debossing", OPTION_NOTE],
-  ["/images/foiling-stamp.webp", "Foil Stamping", OPTION_NOTE],
-  ["/images/soft-touch-magnetic.webp", "Soft Touch Lamination", OPTION_NOTE],
-  ["/images/varnish.webp", "Varnish", OPTION_NOTE],
+  ["/images/gloss-lamination-sample-card.webp", "Gloss", "A shiny finish that makes printed colors look more vivid."],
+  ["/images/matte-lamination-product-banner.webp", "Matte", "A low-gloss finish that reduces reflections."],
+  ["/images/gloss.webp", "Spot UV", "A glossy coating applied to selected areas to highlight logos or artwork."],
+  ["/images/embossing-magnetic.webp", "Embossing", "Raised designs that add texture and dimension to logos or text."],
+  ["/images/debossing.webp", "Debossing", "Designs pressed into the surface for a subtle, recessed effect."],
+  ["/images/foiling-stamp.webp", "Foil Stamping", "Metallic accents applied to selected text or design details."],
+  ["/images/soft-touch-magnetic.webp", "Soft Touch Lamination", "A protective matte film with a velvety feel."],
+  ["/images/varnish.webp", "Varnish", "A clear coating that enhances printed colors, in gloss or matte."],
 ];
 // `src` is where the review was posted (same attribution as app/reviews/page.tsx); "pl" = collected directly by
 // Pack Legacy, shown with our own logo as on the Reviews page. `rest` is the part hidden behind "Read more".
@@ -307,7 +325,7 @@ export default function ProductPage({ product: p }: { product: Product }) {
                 <div><img src={"/images/shipping.webp"} alt="" width={39} height={39} /><div><strong>Free Shipping</strong><small>From our team<br />to your doorstep</small></div></div>
               </div>
             </div>
-            <div className="quote-rail" id="quote" tabIndex={-1} dangerouslySetInnerHTML={{ __html: quotePanelFor(isBagCategory(categoryOf(p)) ? BAG_MATERIALS : materials) }} />
+            <div className="quote-rail" id="quote" tabIndex={-1} dangerouslySetInnerHTML={{ __html: isBagCategory(categoryOf(p)) ? bagQuotePanel() : quotePanelFor(materials) }} />
           </div>
         </div>
 
@@ -353,7 +371,7 @@ export default function ProductPage({ product: p }: { product: Product }) {
                   {materials.map((m) => (
                     <div key={m} className="option-card">
                       <img src={MATERIAL_IMAGES.find(([re]) => re.test(m))?.[1] || p.gallery[0]} alt="" loading="lazy" />
-                      <span><strong>{m}</strong><small>{OPTION_NOTE}</small></span>
+                      <span><strong>{m}</strong>{materialNote(m) && <small>{materialNote(m)}</small>}</span>
                     </div>
                   ))}
                 </div>

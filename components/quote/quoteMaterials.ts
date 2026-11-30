@@ -1,5 +1,6 @@
 // Sets the "Material Options" choices in the shared quote form (quotePanelMarkup.ts).
 import quotePanelMarkup from "./quotePanelMarkup";
+import quoteTickerMarkup, { bagTickerMarkup } from "./quoteTicker";
 
 /** Quote form materials for mylar and paper bags: both category pages and every product in those categories. */
 export const BAG_MATERIALS = ["BOPET (Polyethylene Terephthalate)", "Kraft", "Transparent (Clear Bags)", "BOPP+VMPET+PE"];
@@ -14,3 +15,6 @@ export const quotePanelFor = (materials: string[]) =>
     /(<select name="material">\s*<option[^>]*>[^<]*<\/option>)[\s\S]*?(<\/select>)/,
     (_, start: string, end: string) => start + materials.map((m) => `<option>${escapeHtml(m)}</option>`).join("") + end
   );
+
+/** The quote form for bags: their materials, and no "No Minimum Order Quantity" message. */
+export const bagQuotePanel = () => quotePanelFor(BAG_MATERIALS).replace(quoteTickerMarkup, () => bagTickerMarkup);

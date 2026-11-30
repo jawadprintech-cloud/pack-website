@@ -9,11 +9,14 @@ import { categories } from "@/data/categories";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://packlegacy.com").replace(/\/+$/, "");
 export const INDEXABLE = process.env.ALLOW_INDEXING === "true";
 
+/** Sharing image (og:image) for pages without their own. */
+export const DEFAULT_SHARE_IMAGE = { url: "/images/pack-legacy-share.jpg", width: 1200, height: 630, alt: "Pack Legacy custom packaging" };
+
 export const BUSINESS = {
   name: "Pack Legacy",
   legalName: "Pack Legacy",
   description:
-    "Custom printed packaging boxes, rigid boxes, folding cartons, mailer boxes and mylar bags with no minimum order, free design support and free shipping.",
+    "Custom printed packaging boxes, rigid boxes, folding cartons and mailer boxes with no minimum order, plus mylar and paper bags from 100 units. Free design support and free shipping.",
   email: "sales@packlegacy.com",
   phone: "+1-424-321-6460",
   logo: "/images/pack-legacy-logo.webp",

@@ -22,7 +22,7 @@ export const metadata: Metadata = withSeo("/product/magnetic-closure-boxes/", {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: PATH },
-  openGraph: { type: "website", url: PATH, title: TITLE, description: DESCRIPTION },
+  openGraph: { type: "website", url: PATH, title: TITLE, description: DESCRIPTION, images: ["/images/custom-magnetic-closure-rigid-rigid.webp"] },
 });
 
 // The FAQs shown on this page, read from its markup so the structured data matches what visitors see.

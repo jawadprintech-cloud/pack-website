@@ -2,13 +2,15 @@
 
 // Header copied from https://packlegacy.com/ (top bar, logo row and main navigation).
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import SearchBox from "@/components/SearchBox";
+import { NO_MOQ_MESSAGE, isBagHref } from "@/lib/moq";
 
 // Links stay on this site (no links out to packlegacy.com).
 const SITE = "";
 
-const topMessages = [
-  "No Minimum Order Quantity",
+const allMessages = [
+  NO_MOQ_MESSAGE, // not shown on bag pages
   "Friendly Customer Support",
   "Fast TAT & Free Shipping",
   "Easy Online Payment ",
@@ -34,21 +36,24 @@ function Chevron({ dir }: { dir: "left" | "right" }) {
 }
 
 function TopCarousel() {
+  const path = usePathname() || "";
+  const topMessages = isBagHref(path) ? allMessages.filter((m) => m !== NO_MOQ_MESSAGE) : allMessages;
+  const count = topMessages.length;
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
     if (paused) return;
-    const t = setInterval(() => setI((n) => (n + 1) % topMessages.length), 2500);
+    const t = setInterval(() => setI((n) => (n + 1) % count), 2500);
     return () => clearInterval(t);
-  }, [paused]);
-  const go = (d: number) => setI((n) => (n + d + topMessages.length) % topMessages.length);
+  }, [paused, count]);
+  const go = (d: number) => setI((n) => (n + d + count) % count);
   return (
     <div className="plt-carousel" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <button type="button" className="plt-arrow" aria-label="Previous" onClick={() => go(-1)}>
         <Chevron dir="left" />
       </button>
       <div className="plt-slide" aria-live="polite" key={i}>
-        {topMessages[i]}
+        {topMessages[i % count]}
       </div>
       <button type="button" className="plt-arrow" aria-label="Next" onClick={() => go(1)}>
         <Chevron dir="right" />

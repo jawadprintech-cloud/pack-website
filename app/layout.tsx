@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { INDEXABLE, SITE_URL } from "@/lib/site";
+import { DEFAULT_SHARE_IMAGE, INDEXABLE, SITE_URL } from "@/lib/site";
 import { JsonLd, organizationSchema, websiteSchema } from "@/lib/schema";
 import { BodySnippets, HeadSnippets, TargetedSnippets } from "@/lib/snippets";
 import "./globals.css";
@@ -19,6 +19,8 @@ export const metadata: Metadata = {
     ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }
     : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   alternates: { types: { "text/plain": "/llms.txt" } },
+  // Only for pages that don't use withSeo (lib/seo.ts), which sets the image on every other page.
+  openGraph: { images: [DEFAULT_SHARE_IMAGE] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

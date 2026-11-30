@@ -5,12 +5,9 @@ import { useEffect, useState } from "react";
 import { BLOG_CATEGORY_EVENT, BLOG_SEARCH_EVENT } from "@/components/info/BlogSearch";
 import { BLOG_AUTHOR, BLOG_CATEGORIES, blogPosts, categorySlug, formatDate, type BlogCategory } from "@/data/blog-posts";
 
-const PAGE = 12;
-
 export default function BlogGrid() {
   const [cat, setCat] = useState<BlogCategory | "All">("All");
   const [query, setQuery] = useState("");
-  const [shown, setShown] = useState(PAGE);
 
   // Links like /blog/?category=box-types open the list filtered to that topic.
   useEffect(() => {
@@ -19,16 +16,13 @@ export default function BlogGrid() {
       const slug = params.get("category");
       setQuery(params.get("q") || "");
       setCat(BLOG_CATEGORIES.find((c) => categorySlug(c) === slug) || "All");
-      setShown(PAGE);
     };
     // Typing in the hero search bar (BlogSearch).
     const onSearch = (e: Event) => {
       setQuery((e as CustomEvent<string>).detail);
-      setShown(PAGE);
     };
     const onCategory = (e: Event) => {
       setCat((e as CustomEvent<BlogCategory | "All">).detail);
-      setShown(PAGE);
     };
     read();
     window.addEventListener("popstate", read);
@@ -51,8 +45,7 @@ export default function BlogGrid() {
   });
   // The newest post gets a large card when nothing is filtered.
   const featured = cat === "All" && !words.length ? list[0] : undefined;
-  const rest = (featured ? list.slice(1) : list).slice(0, shown);
-  const total = featured ? list.length - 1 : list.length;
+  const rest = featured ? list.slice(1) : list;
 
   return (
     <>
@@ -90,14 +83,6 @@ export default function BlogGrid() {
         </ul>
       ) : (
         !featured && <p className="ip-empty">{words.length ? "No articles match your search. Try another word." : "No articles in this topic yet."} <a href="/blog/">See all articles</a>.</p>
-      )}
-
-      {total > shown && (
-        <div className="ip-actions" style={{ justifyContent: "center", marginTop: 36 }}>
-          <button type="button" className="ip-btn ip-btn-outline" onClick={() => setShown((n) => n + PAGE)}>
-            Load more articles ({total - shown} more)
-          </button>
-        </div>
       )}
     </>
   );

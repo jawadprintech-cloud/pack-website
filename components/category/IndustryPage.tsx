@@ -9,11 +9,13 @@ import { JsonLd, breadcrumbSchema, faqSchema } from "@/lib/schema";
 export function industryMetadata(slug: string): Metadata {
   const c = categories[slug];
   const path = `/${c.slug}/`;
+  // Sharing image: the category's own, the first product's photo, or the first style card's. withSeo adds the default if there's none.
+  const image = c.shareImage || c.products.map((s) => allProducts.find((p) => p.slug === s)?.gallery[0]).find(Boolean) || c.customCards?.[0]?.img;
   return withSeo(path, {
     title: c.metaTitle,
     description: c.metaDescription,
     alternates: { canonical: path },
-    openGraph: { type: "website", url: path, title: c.metaTitle, description: c.metaDescription },
+    openGraph: { type: "website", url: path, title: c.metaTitle, description: c.metaDescription, images: image ? [image] : [] },
   });
 }
 

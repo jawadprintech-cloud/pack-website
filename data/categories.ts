@@ -52,6 +52,8 @@ export type CategoryData = {
   faqs: { q: string; a: string }[];
   /** Replaces the "No Minimums" badge for categories that have a minimum order (e.g. paper bags). */
   moqLabel?: string;
+  /** Sharing image (og:image), for categories without product photos. */
+  shareImage?: string;
 };
 
 const baseSpecs: SpecRow[] = [
@@ -2592,6 +2594,7 @@ export const categories: Record<string, CategoryData> = {
       ["Minimum Order Quantity", "Starting from 100 units"],
     ],
     moqLabel: "Low MOQ (100 Units)",
+    shareImage: "/images/kraft-paper-bags-with-handle.webp",
     faqs: [
       { q: "What are custom paper bags?", a: "Custom paper bags are packaging bags personalized with your brand’s logo, colors, artwork, and preferred dimensions. They help businesses package products conveniently while creating a consistent, recognizable presentation for customers." },
       { q: "Are kraft paper bags recyclable?", a: "Yes, uncoated kraft paper bags are generally recyclable when clean and dry. Remove any nonpaper handles or decorations, and check local recycling guidelines, especially for bags with coatings or lamination." },

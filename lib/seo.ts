@@ -1,5 +1,6 @@
 // Per-page SEO settings saved by the dashboard (data/seo-overrides.json). Blank values keep what the page's own code says.
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/site";
 import overrides from "@/data/seo-overrides.json";
 
 export type SeoOverride = {
@@ -15,9 +16,12 @@ export type SeoOverride = {
 export const seoOverrides = overrides as Record<string, SeoOverride>;
 export const isNoindex = (path: string) => !!seoOverrides[path]?.noindex;
 
+/**
+ * A page's own openGraph replaces the layout's, so the sharing image is always set here: the dashboard's image,
+ * then the page's own, then the default. Every public page's metadata should go through this.
+ */
 export function withSeo(path: string, base: Metadata): Metadata {
-  const o = seoOverrides[path];
-  if (!o) return base;
+  const o = seoOverrides[path] ?? {};
   const m: Metadata = { ...base };
   if (o.title) m.title = o.title;
   if (o.description) m.description = o.description;
@@ -26,17 +30,17 @@ export function withSeo(path: string, base: Metadata): Metadata {
   if (o.noindex) m.robots = { index: false, follow: true };
   const ogTitle = o.ogTitle || o.title;
   const ogDescription = o.ogDescription || o.description;
-  if (ogTitle || ogDescription || o.ogImage || base.openGraph) {
-    m.openGraph = {
-      url: path,
-      title: m.title ?? undefined,
-      description: m.description ?? undefined,
-      ...base.openGraph,
-      ...(ogTitle ? { title: ogTitle } : {}),
-      ...(ogDescription ? { description: ogDescription } : {}),
-      ...(o.ogImage ? { images: [o.ogImage] } : {}),
-    } as Metadata["openGraph"];
-  }
+  const ownImages = [base.openGraph?.images ?? []].flat().filter(Boolean);
+  m.openGraph = {
+    type: "website",
+    url: path,
+    title: m.title ?? undefined,
+    description: m.description ?? undefined,
+    ...base.openGraph,
+    ...(ogTitle ? { title: ogTitle } : {}),
+    ...(ogDescription ? { description: ogDescription } : {}),
+    images: o.ogImage ? [o.ogImage] : ownImages.length ? ownImages : [DEFAULT_SHARE_IMAGE],
+  } as Metadata["openGraph"];
   if (o.ogImage) m.twitter = { card: "summary_large_image", images: [o.ogImage], ...(ogTitle ? { title: ogTitle } : {}), ...(ogDescription ? { description: ogDescription } : {}) };
   return m;
 }

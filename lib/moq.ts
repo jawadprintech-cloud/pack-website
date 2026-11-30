@@ -5,4 +5,7 @@
 
 export const isBagHref = (href: string) => /-bags\/?(?:[?#].*)?$/.test(href);
 
+/** Promotional message in the top banner and under the quote forms. Left out on bag pages. */
+export const NO_MOQ_MESSAGE = "No Minimum Order Quantity";
+
 export const moqLabel = (href: string) => (isBagHref(href) ? "Low MOQ" : "No MOQ");
