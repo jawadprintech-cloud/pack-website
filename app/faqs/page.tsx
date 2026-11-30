@@ -19,9 +19,9 @@ const faqs = [
   { q: "Will you help me get the right size for my box?", a: "Yes, our packaging team will help you get the right size for your box by measuring the size and dimensions of your product." },
   { q: "Do you ship to countries other than the United States?", a: "Yes, we ship to countries other than the US, including the United Kingdom, Australia, and Canada." },
   { q: "Do I have to pay for any hidden fees? What about die and plate costs?", a: "No, we don’t charge our clients any hidden fees, and you will not have to pay for die and plate costs, either." },
-  { q: "When will I receive my custom box order?", a: "We typically complete orders within 8 to 12 business days. If you need a rush order, you can discuss it with us." },
+  { q: "When will I receive my custom box order?", a: "Production takes 8 to 10 business days and shipping takes 2 to 3, so most orders arrive in 10 to 12 business days. If you need a rush order, you can discuss it with us." },
   { q: "Do you provide eco-friendly options?", a: "Yes, we use materials like kraft, paperboard, and cardboard for eco-friendly custom boxes." },
-  { q: "Do I have to pay the shipping fee?", a: "No, you don’t have to pay the shipping fee, as we provide fast and free shipping to deliver custom boxes to your doorstep." },
+  { q: "Do I have to pay the shipping fee?", a: "Standard shipping is free on qualifying orders. Rush shipping is not included. Please see our shipping policy for details." },
 ];
 
 export default function FaqsPage() {

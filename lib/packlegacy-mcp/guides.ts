@@ -14,8 +14,8 @@ const guideData = [
     "title": "Preparing a packaging enquiry",
     "description": "Only name, email and phone are required. Packaging details, artwork and design requests are optional; sales handles follow-up.",
     "source_urls": [
-      "https://packlegacy-website.vercel.app/get-a-quote/",
-      "https://packlegacy-website.vercel.app/artwork/"
+      "https://packlegacy.com/get-a-quote/",
+      "https://packlegacy.com/artwork/"
     ],
     "source_sha256": "0e3e9a1b44c1dcc5eb47411549f378011678eb5cbbbb081f10a09bb0208b4295"
   },
@@ -25,8 +25,8 @@ const guideData = [
     "title": "Understanding materials, printing and finishes",
     "description": "Educational packaging terminology; no product compatibility or availability is implied.",
     "source_urls": [
-      "https://packlegacy-website.vercel.app/materials/",
-      "https://packlegacy-website.vercel.app/artwork/"
+      "https://packlegacy.com/materials/",
+      "https://packlegacy.com/artwork/"
     ],
     "source_sha256": "6c4d89d0f08ca25c9a680f56520b3d313018e46baf37478b70650745464b89f8"
   }

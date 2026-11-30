@@ -87,11 +87,32 @@ const spec = (p: Product, re: RegExp) => p.specs.find(([k]) => re.test(k))?.[1];
 
 // Labels and the shared subtitle follow the packlegacy.com option cards.
 const OPTION_NOTE = "A sturdy foundation for custom artwork";
-const materialOptions = [
-  ["/images/grey-chipboard.webp", "Grey-Chipboard", OPTION_NOTE],
-  ["/images/cardstock.webp", "Thick-Cardstock", OPTION_NOTE],
-  ["/images/duplex-chipboard-layers-with-green-checkmark.webp", "Duplex-Chipboard", OPTION_NOTE],
+const DEFAULT_MATERIALS = ["Grey Chipboard", "Thick Cardstock", "Duplex Chipboard"];
+// Photos for the material cards, first match wins. Anything else (mylar film, foam...) shows the product's own photo.
+const MATERIAL_IMAGES: [RegExp, string][] = [
+  [/grey chipboard|rigid/i, "/images/grey-chipboard.webp"],
+  [/duplex/i, "/images/duplex-chipboard-layers-with-green-checkmark.webp"],
+  [/corrugated/i, "/images/e-flute.webp"],
+  [/kraft/i, "/images/natural-brown-kraft.webp"],
+  [/cardstock/i, "/images/cardstock.webp"],
+  [/paperboard/i, "/images/sbs-c1s.webp"],
+  [/cardboard/i, "/images/ccnb.webp"],
 ];
+
+/** The product's materials, read from its "Material" spec so the cards and quote form always match the spec table. */
+function materialsFor(p: Product) {
+  const names = (spec(p, /^materials?$/i) || "")
+    .split(/\s*(?:,|\.\s|\band\b)\s*/)
+    .filter(Boolean)
+    .map((n) => n[0].toUpperCase() + n.slice(1));
+  return names.length ? names : DEFAULT_MATERIALS;
+}
+const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const quotePanelFor = (materials: string[]) =>
+  quotePanelMarkup.replace(
+    /(<select name="material">\s*<option[^>]*>[^<]*<\/option>)[\s\S]*?(<\/select>)/,
+    (_, start: string, end: string) => start + materials.map((m) => `<option>${escapeHtml(m)}</option>`).join("") + end
+  );
 const finishOptions = [
   ["/images/gloss-lamination-sample-card.webp", "Gloss", OPTION_NOTE],
   ["/images/matte-lamination-product-banner.webp", "Matte", OPTION_NOTE],
@@ -159,6 +180,7 @@ function renderDescription(blocks: Block[]) {
 }
 
 export default function ProductPage({ product: p }: { product: Product }) {
+  const materials = materialsFor(p);
   const cat = categoryOf(p);
   const name = p.title.replace(/^Custom\s+/, "");
   const bag = isBagHref(`/product/${p.slug}/`) || /\bbags?\b/i.test(p.category); // bags have a minimum order
@@ -287,7 +309,7 @@ export default function ProductPage({ product: p }: { product: Product }) {
                 <div><img src={"/images/shipping.webp"} alt="" width={39} height={39} /><div><strong>Free Shipping</strong><small>From our team<br />to your doorstep</small></div></div>
               </div>
             </div>
-            <div className="quote-rail" id="quote" tabIndex={-1} dangerouslySetInnerHTML={{ __html: quotePanelMarkup }} />
+            <div className="quote-rail" id="quote" tabIndex={-1} dangerouslySetInnerHTML={{ __html: quotePanelFor(materials) }} />
           </div>
         </div>
 
@@ -330,10 +352,10 @@ export default function ProductPage({ product: p }: { product: Product }) {
               <div className="options">
                 <h3><span>01</span> Choose your material</h3>
                 <div className="option-grid boards">
-                  {materialOptions.map(([img, t, d]) => (
-                    <div key={t} className="option-card">
-                      <img src={img} alt="" loading="lazy" />
-                      <span><strong>{t}</strong><small>{d}</small></span>
+                  {materials.map((m) => (
+                    <div key={m} className="option-card">
+                      <img src={MATERIAL_IMAGES.find(([re]) => re.test(m))?.[1] || p.gallery[0]} alt="" loading="lazy" />
+                      <span><strong>{m}</strong><small>{OPTION_NOTE}</small></span>
                     </div>
                   ))}
                 </div>

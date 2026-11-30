@@ -81,7 +81,6 @@ export default function ContactPage() {
               formName="contact"
               submitLabel="Send Message"
               fields={[
-                { type: "radio", name: "topic", label: "What can we help with?", options: ["Get a quote", "Order status", "Samples", "Artwork help", "Other"] },
                 { type: "text", name: "name", label: "Name", required: true, autoComplete: "name" },
                 { type: "email", name: "email", label: "Email", required: true, autoComplete: "email" },
                 { type: "tel", name: "phone", label: "Phone number", autoComplete: "tel" },

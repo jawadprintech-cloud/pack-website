@@ -239,7 +239,7 @@ const mega = [
       ["Kraft Boxes", "/product/kraft-boxes/"],
       ["Die-Cut Boxes", "/product/die-cut-boxes/"],
       ["Auto-Lock Bottom", "/product/auto-lock-bottom-boxes/"],
-      ["1-2-3 Bottom Boxes", "/product/123-bottom-boxes/"],
+      ["123 Bottom Boxes", "/product/123-bottom-boxes/"],
       ["Handle Boxes", "/product/handle-boxes/"],
     ],
   },

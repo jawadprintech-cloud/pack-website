@@ -54,12 +54,12 @@ const sections = [
   {
     id: "cancellation",
     title: "Order Cancellation And Refunds",
-    body: <p>Once an order is approved, it is considered final and can not be canceled or refunded, since production has already started and resources are committed. So, it is really important to double-check your design and order details before giving the green light to confirm everything is just right.</p>,
+    body: <p>Production is scheduled as soon as you approve your proof, so please double-check your design and order details before giving the green light. Cancellations, cancellation fees and refunds are handled under our <a className="ip-link" href="/refund-and-return-policy/">Refund and Return Policy</a>.</p>,
   },
   {
     id: "returns",
     title: "Returns And Reprints",
-    body: <p>If you notice any printing issues or that your order does not match your requirements, please let us know within 3 working days of receiving it. If our team confirms the error is on our end, we will gladly reprint it, though refunds are not available. To help us assess the issue, kindly send digital photos of the defective product within seven days. To receive replacement products, you will need to return at least 99% of the original order within 10 days, at your own expense, and with prior written return authorization from Pack legacy. Please note that expedited order charges are non-refundable.</p>,
+    body: <p>If you notice any printing issues or that your order does not match your requirements, please let us know within three (3) business days of delivery. Defect claims, returns, reprints and refunds are handled under our <a className="ip-link" href="/refund-and-return-policy/">Refund and Return Policy</a>. Please note that expedited order charges are non-refundable.</p>,
   },
   {
     id: "delivery",

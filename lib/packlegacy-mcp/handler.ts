@@ -140,7 +140,7 @@ export function createPackLegacyHandler(options: HandlerOptions = {}) {
 
     server.registerTool("get_pricing_information", {
       title: "Read Pack Legacy pricing and quote guidance",
-      description: "Read the bundled pricing.md document, observed starting-price references and confirmed quantity/quote rules. The document's draft/source status is explicit. It is not a numeric price calculator or approved offer; final price and total remain unknown.",
+      description: "Read the published pricing.md document, observed starting-price references and confirmed quantity/quote rules. It is not a numeric price calculator or approved offer; final price and total remain unknown.",
       inputSchema: z.object({}).strict(),
       annotations,
     }, () => safe(() => result(getPricingInformation(siteUrl), [link(RESOURCE_URIS.pricing, "pricing", "Pricing and quote guidance"), orderingLink])));

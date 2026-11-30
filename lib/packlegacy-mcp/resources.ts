@@ -40,7 +40,7 @@ export function registerPackLegacyResources(server: McpServer, catalog: CatalogC
   }, uri => ({ contents: [{ uri: uri.href, mimeType: "application/json", text: JSON.stringify(website.coverage()) }] }));
 
   server.registerResource("pricing", RESOURCE_URIS.pricing, {
-    title: "Pack Legacy pricing and quotes", description: "Bundled draft pricing.md, provenance and confirmed quote rules; no approved payable price table.", mimeType: "application/json",
+    title: "Pack Legacy pricing and quotes", description: "Published pricing.md, provenance and confirmed quote rules; no approved payable price table.", mimeType: "application/json",
   }, uri => ({ contents: [{ uri: uri.href, mimeType: "application/json", text: JSON.stringify(getPricingInformation(siteUrl)) }] }));
 
   server.registerResource("commerce-capabilities", RESOURCE_URIS.commerce_capabilities, {

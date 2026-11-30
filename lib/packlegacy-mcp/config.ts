@@ -1,4 +1,4 @@
-export const DEFAULT_SITE_URL = "https://packlegacy-website.vercel.app";
+export const DEFAULT_SITE_URL = "https://packlegacy.com";
 export const SERVER_VERSION = "0.6.0";
 export const SERVER_NAME = "com.packlegacy/mcp";
 

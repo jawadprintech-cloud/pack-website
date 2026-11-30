@@ -9,9 +9,9 @@ export function getPricingInformation(siteUrl: string) {
     ...PRICING_DOCUMENT,
     resource_uri: RESOURCE_URIS.pricing,
     source: {
-      kind: "bundled_draft" as const,
-      website_publication_verified: false,
-      public_source_url: null,
+      kind: "published_document" as const,
+      website_publication_verified: true,
+      public_source_url: new URL("/pricing.md", siteUrl).href,
       intended_website_path: "/pricing.md",
       updated_on: PRICING_DOCUMENT.updated_on,
       content_sha256: PRICING_DOCUMENT.content_sha256,
