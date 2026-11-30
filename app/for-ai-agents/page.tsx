@@ -59,7 +59,7 @@ const ico = (d: React.ReactNode) => (
 const stats = [
   { n: "15", label: "MCP tools developed", icon: ico(<><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>) },
   { n: "3", label: "A2A capabilities", icon: ico(<><path d="M7 7h10l-3-3" /><path d="M17 17H7l3 3" /></>) },
-  { n: "208", label: "Pages in local index", icon: ico(<><path d="M4 4h12l4 4v12H4z" /><path d="M8 12h8M8 16h6M8 8h4" /></>) },
+  { n: "219", label: "Pages in index", icon: ico(<><path d="M4 4h12l4 4v12H4z" /><path d="M8 12h8M8 16h6M8 8h4" /></>) },
   { n: "1 box", label: "Custom-box minimum", icon: <Icons.box size={22} /> },
 ];
 
@@ -71,7 +71,7 @@ const capabilities = [
   },
   {
     title: "Read website information",
-    text: "Search and retrieve information from an indexed collection of 208 public website pages and documents, including product pages, guides, FAQs, and policies.",
+    text: "Search and retrieve information from an indexed collection of 219 public website pages and documents, including product pages, guides, FAQs, and policies.",
     icon: ico(<><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z" /><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z" /></>),
   },
   {
@@ -96,11 +96,12 @@ const capabilities = [
   },
 ];
 
-const surfaces = [
-  { surface: "MCP server", path: "/mcp", purpose: "Structured access to packaging discovery, information, planning, and quotation tools" },
+// `open: false`: only for AI agents. These addresses show an error in a browser, so they aren't links.
+const surfaces: { surface: string; path: string; purpose: string; open?: boolean }[] = [
+  { surface: "MCP server", path: "/mcp", open: false, purpose: "Structured access to packaging discovery, information, planning, and quotation tools" },
   { surface: "MCP discovery", path: "/.well-known/mcp.json", purpose: "MCP identity and connection metadata" },
   { surface: "MCP server card", path: "/mcp/server-card", purpose: "Alternative server card representation" },
-  { surface: "A2A endpoint", path: "/a2a", purpose: "Agent-to-agent communication" },
+  { surface: "A2A endpoint", path: "/a2a", open: false, purpose: "Agent-to-agent communication" },
   { surface: "A2A Agent Card", path: "/.well-known/agent-card.json", purpose: "Agent discovery and advertised capabilities" },
   { surface: "Agent guide", path: "/agents.md", purpose: "Instructions for compatible AI agents" },
   { surface: "A2A guide", path: "/a2a.md", purpose: "A2A integration documentation" },
@@ -288,7 +289,7 @@ export default function ForAiAgentsPage() {
                     {surfaces.map((s) => (
                       <tr key={s.path}>
                         <th scope="row">{s.surface}</th>
-                        <td><code>{s.path}</code></td>
+                        <td>{s.open === false ? <code>{s.path}</code> : <a href={s.path} target="_blank" rel="noopener"><code>{s.path}</code></a>}</td>
                         <td>{s.purpose}</td>
                       </tr>
                     ))}

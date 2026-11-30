@@ -6,12 +6,12 @@ const secret = () => (process.env.RECAPTCHA_SECRET_KEY || "").trim();
 /** Both keys are needed: with only the secret, the forms couldn't send a token and every request would be refused. */
 const enabled = () => !!(secret() && RECAPTCHA_SITE_KEY);
 
-// The MCP server (lib/packlegacy-mcp) sends quotes from the server, so it can't run reCAPTCHA. It signs its requests
-// instead, with a value only this server can make.
+// The MCP and A2A servers (lib/packlegacy-mcp, lib/packlegacy-a2a) send quotes from the server, so they can't run
+// reCAPTCHA. They sign their requests instead, with a value only this server can make.
 const INTERNAL_HEADER = "x-packlegacy-internal";
 const signature = () => createHmac("sha256", secret()).update("packlegacy-mcp-quote").digest("hex");
 
-/** fetch for the MCP server's quote requests. QuoteSubmissionClient only sends them to this site and refuses redirects. */
+/** fetch for MCP and A2A quote requests. Both only send them to this site and never follow redirects. */
 export const internalQuoteFetch: typeof fetch = (input, init) => {
   if (!enabled()) return fetch(input, init);
   const headers = new Headers(init?.headers);

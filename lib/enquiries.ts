@@ -112,3 +112,38 @@ export async function exportEnquiries(filter: Filter) {
   const rows = await query(`SELECT ${COLUMNS}, fields FROM enquiries ${w.sql} ORDER BY created_at DESC, id LIMIT ${EXPORT_MAX}`, w.params, 25_000);
   return rows.map((r) => ({ ...rowOf(r), fields: r.fields as [string, string][] }));
 }
+
+/** Limits on enquiries sent through the A2A server (lib/packlegacy-a2a), which skips reCAPTCHA. They cover the whole site. */
+const A2A_LIMITS = { hour: 10, day: 50 };
+const a2aUsed = new Map<string, number>();
+
+/**
+ * Counts one A2A enquiry and says whether it may be sent. The database stores only a count for each hour and day (UTC).
+ * Each count goes up in one step, so enquiries sent at the same moment can't get past the limit. If the database can't
+ * be used, each running copy of the site applies the same limits itself.
+ */
+export async function takeA2aQuoteSlot(now = new Date()): Promise<boolean> {
+  const time = now.toISOString();
+  const slots: [string, number][] = [["hour " + time.slice(0, 13), A2A_LIMITS.hour], ["day " + time.slice(0, 10), A2A_LIMITS.day]];
+  if (enquiriesReady()) {
+    try {
+      await run("CREATE TABLE IF NOT EXISTS a2a_quote_counts (slot text PRIMARY KEY, used integer NOT NULL, created_at timestamptz NOT NULL DEFAULT now())", [], 2000);
+      for (const [slot, max] of slots) {
+        const rows = await run(
+          `INSERT INTO a2a_quote_counts (slot, used) VALUES ($1, 1)
+           ON CONFLICT (slot) DO UPDATE SET used = a2a_quote_counts.used + 1 WHERE a2a_quote_counts.used < $2::integer RETURNING used`,
+          [slot, max], 2000
+        );
+        if (!rows.length) return false;
+      }
+      await run("DELETE FROM a2a_quote_counts WHERE created_at < now() - interval '3 days'", [], 2000).catch(() => {});
+      return true;
+    } catch (err) {
+      console.error("The A2A enquiry limit could not use the database:", err instanceof Error ? err.name : "unknown error");
+    }
+  }
+  for (const key of a2aUsed.keys()) if (!slots.some(([slot]) => slot === key)) a2aUsed.delete(key);
+  if (slots.some(([slot, max]) => (a2aUsed.get(slot) ?? 0) >= max)) return false;
+  for (const [slot] of slots) a2aUsed.set(slot, (a2aUsed.get(slot) ?? 0) + 1);
+  return true;
+}

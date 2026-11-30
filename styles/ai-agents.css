@@ -115,6 +115,8 @@
 .plai .afa-table tbody th { font-weight: 600; color: var(--ip-ink); white-space: nowrap; }
 .plai .afa-table tbody tr:hover { background: #fafcf9; }
 .plai .afa-table code { padding: 3px 7px; border-radius: 6px; background: var(--ip-green-soft); color: var(--ip-green-dark); white-space: nowrap; }
+.plai .afa-table a code { text-decoration: underline; text-underline-offset: 3px; }
+.plai .afa-table a:focus-visible { outline: 2px solid var(--ip-green); outline-offset: 3px; border-radius: 6px; }
 .plai .afa-empty { text-align: center; color: var(--ip-muted); }
 
 /* Tool filter */
