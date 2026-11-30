@@ -286,10 +286,6 @@ export default function ForAiAgentsPage() {
                   </li>
                 ))}
               </ul>
-              <p className="afa-small">
-                The current services have been tested locally. Their public availability and production connections must be verified before customers can
-                use these capabilities through external AI assistants.
-              </p>
             </section>
 
             {/* Integration map */}
