@@ -66,7 +66,7 @@ export default function DielinesPage() {
                   <h3>{t.name} Template</h3>
                   <p>{t.text}</p>
                   <div className="ip-die-actions">
-                    <a className="ip-btn ip-btn-green ip-btn-sm" href={`${t.file}.pdf`} download>
+                    <a className="ip-btn ip-btn-green ip-btn-sm" href={`/pages/dielines/${t.file}.pdf`} download>
                       <Icons.download size={16} /> Download
                     </a>
                     <a className="ip-btn ip-btn-outline ip-btn-sm" href={t.product}>View box</a>
