@@ -6,9 +6,11 @@ import { makePage, parseSnapshot, revision, SnapshotContentProvider, type Page }
 /** The MCP kinds A2A doesn't have. The others are the same in both. */
 const KINDS: Record<string, Page['kind']> = { blog: 'guide', document: 'discovery' };
 
+const PRICING_ID = '/pricing.md';
+
 function build() {
   const source = bundled.source_origin;
-  const pages = bundled.pages.map((p) =>
+  const pages = bundled.pages.filter((p) => p.id !== PRICING_ID).map((p) =>
     makePage({
       id: p.id,
       url: p.url,
@@ -17,11 +19,12 @@ function build() {
       sections: p.sections.map((s) => ({ id: s.id, title: s.title.slice(0, 500), text: s.content })),
     })
   );
-  // pricing.md isn't in the website snapshot. A2A's pricing answers link to pages of kind "pricing".
+  // A2A's pricing answers link to pages of kind "pricing". The website snapshot can include pricing.md too, as another
+  // kind, so that copy is left out above: A2A refuses duplicate pages.
   pages.push(
     makePage({
-      id: '/pricing.md',
-      url: source + '/pricing.md',
+      id: PRICING_ID,
+      url: source + PRICING_ID,
       kind: 'pricing',
       title: PRICING_DOCUMENT.title,
       sections: [{ id: 'pricing', title: PRICING_DOCUMENT.title, text: PRICING_DOCUMENT.content }],

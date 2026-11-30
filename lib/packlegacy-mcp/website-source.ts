@@ -6,7 +6,7 @@ interface Node { nodeName: string; tagName?: string; attrs?: Array<{ name: strin
 const SKIP = new Set(["script", "style", "svg", "template", "noscript", "nav", "footer", "input", "textarea"]);
 const BLOCK = new Set(["div", "section", "article", "main", "p", "header", "aside", "figure", "figcaption", "details", "summary", "blockquote", "form", "label", "fieldset", "legend", "dl", "dt", "dd"]);
 const DOCS = new Set(["/llms.txt", "/llms-full.txt", "/pricing.md"]);
-const PRIVATE = /(?:^|\/)(?:api|admin|administrator|wp-admin|wp-json|wp-login\.php|auth|login|signin|sign-in|account|my-account|checkout|cart|dashboard|cgi-bin|vendor|db|\.git|\.env|_next)(?:\/|$)/i;
+const PRIVATE = /(?:^|\/)(?:api|admin|administrator|wp-admin|wp-json|wp-login\.php|auth|login|signin|sign-in|account|my-account|checkout|cart|dashboard|cgi-bin|vendor|db|mcp|a2a|\.git|\.env|_next)(?:\/|$)/i;
 const CANONICAL_ORIGINS = new Set(["https://packlegacy.com", "https://www.packlegacy.com"]);
 export const WEBSITE_MAX_BODY_BYTES = 2 * 1024 * 1024;
 
