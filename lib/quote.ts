@@ -1,6 +1,8 @@
 // Sends a quote request. Used by every quote form on the site, which then opens /thank-you.
 // By default it posts to the site's own /api/quote/ route, which emails quotes@packlegacy.com
 // over SMTP (see app/api/quote/route.ts). NEXT_PUBLIC_QUOTE_ENDPOINT can point somewhere else.
+import { RECAPTCHA_FIELD, RECAPTCHA_SITE_KEY, recaptchaToken } from "@/lib/recaptcha";
+
 export const QUOTE_ENDPOINT = process.env.NEXT_PUBLIC_QUOTE_ENDPOINT || "/api/quote/";
 
 export type QuoteResult = { ok: true; reference: string } | { ok: false; message: string };
@@ -9,6 +11,13 @@ export async function submitQuote(fields: FormData): Promise<QuoteResult> {
   if (!QUOTE_ENDPOINT) {
     console.warn("NEXT_PUBLIC_QUOTE_ENDPOINT is not set, so this quote request was not sent.");
     return { ok: true, reference: "" };
+  }
+  if (RECAPTCHA_SITE_KEY) {
+    try {
+      fields.set(RECAPTCHA_FIELD, await recaptchaToken());
+    } catch (error) {
+      return { ok: false, message: (error as Error).message };
+    }
   }
   try {
     const response = await fetch(QUOTE_ENDPOINT, { method: "POST", body: fields });

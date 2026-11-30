@@ -15,6 +15,7 @@ import { WebsiteContentClient, WebsiteContentError } from "./website-content";
 import { WebsiteAwareCatalog } from "./website-catalog";
 import { registerWebsiteTools } from "./website-tools";
 import { getPricingInformation, getCommerceCapabilities } from "./commerce";
+import { internalQuoteFetch } from "@/lib/recaptchaServer";
 import { QuoteSubmissionClient, QuoteSubmissionError, quoteSubmissionSchema } from "./quote-submission";
 
 export { DEFAULT_SITE_URL } from "./config";
@@ -68,7 +69,7 @@ export function createPackLegacyHandler(options: HandlerOptions = {}) {
   const siteUrl = options.siteUrl ?? configuredSiteUrl();
   const website = options.website ?? new WebsiteContentClient({ siteUrl });
   const catalog = new WebsiteAwareCatalog(options.catalog ?? new CatalogClient({ siteUrl }), website, siteUrl);
-  const quoteSubmission = options.quoteSubmission ?? new QuoteSubmissionClient({ siteUrl, endpoint: configuredQuoteEndpoint() });
+  const quoteSubmission = options.quoteSubmission ?? new QuoteSubmissionClient({ siteUrl, endpoint: configuredQuoteEndpoint(), fetchImpl: internalQuoteFetch });
   const safe = (run: () => Promise<CallToolResult> | CallToolResult) => safely(run, siteUrl);
   const allowedOrigins = allowedBrowserOrigins(siteUrl, options.allowedOrigins);
   const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };

@@ -520,7 +520,7 @@
 .plip .ip-die:hover .ip-die-img img { transform: scale(1.04); }
 .plip .ip-die-body { display: grid; gap: 8px; padding: 18px 20px 22px; flex: 1; align-content: start; border-top: 1px solid var(--ip-line); }
 .plip .ip-die-body p { font-size: 0.9rem; color: var(--ip-muted); }
-.plip .ip-die-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.plip .ip-die-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
 .plip .ip-die-tag { font-size: 0.75rem; font-weight: 700; color: var(--ip-muted); letter-spacing: 0.1em; text-transform: uppercase; }
 
 /* Responsive */

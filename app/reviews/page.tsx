@@ -15,12 +15,12 @@ export const metadata: Metadata = withSeo("/reviews/", {
 // (row 1: featured + 1, row 2: 1 + featured, row 3: three cards).
 type Source = "pl" | "trustpilot" | "clutch";
 const reviews: { name: string; src: Source; color: string; featured?: boolean; text: string }[] = [
-  { name: "Clarke Wayne", src: "pl", color: "#0b8743", featured: true, text: "Great communication from start to finish. The whole process was smooth and my order shipped right on time. Highly recommended." },
+  { name: "Clarke Wayne", src: "pl", color: "#0b8743", featured: true, text: "Great experience with PL. The communication was excellent, the service was smooth, and my order was shipped right on time. Highly Recommended!" },
   { name: "Emily Ron", src: "pl", color: "#2f6b3c", text: "Our perfume boxes with foiling and embossing feel so luxurious. Worth every penny." },
-  { name: "Carrie Suda", src: "pl", color: "#ff4343", text: "Really happy with the custom boxes for my beauty brand. They look lovely and the quality is great." },
+  { name: "Carrie Suda", src: "pl", color: "#ff4343", text: "Really happy with the custom boxes for my beauty brand from Pack Legacy. They look nice and the quality is good." },
   // Olivia and Johnson Ron are the two reviews on https://www.trustpilot.com/review/packlegacy.com
-  { name: "Johnson Ron", src: "trustpilot", color: "#1d1d1b", featured: true, text: "The magnetic closure boxes matched exactly what I expected, with great quality. Kevin was so helpful throughout. I will definitely reorder." },
-  { name: "Olivia", src: "trustpilot", color: "#c4935c", text: "Excellent service from PL. Excellent communication and timely shipped." },
+  { name: "Johnson Ron", src: "trustpilot", color: "#1d1d1b", featured: true, text: "I received my magnetic closure boxes from pack legacy, and they looked exactly as a expected, with amazing quality. …" },
+  { name: "Olivia", src: "trustpilot", color: "#c4935c", text: "Excellent service from PL. excellent communication and timely shipped" },
   { name: "Lina Karl", src: "pl", color: "#5fa04e", text: "Unlike other suppliers I have used, Pack Legacy actually delivers on time. My printed boxes arrived on schedule with free shipping." },
   { name: "Andy Roy", src: "clutch", color: "#b03a12", text: "The project was delivered on time and met all my expectations. The team kept me updated and was very attentive. Impressed with the support." },
 ];
@@ -36,8 +36,8 @@ const initials = (n: string) => n.split(" ").map((w) => w[0]).join("").slice(0, 
 // `pos` keeps the boxes in frame.
 const heroTiles = [
   { img: "/images/cat-gift.webp", pos: "50% 50%", href: "/gift-boxes/", title: "Luxury gift boxes", name: "Emily Ron", quote: "Feel so luxurious. Worth every penny.", big: true },
-  { img: "/images/cat-magnetic.webp", pos: "50% 60%", href: "/product/magnetic-closure-boxes/", title: "Magnetic closure boxes", name: "Johnson Ron", quote: "Matched exactly what I expected." },
-  { img: "/images/cat-cosmetic.webp", pos: "50% 60%", href: "/cosmetic-boxes/", title: "Cosmetic boxes", name: "Carrie Suda", quote: "They look lovely and the quality is great." },
+  { img: "/images/cat-magnetic.webp", pos: "50% 60%", href: "/product/magnetic-closure-boxes/", title: "Magnetic closure boxes", name: "Johnson Ron", quote: "…with amazing quality." },
+  { img: "/images/cat-cosmetic.webp", pos: "50% 60%", href: "/cosmetic-boxes/", title: "Cosmetic boxes", name: "Carrie Suda", quote: "They look nice and the quality is good." },
 ];
 
 const platforms = [

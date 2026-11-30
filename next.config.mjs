@@ -9,6 +9,8 @@ const admin = process.env.PL_ADMIN === "1" || process.env.VERCEL_ENV === "produc
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Everything in `env` is public: it is copied into the browser code. Never add a secret here (see lib/recaptcha.ts).
+  env: { RECAPTCHA_SITE_KEY: (process.env.RECAPTCHA_SITE_KEY || "").trim() },
   pageExtensions: ["tsx", "ts", "jsx", "js", ...(admin ? ["admin.tsx", "admin.ts"] : [])],
   // Every page URL ends with "/" (e.g. /about-us/). Links without it redirect (308) to the "/" version.
   // Files such as /robots.txt, /llms.txt and /sitemap_index.xml are served without a slash.

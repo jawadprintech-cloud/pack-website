@@ -1,17 +1,19 @@
 // "What Clients Say About Us": scrolling review cards on the homepage, the category pages, /industries/ and /box-by-style/.
 // Styles: styles/home.css (.plh). Outside the homepage, wrap it in <div className="plh">.
-import { reviewLinkProps } from "@/lib/reviewProfiles";
+import { REVIEW_PROFILES, reviewLinkProps } from "@/lib/reviewProfiles";
 import "@/styles/home.css";
 
 
-const reviews = [
+// `src` is where the review was posted. Use "trustpilot" only for reviews on https://www.trustpilot.com/review/packlegacy.com,
+// with `href` set to that review's own page.
+const reviews: { name: string; src: "pl" | "clutch" | "trustpilot"; href?: string; text: string }[] = [
   { name: "Lina Karl", src: "pl", text: "I’ve tried other suppliers, but Pack Legacy always delivers on time. Got my printed boxes arrived on time, and with free shipping, too. Well done!" },
   { name: "Emily Ron", src: "pl", text: "The perfume boxes I ordered had foiling and embossing that made my products feel luxurious. Worth every penny." },
   { name: "Andy Roy", src: "clutch", text: "Pack Legacy successfully delivered the project on time and met the client’s expectations. The team kept the client updated on the progress and was attentive to the client’s needs." },
-  { name: "Clarke Wayne", src: "pl", text: "Great communication from start to finish. The whole process was smooth and my order shipped right on time. Highly recommended." },
-  { name: "Carrie Suda", src: "pl", text: "Really happy with the custom boxes for my beauty brand. They look lovely and the quality is great." },
-  { name: "Johnson Ron", src: "pl", text: "The magnetic closure boxes matched exactly what I expected, with great quality. Kevin was so helpful throughout. I will definitely reorder." },
-  { name: "Olivia", src: "pl", text: "Excellent service and communication, and the boxes were shipped on time." },
+  { name: "Clarke Wayne", src: "pl", text: "Great experience with PL. The communication was excellent, the service was smooth, and my order was shipped right on time. Highly Recommended!" },
+  { name: "Carrie Suda", src: "pl", text: "Really happy with the custom boxes for my beauty brand from Pack Legacy. They look nice and the quality is good." },
+  { name: "Johnson Ron", src: "trustpilot", href: "https://www.trustpilot.com/reviews/6aba6565e2645ab44be484c5", text: "I received my magnetic closure boxes from pack legacy, and they looked exactly as a expected, with amazing quality. …" },
+  { name: "Olivia", src: "trustpilot", href: "https://www.trustpilot.com/reviews/6a44e83e9a6dcd24d267ec75", text: "Excellent service from PL. excellent communication and timely shipped" },
 ];
 
 const Stars = () => <span className="h-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>;
@@ -50,6 +52,8 @@ export default function ReviewsSection() {
                 <Stars />
                 {r.src === "clutch" ? (
                   <a {...reviewLinkProps("clutch")}><img src={"/images/r-clutch.webp"} alt="Read this review on Clutch" height={26} loading="lazy" /></a>
+                ) : r.src === "trustpilot" ? (
+                  <a {...reviewLinkProps("trustpilot")} href={r.href || REVIEW_PROFILES.trustpilot}><img src={"/images/r-trustpilot.png"} alt="Read this review on Trustpilot" height={26} loading="lazy" /></a>
                 ) : (
                   <img className="h-review-mark" src="/images/pack-legacy-logo-compact.svg" alt="Pack Legacy review" width={138} height={28} loading="lazy" />
                 )}
