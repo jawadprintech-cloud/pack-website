@@ -2,6 +2,7 @@
 import { getSnippets, saveSnippets } from "@/lib/admin/snippets";
 import * as auth from "@/lib/admin/auth";
 import * as editor from "@/lib/admin/editor";
+import * as enquiries from "@/lib/admin/enquiries";
 import * as site from "@/lib/admin/site";
 import { AdminError, history, restore } from "@/lib/admin/store";
 
@@ -45,6 +46,12 @@ const actions: Record<string, (b: any) => Promise<unknown>> = {
   saveRedirects: (b) => site.saveRedirects(b.list),
   snippets: () => getSnippets(),
   saveSnippets: (b) => saveSnippets(b.list, b.hash),
+  enquiries: (b) => enquiries.list(b),
+  enquiry: (b) => enquiries.get(b.id),
+  enquiryCount: () => enquiries.count(),
+  exportEnquiries: (b) => enquiries.csv(b),
+  setEnquiry: (b) => enquiries.setStatus(b.id, b.status),
+  deleteEnquiry: (b) => enquiries.remove(b.id),
   media: () => site.listMedia(),
   mediaInfo: (b) => site.mediaInfo(b.rel),
   deleteMedia: (b) => site.deleteMedia(b.rel),
@@ -52,8 +59,8 @@ const actions: Record<string, (b: any) => Promise<unknown>> = {
   restore: (b) => restore(b.time, b.file),
 };
 
-/** Actions that only read; they run straight away instead of waiting behind saves. */
-const READS = new Set(["overview", "pages", "content", "editor", "record", "redirects", "snippets", "media", "mediaInfo", "history"]);
+/** Actions that do not change the site's files; they run straight away instead of waiting behind saves. */
+const READS = new Set(["overview", "pages", "content", "editor", "record", "redirects", "snippets", "media", "mediaInfo", "history", "enquiries", "enquiry", "enquiryCount", "exportEnquiries", "setEnquiry", "deleteEnquiry"]);
 
 /** Log-in actions; each returns the session cookie to set. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -65,6 +72,20 @@ async function authAction(req: Request, b: any): Promise<string | null> {
     return b.action === "logout" ? auth.logout(req, b.everywhere === true) : auth.changePassword(b.current, b.next);
   }
   return null;
+}
+
+/** Downloads a file a customer uploaded: /admin/api/?file=<enquiry id>. The login cookie is only sent from this site. */
+export async function GET(req: Request) {
+  try {
+    if (process.env.PL_ADMIN !== "1") throw new AdminError("Not found", 404);
+    if (process.env.NODE_ENV !== "production" && !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.get("host") || "")) throw new AdminError("Forbidden", 403);
+    if (!(await auth.currentUser(req))) throw new AdminError("Please log in", 401);
+    return await enquiries.file(new URL(req.url).searchParams.get("file"));
+  } catch (e) {
+    const known = e instanceof AdminError;
+    if (!known) console.error(e instanceof Error ? e.name : "Unknown error");
+    return new Response(known ? e.message : "Something went wrong", { status: known ? e.status : 500, headers: { "Cache-Control": "no-store" } });
+  }
 }
 
 export async function POST(req: Request) {
@@ -86,10 +107,10 @@ export async function POST(req: Request) {
       result = await inTurn(() => site.upload(file, String(form.get("folder") || ""), String(form.get("replace") || ""), form.get("webp") === "1"));
     } else {
       if (!Object.hasOwn(actions, body.action)) throw new AdminError("Unknown action");
-      // Only changes wait in line; reading never blocks another screen.
+      // Only file changes wait in line; reading never blocks another screen.
       result = READS.has(body.action) ? await actions[body.action](body) : await inTurn(() => actions[body.action](body));
     }
-    return Response.json({ ok: true, result: result ?? null });
+    return Response.json({ ok: true, result: result ?? null }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (e) {
     if (e instanceof AdminError) return Response.json({ ok: false, error: e.message }, { status: e.status });
     console.error(e);

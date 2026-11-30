@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 
 import BlockEditor from "./editor/BlockEditor";
 import PageEditor from "./editor/PageEditor";
+import Enquiries from "./Enquiries";
 import Login, { Account } from "./Login";
 import Snippets from "./Snippets";
 
@@ -45,11 +46,12 @@ export function useLoad<T>(action: string, data: object = {}) {
 export const Loading = ({ error }: { error?: string }) => <p className={error ? "ad-error" : "ad-muted"}>{error || "Loading…"}</p>;
 
 const NAV: [string, string][] = [
-  ["", "Dashboard"], ["pages", "Pages"], ["posts", "Blog posts"], ["products", "Products"], ["categories", "Categories"], ["tools", "Toolkit"],
+  ["", "Dashboard"], ["enquiries", "Enquiries"], ["pages", "Pages"], ["posts", "Blog posts"], ["products", "Products"], ["categories", "Categories"], ["tools", "Toolkit"],
   ["media", "Media library"], ["seo", "SEO"], ["menus", "Header & footer"], ["snippets", "Code snippets"], ["redirects", "Redirects"], ["settings", "Settings"], ["history", "History"],
 ];
 const ICONS: Record<string, string> = {
   "": "M3 12 12 4l9 8M5 10v10h14V10",
+  "enquiries": "M4 5h16v14H4zM4 7l8 6 8-6",
   "pages": "M6 3h8l4 4v14H6zM14 3v4h4",
   "posts": "M4 20h4L19 9l-4-4L4 16zM13 7l4 4",
   "products": "m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10",
@@ -105,6 +107,15 @@ function Dashboard({ user, passwordManaged, onLoggedOut }: { user: string; passw
   const [note, setNote] = useState<{ m: string; bad?: boolean } | null>(null);
   const [picker, setPicker] = useState<{ cb: (url: string) => void } | null>(null);
   const [media, setMedia] = useState<Media[]>([]);
+  const [fresh, setFresh] = useState<number | null>(null);
+  // The number of new enquiries: checked when a screen opens, when one changes, and every two minutes while visible.
+  useEffect(() => {
+    const look = () => { if (!document.hidden) api("enquiryCount").then(setFresh).catch(() => undefined); };
+    look();
+    const t = setInterval(look, 120_000);
+    addEventListener("pl-enquiries", look);
+    return () => { clearInterval(t); removeEventListener("pl-enquiries", look); };
+  }, [route]);
   const dirty = useRef(false);
   const toast = useCallback((m: string, bad?: boolean) => setNote({ m, bad }), []);
   const reloadMedia = useCallback(() => { api("media").then(setMedia).catch((e) => toast(msg(e), true)); }, [toast]);
@@ -146,7 +157,7 @@ function Dashboard({ user, passwordManaged, onLoggedOut }: { user: string; passw
         <aside className="ad-side">
           <a className="ad-brand" href="#"><img src="/images/pack-legacy-logo.webp" alt="Pack Legacy" /></a>
           <nav aria-label="Dashboard">
-            {NAV.map(([id, label]) => <a key={id} href={"#" + id} aria-current={(view === id || (view === "edit" && KINDS[id]?.kinds.includes(a)) || (view === "product-layout" && id === "products")) ? "page" : undefined}><Icon id={id} />{label}</a>)}
+            {NAV.map(([id, label]) => <a key={id} href={"#" + id} aria-current={(view === id || (view === "edit" && KINDS[id]?.kinds.includes(a)) || (view === "product-layout" && id === "products")) ? "page" : undefined}><Icon id={id} />{label}{id === "enquiries" && !!fresh && <span className="ad-count" aria-label={`${fresh} new`}>{fresh}</span>}</a>)}
           </nav>
           <a className="ad-visit" href="/" target="_blank" rel="noreferrer">View site ↗</a>
           <div className="ad-user">
@@ -159,6 +170,7 @@ function Dashboard({ user, passwordManaged, onLoggedOut }: { user: string; passw
           {KINDS[view] && <List view={view} />}
           {view === "edit" && <Edit kind={a} slug={b} />}
           {view === "fields" && <><p className="ad-crumb"><a href={`#edit|${a}|${b}`}>← Back to the editor</a></p><Head title="Specifications and shared sections" /><Content kind={a} slug={b} /></>}
+          {view === "enquiries" && <Enquiries />}
           {view === "media" && <MediaScreen />}
           {view === "seo" && <SeoScreen />}
           {view === "menus" && <><Head title="Header & footer" /><Content kind="menus" slug="" /></>}
@@ -221,7 +233,7 @@ function Home() {
       </div>
       <section className="ad-card">
         <h2>Quick actions</h2>
-        <div className="ad-quick">{[["posts", "Write a post"], ["products", "Manage products"], ["media", "Upload images"], ["seo", "Improve SEO"], ["snippets", "Add a code snippet"], ["menus", "Edit header & footer"]].map(([k, t]) => <a key={k} href={"#" + k}><Icon id={k} />{t}</a>)}</div>
+        <div className="ad-quick">{[["enquiries", "See enquiries"], ["posts", "Write a post"], ["products", "Manage products"], ["media", "Upload images"], ["seo", "Improve SEO"], ["snippets", "Add a code snippet"], ["menus", "Edit header & footer"]].map(([k, t]) => <a key={k} href={"#" + k}><Icon id={k} />{t}</a>)}</div>
       </section>
       <section className="ad-card">
         <h2>Recent changes</h2>

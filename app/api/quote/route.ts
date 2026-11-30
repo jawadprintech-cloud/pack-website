@@ -1,4 +1,6 @@
-// Receives every quote form on the site (see lib/quote.ts) and emails it to the sales inbox over SMTP.
+// Receives every quote form on the site (see lib/quote.ts), saves it for the dashboard's Enquiries screen
+// (lib/enquiries.ts) and emails it to the sales inbox over SMTP. It succeeds if either one works, so a
+// problem with the database or the mailbox never loses a customer.
 //
 // Environment variables (set them in Vercel → Project → Settings → Environment Variables):
 //   SMTP_HOST     e.g. smtp.gmail.com
@@ -8,6 +10,7 @@
 //   QUOTE_TO      optional, defaults to quotes@packlegacy.com
 //   QUOTE_FROM    optional, defaults to SMTP_USER
 import nodemailer from "nodemailer";
+import { enquiriesReady, saveEnquiry, setEmailed } from "@/lib/enquiries";
 import { thankYouUrl } from "@/lib/quote";
 
 export const runtime = "nodejs";
@@ -52,8 +55,9 @@ export async function POST(req: Request) {
 
 async function handle(req: Request): Promise<Response> {
   const { SMTP_HOST, SMTP_USER, SMTP_PASS } = process.env;
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
-    console.error("Quote email is not configured: set SMTP_HOST, SMTP_USER and SMTP_PASS.");
+  const canEmail = !!(SMTP_HOST && SMTP_USER && SMTP_PASS);
+  if (!canEmail) console.error("Quote email is not configured: set SMTP_HOST, SMTP_USER and SMTP_PASS.");
+  if (!canEmail && !enquiriesReady()) {
     return json({ message: "We couldn’t send your request right now. Please email sales@packlegacy.com." }, 500);
   }
 
@@ -111,6 +115,28 @@ async function handle(req: Request): Promise<Response> {
     `</table>` +
     (attachments.length ? `<p style="font-family:Arial,sans-serif;font-size:14px">Artwork attached: ${esc(attachments[0].filename)}</p>` : "");
 
+  let saved: string | null = null;
+  if (enquiriesReady()) {
+    try {
+      saved = await saveEnquiry({
+        reference, page, name: rows.get("name")?.[0] || "", email, phone: rows.get("phone")?.[0] || "",
+        form: rows.get("form")?.[0] || "quote",
+        fields: [...rows.entries()].map(([k, v]) => [k, v.join(", ")]),
+        file: attachments[0] && { name: attachments[0].filename, type: attachments[0].contentType || "", size: attachments[0].content.length, data: attachments[0].content },
+      });
+    } catch (err) {
+      // Only the kind of error: database messages can include the customer's details.
+      console.error("Enquiry could not be saved:", err instanceof Error ? err.name : "unknown error");
+    }
+  }
+  /** Notes whether the email was sent. Not being able to note it must not affect the customer. */
+  const emailed = async (ok: boolean) => { if (saved) await setEmailed(saved, ok).catch(() => console.error("Enquiry email status could not be saved.")); };
+  const done = () => json({ reference, name: rows.get("name")?.[0] || "" });
+  if (!canEmail) {
+    await emailed(false);
+    return saved ? done() : json({ message: "We couldn’t send your request right now. Please try again or email sales@packlegacy.com." }, 502);
+  }
+
   const port = Number(process.env.SMTP_PORT || 465);
   const transport = nodemailer.createTransport({ host: SMTP_HOST, port, secure: port === 465, auth: { user: SMTP_USER, pass: SMTP_PASS } });
 
@@ -126,8 +152,11 @@ async function handle(req: Request): Promise<Response> {
     });
   } catch (err) {
     console.error("Quote email failed:", err);
+    await emailed(false);
+    if (saved) return done();
     return json({ message: "We couldn’t send your request right now. Please try again or email sales@packlegacy.com." }, 502);
   }
 
-  return json({ reference, name: rows.get("name")?.[0] || "" });
+  await emailed(true);
+  return done();
 }
