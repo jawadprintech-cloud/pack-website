@@ -26,7 +26,7 @@ export function organizationSchema(): Json {
     email: BUSINESS.email,
     telephone: BUSINESS.phone,
     address: { "@type": "PostalAddress", streetAddress: a.street, addressLocality: a.city, addressRegion: a.region, postalCode: a.postalCode, addressCountry: a.country },
-    contactPoint: [{ "@type": "ContactPoint", contactType: "sales", email: BUSINESS.email, telephone: BUSINESS.phone, areaServed: ["US", "CA", "GB", "AU"], availableLanguage: "English" }],
+    contactPoint: [{ "@type": "ContactPoint", contactType: "sales", email: BUSINESS.email, telephone: BUSINESS.phone, areaServed: "Worldwide", availableLanguage: "English" }],
     sameAs: BUSINESS.sameAs,
   };
 }

@@ -22,7 +22,7 @@ export const metadata: Metadata = withSeo("/", {
   alternates: { canonical: "/" },
   title: "Custom Packaging & Printed Boxes | Pack Legacy",
   description:
-    "Custom packaging for brands of every size. No minimum order, free design support and free US shipping on custom mailer boxes, rigid boxes and folding cartons.",
+    "Custom packaging for brands of every size. No minimum order, free design support and free worldwide shipping on custom mailer boxes, rigid boxes and folding cartons.",
 });
 
 
@@ -49,7 +49,7 @@ const perks = [
     ),
   },
   {
-    title: "Free US shipping",
+    title: "Free worldwide shipping",
     text: "From production to your doorstep.",
     icon: (
       <>

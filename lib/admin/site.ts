@@ -8,8 +8,8 @@ import { AdminError, DATA_FILES, ROOT, backup, deleteFile, exists, fileStat, has
 sharp.cache(false); // on Windows a cached file stays locked
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const POSTS = "data/blog-posts.ts", OVERVIEWS = "data/blog-overviews.ts", ARTICLES = "data/blog-articles/index.ts", CATEGORIES = "data/categories.ts";
-const POST_CATEGORIES = ["Informative", "Box Types", "Packaging Ideas", "Addons"];
+export const POSTS = "data/blog-posts.ts", OVERVIEWS = "data/blog-overviews.ts", ARTICLES = "data/blog-articles/index.ts", CATEGORIES = "data/categories.ts";
+export const POST_CATEGORIES = ["Informative", "Box Types", "Packaging Ideas", "Addons"];
 type Json = Record<string, unknown>;
 
 async function readJson<T>(rel: string): Promise<{ data: T; hash: string }> {
@@ -120,7 +120,7 @@ const words = (s: string) => s.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./,
 export async function content(kind: string, slug: string): Promise<Doc[]> {
   if (kind === "category") {
     const layout = await filesOf("components/category/CategoryPage.tsx");
-    const docs = [await doc(CATEGORIES, "Page content", (f) => f.path[0] === "categories" && f.path[1] === slug, (f) => words(f.path[2] || "Content"))];
+    const docs = [await doc(CATEGORIES, "Page content", (f) => f.path[0] === "categories" && f.path[1] === slug && !/^(blocks|contentTitle|contentIntro|sections)$/.test(f.path[2]), (f) => words(f.path[2] || "Content"))];
     docs.push(await doc(CATEGORIES, "Default specifications", (f) => f.path[0] === "baseSpecs", undefined, "Used by every category page."));
     for (const f of layout) docs.push(await doc(f, words(path.posix.basename(f).replace(/\.tsx?$/, "")), undefined, undefined, "Shared: changes appear on every page that uses this section."));
     return docs.filter((d) => d.fields.length);

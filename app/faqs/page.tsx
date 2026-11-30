@@ -17,11 +17,11 @@ const faqs = [
   { q: "How do I choose the right packaging material for my product?", a: "To choose the right packaging material, consider your product’s size, shape, weight, fragility, and shelf life. Cardboard is typically a flexible choice for custom packaging due to its strength, affordability, and recyclability." },
   { q: "Can I order a sample before placing a bulk order for my custom box?", a: "Yes, you can contact our customer representative to order a box sample." },
   { q: "Will you help me get the right size for my box?", a: "Yes, our packaging team will help you get the right size for your box by measuring the size and dimensions of your product." },
-  { q: "Do you ship to countries other than the United States?", a: "Yes, we ship to countries other than the US, including the United Kingdom, Australia, and Canada." },
+  { q: "Do you ship to countries other than the United States?", a: "Yes, we ship worldwide." },
   { q: "Do I have to pay for any hidden fees? What about die and plate costs?", a: "No, we don’t charge our clients any hidden fees, and you will not have to pay for die and plate costs, either." },
-  { q: "When will I receive my custom box order?", a: "Production takes 8 to 10 business days and shipping takes 2 to 3, so most orders arrive in 10 to 12 business days. If you need a rush order, you can discuss it with us." },
+  { q: "When will I receive my custom box order?", a: "Standard delivery takes 8 to 10 business days after proof approval and payment, including shipping. If you need a rush order, you can discuss it with us." },
   { q: "Do you provide eco-friendly options?", a: "Yes, we use materials like kraft, paperboard, and cardboard for eco-friendly custom boxes." },
-  { q: "Do I have to pay the shipping fee?", a: "Standard shipping is free on qualifying orders. Rush shipping is not included. Please see our shipping policy for details." },
+  { q: "Do I have to pay the shipping fee?", a: "Standard shipping is free worldwide on every order, with no minimum. Rush shipping costs extra." },
 ];
 
 export default function FaqsPage() {

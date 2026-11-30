@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: "How long does it take to manufacture magnetic boxes?",
-    a: "Production usually takes 8–10 business days after proof approval, depending on order size, quantity, complexity, finishing options and current production schedule. Rush options are available.",
+    a: "Delivery usually takes 8–10 business days after proof approval and payment, including shipping, depending on order size, quantity, complexity, finishing options and current production schedule. Rush options are available.",
   },
 ];
 

@@ -14,10 +14,10 @@ export const metadata: Metadata = withSeo("/track-your-order/", {
 // From proof to doorstep. "mail: true" marks the step where the tracking email is sent.
 const journey = [
   { title: "Proof approved", text: "Your design is final and payment has cleared.", icon: <Icons.check /> },
-  { title: "In production", text: "8–10 business days to print and build your boxes.", icon: <Icons.box /> },
+  { title: "In production", text: "We print and build your boxes.", icon: <Icons.box /> },
   { title: "Quality check", text: "Every order is inspected before it is packed.", icon: <Icons.shield /> },
   { title: "Shipped", text: "We email your tracking number and carrier link.", icon: <Icons.mail />, mail: true },
-  { title: "In transit", text: "Usually 2–3 business days with free shipping.", icon: <Icons.truck /> },
+  { title: "In transit", text: "On its way, with free worldwide shipping. Standard orders take 8–10 business days in total.", icon: <Icons.truck /> },
   { title: "Delivered", text: "Your boxes arrive, ready to fill.", icon: <Icons.flag /> },
 ];
 

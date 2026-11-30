@@ -2,6 +2,8 @@
 // Copy is based on the matching pages on https://packlegacy.com/ (rewritten); products use their own photos from data/products.json.
 
 // Links inside description text (contentIntro, section paragraphs/bullets/list/after) and FAQ answers are written [text](/path/).
+import type { Article } from "./blog-articles/types";
+
 export type SpecRow = [string, string];
 export type ContentSection = {
   title: string;
@@ -44,6 +46,8 @@ export type CategoryData = {
   contentIntro: string | string[];
   contentImg?: { src: string; alt: string };
   sections: ContentSection[];
+  /** Set once the content is edited in the dashboard's block editor; used instead of contentTitle, contentIntro and sections. */
+  blocks?: Article;
   specs: SpecRow[];
   faqs: { q: string; a: string }[];
   /** Replaces the "No Minimums" badge for categories that have a minimum order (e.g. paper bags). */
@@ -60,7 +64,7 @@ const baseSpecs: SpecRow[] = [
   ["Finishing", "Foil stamping, embossing/debossing, holographic foiling, raised UV, textured finishes"],
   ["Add-ons", "Die-cut windows, ribbons"],
   ["Inserts", "EVA foam inserts, die-cut dividers"],
-  ["Production", "8–10 business days"],
+  ["Delivery", "8–10 business days (including shipping)"],
   ["Shipping", "Standard (Free Shipping) and Rush"],
 ];
 const withSpecs = (overrides: Record<string, string>): SpecRow[] => baseSpecs.map(([k, v]) => [k, overrides[k] ?? v]);
@@ -371,7 +375,7 @@ export const categories: Record<string, CategoryData> = {
           ],
           [
             "Free shipping:",
-            "Standard shipping is free on qualifying orders. Production takes 8–10 business days, plus 2–3 business days for shipping."
+            "Standard shipping is free worldwide on every order. Delivery takes 8–10 business days, including shipping."
           ],
           [
             "Rush orders available:",
@@ -389,9 +393,9 @@ export const categories: Record<string, CategoryData> = {
       { q: "What file format should I send my artwork in?", a: "Send artwork as AI, PSD, or PDF in CMYK colour mode at 300 DPI. Need help? Download our [free dieline templates](/free-dieline-templates/) or our design team will assist you for free." },
       { q: "Are your food boxes FDA-compliant and food-safe?", a: "Yes. All our food boxes are made from FDA-compliant, food-grade materials that are safe for direct and indirect food contact." },
       { q: "Can I get a sample before placing a bulk order?", a: "Yes. Request a free sample kit before committing to a bulk run. [Contact us](/contact-us/) or visit our [sample kits page](/sample-kits/) to get started." },
-      { q: "How long does delivery take?", a: "Standard production takes 8–10 business days from artwork approval, plus 2–3 business days for shipping. Rush orders are available contact us with your deadline." },
+      { q: "How long does delivery take?", a: "Standard delivery takes 8 to 10 business days after proof approval and payment, including shipping. Rush orders are available contact us with your deadline." },
       { q: "Can food boxes be printed inside and outside?", a: "Yes. We offer full inside printing, outside printing, or both — perfect for adding a branded unboxing experience." },
-      { q: "Do you charge for shipping, dies, or plates?", a: "There are no die or plate charges. Standard shipping is free on qualifying orders. Please see our shipping policy for details." },
+      { q: "Do you charge for shipping, dies, or plates?", a: "There are no die or plate charges. Standard shipping is free worldwide on every order, with no minimum. Rush shipping costs extra." },
       { q: "Do you offer eco-friendly food packaging?", a: "Yes. All our materials are 100% recyclable and sustainably sourced — including kraft, cardboard, and paperboard options." },
     ],
     productNotes: {
@@ -459,7 +463,7 @@ export const categories: Record<string, CategoryData> = {
         title: "Order Custom Retail Boxes at Wholesale Prices From Us",
         paragraphs: [
           "[Pack Legacy](/) provides wholesale retail boxes with no minimum order quantity, free design assistance, and free shipping. Pricing depends on your box dimensions, material, structure, printing, finishes, inserts, and order quantity.",
-          "Standard production takes 8-10 business days after specifications and artwork approval. Request a quote with your product dimensions, preferred box style, material, quantity, and printing requirements. Include artwork, barcode specifications, and insert measurements where applicable. If you are unsure which box style to choose, tell us about your product and how the packaging will be used.",
+          "Standard delivery takes 8 to 10 business days after proof approval and payment, including shipping. Request a quote with your product dimensions, preferred box style, material, quantity, and printing requirements. Include artwork, barcode specifications, and insert measurements where applicable. If you are unsure which box style to choose, tell us about your product and how the packaging will be used.",
         ],
       },
     ],
@@ -601,7 +605,7 @@ export const categories: Record<string, CategoryData> = {
       { q: "Can I get bakery packaging boxes in a specific size and shape?", a: "Yes, we offer custom sizes to ensure every bakery box minimizes space, properly cushions baked items, and protects them during handling." },
       { q: "Are there any wholesale deals for printed bakery boxes?", a: "Absolutely. You can get a lower per-unit price and a special discount by placing a bulk order of printed bakery boxes." },
       { q: "Do you provide design support for customized bakery boxes?", a: "Yes, we provide free design support from our packaging experts to help you design customized bakery boxes that meet your expectations." },
-      { q: "What’s the turnaround for custom bakery boxes?", a: "We provide a fast turnaround time of 8 to 10 business days; rush order options are also available." },
+      { q: "What’s the turnaround for custom bakery boxes?", a: "Standard delivery takes 8 to 10 business days, including shipping; rush order options are also available." },
     ],
     productNotes: {
       "macaron-boxes": "Exceptionally designed custom macaron boxes to showcase delightful French macarons in the best light.",
@@ -813,7 +817,7 @@ export const categories: Record<string, CategoryData> = {
       { q: "Can I print on both sides of my CBD box?", a: "Yes. You can print on both sides of your box. This allows for branding, legal information, ingredients, and QR codes, enhancing shelf appeal while maintaining regulatory compliance." },
       { q: "Can I order a sample of CBD boxes?", a: "Absolutely. You can place an order for a sample of CBD boxes before ordering in bulk. This will help you to review your box material, printing, and finishing quality." },
       { q: "Which materials are best for CBD packaging?", a: "The best materials for CBD packaging are paperboard, rigid cardboard, kraft, corrugated, and eco-friendly recycled options. They combine durability, print quality, sustainability, and protection, keeping products secure, fresh, and visually appealing." },
-      { q: "What is production process time?", a: "Our product process time is 8–10 business days. If you are in a hurry, we advise you to select a rush order for fast turnaround." },
+      { q: "What is production process time?", a: "Standard delivery takes 8 to 10 business days after proof approval and payment, including shipping. If you are in a hurry, we advise you to select a rush order for fast turnaround." },
     ],
     productNotes: {
       "custom-cigar-boxes": "Ensure freshness and luxury presentation every time with cigar packaging.",
@@ -933,7 +937,7 @@ export const categories: Record<string, CategoryData> = {
       { q: "What is the best gift box style I should choose?", a: "You can choose from our unique gift box styles, such as magnetic closure, tray sleeve, gable, shoulder neck, and window boxes." },
       { q: "What’s the minimum order for custom printed gift boxes?", a: "You can order as many custom printed gift boxes as you need; we have no minimum quantity requirement." },
       { q: "Can you print my artwork inside the gift packaging boxes?", a: "Yes, we can print every corner of gift packaging boxes, including inside, outside, and both sides." },
-      { q: "How long will it take to receive my custom gift boxes?", a: "You’ll receive your custom gift boxes in 10 to 12 business days, with free shipping." },
+      { q: "How long will it take to receive my custom gift boxes?", a: "You’ll receive your custom gift boxes in 8 to 10 business days after proof approval and payment, with free shipping." },
     ],
     productNotes: {
       "ornament-boxes": "Keep your ornaments safe and lovely in durable boxes crafted in unique designs.",
@@ -1035,11 +1039,11 @@ export const categories: Record<string, CategoryData> = {
       { q: "Are your materials safe for cosmetics?", a: "Yes, we build durable cosmetic packaging from top-tier materials, including paperboard, cardboard, kraft, corrugated, and rigid stock. Each material is safe for cosmetics." },
       { q: "Can I order a sample before placing a bulk order for my custom box?", a: "Yes, you can contact our customer representative to order a box sample." },
       { q: "Can I get help with structural design to ensure my products fit perfectly?", a: "Yes. You can ask the assistance of our design support, and they can help with all your structural design." },
-      { q: "Do you ship to countries other than the United States?", a: "Yes, we ship to countries other than the US, including the United Kingdom, Australia, and Canada." },
+      { q: "Do you ship to countries other than the United States?", a: "Yes, we ship worldwide." },
       { q: "How many minimum boxes should I order?", a: "We have no minimum order quantity requirement; you can order as many boxes as you need." },
-      { q: "When will I receive my custom box order?", a: "Production takes 8 to 10 business days and shipping takes 2 to 3, so most orders arrive in 10 to 12 business days. If you need a rush order, you can discuss it with us." },
+      { q: "When will I receive my custom box order?", a: "Standard delivery takes 8 to 10 business days after proof approval and payment, including shipping. If you need a rush order, you can discuss it with us." },
       { q: "Will I receive any proof for my custom boxes?", a: "Yes. You can request a 3D mockup or 2D proof of your box from our design support team. Once you approve the digital proof, we will start the manufacturing process." },
-      { q: "Do I have to pay the shipping fee?", a: "Standard shipping is free on qualifying orders. Rush shipping is not included. Please see our shipping policy for details." },
+      { q: "Do I have to pay the shipping fee?", a: "Standard shipping is free worldwide on every order, with no minimum. Rush shipping costs extra." },
     ],
     productNotes: {
       "bath-bomb-boxes": "Trendy custom cream boxes in vibrant colors and precise sizes to display your cream products beautifully.",
@@ -1140,7 +1144,7 @@ export const categories: Record<string, CategoryData> = {
         title: "Why Choose Pack Legacy for Custom Apparel Boxes?",
         paragraphs: [
           "At [Pack Legacy](/), our packaging specialists assess garment dimensions, weight, presentation goals, and shipping conditions to help you choose the most suitable structure, material, and finish. Each box is engineered for an accurate fit, reliable protection, consistent print quality, and a presentation that increases the perceived value of apparel inside.",
-          "Every order includes free design support and a digital proof for approval before production. With no minimum order quantity, free shipping, and typical production times of 8-10 business days, brands can order short runs or scale to high-volume production with confidence.",
+          "Every order includes free design support and a digital proof for approval before production. With no minimum order quantity, free shipping, and typical delivery in 8-10 business days, including shipping, brands can order short runs or scale to high-volume production with confidence.",
           "Custom apparel boxes are only useful if they fit the product, the brand, and the way it ships, which is why every order starts with a conversation rather than a fixed template, Request a free quote and our packaging team will help you choose the right style, material, and size for your apparel line, with no minimum order and no pressure to commit before you have seen a proof.",
         ],
       },
@@ -1161,7 +1165,7 @@ export const categories: Record<string, CategoryData> = {
       { q: "What materials are used for custom apparel boxes?", a: "We use cardstock, kraft, corrugated cardboard, and rigid materials depending on your product and packaging needs." },
       { q: "What is the minimum order quantity?", a: "There is no minimum order requirement, so you can order according to your business needs." },
       { q: "Can I get custom sizes and designs?", a: "Yes, all our apparel boxes are fully customizable in size, shape, design, and printing." },
-      { q: "Do you offer free shipping?", a: "Standard shipping is free on qualifying orders. Please see our shipping policy for details." },
+      { q: "Do you offer free shipping?", a: "Standard shipping is free worldwide on every order, with no minimum. Rush shipping costs extra." },
       { q: "Are these boxes eco-friendly?", a: "Yes, we offer recyclable and sustainable materials like kraft and eco-friendly cardstock options." },
     ],
     productNotes: {
@@ -1287,7 +1291,7 @@ export const categories: Record<string, CategoryData> = {
       { q: "Can I order my candle box in bulk quantity?", a: "Yes. You can order your candle box in bulk quantities. This will help you lower the price and plan your warehousing needs." },
       { q: "Which material is perfect for luxury scented candles?", a: "If you are looking to package luxury scented candles, you should use rigid stock for your candle boxes. This option gives your candle packaging a premium look and enhances your product’s overall appeal." },
       { q: "Can you provide design assistance if I don’t have one for my candle box?", a: "Yes. We offer free design support to help you design your candle box to your needs. Just let us know what you have in mind, and our expert will do the rest." },
-      { q: "How soon can I receive my custom candle boxes?", a: "Our standard turnaround time is 10–12 business days, including both production and shipping." },
+      { q: "How soon can I receive my custom candle boxes?", a: "Our standard turnaround time is 8–10 business days, including both production and shipping." },
     ],
   },
 
@@ -1751,7 +1755,7 @@ export const categories: Record<string, CategoryData> = {
       { q: "Can I print my logo on mailer boxes?", a: "Yes, you can print your logo, brand colors, artwork, and marketing messages using offset, digital, flexography, or screen printing with CMYK and Pantone color systems." },
       { q: "Are custom mailer boxes suitable for shipping?", a: "Yes, custom mailer boxes are designed specifically for shipping. Their corrugated construction helps absorb shocks, withstand handling, and protect products throughout transportation and delivery processes." },
       { q: "Can I add inserts inside custom mailer boxes?", a: "Yes, you can add cardboard inserts, dividers, thank-you card inserts, and EVA foam inserts to secure products, organize contents, and improve protection during shipping and handling." },
-      { q: "How long does it take to manufacture mailer boxes?", a: "Manufacturing time typically ranges from 8 to 10 business days, depending on box size, quantity, printing complexity, finishing options, and whether custom inserts are included." },
+      { q: "How long does it take to manufacture mailer boxes?", a: "Delivery typically takes 8 to 10 business days, including shipping, depending on box size, quantity, printing complexity, finishing options, and whether custom inserts are included." },
     ],
   },
   "corrugated-boxes": {
@@ -2054,7 +2058,7 @@ export const categories: Record<string, CategoryData> = {
       },
       {
         "q": "How long does production take?",
-        "a": "It depends on the quantity you are ordering, material, printing, finishes, inserts, sampling, and shipping. However, usually it takes 10-12 business days."
+        "a": "It depends on the quantity you are ordering, material, printing, finishes, inserts, sampling, and shipping. However, standard delivery usually takes 8-10 business days, including shipping."
       },
       {
         "q": "Can you make boxes for different jewelry products?",
@@ -2161,7 +2165,7 @@ export const categories: Record<string, CategoryData> = {
           "Our bulk order option helps you save money with a lower per-unit price. Meanwhile, our no minimum requirement allows you to order as many cartons as you need. And the quality is nothing to worry about; every box goes through strict quality control before it’s sent to you.",
           "More reasons to choose us?",
         ],
-        list: ["Free design support from our packaging professionals", "Special discounts for bulk orders", "Fast turnaround of 8 to 10 business days", "Reliable, free shipping"],
+        list: ["Free design support from our packaging professionals", "Special discounts for bulk orders", "Delivery in 8 to 10 business days, including shipping", "Reliable, free shipping"],
         after: ["Simply get your free quote now for custom folding cartons tailored to your product and brand!"],
       },
     ],
@@ -2172,7 +2176,7 @@ export const categories: Record<string, CategoryData> = {
       { q: "Can I get custom folding cartons designed in a specific size?", a: "Yes. We offer custom sizes; our die-cutting technique ensures that your folding cartons are perfectly sized." },
       { q: "What is the minimum order for folding cartons with logo?", a: "We have no minimum quantity requirement; you can order folding cartons with logo at the exact quantity you need." },
       { q: "Do you provide design proof?", a: "Yes, we provide a 3D mockup so you can see how your design looks on printed folding cartons." },
-      { q: "What’s the turnaround time for custom folding cartons?", a: "Our turnaround time ranges from 8 to 10 business days; rush order options are also available." },
+      { q: "What’s the turnaround time for custom folding cartons?", a: "Standard delivery takes 8 to 10 business days, including shipping; rush order options are also available." },
     ],
     productNotes: {
       "straight-tuck-end-boxes": "Straight tuck end boxes have flaps at both ends that fold inside to close. The top and bottom flaps are straight and line up with each other.",
@@ -2306,7 +2310,7 @@ export const categories: Record<string, CategoryData> = {
       },
       {
         "q": "How long does it take to get custom soap boxes?",
-        "a": "Production times vary, but custom boxes typically take 8-10 business days, depending on printing, finishes, and order size. Check out clients’ testimonials about our packaging solutions Verified Customer Reviews \"Great experience with PL. The communication was excellent, the service was smooth, and my order was shipped right on time. Highly Recommended!\" \"Really happy with the custom boxes for my beauty brand form Pack Legacy. They look nice and the quality is good.\" \"I've tried other suppliers, but Pack Legacy always delivers on time. Got my printed boxes arrived on time, and with free shipping, too. Well done!\" \"The perfume boxes I ordered had foiling and embossing that made my products feel luxurious. Worth every penny.\" \"Excellent service from PL. excellent communication and timely shipped\""
+        "a": "Delivery times vary, but custom boxes typically arrive in 8-10 business days, including shipping, depending on printing, finishes, and order size. Check out clients’ testimonials about our packaging solutions Verified Customer Reviews \"Great experience with PL. The communication was excellent, the service was smooth, and my order was shipped right on time. Highly Recommended!\" \"Really happy with the custom boxes for my beauty brand form Pack Legacy. They look nice and the quality is good.\" \"I've tried other suppliers, but Pack Legacy always delivers on time. Got my printed boxes arrived on time, and with free shipping, too. Well done!\" \"The perfume boxes I ordered had foiling and embossing that made my products feel luxurious. Worth every penny.\" \"Excellent service from PL. excellent communication and timely shipped\""
       },
       {
         "q": "What Makes Pack Legacy Different?",
@@ -2460,7 +2464,7 @@ export const categories: Record<string, CategoryData> = {
       ["Finishing", "Foil Stamping, Embossing/Debossing, Raised UV, Holographic Foiling, Textured Finishes"],
       ["Closures", "Heat Seal, Ziplock, Child-Resistant Zipper, Tear Notches, Hang Holes"],
       ["Add-ons", "Clear Windows, Valves, QR Codes, Die-Cut Shapes, Custom Labels"],
-      ["Production", "8 to 10 Business Days"],
+      ["Delivery", "8 to 10 Business Days (Including Shipping)"],
       ["Shipping", "Standard (Free Shipping), Rush (Expedited Shipping)"],
       ["Minimum Order Quantity", "Starting from 100 units"],
     ],
@@ -2470,8 +2474,8 @@ export const categories: Record<string, CategoryData> = {
       { q: "Are mylar bags food-safe and compliant?", a: "Yes, the materials we use are FDA-approved for direct food contact, and child-resistant options meet standards for cannabis packaging." },
       { q: "Can mylar packaging bags preserve food items?", a: "Yes. Our mylar bags offer excellent barrier protection to safeguard food items from oxygen, moisture, and odors, keeping them fresh, safe, and market-ready." },
       { q: "Can I order Mylar bags in custom sizes?", a: "Yes. We offer both standard dimensions and fully customizable sizes and shapes to fit your product perfectly." },
-      { q: "How long does mylar bag production take?", a: "Our standard production time is 8–10 business days, with rush options available for urgent orders." },
-      { q: "What’s the shipping fee for printed mylar bags?", a: "Standard shipping is free on qualifying orders. Please see our shipping policy for details." },
+      { q: "How long does mylar bag production take?", a: "Our standard delivery time is 8–10 business days, including shipping, with rush options available for urgent orders." },
+      { q: "What’s the shipping fee for printed mylar bags?", a: "Standard shipping is free worldwide on every order, with no minimum. Rush shipping costs extra." },
     ],
     productNotes: {
       "die-cut-mylar-bags": "Customizable mylar bags in die-cut designs that enhance shelf appeal, durability, and product visibility.",
@@ -2583,7 +2587,7 @@ export const categories: Record<string, CategoryData> = {
       ["Coating & Laminations", "Gloss, Matte, Spot UV, Soft Touch, Metallic, Anti-Scratch Lamination"],
       ["Finishing", "Foil Stamping, Embossing/Debossing, Raised UV, Holographic Foiling, Textured Finishes"],
       ["Add-ons", "QR Codes, Die-Cut Shapes, Ribbons, Labels"],
-      ["Production", "8 to 10 Business Days"],
+      ["Delivery", "8 to 10 Business Days (Including Shipping)"],
       ["Shipping", "Standard (Free Shipping), Rush (Expedited Shipping)"],
       ["Minimum Order Quantity", "Starting from 100 units"],
     ],

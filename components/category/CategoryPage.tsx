@@ -2,6 +2,9 @@
 // Same markup and styles as the original Custom Boxes page: styles/custom-boxes.css + styles/magnetic-boxes.css (quote panel).
 import type { ReactNode } from "react";
 import Header from "@/components/Header";
+import ExtraBlock, { inline } from "@/components/blocks/ExtraBlock";
+import type { Article, ArticleBlock } from "@/data/blog-articles/types";
+import { categorySections } from "@/lib/blocks";
 import Footer from "@/components/Footer";
 import quotePanelMarkup from "@/components/quote/quotePanelMarkup";
 import MagneticBoxesScript from "@/components/magnetic/MagneticBoxesScript";
@@ -36,7 +39,7 @@ export type CategoryPageProps = {
   /** `reorder` adds the "Easy Reordering" benefit; `headings` marks the benefits up as h3. */
   why: { title: string; intro: string; bullets?: [string, string][]; reorder?: boolean; headings?: boolean };
   /** `blockHeading`: heading level of the block titles (default h3). */
-  content: { title: string; intro: string | string[]; img?: { src: string; alt: string }; blocks: ContentBlock[]; blockHeading?: "h2" | "h3" };
+  content: { title: string; intro: string | string[]; img?: { src: string; alt: string }; blocks: ContentBlock[]; blockHeading?: "h2" | "h3"; article?: Article };
   specs?: [string, string][];
   faqs: FaqItem[];
   /** How many FAQs to show (default 8). Industry pages pass their full count. */
@@ -81,6 +84,42 @@ const withLinks = (node: ReactNode): ReactNode =>
         const m = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
         return m ? <a key={i} href={m[2]} className="cb-inline-link">{m[1]}</a> : part;
       });
+
+/** One block of a category edited in the dashboard, drawn like the original sections. */
+function CategoryBlock({ b, first }: { b: ArticleBlock; first?: boolean }) {
+  const text = (s: string) => inline(s, "cb-inline-link");
+  const style = "align" in b && b.align ? { textAlign: b.align } : undefined;
+  if ("h2" in b) return <h2 id={first ? "cb-content-title" : undefined} style={style}>{text(b.h2)}</h2>;
+  if ("h3" in b) return <h3 style={style}>{text(b.h3)}</h3>;
+  if ("h4" in b) return <h4 style={style}>{text(b.h4)}</h4>;
+  if ("p" in b) return <p style={style}>{text(b.p)}</p>;
+  if ("ul" in b) return <ul className={b.ul.every((i) => i.startsWith("**")) ? "cb-tips" : "cb-tips cb-list"}>{b.ul.map((i, n) => <li key={n}>{text(i)}</li>)}</ul>;
+  if ("ol" in b) return <ol className="xb-ol">{b.ol.map((i, n) => <li key={n}>{text(i)}</li>)}</ol>;
+  if ("tip" in b) return <p className="xb-tip">{text(b.tip)}</p>;
+  if ("extra" in b) return <ExtraBlock block={b.extra} />;
+  if ("img" in b) {
+    const { caption, ...img } = b.img;
+    const photo = <img className="cb-content-img" {...img} loading="lazy" />;
+    return caption ? <figure className="cb-content-img"><img {...img} loading="lazy" style={{ width: "100%", height: "auto", borderRadius: 12 }} /><figcaption className="xb-caption">{caption}</figcaption></figure> : photo;
+  }
+  if (!("table" in b)) return null;
+  return (
+    <table className={b.table.head.length > 2 ? "cb-specs cb-table cb-table-3" : "cb-specs cb-table"}>
+      <thead><tr>{b.table.head.map((h, n) => <th scope="col" key={n}>{text(h)}</th>)}</tr></thead>
+      <tbody>{b.table.rows.map((row, n) => <tr key={n}>{row.map((v, j) => <td key={j}>{text(v)}</td>)}</tr>)}</tbody>
+    </table>
+  );
+}
+export function CategoryContent({ article }: { article: Article }) {
+  const { intro, sections } = categorySections(article);
+  const title = intro.findIndex((b) => "h2" in b);
+  return (
+    <>
+      {intro.map((b, i) => <CategoryBlock key={i} b={b} first={i === title} />)}
+      {sections.map((s, i) => <div className="cb-content-block" key={`s${i}`}>{s.map((b, j) => <CategoryBlock key={j} b={b} />)}</div>)}
+    </>
+  );
+}
 
 export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid, why, content, specs, faqs, maxFaqs, faqTitle, moqLabel }: CategoryPageProps) {
   const isHub = crumb === "Custom boxes";
@@ -186,6 +225,7 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
                   </table>
                 </div>
               )}
+              {content.article ? <CategoryContent article={content.article} /> : <>
               {content.img && <img className="cb-content-img" src={content.img.src} alt={content.img.alt} width={708} height={616} loading="lazy" />}
               <h2 id="cb-content-title">{content.title}</h2>
               {(Array.isArray(content.intro) ? content.intro : [content.intro]).map((t, i) => <p key={i}>{withLinks(t)}</p>)}
@@ -225,6 +265,7 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
                   </div>
                 );
               })}
+              </>}
             </section>
           </div>
         </div>

@@ -315,6 +315,103 @@ export function removeEntry(file: string, text: string, name: string, slug: stri
   return check(file, text.slice(0, target.getStart()) + text.slice(target.getEnd() + tail.length));
 }
 
+// ---- Block editor helpers ---------------------------------------------------
+
+/** The value of a plain literal. Anything else (a variable or function call) is left out. */
+function literalValue(n: ts.Node): unknown {
+  if (ts.isStringLiteralLike(n)) return n.text;
+  if (ts.isNumericLiteral(n)) return Number(n.text);
+  if (n.kind === ts.SyntaxKind.TrueKeyword) return true;
+  if (n.kind === ts.SyntaxKind.FalseKeyword) return false;
+  if (ts.isAsExpression(n) || ts.isParenthesizedExpression(n)) return literalValue(n.expression);
+  if (ts.isArrayLiteralExpression(n)) {
+    const list = n.elements.map(literalValue);
+    return list.includes(undefined) ? undefined : list;
+  }
+  if (ts.isObjectLiteralExpression(n)) {
+    const out: Record<string, unknown> = {};
+    for (const p of n.properties) if (ts.isPropertyAssignment(p)) { const v = literalValue(p.initializer); if (v !== undefined) out[propName(p.name)] = v; }
+    return out;
+  }
+  return undefined;
+}
+/** Writes a value as code. Lists of objects get one line per item. */
+function toCode(v: unknown, indent = ""): string {
+  if (Array.isArray(v)) {
+    if (!v.some((x) => x && typeof x === "object" && !Array.isArray(x))) return `[${v.map((x) => toCode(x)).join(", ")}]`;
+    return `[\n${v.map((x) => `${indent}  ${toCode(x)},\n`).join("")}${indent}]`;
+  }
+  if (v && typeof v === "object")
+    return `{ ${Object.entries(v).filter(([, x]) => x !== undefined).map(([k, x]) => `${/^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k)}: ${Array.isArray(x) && x.some((y) => y && typeof y === "object" && !Array.isArray(y)) ? `[${x.map((y) => toCode(y)).join(", ")}]` : toCode(x)}`).join(", ")} }`;
+  return JSON.stringify(v);
+}
+/** An entry of a top-level list (found by its slug) or object (found by its key). */
+function findEntry(file: string, text: string, name: string, slug: string): ts.Expression | undefined {
+  const n = topLevel(parse(file, text), name);
+  if (ts.isArrayLiteralExpression(n))
+    return n.elements.find((e) => ts.isObjectLiteralExpression(e) && e.properties.some((p) => ts.isPropertyAssignment(p) && propName(p.name) === "slug" && ts.isStringLiteral(p.initializer) && p.initializer.text === slug));
+  if (!ts.isObjectLiteralExpression(n)) return undefined;
+  const p = n.properties.find((x) => x.name && propName(x.name) === slug);
+  return p && ts.isPropertyAssignment(p) ? p.initializer : undefined;
+}
+export function readEntry(file: string, text: string, name: string, slug: string) {
+  const n = findEntry(file, text, name, slug);
+  return n && { value: literalValue(n), code: n.getText() };
+}
+export function replaceEntry(file: string, text: string, name: string, slug: string, value: unknown) {
+  const n = findEntry(file, text, name, slug);
+  if (!n) throw new AdminError("Not found", 404);
+  return check(file, splice(text, [{ start: n.getStart(), end: n.getEnd(), text: toCode(value) }]));
+}
+/** Changes some properties of an entry and adds the ones it does not have. The rest stays as it is. */
+export function updateEntry(file: string, text: string, name: string, slug: string, changes: Record<string, unknown>) {
+  if (!Object.keys(changes).length) return text;
+  const n = findEntry(file, text, name, slug);
+  if (!n || !ts.isObjectLiteralExpression(n) || !n.properties.length) throw new AdminError("Not found", 404);
+  const patches: { start: number; end: number; text: string }[] = [];
+  const first = n.properties[0];
+  const gap = text.slice(n.getStart() + 1, first.getStart()); // a new line and indent, or one space
+  const indent = /\n([ \t]*)$/.exec(gap)?.[1] ?? "";
+  let added = "";
+  for (const [k, v] of Object.entries(changes)) {
+    const p = n.properties.find((x) => x.name && propName(x.name) === k);
+    if (!p) added += `${k}: ${toCode(v, indent)},${gap}`;
+    else if (!ts.isPropertyAssignment(p) || literalValue(p.initializer) === undefined) throw new AdminError(`"${k}" cannot be changed here`);
+    else if (Array.isArray(v) && ts.isArrayLiteralExpression(p.initializer)) patches.push(listPatch(p.initializer, v, indent));
+    else patches.push({ start: p.initializer.getStart(), end: p.initializer.getEnd(), text: toCode(v, indent) });
+  }
+  if (added) patches.push({ start: first.getStart(), end: first.getStart(), text: added });
+  return check(file, splice(text, patches));
+}
+/** Replaces a list, reusing the existing code of every item that did not change. */
+function listPatch(n: ts.ArrayLiteralExpression, items: unknown[], indent: string) {
+  if (!items.length || !items.some((x) => x && typeof x === "object" && !Array.isArray(x))) return { start: n.getStart(), end: n.getEnd(), text: toCode(items, indent) };
+  const old = new Map(n.elements.map((e) => [JSON.stringify(literalValue(e)), e.getText()]));
+  const body = items.map((x) => {
+    // Articles have an empty line before each main heading.
+    const space = x && typeof x === "object" && "h2" in x && !indent ? "\n" : "";
+    return `${space}${indent}  ${old.get(JSON.stringify(x)) ?? toCode(x)},\n`;
+  });
+  return { start: n.getStart(), end: n.getEnd(), text: `[\n${body.join("").replace(/^\n/, "")}${indent}]` };
+}
+export function readValue(file: string, text: string, name: string) {
+  const v = literalValue(topLevel(parse(file, text), name));
+  if (v === undefined) throw new AdminError("This content cannot be opened in the block editor");
+  return v;
+}
+export function replaceList(file: string, text: string, name: string, items: unknown[]) {
+  const n = topLevel(parse(file, text), name);
+  if (!ts.isArrayLiteralExpression(n)) throw new AdminError("This content cannot be opened in the block editor");
+  return check(file, splice(text, [listPatch(n, items, "")]));
+}
+/** Code for a new blog article file. */
+export const newArticle = (blocks: unknown[]) => `import type { Article } from "./types";\n\nconst article: Article = ${toCode(blocks)};\n\nexport default article;\n`;
+/** Adds an article file to data/blog-articles/index.ts. */
+export function addArticle(file: string, index: string, slug: string) {
+  const id = "p_" + slug.replace(/-/g, "_");
+  return insertFirst(file, index, "articles", `${JSON.stringify(slug)}: ${id}`).replace(/(import type \{ Article \}[^\n]*\n)/, `$1import ${id} from ${JSON.stringify("./" + slug)};\n`);
+}
+
 /** Plain values of `title`/`description` in a page's `export const metadata`. */
 export function readMetadata(file: string, text: string) {
   const sf = parse(file, text);

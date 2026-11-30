@@ -19,7 +19,7 @@ export const metadata: Metadata = withSeo("/get-a-quote/", {
 const steps = [
   ["Share your specs.", "Tell us the box size, quantity, material and any finishes. Add your artwork or ask for design help."],
   ["Get your custom quote.", "A packaging specialist reviews your request and sends pricing for your exact box. There is no obligation to order."],
-  ["Approve and produce.", "Check your digital proof. Once approved, production takes 8–10 business days, plus 2–3 for shipping."],
+  ["Approve and produce.", "Check your digital proof. After approval and payment, delivery takes 8–10 business days, including shipping."],
 ];
 
 const perks = ["No minimum order", "Free design support", "No die or plate charges", "Free shipping"];
@@ -31,8 +31,8 @@ const faqs = [
   { q: "Can my box be printed on the inside and outside?", a: "Yes, we can print your box on the inside, outside, and both (inside & outside)." },
   { q: "Can I order a sample before placing a bulk order for my custom box?", a: "Yes, you can contact our customer representative to order a box sample." },
   { q: "Are there hidden fees, or die and plate costs?", a: "No. There are no hidden fees, and you never pay for dies or printing plates." },
-  { q: "When will I receive my custom box order?", a: "Production takes 8 to 10 business days and shipping takes 2 to 3, so most orders arrive in 10 to 12 business days. Need them sooner? Ask us about a rush order." },
-  { q: "Do I pay for shipping, and do you ship outside the US?", a: "Standard shipping is free on qualifying orders. Please see our shipping policy for details. Yes, we ship to countries other than the US, including the United Kingdom, Australia, and Canada." },
+  { q: "When will I receive my custom box order?", a: "Standard delivery takes 8 to 10 business days after proof approval and payment, including shipping. Need them sooner? Ask us about a rush order." },
+  { q: "Do I pay for shipping, and do you ship outside the US?", a: "Standard shipping is free worldwide on every order, with no minimum. Rush shipping costs extra. Yes, we ship worldwide." },
 ];
 
 export default function GetAQuotePage() {

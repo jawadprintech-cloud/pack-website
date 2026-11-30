@@ -44,7 +44,7 @@ export default function IndustryPage({ slug }: { slug: string }) {
       takeaway={c.takeaway}
       grid={{ title: c.gridTitle, intro: c.gridIntro, cards }}
       why={{ title: c.whyTitle, intro: c.whyIntro, bullets: c.whyBullets }}
-      content={{ title: c.contentTitle, intro: c.contentIntro, img: c.contentImg, blocks: c.sections }}
+      content={{ title: c.contentTitle, intro: c.contentIntro, img: c.contentImg, blocks: c.sections, article: c.blocks }}
       specs={c.specs}
       faqs={c.faqs}
       maxFaqs={c.faqs.length}

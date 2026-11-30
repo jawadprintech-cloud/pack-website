@@ -1,6 +1,6 @@
 {
   "business": "Pack Legacy",
-  "policy_revision": "owner-confirmation-2026-11-18",
+  "policy_revision": "owner-confirmation-2026-11-30",
   "evidence": "Owner-confirmed requirements for this development integration; not a manufacturing test.",
   "purchase_mode": "quote_required",
   "custom_box_ordering": {
@@ -27,9 +27,8 @@
   },
   "needs_owner_alignment": [
     "Any non-box minimum, including the published paper-bag statement",
-    "Shipping charges, geography and any free-shipping threshold",
-    "Production and transit commitments for a specific order",
+    "Delivery commitments for a specific order",
     "Product-specific material and finish compatibility"
   ],
-  "note": "One-box shipping availability does not establish a shipping price or delivery date."
+  "note": "Owner-confirmed on 2026-11-30: standard shipping is free worldwide on every order, with no minimum, and rush shipping costs extra. Standard delivery takes 8 to 10 business days after proof approval and payment, including shipping. A date for a specific order is confirmed with its quote."
 }

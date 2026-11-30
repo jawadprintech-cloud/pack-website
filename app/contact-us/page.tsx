@@ -98,7 +98,7 @@ export default function ContactPage() {
           <li><Stars size={16} /><span><strong>5.0</strong> customer rating</span></li>
           <li><Icons.box size={18} /><span><strong>500+</strong> businesses served</span></li>
           <li><Icons.check size={18} /><span><strong>No</strong> minimum order</span></li>
-          <li><Icons.truck size={18} /><span><strong>Free</strong> US shipping</span></li>
+          <li><Icons.truck size={18} /><span><strong>Free</strong> worldwide shipping</span></li>
         </ul>
       </section>
 

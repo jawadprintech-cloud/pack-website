@@ -1,0 +1,33 @@
+/* Extra content blocks (components/blocks/ExtraBlock.tsx), used in posts, pages, products and categories. */
+.xb-tip, .xb-quote, .xb-details, .xb-gallery, .xb-media, .xb-video, .xb-button, .xb-separator, .xb-html { clear: both; margin: 22px 0 !important; }
+.xb-tip { padding: 14px 18px !important; border-left: 4px solid #15753f; border-radius: 8px; background: #eaf5ee; }
+.xb-quote { padding: 6px 0 6px 22px; border-left: 4px solid #15753f; font-size: 1.1em; }
+.xb-quote p { margin: 0 !important; font-style: italic; }
+.xb-quote cite { display: block; margin-top: 8px; font-size: 0.85em; font-style: normal; opacity: 0.75; }
+.xb-details { border: 1px solid #dfe4e0; border-radius: 10px; background: #fff; }
+.xb-details summary { padding: 14px 18px; font-weight: 600; cursor: pointer; }
+.xb-details > div { padding: 0 18px 16px; }
+.xb-gallery { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 14px; }
+.xb-gallery img { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.xb-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: center; }
+.xb-media img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.xb-media-right img { order: 2; }
+.xb-video iframe, .xb-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }
+.xb-video figcaption, .xb-caption { margin-top: 8px; font-size: 0.85em; text-align: center; opacity: 0.75; }
+.xb-button a.xb-btn { display: inline-block; padding: 12px 26px; border: 2px solid #15753f; border-radius: 8px; background: #15753f; color: #fff !important; font-weight: 600; text-decoration: none !important; }
+.xb-button a.xb-btn:hover, .xb-button a.xb-btn:focus-visible { border-color: #0b4f29; background: #0b4f29; }
+.xb-button a.xb-btn-outline { background: none; color: #15753f !important; }
+.xb-button a.xb-btn-outline:hover, .xb-button a.xb-btn-outline:focus-visible { color: #fff !important; }
+.xb-separator { border: 0; border-top: 2px solid #dfe4e0; }
+.xb-html { overflow-x: auto; }
+@media (max-width: 640px) {
+  .xb-gallery { grid-template-columns: repeat(min(var(--cols, 2), 2), minmax(0, 1fr)); }
+  .xb-media { grid-template-columns: minmax(0, 1fr); }
+  .xb-media-right img { order: 0; }
+}
+/* Numbered lists on product and category pages (articles have their own). */
+.xb-ol { margin: 12px 0; padding-left: 24px; list-style: decimal; display: grid; gap: 6px; }
+
+/* Article images on pages made in the dashboard (blog posts have their own rule). */
+.ip-article .ba-img { margin: 22px 0; }
+.ip-article .ba-img img { display: block; width: 100%; height: auto; border-radius: 14px; }

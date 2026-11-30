@@ -159,7 +159,7 @@ export default function IndustriesPage() {
               </p>
             </div>
             <div className="cb-cta-actions">
-              <a className="cb-btn cb-btn-red" href="#quote">Get a Custom Quote</a>
+              <a className="cb-btn cb-btn-red" href="#quote">Get a Quote</a>
               <a className="cb-btn cb-btn-outline" href="/shop/">Explore All Packaging</a>
             </div>
           </div>

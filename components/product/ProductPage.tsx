@@ -2,6 +2,8 @@
 // Magnetic Closure Boxes page, so styles/magnetic-boxes.css and MagneticBoxesScript work unchanged.
 // Content comes from data/products.json (scraped from packlegacy.com).
 import type { ReactNode } from "react";
+import ExtraBlock from "@/components/blocks/ExtraBlock";
+import type { Align, Extra } from "@/lib/blocks";
 import quotePanelMarkup from "@/components/quote/quotePanelMarkup";
 import FaqCards from "@/components/FaqCards";
 import products from "@/data/products.json";
@@ -9,7 +11,7 @@ import { categoryPageFor } from "@/data/categories";
 import { reviewLinkProps } from "@/lib/reviewProfiles";
 import { isBagHref } from "@/lib/moq";
 
-export type Block = { t: string; html?: string; items?: string[]; src?: string; alt?: string; head?: string[]; rows?: string[][] };
+export type Block = { t: string; html?: string; items?: string[]; src?: string; alt?: string; head?: string[]; rows?: string[][]; caption?: string; align?: Align; extra?: Extra };
 export type Product = {
   slug: string;
   title: string;
@@ -62,8 +64,8 @@ const Arrow = ({ size = 14 }: { size?: number }) => (
   </svg>
 );
 // Scraped text is escaped on import; only links and bold/italic tags are kept.
-const Html = ({ as: Tag = "p", html, className }: { as?: "p" | "h2" | "h3" | "li" | "span"; html: string; className?: string }) => (
-  <Tag className={className} dangerouslySetInnerHTML={{ __html: html }} />
+const Html = ({ as: Tag = "p", html, className, align }: { as?: "p" | "h2" | "h3" | "h4" | "li" | "span"; html: string; className?: string; align?: Align }) => (
+  <Tag className={className} style={align && { textAlign: align }} dangerouslySetInnerHTML={{ __html: html }} />
 );
 const ArrowDown = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide-arrow-down" aria-hidden="true">
@@ -155,9 +157,11 @@ function relatedFor(p: Product) {
 function renderDescription(blocks: Block[]) {
   const out: ReactNode[] = [];
   blocks.forEach((b, i) => {
-    if (b.t === "h2") out.push(<Html key={i} as="h2" html={b.html!} />);
-    else if (b.t === "h3") out.push(<Html key={i} as="h3" html={b.html!} />);
+    if (b.t === "h2" || b.t === "h3" || b.t === "h4") out.push(<Html key={i} as={b.t} html={b.html!} align={b.align} />);
+    else if (b.t === "extra" && b.extra) out.push(<ExtraBlock key={i} block={b.extra} />);
+    else if (b.t === "ol") out.push(<ol key={i} className="xb-ol">{b.items!.map((it, j) => <Html key={j} as="li" html={it} />)}</ol>);
     else if (b.t === "ul") out.push(<ul key={i}>{b.items!.map((it, j) => <Html key={j} as="li" html={it} />)}</ul>);
+    else if (b.t === "img" && b.caption) out.push(<figure key={i} style={{ margin: 0 }}><img className="feature-photo" src={b.src} alt={b.alt || ""} width={1080} height={720} loading="lazy" /><figcaption className="xb-caption">{b.caption}</figcaption></figure>);
     else if (b.t === "img") out.push(<img key={i} className="feature-photo" src={b.src} alt={b.alt || ""} width={1080} height={720} loading="lazy" />);
     else if (b.t === "table") out.push(
       <div key={i} className="prod-table-wrap">
@@ -174,7 +178,7 @@ function renderDescription(blocks: Block[]) {
         </table>
       </div>
     );
-    else out.push(<Html key={i} html={b.html!} />);
+    else out.push(<Html key={i} html={b.html!} align={b.align} />);
   });
   return out;
 }
@@ -386,7 +390,7 @@ export default function ProductPage({ product: p }: { product: Product }) {
                 <dl>
                   <dt>Size</dt><dd>{spec(p, /dimension/i) || "Custom dimensions"}</dd>
                   <dt>Inserts</dt><dd>{spec(p, /insert/i) || "Available on request"}</dd>
-                  <dt>Production</dt><dd>{spec(p, /production|turnaround/i) || "Confirm with your quote"}</dd>
+                  <dt>Delivery</dt><dd>{spec(p, /^delivery|production|turnaround/i) || "Confirm with your quote"}</dd>
                   <dt>Minimum order</dt><dd>{moqSpec || (bag ? "Low MOQ" : "None")}</dd>
                 </dl>
               </div>

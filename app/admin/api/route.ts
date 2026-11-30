@@ -1,6 +1,7 @@
 // Dashboard API. Local mode is localhost-only; production mode uses signed admin sessions and GitHub-backed storage.
 import { getSnippets, saveSnippets } from "@/lib/admin/snippets";
 import * as auth from "@/lib/admin/auth";
+import * as editor from "@/lib/admin/editor";
 import * as site from "@/lib/admin/site";
 import { AdminError, history, restore } from "@/lib/admin/store";
 
@@ -33,6 +34,8 @@ const actions: Record<string, (b: any) => Promise<unknown>> = {
   content: (b) => site.content(b.kind, b.slug),
   saveContent: (b) => site.saveContent(b.file, b.hash, b.edits),
   item: (b) => site.changeItem(b.file, b.hash, b.start, b.op === "remove" ? "remove" : "duplicate"),
+  editor: (b) => editor.load(b.kind, b.slug),
+  saveEditor: (b) => editor.save(b.kind, b.slug, b.hash, b.doc),
   record: (b) => site.getRecord(b.kind, b.slug),
   saveRecord: (b) => site.saveRecord(b.kind, b.slug, b.hash, b.record),
   create: (b) => site.create(b.kind, b.title, b.slug, b.copyFrom),
@@ -50,7 +53,7 @@ const actions: Record<string, (b: any) => Promise<unknown>> = {
 };
 
 /** Actions that only read; they run straight away instead of waiting behind saves. */
-const READS = new Set(["overview", "pages", "content", "record", "redirects", "snippets", "media", "mediaInfo", "history"]);
+const READS = new Set(["overview", "pages", "content", "editor", "record", "redirects", "snippets", "media", "mediaInfo", "history"]);
 
 /** Log-in actions; each returns the session cookie to set. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -1,25 +1,9 @@
-// Renders a blog article from data/blog-articles (headings, paragraphs, lists, tables, tips).
+// Renders article blocks (data/blog-articles/types.ts): blog posts and pages made in the dashboard.
 // Styles come from .ip-prose in styles/info-pages.css.
-import type { ReactNode } from "react";
+import ExtraBlock, { inline } from "@/components/blocks/ExtraBlock";
+import { plainText } from "@/lib/richText";
 import type { Article } from "@/data/blog-articles/types";
 import GsmCalculator from "./GsmCalculator";
-
-/** Turns **bold** and [text](href) into elements. */
-function inline(text: string): ReactNode[] {
-  const out: ReactNode[] = [];
-  const re = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
-  let last = 0;
-  let m: RegExpExecArray | null;
-  let k = 0;
-  while ((m = re.exec(text))) {
-    if (m.index > last) out.push(text.slice(last, m.index));
-    if (m[1] !== undefined) out.push(<strong key={k++}>{m[1]}</strong>);
-    else out.push(<a key={k++} href={m[3]}>{m[2]}</a>);
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) out.push(text.slice(last));
-  return out;
-}
 
 const slug = (s: string) => s.toLowerCase().replace(/<[^>]+>|\*\*/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -36,7 +20,7 @@ function headings(article: Article) {
     const base = slug(title);
     const n = (seen.get(base) || 0) + 1;
     seen.set(base, n);
-    return { id: n > 1 ? `${base}-${n}` : base, title };
+    return { id: n > 1 ? `${base}-${n}` : base, title: plainText(title) };
   });
 }
 
@@ -45,20 +29,26 @@ export function articleToc(article: Article) {
   return headings(article).filter((h) => h !== undefined);
 }
 
+const align = (b: { align?: "center" | "right" }) => (b.align ? { textAlign: b.align } : undefined);
+
 export default function ArticleBody({ article }: { article: Article }) {
   const heads = headings(article);
   return (
     <>
       {article.map((b, i) => {
-        if ("h2" in b) return <h2 key={i} id={heads[i]?.id}>{inline(b.h2)}</h2>;
-        if ("h3" in b) return <h3 key={i} id={heads[i]?.id}>{inline(b.h3)}</h3>;
-        if ("h4" in b) return <h4 key={i}>{inline(b.h4)}</h4>;
-        if ("p" in b) return <p key={i}>{inline(b.p)}</p>;
+        if ("h2" in b) return <h2 key={i} id={heads[i]?.id} style={align(b)}>{inline(b.h2)}</h2>;
+        if ("h3" in b) return <h3 key={i} id={heads[i]?.id} style={align(b)}>{inline(b.h3)}</h3>;
+        if ("h4" in b) return <h4 key={i} style={align(b)}>{inline(b.h4)}</h4>;
+        if ("p" in b) return <p key={i} style={align(b)}>{inline(b.p)}</p>;
         if ("ul" in b) return <ul key={i}>{b.ul.map((li, j) => <li key={j}>{inline(li)}</li>)}</ul>;
         if ("ol" in b) return <ol key={i}>{b.ol.map((li, j) => <li key={j}>{inline(li)}</li>)}</ol>;
         if ("tip" in b) return <p key={i} className="ip-note">{inline(b.tip)}</p>;
         if ("calc" in b) return <GsmCalculator key={i} />;
-        if ("img" in b) return <figure key={i} className="ba-img"><img {...b.img} loading="lazy" /></figure>;
+        if ("extra" in b) return <ExtraBlock key={i} block={b.extra} />;
+        if ("img" in b) {
+          const { caption, ...img } = b.img;
+          return <figure key={i} className="ba-img"><img {...img} loading="lazy" />{caption && <figcaption className="xb-caption">{caption}</figcaption>}</figure>;
+        }
         return (
           <div key={i} className="ip-table-wrap">
             <table className="ip-table">

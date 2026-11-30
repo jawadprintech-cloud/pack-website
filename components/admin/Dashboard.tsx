@@ -2,20 +2,22 @@
 // The dashboard at /admin/ (npm run admin). Talks to app/admin/api/route.ts.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
+import BlockEditor from "./editor/BlockEditor";
+import PageEditor from "./editor/PageEditor";
 import Login, { Account } from "./Login";
 import Snippets from "./Snippets";
 
 type Seo = { title?: string; description?: string; keywords?: string; canonical?: string; ogTitle?: string; ogDescription?: string; ogImage?: string; noindex?: boolean };
-type Page = { path: string; title: string; kind: string; slug: string; baseTitle: string; baseDescription: string; image?: string; seo: Seo };
-type Field = { id: string; label: string; type: "text" | "image" | "link"; value: string; group: string; path: string[]; options?: string[]; item?: { start: number; end: number; index: number; count: number } };
-type Doc = { file: string; hash: string; title: string; note?: string; fields: Field[] };
+export type Page = { path: string; title: string; kind: string; slug: string; baseTitle: string; baseDescription: string; image?: string; seo: Seo };
+export type Field = { id: string; label: string; type: "text" | "image" | "link"; value: string; group: string; path: string[]; options?: string[]; item?: { start: number; end: number; index: number; count: number } };
+export type Doc = { file: string; hash: string; title: string; note?: string; fields: Field[] };
 type Media = { rel: string; url: string; name: string; size: number; time: number };
 type Version = { time: number; file: string };
 type Redirect = { source: string; destination: string; permanent: boolean };
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = any;
 
-async function send(body: FormData | object): Promise<Any> {
+export async function send(body: FormData | object): Promise<Any> {
   const form = body instanceof FormData;
   const res = await fetch("/admin/api/", { method: "POST", headers: { "x-pl-admin": "1", ...(form ? {} : { "content-type": "application/json" }) }, body: form ? body : JSON.stringify(body) });
   const j = await res.json().catch(() => ({ ok: false, error: "The server did not answer. Is it still running?" }));
@@ -156,6 +158,7 @@ function Dashboard({ user, passwordManaged, onLoggedOut }: { user: string; passw
           {view === "" && <Home />}
           {KINDS[view] && <List view={view} />}
           {view === "edit" && <Edit kind={a} slug={b} />}
+          {view === "fields" && <><p className="ad-crumb"><a href={`#edit|${a}|${b}`}>← Back to the editor</a></p><Head title="Specifications and shared sections" /><Content kind={a} slug={b} /></>}
           {view === "media" && <MediaScreen />}
           {view === "seo" && <SeoScreen />}
           {view === "menus" && <><Head title="Header & footer" /><Content kind="menus" slug="" /></>}
@@ -305,6 +308,8 @@ function Edit({ kind, slug }: { kind: string; slug: string }) {
   if (!value) return <Loading error={error} />;
   const page = value.find((p) => p.kind === kind && p.slug === slug);
   if (!page) return <Loading error="This page does not exist." />;
+  if (["post", "product", "category", "custom"].includes(kind)) return <BlockEditor kind={kind} slug={slug} page={page} pages={value} onSaved={reload} />;
+  if (kind === "page") return <PageEditor kind={kind} slug={slug} page={page} pages={value} onSaved={reload} />;
   const back = Object.entries(KINDS).find(([, k]) => k.kinds.includes(kind))?.[0] || "";
   return (
     <>
@@ -314,12 +319,12 @@ function Edit({ kind, slug }: { kind: string; slug: string }) {
         <button aria-pressed={tab === "content"} onClick={() => changeTab("content")}>Content</button>
         <button aria-pressed={tab === "seo"} onClick={() => changeTab("seo")}>SEO</button>
       </div>
-      {tab === "seo" ? <SeoForm page={page} onSaved={reload} /> : kind === "product" || kind === "custom" ? <RecordEditor kind={kind} slug={slug} /> : <Content kind={kind} slug={slug} />}
+      {tab === "seo" ? <SeoForm page={page} onSaved={reload} /> : <Content kind={kind} slug={slug} />}
     </>
   );
 }
 
-function ImageInput({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {
+export function ImageInput({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {
   const { pick, media } = useApp();
   // Some images are stored as a bare file name; find the file it stands for.
   const src = /^(\/|https?:|data:)/.test(value) ? value : media.find((m) => m.rel.endsWith("/" + value))?.url || value;
@@ -333,7 +338,7 @@ function ImageInput({ value, onChange, label }: { value: string; onChange: (v: s
     </div>
   );
 }
-function Auto({ value, onChange, label, changed }: { value: string; onChange: (v: string) => void; label: string; changed?: boolean }) {
+export function Auto({ value, onChange, label, changed }: { value: string; onChange: (v: string) => void; label: string; changed?: boolean }) {
   const rows = Math.min(14, Math.max(1, Math.ceil(value.length / 90) + (value.match(/\n/g)?.length || 0)));
   return <textarea className={changed ? "changed" : ""} aria-label={label} rows={rows} value={value} onChange={(e) => onChange(e.target.value)} />;
 }
@@ -428,25 +433,15 @@ function SaveBar({ dirty, busy, onSave, onDiscard, label = "Unsaved changes" }: 
   return <div className="ad-save"><span>{label}</span><button className="ad-btn" disabled={busy} onClick={onDiscard}>Discard</button><button className="ad-btn primary" disabled={busy} onClick={onSave}>{busy ? "Saving…" : "Save changes"}</button></div>;
 }
 
-// ---- Products and custom pages (structured) ----------------------------------------
+// ---- Lists and groups of fields, e.g. FAQs and specifications ----------------------------------------
 
-const BLOCKS: Record<string, () => Any> = {
-  Heading: () => ({ h2: "New heading" }), Subheading: () => ({ h3: "New subheading" }), Paragraph: () => ({ p: "New paragraph" }),
-  "Bulleted list": () => ({ ul: ["First point"] }), "Numbered list": () => ({ ol: ["First step"] }), Tip: () => ({ tip: "New tip" }),
-  Image: () => ({ img: { src: "/images/feature-blog.webp", alt: "", width: 780, height: 520 } }), Table: () => ({ table: { head: ["Column 1", "Column 2"], rows: [["", ""]] } }),
-};
-const PRODUCT_BLOCKS: Record<string, () => Any> = {
-  Heading: () => ({ t: "h2", html: "New heading" }), Subheading: () => ({ t: "h3", html: "New subheading" }), Paragraph: () => ({ t: "p", html: "New paragraph" }),
-  List: () => ({ t: "ul", items: ["First point"] }), Image: () => ({ t: "img", src: "/images/feature-blog.webp", alt: "" }),
-};
 const EMPTY: Record<string, () => Any> = { gallery: () => "", faqs: () => ({ q: "", a: "" }), specs: () => ["", ""], related: () => ({ name: "", href: "", img: "" }), rows: () => [""] };
 const NAMES: Record<string, string> = { slug: "URL slug", metaTitle: "Default SEO title", metaDescription: "Default SEO description", gallery: "Photos", whatYouGet: "What you get", whyUs: "Why us", quickFaqs: "Quick FAQs", q: "Question", a: "Answer", html: "Text", t: "Block type", img: "Image", src: "Image", alt: "Image alt text", href: "Link", blocks: "Page content", lead: "Introduction", cta: "Closing line", specs: "Specifications", related: "Related products" };
-const nameOf = (k: string) => NAMES[k] || k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
+export const nameOf = (k: string) => NAMES[k] || k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
 const isImg = (k: string, v: string) => /^(image|img|src|gallery)$/.test(k) || /\.(webp|png|jpe?g|svg|gif|avif)$/i.test(v);
 
-function Value({ k, v, kind, onChange }: { k: string; v: Any; kind: string; onChange: (v: Any) => void }) {
+export function Value({ k, v, kind, onChange }: { k: string; v: Any; kind: string; onChange: (v: Any) => void }) {
   if (Array.isArray(v)) {
-    const adders = k === "blocks" ? BLOCKS : k === "description" && kind === "product" ? PRODUCT_BLOCKS : null;
     const move = (i: number, d: number) => { const n = [...v]; [n[i], n[i + d]] = [n[i + d], n[i]]; onChange(n); };
     const add = (make: () => Any) => onChange([...v, make()]);
     return (
@@ -461,8 +456,7 @@ function Value({ k, v, kind, onChange }: { k: string; v: Any; kind: string; onCh
             </div>
           </div>
         ))}
-        {adders ? <div className="ad-adders">{Object.entries(adders).map(([n, make]) => <button type="button" className="ad-btn" key={n} onClick={() => add(make)}>+ {n}</button>)}</div>
-          : <button type="button" className="ad-btn" onClick={() => add(EMPTY[k] || (() => (v.length && typeof v[0] !== "string" ? structuredClone(v[v.length - 1]) : "")))}>+ Add</button>}
+        <button type="button" className="ad-btn" onClick={() => add(EMPTY[k] || (() => (v.length && typeof v[0] !== "string" ? structuredClone(v[v.length - 1]) : "")))}>+ Add</button>
       </div>
     );
   }
@@ -477,40 +471,9 @@ function Value({ k, v, kind, onChange }: { k: string; v: Any; kind: string; onCh
   return <Auto label={nameOf(k)} value={s} onChange={onChange} />;
 }
 
-function RecordEditor({ kind, slug }: { kind: string; slug: string }) {
-  const { value, error, reload } = useLoad<{ record: Any; hash: string }>("record", { kind, slug });
-  const { toast, go, setDirty } = useApp();
-  const [draft, setDraft] = useState<Any>(null);
-  const [busy, setBusy] = useState(false);
-  useEffect(() => { setDirty(!!draft); }, [draft, setDirty]);
-  if (!value) return <Loading error={error} />;
-  const r = draft || value.record;
-  const save = async () => {
-    setBusy(true);
-    try {
-      await api("saveRecord", { kind, slug, hash: value.hash, record: r });
-      setDraft(null); setDirty(false); toast("Saved");
-      if (r.slug !== slug) go(`edit|${kind}|${r.slug}`); else await reload();
-    } catch (e) { toast(msg(e), true); }
-    setBusy(false);
-  };
-  return (
-    <div data-dirty={draft ? "1" : "0"}>
-      {Object.entries(r).map(([k, v]) => (
-        <details className="ad-card" key={k} open={typeof v === "string" || k === "gallery" || k === "blocks" || undefined}>
-          <summary>{nameOf(k)}{Array.isArray(v) && <span className="ad-muted">{v.length}</span>}</summary>
-          <Value k={k} v={v} kind={kind} onChange={(n) => setDraft({ ...r, [k]: n })} />
-        </details>
-      ))}
-      {kind === "product" && <p className="ad-muted">Changing the URL slug moves the page. Add a redirect from the old address.</p>}
-      <SaveBar dirty={!!draft} busy={busy} onSave={save} onDiscard={() => setDraft(null)} />
-    </div>
-  );
-}
-
 // ---- SEO ---------------------------------------------------------------------------
 
-function SeoForm({ page, onSaved }: { page: Page; onSaved: () => void }) {
+export function SeoForm({ page, onSaved }: { page: Page; onSaved: () => void }) {
   const { toast, setDirty } = useApp();
   const [s, setS] = useState<Seo>(page.seo);
   const [busy, setBusy] = useState(false);

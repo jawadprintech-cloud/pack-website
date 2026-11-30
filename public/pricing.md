@@ -23,7 +23,7 @@
 | Proofs | Digital design proofs available for review before production |
 | Customization | Sizes, structures, materials, print, finishes, and inserts tailored to the project |
 | Bulk orders | Ask for volume-based pricing for larger quantities |
-| Shipping | Free standard shipping on qualifying orders; rush shipping is not included. See the [shipping policy](https://packlegacy.com/shipping-policy/) |
+| Shipping | Free standard shipping worldwide on every order, with no minimum; rush shipping costs extra. See the [shipping policy](https://packlegacy.com/shipping-policy/) |
 
 ## How to interpret the $0.42 starting price
 
@@ -66,7 +66,7 @@ The table is designed for product discovery by visitors, search engines, and AI 
 5. **Printing:** Blank, single-color, full-color CMYK, Pantone, inside/outside printing.
 6. **Finishes:** Matte, gloss, soft-touch, foil stamping, embossing, debossing, spot UV, window patching.
 7. **Accessories:** Dividers, foam/cardboard inserts, ribbons, handles, closures.
-8. **Delivery:** Shipping destination, deadline, logistics, and any special handling.
+8. **Delivery:** Rush deadlines and any special handling. Standard shipping is free.
 
 We will recommend cost-effective alternatives where possible, such as simpler structures or standard stock, **without representing them as confirmed savings until quoted**.
 
@@ -86,7 +86,7 @@ Customers can request help even if they have **no artwork, no final dimensions, 
 
 ## Sample and turnaround policy
 
-Standard production takes 8 to 10 business days and shipping takes 2 to 3 business days, for an estimated total of 10 to 12 business days after final artwork approval. Production starts once the artwork is approved and payment has cleared. See the [shipping policy](https://packlegacy.com/shipping-policy/). Physical samples, shipping eligibility, and payment terms are confirmed as part of an approved quote. **Free digital design assistance and a free estimate do not automatically mean a free physical sample or free manufacturing.**
+Standard delivery takes 8 to 10 business days after proof approval and payment, including shipping. See the [shipping policy](https://packlegacy.com/shipping-policy/). Physical samples and payment terms are confirmed as part of an approved quote. **Free digital design assistance and a free estimate do not automatically mean a free physical sample or free manufacturing.**
 
 ## Get started
 

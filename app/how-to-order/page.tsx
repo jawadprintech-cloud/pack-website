@@ -59,7 +59,7 @@ const facts = [
   { icon: <Icons.clock />, value: "2 min", label: "to request a quote" },
   { icon: <Icons.box />, value: "No MOQ", label: "order any quantity" },
   { icon: <Icons.pen />, value: "Free", label: "design help and proofs" },
-  { icon: <Icons.truck />, value: "10–12 days", label: "from proof to your door" },
+  { icon: <Icons.truck />, value: "8–10 days", label: "from proof to your door" },
 ];
 
 const checklist = [
@@ -74,8 +74,8 @@ const checklist = [
 const timeline = [
   { when: "After you submit", title: "Custom quote", text: "A specialist emails pricing for your exact size, material and quantity." },
   { when: "Before printing", title: "Digital proof", text: "Review a free 2D proof or 3D mockup and request changes." },
-  { when: "8–10 business days", title: "Production", text: "Printing starts once your proof is approved and paid." },
-  { when: "2–3 business days", title: "Free shipping", text: "Delivered with tracking via UPS, FedEx or DHL." },
+  { when: "After approval", title: "Production", text: "Printing starts once your proof is approved and paid." },
+  { when: "8–10 business days in total", title: "Free delivery worldwide", text: "From proof approval and payment to your door, with tracking via UPS, FedEx or DHL." },
 ];
 
 const faqs = [

@@ -55,7 +55,7 @@ const specs: [string, string][] = [
   ["Coating & Laminations", "AQ Coating, UV Coating, Spot UV, Varnish, Lamination, Soft Touch"],
   ["Add-ons", "Die-Cut Windows, Ribbons"],
   ["Inserts", "Inserts, Die-cut Dividers"],
-  ["Production", "8 to 10 Business Days"],
+  ["Delivery", "8 to 10 Business Days (Including Shipping)"],
   ["Shipping", "Standard (Free Shipping) and Rush"],
   ["Finishing", "Foil Stamping, Embossing/Debossing, Textured Finishes, Raised UV, Holographic Foiling, Combination Embossing"],
 ];
@@ -219,7 +219,7 @@ export default function BoxByStylePage() {
             </div>
             <div className="cb-cta-actions">
               <a className="cb-btn cb-btn-red" href="#quote">Get a Quote</a>
-              <a className="cb-btn cb-btn-outline" href="/blog/">View All Blogs</a>
+              <a className="cb-btn cb-btn-outline" href="/shop/">Explore All Packaging</a>
             </div>
           </div>
         </section>

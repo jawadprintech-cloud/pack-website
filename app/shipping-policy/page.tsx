@@ -12,20 +12,18 @@ export const metadata: Metadata = withSeo("/shipping-policy/", {
 const sections = [
   {
     id: "timelines",
-    title: "Standard Production & Shipping Timelines",
+    title: "Standard Delivery Time",
     body: (
       <>
         <div className="ip-stats" aria-hidden="true">
-          <div className="ip-stat"><b>8–10</b><span>business days production</span></div>
-          <div className="ip-stat"><b>2–3</b><span>business days shipping</span></div>
-          <div className="ip-stat ip-stat-hl"><b>10–12</b><span>business days in total</span></div>
+          <div className="ip-stat ip-stat-hl"><b>8–10</b><span>business days in total</span></div>
+          <div className="ip-stat"><b>Free</b><span>standard shipping</span></div>
+          <div className="ip-stat"><b>Global</b><span>delivery</span></div>
         </div>
         <ul>
-          <li><strong>Production Time:</strong> 8 to 10 business days.</li>
-          <li><strong>Shipping Time:</strong> 2 to 3 business days.</li>
-          <li><strong>Total Estimated Delivery:</strong> 10 to 12 business days from the date of final artwork approval.</li>
+          <li><strong>Total Estimated Delivery:</strong> 8 to 10 business days after final artwork approval and payment. This includes both production and shipping.</li>
         </ul>
-        <p><strong>Please note:</strong> Business days are Monday through Friday, excluding major manufacturing holidays. Production timelines begin only after we receive your formal digital artwork approval and payment clearance.</p>
+        <p><strong>Please note:</strong> Business days are Monday through Friday, excluding major manufacturing holidays. This time begins only after we receive your formal digital artwork approval and payment clearance.</p>
       </>
     ),
   },
@@ -34,9 +32,9 @@ const sections = [
     title: "Free Shipping Offer",
     body: (
       <>
-        <p>We are pleased to offer Free Standard Shipping on qualifying orders.</p>
+        <p>We are pleased to offer Free Standard Shipping worldwide on every order.</p>
         <ul>
-          <li><strong>Eligibility:</strong> Free shipping applies automatically to all orders that meet our minimum order value at checkout.</li>
+          <li><strong>Eligibility:</strong> Free standard shipping applies automatically to every order, to every country, with no minimum.</li>
           <li><strong>Carrier Selection:</strong> Pack Legacy will select the most efficient standard shipping method via trusted express carriers, such as UPS, DHL, and FedEx.</li>
         </ul>
       </>
@@ -87,7 +85,7 @@ export default function ShippingPolicyPage() {
     <PolicyPage
       crumb="Shipping Policy"
       title={<>Shipping <em>Policy</em></>}
-      lead="At Pack Legacy, we understand that reliable timelines are critical to your supply chain. Because our commercial packaging products are made to order, your delivery timeline consists of two parts: Production Time and Shipping Time."
+      lead="At Pack Legacy, we understand that reliable timelines are critical to your supply chain. Because our commercial packaging products are made to order, your delivery time covers both production and shipping."
       sections={sections}
     />
   );

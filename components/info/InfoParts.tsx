@@ -130,7 +130,7 @@ export function PageHero({
   );
 }
 
-const defaultPerks = ["No minimum order", "Free design support", "Free US shipping"];
+const defaultPerks = ["No minimum order", "Free design support", "Free worldwide shipping"];
 export function Perks({ items = defaultPerks }: { items?: string[] }) {
   return (
     <ul className="ip-perks">
