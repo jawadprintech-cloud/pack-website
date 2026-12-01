@@ -131,7 +131,7 @@ export default function ShopPage() {
             </div>
             <div className="cb-cta-actions">
               <a className="cb-btn cb-btn-red" href="#quote">Get A Quote</a>
-              <a className="cb-btn cb-btn-outline" href="/blog/">View All Blogs</a>
+              <a className="cb-btn cb-btn-outline" href="/contact-us/">Talk to Expert</a>
             </div>
           </div>
         </section>

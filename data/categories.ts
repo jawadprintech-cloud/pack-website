@@ -1634,16 +1634,6 @@ export const categories: Record<string, CategoryData> = {
       { q: "Do you offer wholesale rigid boxes?", a: "Yes. We offer wholesale rigid boxes at competitive prices when ordered in bulk. The larger your order quantity, the more cost-effective the price becomes." },
       { q: "Do rigid boxes come with magnetic closures?", a: "Yes. We can manufacture rigid boxes with magnetic closures for a secure and premium opening and closing experience." },
     ],
-    productNotes: {
-      "two-piece-rigid-boxes": "It comes with a base and a lid, offering a sleek, smooth opening when lifted.",
-      "shoulder-neck-rigid-boxes": "It comes with a top lid and a base attached to the inner section. When closed, it gives a unique shoulder-neck look.",
-      "rigid-drawer-boxes": "It includes a sleeve and a tray. It offers a single-direction slide-out opening with ribbons or a thumb notch.",
-      "collapsible-rigid-boxes": "It folds flat for easy storage and shipping, making it convenient and practical.",
-      "magnetic-closure-boxes": "A premium rigid box features embedded magnets on the flaps for secure closure.",
-      "match-slide-boxes": "It comes with a sleeve and a tray. Offering both side openings, like a matchbox.",
-      "flip-top-boxes": "Secure and stylish flip-top boxes designed for easy opening, reliable protection, and premium product presentation.",
-      "watch-boxes": "Custom watch boxes with premium materials, elegant designs, inserts, and finishes to protect and showcase luxury timepieces."
-    },
   },
 
   "mailer-boxes": {
@@ -2206,7 +2196,7 @@ export const categories: Record<string, CategoryData> = {
       "Soap boxes are specially designed to protect and present handmade, organic, herbal, and commercial soap bars. These boxes are made from durable materials, including kraft, paperboard, and cardboard, with paperboard and cardboard ranging from 250gsm to 600gsm. Popular styles include tuck end boxes, window boxes, and packaging sleeves. At Pack Legacy, we offer custom soap boxes in all sizes with no minimums, plus free shipping and design support.",
     gridTitle: "Popular Soap Box Styles",
     gridIntro: "Choose a structure that suits your bar, your brand and how you sell.",
-    products: ["straight-tuck-end-boxes", "reverse-tuck-end-boxes", "packaging-sleeves", "rigid-drawer-boxes", "window-boxes", "cardboard-inserts"],
+    products: ["straight-tuck-end-boxes", "reverse-tuck-end-boxes", "packaging-sleeves", "rigid-drawer-boxes", "window-boxes"],
     whyTitle: "Why Pack Legacy Is Your Reliable Packaging Partner",
     whyIntro: "We keep ordering simple and support you at every step, so your soap packaging looks exactly as you imagined, with:",
     contentTitle: "Showcase Your Bars with Premium Soap Packaging",
@@ -2312,9 +2302,6 @@ export const categories: Record<string, CategoryData> = {
       },
       { q: "How long does it take to get custom soap boxes?", a: "Delivery times vary, but custom boxes typically arrive in 8-10 business days, including shipping, depending on printing, finishes, and order size." },
     ],
-    productNotes: {
-      "cardboard-inserts": "Scored and folded cardboard panels used to separate, brace, or hold items."
-    },
   },
 
   "custom-mylar-bags": {
