@@ -35280,5 +35280,47 @@
     "img": "/images/mailer-pr-box-gift.webp"
    }
   ]
+ },
+ {
+  "slug": "bakery-bags",
+  "title": "Custom Bakery Bags",
+  "metaTitle": "Custom Bakery Bags | Pack Legacy",
+  "metaDescription": "",
+  "category": "Folding Cartons",
+  "gallery": [
+   "/images/123-bottom-boxes-folding-cartons.webp"
+  ],
+  "hero": {
+   "body": [
+    "Write the introduction here."
+   ],
+   "cta": "Request a free quote."
+  },
+  "takeaway": "",
+  "updated": "2026-12-01",
+  "intro": [
+   "Write the introduction here."
+  ],
+  "whatYouGet": [],
+  "whyUs": [],
+  "quickFaqs": [],
+  "description": [
+   {
+    "t": "h2",
+    "html": "Custom Bakery Bags"
+   },
+   {
+    "t": "p",
+    "html": "Write the description here."
+   }
+  ],
+  "specs": [
+   [
+    "Dimensions",
+    "All custom sizes & shapes"
+   ]
+  ],
+  "faqs": [],
+  "related": []
  }
 ]
