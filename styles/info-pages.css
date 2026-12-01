@@ -446,6 +446,25 @@
 .plip .ip-chipnav a:hover { background: var(--ip-green); border-color: var(--ip-green); color: #fff; }
 .plip .ip-mat-group { scroll-margin-top: 80px; padding-block: var(--section-y); border-bottom: 1px solid var(--ip-line); }
 .plip .ip-mat-group:last-child { border-bottom: 0; }
+/* FSC banner on the Materials page: logo and text on the left, box photo fading in on the right. */
+.plip .mat-fsc-wrap { padding-block: var(--section-y) 0; }
+.plip .mat-fsc { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: stretch; overflow: hidden; border-radius: 24px; background: linear-gradient(100deg, #f8f2e8 0%, #f5efe3 60%, #e9ebdc 100%); }
+.plip .mat-fsc-copy { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 32px); padding: clamp(28px, 3.4vw, 52px) 0 clamp(28px, 3.4vw, 52px) clamp(24px, 3.6vw, 56px); }
+.plip .mat-fsc-logo { flex: none; width: clamp(72px, 7vw, 100px); height: auto; }
+.plip .mat-fsc-text { padding-left: clamp(18px, 2.2vw, 32px); border-left: 1px solid #b9c4b4; }
+.plip .mat-fsc-text h2 { color: #16422c; font-size: clamp(1.5rem, 2.3vw, 2.15rem); }
+.plip .mat-fsc-text p { margin-top: 12px; color: #4b524d; }
+.plip .mat-fsc-text .mat-fsc-eyebrow { margin: 0 0 8px; color: #2f6411; font-weight: 700; }
+.plip .mat-fsc-photo { width: 100%; height: 100%; min-height: 300px; object-fit: cover; object-position: 60% 50%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%); mask-image: linear-gradient(90deg, transparent, #000 16%); }
+@media (max-width: 820px) {
+  .plip .mat-fsc { grid-template-columns: minmax(0, 1fr); border-radius: 18px; }
+  .plip .mat-fsc-copy { padding: 26px 22px 8px; }
+  .plip .mat-fsc-photo { height: auto; min-height: 0; aspect-ratio: 538 / 373; -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%); mask-image: linear-gradient(180deg, transparent, #000 16%); }
+}
+@media (max-width: 480px) {
+  .plip .mat-fsc-copy { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .plip .mat-fsc-text { padding-left: 0; border-left: 0; }
+}
 .plip .ip-mat-group > header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
 .plip .ip-mat-group > header p { max-width: 520px; color: var(--ip-muted); font-size: 0.95rem; }
 .plip .ip-mat-count { font-size: 0.8rem; font-weight: 700; color: var(--ip-green); letter-spacing: 0.12em; text-transform: uppercase; }

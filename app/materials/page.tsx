@@ -73,6 +73,31 @@ export default function MaterialsPage() {
         ))}
       </div>
 
+      {/* FSC banner */}
+      <section className="ip-wrap mat-fsc-wrap" aria-labelledby="mat-fsc-h">
+        <div className="mat-fsc">
+          <div className="mat-fsc-copy">
+            <img className="mat-fsc-logo" src="/images/fsc-logo.webp" alt="FSC logo" width={110} height={120} loading="lazy" />
+            <div className="mat-fsc-text">
+              <p className="mat-fsc-eyebrow">Better Packaging. A Better Tomorrow.</p>
+              <h2 id="mat-fsc-h">FSC® Certified, Responsibly Sourced Packaging</h2>
+              <p>
+                Make a responsible choice for your brand with FSC® certified packaging made from responsibly sourced
+                materials, without compromising on quality or design.
+              </p>
+            </div>
+          </div>
+          <img
+            className="mat-fsc-photo"
+            src="/images/fsc-certified-packaging-boxes.webp"
+            alt="Two kraft boxes printed with green leaves and the FSC logo"
+            width={538}
+            height={373}
+            loading="lazy"
+          />
+        </div>
+      </section>
+
       <CtaBand
         title="Need more guidance?"
         text="We’re always ready to assist you! Get in touch with us now!"

@@ -87,13 +87,11 @@ export const materialGroups: MaterialGroup[] = [
     title: "Bag Materials",
     intro: "Paper stocks for custom printed shopping and gift bags.",
     items: [
-      m("CCNB", "/images/ccnb-1.webp", "Recyclable paperboard made with a top layer of white clay coating, ideal for high-resolution printing."),
-      m("Holographic", "/images/holographic-1.webp", "Glossy or matte holographic laminated paper that creates a three-dimensional effect."),
-      m("Metallic Paper", "/images/metallic-paper-1.webp", "A glossy or matte metallic laminated material featuring water-resistant and wear-resistant."),
-      m("Natural Brown Kraft", "/images/natural-brown-kraft-1.webp", "A recyclable material made from a mixture of virgin pulp and recycled paper, coated on both sides."),
-      m("SBS C1S", "/images/sbs-c1s-1.webp", "Bleached white paperboard with a smooth surface and one side glossy coated, excellent for printing."),
-      m("Textured", "/images/textured-1.webp", "Premium paper stock with a raised surface that adds visual appeal to packaging."),
-      m("White Kraft", "/images/white-kraft-1.webp", "Eco-friendly kraft with a white surface coated on both sides, famous for its strength & flexibility."),
+      m("Recycled Paper", "/images/recycled-paper.webp", "Made from recovered paper fibers, ideal for eco-conscious shopping and retail bags."),
+      m("Specialty Paper", "/images/specialty-paper.webp", "Available in unique textures, colors, and finishes for premium gift and luxury shopping bags."),
+      m("White Cardboard", "/images/white-cardboard.webp", "Sturdy white paperboard with a smooth surface for high-quality printing and structured bags."),
+      m("Coated Paper", "/images/coated-paper.webp", "Smooth coated paper that delivers vibrant printing and a refined gloss or matte appearance."),
+      m("Kraft Paper", "/images/kraft-paper.webp", "Strong, durable paper with a natural brown finish, ideal for takeaway, grocery, and retail bags."),
     ],
   },
   {
@@ -101,8 +99,8 @@ export const materialGroups: MaterialGroup[] = [
     title: "Mylar Bag Materials",
     intro: "Films for food, coffee and CBD pouches that need a strong barrier.",
     items: [
-      m("Metalized Film", "/images/metalized-filmz.webp", "Metalized polyester with a very lightweight structure and is resistant to punctures and tears."),
-      m("White Film", "/images/white-film.webp", "Durable Mylar polyester film, popularly known for its strong and protective nature."),
+      m("BoPET Metalized Film", "/images/metalized-filmz.webp", "Metalized polyester with a very lightweight structure and is resistant to punctures and tears."),
+      m("BoPET White Film", "/images/white-film.webp", "Durable Mylar polyester film, popularly known for its strong and protective nature."),
     ],
   },
   {
