@@ -2310,14 +2310,11 @@ export const categories: Record<string, CategoryData> = {
         "q": "Do you offer full-color printing and special finishes?",
         "a": "Soap box printing options include vibrant CMYK full-color, precise PMS spot colors, inside & outside printing, plus premium finishes like foil, spot UV, embossing, and debossing."
       },
-      {
-        "q": "How long does it take to get custom soap boxes?",
-        "a": "Delivery times vary, but custom boxes typically arrive in 8-10 business days, including shipping, depending on printing, finishes, and order size. Check out clients’ testimonials about our packaging solutions Verified Customer Reviews \"Great experience with PL. The communication was excellent, the service was smooth, and my order was shipped right on time. Highly Recommended!\" \"Really happy with the custom boxes for my beauty brand form Pack Legacy. They look nice and the quality is good.\" \"I've tried other suppliers, but Pack Legacy always delivers on time. Got my printed boxes arrived on time, and with free shipping, too. Well done!\" \"The perfume boxes I ordered had foiling and embossing that made my products feel luxurious. Worth every penny.\" \"Excellent service from PL. excellent communication and timely shipped\""
-      },
+      { q: "How long does it take to get custom soap boxes?", a: "Delivery times vary, but custom boxes typically arrive in 8-10 business days, including shipping, depending on printing, finishes, and order size." },
       {
         "q": "What Makes Pack Legacy Different?",
         "a": "Creating the perfect box shouldn’t be complicated. We make it simple, flexible, and designed for businesses of all sizes. Buy 1 or 10,000; your choice Approve before final production Simple pricing. No surprise fee"
-      }
+      },
     ],
     productNotes: {
       "cardboard-inserts": "Scored and folded cardboard panels used to separate, brace, or hold items."
