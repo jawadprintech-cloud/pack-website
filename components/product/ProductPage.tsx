@@ -281,7 +281,7 @@ export default function ProductPage({ product: p }: { product: Product }) {
                     Last updated <time dateTime={p.updated || PRODUCTS_UPDATED}>{formatUpdated(p.updated || PRODUCTS_UPDATED)}</time>
                   </p>
                   <h1 id="product-title" style={{ "--chars": p.title.length } as React.CSSProperties}>{p.title}</h1>
-                  <span className="rating">5.0 <span>★★★★★</span></span>
+                  <span className="rating">4.9 <span>★★★★★</span></span>
                   {/* Same shape as the Magnetic page: two short paragraphs from the product's own intro, then its bold call to action. */}
                   {heroBody.map((t, i) => <Html key={i} className="hero-description" html={t} />)}
                   {heroCta

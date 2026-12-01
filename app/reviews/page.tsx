@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { withSeo } from "@/lib/seo";
+import { JsonLd, ratingSchema } from "@/lib/schema";
 import { CtaBand, InfoShell, PageHero, Stars } from "@/components/info/InfoParts";
 import InfoForm from "@/components/info/InfoForm";
 import { REVIEW_PROFILES, reviewLinkProps } from "@/lib/reviewProfiles";
@@ -47,15 +48,9 @@ const platforms = [
 ];
 
 export default function ReviewsPage() {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Pack Legacy",
-    aggregateRating: { "@type": "AggregateRating", ratingValue: "5.0", reviewCount: reviews.length },
-  };
   return (
     <InfoShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <JsonLd data={ratingSchema()} />
       <PageHero
         crumb="Reviews"
         eyebrow="Customer reviews"
@@ -73,15 +68,15 @@ export default function ReviewsPage() {
               </a>
             ))}
             <span className="ip-rv-chip" aria-hidden="true">
-              <Stars size={14} /> <b>5.0</b> from happy clients
+              <Stars size={14} /> <b>4.9</b> from happy clients
             </span>
           </div>
         }
       >
         <div className="ip-score">
-          <span className="ip-score-num">5.0</span>
+          <span className="ip-score-num">4.9</span>
           <div>
-            <Stars size={22} />
+            <Stars size={22} label="4.9 out of 5 stars" />
             <p>More than <strong>100+ customers</strong> love us. Based on {reviews.length}+ reviews.</p>
           </div>
         </div>

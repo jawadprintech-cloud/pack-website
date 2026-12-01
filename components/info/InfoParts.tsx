@@ -53,8 +53,9 @@ export const Star = ({ size = 18 }: IconProps) => (
   </svg>
 );
 
-export const Stars = ({ n = 5, size }: { n?: number; size?: number }) => (
-  <span className="ip-stars" role="img" aria-label={`${n} out of 5 stars`}>
+/** `label` is for average ratings (e.g. "4.9 out of 5 stars"); a single review uses its own number of stars. */
+export const Stars = ({ n = 5, size, label = `${n} out of 5 stars` }: { n?: number; size?: number; label?: string }) => (
+  <span className="ip-stars" role="img" aria-label={label}>
     {Array.from({ length: n }, (_, i) => <Star key={i} size={size} />)}
   </span>
 );

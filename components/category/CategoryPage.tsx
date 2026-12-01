@@ -160,7 +160,7 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
                 )}
               </div>
               <a className="cb-rating" href="#reviews">
-                <strong>5.0</strong> customer rating <span className="cb-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <strong>4.9</strong> customer rating <span className="cb-stars" aria-label="4.9 out of 5 stars">★★★★★</span>
                 <span className="cb-rating-note">Verified Customer Reviews</span>
               </a>
               {takeaway && (

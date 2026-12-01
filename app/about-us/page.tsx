@@ -64,15 +64,15 @@ export default function AboutPage() {
             <ul className="abt-hero-stats">
               <li><b><CountUp to={500} suffix="+" /></b><span>businesses served</span></li>
               <li><b><CountUp to={3} suffix="+" /></b><span>years</span></li>
-              <li><b><CountUp to={5} decimals={1} /></b><span>average rating</span></li>
+              <li><b><CountUp to={4.9} decimals={1} /></b><span>average rating</span></li>
             </ul>
           </div>
 
           <div className="abt-collage">
             <div className="abt-collage-main"><img src={`/images/background-23-1.webp`} alt="" width={575} height={400} /></div>
-            <a className="abt-badge" href="/about-us/#reviews" aria-label="5.0 verified reviews: see what clients say">
-              <Stars size={13} />
-              <strong>5.0</strong>
+            <a className="abt-badge" href="/about-us/#reviews" aria-label="4.9 verified reviews: see what clients say">
+              <Stars size={13} label="4.9 out of 5 stars" />
+              <strong>4.9</strong>
               <span>Verified reviews</span>
             </a>
           </div>
@@ -135,8 +135,8 @@ export default function AboutPage() {
               <span>Premium rigid boxes</span>
             </div>
             <div className="abt-b abt-b-dark">
-              <Stars size={18} />
-              <strong className="abt-b-big">5.0</strong>
+              <Stars size={18} label="4.9 out of 5 stars" />
+              <strong className="abt-b-big">4.9</strong>
               <p>Average rating from our verified customer reviews.</p>
             </div>
             <div className="abt-b">

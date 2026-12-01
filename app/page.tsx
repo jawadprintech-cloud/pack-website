@@ -6,6 +6,7 @@ import InstagramSection from "@/components/home/InstagramSection";
 import OrderSection from "@/components/home/OrderSection";
 import ReviewsSection from "@/components/home/ReviewsSection";
 import { reviewLinkProps } from "@/lib/reviewProfiles";
+import { JsonLd, ratingSchema } from "@/lib/schema";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -91,6 +92,7 @@ const Stars = ({ label = "5 out of 5 stars" }: { label?: string }) => (
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={ratingSchema()} />
       <Header />
       <main className="plh" id="main">
         {/* Hero */}
@@ -113,7 +115,7 @@ export default function HomePage() {
             </div>
             <div className="h-proof">
               <a className="h-proof-score" href="#reviews">
-                <span><strong>5.0</strong> <Stars /></span>
+                <span><strong>4.9</strong> <Stars label="4.9 out of 5 stars" /></span>
                 <small>Verified Customer Reviews</small>
               </a>
               <a {...reviewLinkProps("clutch")}><img src={"/images/r-clutch.webp"} alt="Pack Legacy reviews on Clutch" height={32} /></a>

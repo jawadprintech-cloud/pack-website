@@ -95,7 +95,7 @@ export default function ContactPage() {
       {/* Trust strip */}
       <section className="ctc-trust" aria-label="Why customers choose Pack Legacy">
         <ul className="ip-wrap">
-          <li><Stars size={16} /><span><strong>5.0</strong> customer rating</span></li>
+          <li><Stars size={16} label="4.9 out of 5 stars" /><span><strong>4.9</strong> customer rating</span></li>
           <li><Icons.box size={18} /><span><strong>500+</strong> businesses served</span></li>
           <li><Icons.check size={18} /><span><strong>No</strong> minimum order</span></li>
           <li><Icons.truck size={18} /><span><strong>Free</strong> worldwide shipping</span></li>

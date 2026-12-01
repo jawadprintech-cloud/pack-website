@@ -136,7 +136,7 @@ export default function BoxByStylePage() {
               <p className="cb-hero-strong">Find your ideal box by style or get a custom one!</p>
               <div className="ind-rating">
                 <a className="ind-score" href="#reviews">
-                  <strong>5.0</strong> <span className="cb-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                  <strong>4.9</strong> <span className="cb-stars" aria-label="4.9 out of 5 stars">★★★★★</span>
                   <small>Verified Customer Reviews</small>
                 </a>
                 <a {...reviewLinkProps("clutch")}><img src={"/images/r-clutch.webp"} alt="Pack Legacy reviews on Clutch" height={26} /></a>

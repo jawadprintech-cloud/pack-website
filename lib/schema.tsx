@@ -31,6 +31,17 @@ export function organizationSchema(): Json {
   };
 }
 
+/** The company's average rating. Only for pages that show the rating and customer reviews (the homepage and /reviews/). */
+export function ratingSchema(): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": ORG_ID,
+    name: BUSINESS.name,
+    aggregateRating: { "@type": "AggregateRating", ratingValue: 4.9, bestRating: 5, worstRating: 1, ratingCount: 7 },
+  };
+}
+
 export function websiteSchema(): Json {
   return { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: absUrl("/"), name: BUSINESS.name, publisher: { "@id": ORG_ID } };
 }
