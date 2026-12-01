@@ -19,9 +19,9 @@ import "@/styles/mcp-server.css";
 
 export const metadata: Metadata = withSeo("/mcp-server/", {
   alternates: { canonical: "/mcp-server/" },
-  title: "MCP Server | Pack Legacy",
+  title: "Pack Legacy’s MCP Server for Custom Packaging & Boxes",
   description:
-    "Connect a compatible AI assistant to the Pack Legacy MCP Server to explore packaging, plan box sizes and inserts, check artwork and request a quote.",
+    "Connect to the Pack Legacy MCP Server to find custom packaging, plan box sizes and inserts, check artwork, and request a quote through a compatible AI assistant.",
 });
 
 const MCP_URL = "https://packlegacy.com/mcp/";
@@ -33,7 +33,9 @@ const toc = [
   { id: "tool-directory", title: "Tool directory" },
   { id: "example-prompts", title: "Example prompts" },
   { id: "quote-workflow", title: "Quote workflow" },
+  { id: "before-connecting", title: "Before connecting" },
   { id: "developer-resources", title: "Developer resources" },
+  { id: "what-to-expect", title: "What buyers can expect" },
   { id: "faqs", title: "FAQs" },
 ];
 
@@ -104,6 +106,33 @@ const prompts = [
   { title: "Draft an inquiry", text: "Draft a quote brief for 250 kraft mailers with an outside logo. Leave the dimensions open for now." },
 ];
 
+const developerNotes = [
+  {
+    label: "Transport",
+    title: "Send MCP requests over Streamable HTTP",
+    text: <>Use <strong>{MCP_URL}</strong> in a compatible MCP client. The client sends JSON-RPC 2.0 messages using POST. Opening the endpoint directly in a browser may show <code>405 Method Not Allowed</code> because the address expects MCP requests.</>,
+    link: { label: "HTTP API reference", href: "/openapi.json" },
+  },
+  {
+    label: "Discovery",
+    title: "Use the server card to connect and tools/list to discover tools",
+    text: <>The server card identifies Pack Legacy&apos;s MCP server and lists its connection URL and transport. Once connected, use <code>tools/list</code> to get the tools currently available and the inputs each one expects.</>,
+    link: { label: "MCP server card", href: "/.well-known/mcp.json" },
+  },
+  {
+    label: "Quote enquiries",
+    title: "Prepare a draft and submit it with the buyer’s approval",
+    text: <>Use <code>prepare_quote_brief</code> to draft an inquiry. When the buyer approves sending it, use <code>submit_quote_request</code> with their name, email address, and phone number. The Pack Legacy team follows up to confirm project details, pricing, and next steps.</>,
+    link: { label: "Pack Legacy for AI Agents", href: "/for-ai-agents/" },
+  },
+  {
+    label: "Pricing",
+    title: "Use pricing guidance to start the conversation",
+    text: <>The server provides indicative pricing guidance. A project&apos;s final price depends on details such as box dimensions, quantity, material, printing, and finishes. For a confirmed price, help the buyer request a custom quote.</>,
+    link: { label: "Pack Legacy pricing guidance", href: "/pricing.md" },
+  },
+];
+
 const resources = [
   { title: "MCP server card", path: "/.well-known/mcp.json", icon: ico(plug, 18) },
   { title: "Agent guide", path: "/agents.md", icon: ico(book, 18) },
@@ -111,15 +140,15 @@ const resources = [
   { title: "Pricing guide", path: "/pricing.md", icon: ico(file, 18) },
 ];
 
+const serverCard = <a className="ip-link" href="/.well-known/mcp.json" target="_blank" rel="noopener">server card</a>;
+
 const faqs: FaqItem[] = [
-  { q: "How do I choose the right box size?", a: "Measure the length, width and height of your product, then add a little room for inserts or tissue. If you are unsure, send us the product dimensions and we will recommend a size." },
-  { q: "How do I size a box for multiple products?", a: "Arrange the products the way you want them packed and measure the outside of the group. We can also design a custom insert that holds each item in place." },
-  { q: "Can I see a sample first?", a: "Yes. You can order a sample to check the material, printing, finishing and size before the full production run." },
-  { q: "What responsibly sourced material options are available?", a: "We offer kraft and recycled-content board. Ask our team how coatings or inserts affect recyclability." },
-  { q: "Can I get a dieline template?", a: <>Yes. Visit our <a className="ip-link" href="/free-dieline-templates/">free dieline template page</a> or ask us for a template sized to your box.</> },
-  { q: "What if I don’t have artwork yet?", a: "Our design team can help you create artwork from your logo, brand colors and ideas, free of charge." },
-  { q: "Will I receive a proof before printing?", a: "Yes. You will receive a digital proof to review and approve before your boxes go into production." },
-  { q: "Can you print inside custom boxes?", a: "Yes. You can print on the inside, the outside, or both sides of your box." },
+  { q: "How do I connect to the Pack Legacy MCP Server?", a: <>Add {MCP_URL} as a remote server in a compatible MCP client that supports Streamable HTTP. The {serverCard} lists the connection URL and transport.</> },
+  { q: "Why do I see an error when I open the MCP URL in my browser?", a: <>The /mcp/ endpoint expects requests from an MCP client. Opening the URL directly in a browser may return 405 Method Not Allowed. To view the connection details in your browser, open the {serverCard}.</> },
+  { q: "What can my AI assistant do through Pack Legacy MCP?", a: "A connected assistant can find packaging products, look up materials and finishes, compare box sizes, plan inserts, and run basic artwork checks. It can also draft a quote inquiry and submit it with your approval." },
+  { q: "Can my assistant give me an exact price or place an order?", a: "Your assistant can look up indicative pricing and help you request a custom quote. The Pack Legacy team confirms the final price, production timeline, and order details directly with you." },
+  { q: "What do I need to submit a quote inquiry?", a: "Start with your name, email address, and phone number. Share the box style, quantity, dimensions, or artwork if you have them. You can also ask for free design support while you’re still working on your artwork." },
+  { q: "Does the artwork check approve my file for printing?", a: "The tool checks basic file properties, such as dimensions and resolution where applicable. It supports PDF, PNG, and JPEG files up to 2 MiB. Your artwork still needs a production review before printing." },
 ];
 
 const quoteMarkup = quoteSimpleMarkup.replace(">Submit</button>", ">Get My Quote</button>");
@@ -255,6 +284,20 @@ export default function McpServerPage() {
               <p className="mcp-note">A packaging specialist confirms the price and production details directly with the buyer.</p>
             </section>
 
+            <section id="before-connecting" className="afa-sec" aria-labelledby="before-h">
+              <h2 id="before-h">What Developers Should Know Before Connecting</h2>
+              <ul className="mcp-notes">
+                {developerNotes.map((n) => (
+                  <li key={n.label}>
+                    <span className="mcp-note-label">{n.label}</span>
+                    <h3>{n.title}</h3>
+                    <p>{n.text}</p>
+                    <a href={n.link.href} {...(n.link.href.endsWith("/") ? {} : { target: "_blank", rel: "noopener" })}>{n.link.label} <Icons.arrow size={14} /></a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
             <section id="developer-resources" className="afa-sec" aria-labelledby="resources-h">
               <h2 id="resources-h">Developer resources</h2>
               <ul className="mcp-resources">
@@ -267,6 +310,17 @@ export default function McpServerPage() {
                   </li>
                 ))}
               </ul>
+            </section>
+
+            <section id="what-to-expect" className="afa-sec" aria-labelledby="expect-h">
+              <h2 id="expect-h">What Buyers Can Expect from Pack Legacy</h2>
+              <div className="mcp-text">
+                <p>
+                  You can start a quote inquiry while you&apos;re still deciding what kind of packaging you need. Share any details you already know,
+                  such as the box style, dimensions, or preferred finish. If your artwork is still in progress, you can ask for free design support. A
+                  Pack Legacy specialist can help you work through the options and confirm the final price and production timeline in your quote.
+                </p>
+              </div>
             </section>
           </div>
 
