@@ -211,7 +211,7 @@ export default function AboutPage() {
               <ul className="abt-eco-chips">
                 {["Recyclable", "Compostable", "Biodegradable", "Plastic free"].map((e) => <li key={e}><Icons.leaf size={16} />{e}</li>)}
               </ul>
-              <a className="ip-btn abt-btn-cream" href="/materials/#sustainability">Explore eco materials <Icons.arrow size={16} /></a>
+              <a className="ip-btn abt-btn-cream" href="/materials/#paperboard">Explore eco materials <Icons.arrow size={16} /></a>
             </div>
             <img src={`/images/frame-4.png`} alt="Pack Legacy commitment to sustainability" width={467} height={422} loading="lazy" />
           </div>

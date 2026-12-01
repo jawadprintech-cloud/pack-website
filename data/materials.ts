@@ -148,15 +148,4 @@ export const materialGroups: MaterialGroup[] = [
       m("GSM", "/images/gsm-1024x681.webp", "The density measurements of paper stock."),
     ],
   },
-  {
-    id: "sustainability",
-    title: "Sustainability",
-    intro: "Options for brands that want packaging that is kinder to the planet.",
-    items: [
-      m("Plastic Free", "/images/plastic-free-1024x681.webp", "The material doesn’t contain harmful petroleum-based plastics."),
-      m("Compostable", "/images/compostable-1024x681.webp", "The material breaks down easily into a part of the soil."),
-      m("Biodegradable", "/images/biodegradable-1024x681.webp", "The material will break down when it’s exposed to air, light, and moisture."),
-      m("Recyclable", "/images/recyclable-1024x681.webp", "The material contains a great percentage of recycled material."),
-    ],
-  },
 ];
