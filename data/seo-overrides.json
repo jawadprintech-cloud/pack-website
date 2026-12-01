@@ -339,5 +339,11 @@
     "title": "Custom Press On Nail Boxes: Wholesale Prices with No MOQs",
     "description": "Premium press on nail boxes designed to protect and showcase your nail sets. Get free design support and free shipping for wholesale press on nail boxes!",
     "keywords": "press on nail boxes"
+  },
+  "/integrations/": {
+    "noindex": true
+  },
+  "/agentic-commerce/": {
+    "noindex": true
   }
 }

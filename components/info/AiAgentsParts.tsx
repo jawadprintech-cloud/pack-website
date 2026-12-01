@@ -100,7 +100,8 @@ export function ToolTable({ tools }: { tools: McpTool[] }) {
   );
 }
 
-function CopyButton({ text }: { text: string }) {
+/** `label` is what screen readers say is copied (the text itself if left out). `icon` adds a copy icon. */
+export function CopyButton({ text, label = text, icon }: { text: string; label?: string; icon?: boolean }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -120,7 +121,8 @@ function CopyButton({ text }: { text: string }) {
     timer.current = window.setTimeout(() => setCopied(false), 2000);
   };
   return (
-    <button type="button" className={`afa-copy${copied ? " is-copied" : ""}`} onClick={copy} aria-label={copied ? "Copied" : `Copy: ${text}`}>
+    <button type="button" className={`afa-copy${copied ? " is-copied" : ""}`} onClick={copy} aria-label={copied ? "Copied" : `Copy: ${label}`}>
+      {icon && <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>}
       {copied ? "Copied" : "Copy"}
     </button>
   );

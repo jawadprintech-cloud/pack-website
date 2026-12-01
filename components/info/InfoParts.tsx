@@ -103,6 +103,7 @@ export function PageHero({
   lead,
   children,
   media,
+  blend,
 }: {
   crumb: string;
   eyebrow: string;
@@ -110,6 +111,8 @@ export function PageHero({
   lead?: ReactNode;
   children?: ReactNode;
   media?: ReactNode;
+  /** Fades the image into the banner's background instead of showing it as a box. Made for a wide photo with its subject on the right. */
+  blend?: boolean;
 }) {
   const copy = (
     <div className="ip-hero-copy">
@@ -121,7 +124,7 @@ export function PageHero({
     </div>
   );
   return (
-    <section className="ip-hero">
+    <section className={blend ? "ip-hero ip-hero-blend" : "ip-hero"}>
       <div className={`ip-wrap ${media ? "ip-hero-grid" : ""}`}>
         {media ? copy : <div className="ip-hero-solo">{copy}</div>}
         {media && <div className="ip-hero-media">{media}</div>}

@@ -57,6 +57,7 @@ export const STATIC_PAGES: { path: string; title: string; priority: number }[] =
   { path: "/blog/", title: "Blog", priority: 0.7 },
   { path: "/track-your-order/", title: "Track Your Order", priority: 0.4 },
   { path: "/for-ai-agents/", title: "For AI Agents", priority: 0.5 },
+  { path: "/mcp-server/", title: "MCP Server", priority: 0.5 },
   { path: "/shipping-policy/", title: "Shipping Policy", priority: 0.3 },
   { path: "/refund-and-return-policy/", title: "Refund and Return Policy", priority: 0.3 },
   { path: "/privacy-policy/", title: "Privacy Policy", priority: 0.3 },

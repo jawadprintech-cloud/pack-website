@@ -11,6 +11,7 @@ import FaqCards, { type FaqItem } from "@/components/FaqCards";
 import quoteSimpleMarkup from "@/components/quote/quoteSimpleMarkup";
 import MagneticBoxesScript from "@/components/magnetic/MagneticBoxesScript";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
+import { AI_PAGES } from "@/lib/aiPages";
 import "@/styles/magnetic-boxes.css";
 import "@/styles/blog.css";
 import "@/styles/ai-agents.css";
@@ -28,6 +29,7 @@ const ROBOT = "/images/friendly-green-chatbot-mascot.webp";
 
 const toc = [
   { id: "overview", title: "Overview" },
+  { id: "ai-pages", title: "AI pages" },
   { id: "capabilities", title: "Agent capabilities" },
   { id: "integration-map", title: "Integration map" },
   { id: "mcp-tools", title: "MCP tools" },
@@ -55,6 +57,13 @@ const packagingLinks = [
 const ico = (d: React.ReactNode) => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
 );
+
+// One icon per page in AI_PAGES (lib/aiPages.ts), in the same order.
+const aiPageIcons = [
+  ico(<><rect x="3" y="4" width="18" height="7" rx="2" /><rect x="3" y="13" width="18" height="7" rx="2" /><path d="M7 7.5h.01M7 16.5h.01" /></>),
+  ico(<><circle cx="6" cy="6" r="3" /><circle cx="18" cy="18" r="3" /><path d="M9 6h6a3 3 0 0 1 3 3v6M15 18H9a3 3 0 0 1-3-3V9" /></>),
+  ico(<><circle cx="9" cy="20" r="1" /><circle cx="18" cy="20" r="1" /><path d="M2 3h3l2.6 12h10.8L21 7H6" /></>),
+];
 
 const stats = [
   { n: "15", label: "MCP tools developed", icon: ico(<><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>) },
@@ -256,6 +265,22 @@ export default function ForAiAgentsPage() {
                   Questions or ready to discuss your packaging? Visit Pack Legacy at <a className="ip-link" href="/">https://packlegacy.com/</a>
                 </p>
               </div>
+            </section>
+
+            {/* Links to the other AI pages */}
+            <section id="ai-pages" className="afa-sec" aria-labelledby="ai-pages-h">
+              <h2 id="ai-pages-h">Explore Our AI Pages</h2>
+              <ul className="afa-pages">
+                {AI_PAGES.map((p, i) => (
+                  <li key={p.path}>
+                    <a className="afa-cap afa-page" href={p.path}>
+                      <span className="ip-icon-badge">{aiPageIcons[i]}</span>
+                      <h3>{p.title}</h3>
+                      <span className="afa-page-more">View page <Icons.arrow size={14} /></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </section>
 
             {/* Capabilities */}
