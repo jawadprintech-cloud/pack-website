@@ -1,6 +1,6 @@
 // Google reCAPTCHA v2 (Invisible) in the browser. Used by submitQuote (lib/quote.ts), so it covers every form that posts
 // to /api/quote/. Most visitors see nothing; Google shows a challenge only when a visit looks suspicious.
-// The server check is in lib/recaptchaServer.ts.
+// The server check is in lib/captchaServer.ts. Once TURNSTILE_SITE_KEY is set, Turnstile is used instead (lib/turnstile.ts).
 //
 // It is on only when both variables are set (Vercel → Project → Settings → Environment Variables), then redeploy:
 //   RECAPTCHA_SITE_KEY     the site key (public; next.config.mjs adds it to the browser code when the site is built)
@@ -98,7 +98,7 @@ export async function recaptchaToken(): Promise<string> {
 }
 
 // Load Google's script once someone starts filling in a form, not on every page view.
-if (typeof document !== "undefined" && RECAPTCHA_SITE_KEY) {
+if (typeof document !== "undefined" && RECAPTCHA_SITE_KEY && !process.env.TURNSTILE_SITE_KEY) {
   const onFocus = (e: FocusEvent) => {
     if (!(e.target instanceof Element) || !e.target.closest('form[action*="/api/quote"]')) return;
     document.removeEventListener("focusin", onFocus);

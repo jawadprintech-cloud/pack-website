@@ -23,7 +23,7 @@ export default function InfoForm({ formName, fields, submitLabel }: { formName: 
     const data = new FormData(e.currentTarget);
     data.set("form", formName);
     data.set("page", window.location.pathname);
-    const result = await submitQuote(data);
+    const result = await submitQuote(data, e.currentTarget);
     if (result.ok) {
       window.location.assign(thankYouUrl(result.reference, String(data.get("name") || "")));
       return;

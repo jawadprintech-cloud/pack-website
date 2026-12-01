@@ -162,7 +162,7 @@ export function QuickQuote() {
     id.current ||= crypto.randomUUID();
     fields.set("id", id.current);
     fields.set("page", window.location.pathname);
-    const result = await submitQuote(fields);
+    const result = await submitQuote(fields, e.currentTarget);
     if (result.ok) {
       window.location.assign(thankYouUrl(result.reference, String(fields.get("name") || "")));
       return; // keep "Sending…" while the thank-you page loads

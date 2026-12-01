@@ -207,7 +207,7 @@ export default function MagneticBoxesScript() {
         requestId ||= crypto.randomUUID();
         fields.set("id", requestId);
         fields.set("page", window.location.pathname);
-        const result = await submitQuote(fields);
+        const result = await submitQuote(fields, form);
         if (result.ok) {
           // Keep the button in its "Sending…" state while the thank-you page loads.
           window.location.assign(thankYouUrl(result.reference, String(fields.get("name") || "")));

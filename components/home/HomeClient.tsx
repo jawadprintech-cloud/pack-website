@@ -549,7 +549,7 @@ export function QuoteBox({ anchorId = "quote", artwork = false }: { anchorId?: s
         setSending(true);
         const fields = new FormData(e.currentTarget);
         fields.set("page", window.location.pathname);
-        const result = await submitQuote(fields);
+        const result = await submitQuote(fields, e.currentTarget);
         if (result.ok) {
           window.location.assign(thankYouUrl(result.reference, String(fields.get("name") || "")));
           return;

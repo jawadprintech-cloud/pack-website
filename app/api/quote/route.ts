@@ -9,19 +9,18 @@
 //   SMTP_PASS     its password or app password
 //   QUOTE_TO      optional, defaults to quotes@packlegacy.com
 //   QUOTE_FROM    optional, defaults to SMTP_USER
-// reCAPTCHA has its own two variables: see lib/recaptcha.ts.
+// The security check has its own variables: see lib/turnstile.ts (and lib/recaptcha.ts, used until Turnstile is set up).
 import nodemailer from "nodemailer";
 import { enquiriesReady, saveEnquiry, setEmailed } from "@/lib/enquiries";
 import { thankYouUrl } from "@/lib/quote";
-import { RECAPTCHA_FIELD } from "@/lib/recaptcha";
-import { passesRecaptcha } from "@/lib/recaptchaServer";
+import { CAPTCHA_FIELDS, passesCaptcha } from "@/lib/captchaServer";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const TO = process.env.QUOTE_TO || "quotes@packlegacy.com";
 const MAX_FILE = 4 * 1024 * 1024; // Vercel rejects request bodies above ~4.5 MB
-const SKIP = new Set(["id", "website", "artwork", RECAPTCHA_FIELD]); // internal, honeypot, attachment, reCAPTCHA token
+const SKIP = new Set(["id", "website", "artwork", ...CAPTCHA_FIELDS]); // internal, honeypot, attachment, security tokens
 
 // Friendlier labels for the field names the forms use.
 const LABELS: Record<string, string> = {
@@ -74,7 +73,7 @@ async function handle(req: Request): Promise<Response> {
   const reference = (String(form.get("id") || "") || crypto.randomUUID()).slice(0, 8).toUpperCase();
   // Bots fill the hidden "website" field: pretend it worked, send nothing.
   if (String(form.get("website") || "").trim()) return json({ reference });
-  if (!(await passesRecaptcha(req, form))) {
+  if (!(await passesCaptcha(req, form))) {
     return json({ message: "We couldn’t confirm you’re not a robot. Please make sure JavaScript is on and try again, or email sales@packlegacy.com." }, 403);
   }
 

@@ -113,7 +113,7 @@ export async function exportEnquiries(filter: Filter) {
   return rows.map((r) => ({ ...rowOf(r), fields: r.fields as [string, string][] }));
 }
 
-/** Limits on enquiries sent through the A2A server (lib/packlegacy-a2a), which skips reCAPTCHA. They cover the whole site. */
+/** Limits on enquiries sent through the A2A server (lib/packlegacy-a2a), which skips the security check. They cover the whole site. */
 const A2A_LIMITS = { hour: 10, day: 50 };
 const a2aUsed = new Map<string, number>();
 

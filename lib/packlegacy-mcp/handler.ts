@@ -15,7 +15,7 @@ import { WebsiteContentClient, WebsiteContentError } from "./website-content";
 import { WebsiteAwareCatalog } from "./website-catalog";
 import { registerWebsiteTools } from "./website-tools";
 import { getPricingInformation, getCommerceCapabilities } from "./commerce";
-import { internalQuoteFetch } from "@/lib/recaptchaServer";
+import { internalQuoteFetch } from "@/lib/captchaServer";
 import { QuoteSubmissionClient, QuoteSubmissionError, quoteSubmissionSchema } from "./quote-submission";
 
 export { DEFAULT_SITE_URL } from "./config";

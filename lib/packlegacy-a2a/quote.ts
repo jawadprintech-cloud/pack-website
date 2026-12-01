@@ -1,11 +1,11 @@
 // Enquiry validation and sending, copied from the standalone A2A server. Differences: enquiries are sent with the signed
-// header that passes reCAPTCHA, marked as coming from A2A, and confirmed by the reference /api/quote/ returns. Reserved
+// header that passes the security check, marked as coming from A2A, and confirmed by the reference /api/quote/ returns. Reserved
 // test email addresses are refused.
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { bounded } from './bounds';
 import { origin } from './config';
-import { internalQuoteFetch } from '@/lib/recaptchaServer';
+import { internalQuoteFetch } from '@/lib/captchaServer';
 
 /** Shown as "How they found us" in the enquiry email and the dashboard. */
 export const A2A_SOURCE = 'AI assistant (A2A)';

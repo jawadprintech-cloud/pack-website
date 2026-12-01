@@ -33,7 +33,7 @@ export default function SampleChooser({ kits, initial = 1 }: { kits: Kit[]; init
     data.set("form", "sample-kit");
     data.set("sample_type", kit.name);
     data.set("page", window.location.pathname);
-    const result = await submitQuote(data);
+    const result = await submitQuote(data, e.currentTarget);
     if (result.ok) {
       window.location.assign(thankYouUrl(result.reference, String(data.get("name") || "")));
       return;
