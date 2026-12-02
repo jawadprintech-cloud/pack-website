@@ -17,4 +17,18 @@ export const quotePanelFor = (materials: string[]) =>
   );
 
 /** The quote form for bags: their materials, and no "No Minimum Order Quantity" message. */
-export const bagQuotePanel = () => quotePanelFor(BAG_MATERIALS).replace(quoteTickerMarkup, () => bagTickerMarkup);
+export const bagQuotePanel = (materials = BAG_MATERIALS) => quotePanelFor(materials).replace(quoteTickerMarkup, () => bagTickerMarkup);
+
+/** Category pages whose own quote form lists other materials, keyed by category name (data/categories.ts).
+ *  Only the category page itself changes; its products keep their usual materials. */
+export const CATEGORY_PAGE_MATERIALS: Record<string, string[]> = {
+  "Paper Bags": ["Kraft Paper", "Paperboard", "Cardboard"], // /custom-paper-bags/
+  "Candle Boxes": ["Paperboard", "Cardboard", "Kraft", "Corrugated", "Grey Chipboard", "Thick Cardstock", "Duplex Chipboard"], // /candle-boxes/
+};
+
+/** The quote form for a category page. */
+export const categoryQuotePanel = (name: string) => {
+  const own = CATEGORY_PAGE_MATERIALS[name];
+  if (isBagCategory(name)) return bagQuotePanel(own);
+  return own ? quotePanelFor(own) : quotePanelMarkup;
+};

@@ -151,13 +151,19 @@
 .plmcp.plai .ip-cta-box h2 { color: #fff; }
 .plmcp.plai .ip-cta-box .ip-btn svg { display: none; }
 
+/* The quote column is narrower than on other pages: keep the form title on one line. */
+.plmcp.plai .afa-quote .quote-panel .quote-title { font-size: clamp(1.25rem, 1.45vw, 1.6rem); }
+
+/* Four stat boxes need room: two per row below laptop width. */
+@media (max-width: 1200px) {
+  .plmcp .mcp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plmcp .mcp-stats li:nth-child(3) { border-left: 0; }
+  .plmcp .mcp-stats li:nth-child(n + 3) { border-top: 1px solid #dce6dd; }
+}
 @media (max-width: 860px) {
   .plmcp .mcp-hero-grid { grid-template-columns: minmax(0, 1fr); }
   .plmcp .mcp-lead { max-width: 680px; }
   .plmcp .mcp-visual { max-width: 520px; }
-  .plmcp .mcp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .plmcp .mcp-stats li:nth-child(3) { border-left: 0; }
-  .plmcp .mcp-stats li:nth-child(n + 3) { border-top: 1px solid #dce6dd; }
 }
 @media (max-width: 600px) {
   .plmcp .mcp-tag-4 { max-width: 124px; }

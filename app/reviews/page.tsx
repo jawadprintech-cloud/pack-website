@@ -23,7 +23,7 @@ const reviews: { name: string; src: Source; color: string; featured?: boolean; t
   { name: "Johnson Ron", src: "trustpilot", color: "#1d1d1b", featured: true, text: "I received my magnetic closure boxes from pack legacy, and they looked exactly as a expected, with amazing quality. …" },
   { name: "Olivia", src: "trustpilot", color: "#c4935c", text: "Excellent service from PL. excellent communication and timely shipped" },
   { name: "Lina Karl", src: "pl", color: "#5fa04e", text: "Unlike other suppliers I have used, Pack Legacy actually delivers on time. My printed boxes arrived on schedule with free shipping." },
-  { name: "Andy Roy", src: "clutch", color: "#b03a12", text: "The project was delivered on time and met all my expectations. The team kept me updated and was very attentive. Impressed with the support." },
+  { name: "Anonymous", src: "clutch", color: "#b03a12", text: "I was looking for reliable packaging for my eCommerce store when I came across PackLegacy. I didn’t know much about the different packaging options, but their experts recommended mailer boxes, which turned out to be a perfect fit for my needs. They also printed my custom artwork, and I received the boxes in the exact size I requested. I am very satisfied with their service and would highly recommend them." },
 ];
 
 const sources: Record<Source, { label: string; img: string; alt: string; cls: string }> = {

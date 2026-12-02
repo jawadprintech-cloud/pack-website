@@ -6,8 +6,7 @@ import ExtraBlock, { inline } from "@/components/blocks/ExtraBlock";
 import type { Article, ArticleBlock } from "@/data/blog-articles/types";
 import { categorySections } from "@/lib/blocks";
 import Footer from "@/components/Footer";
-import quotePanelMarkup from "@/components/quote/quotePanelMarkup";
-import { bagQuotePanel, isBagCategory } from "@/components/quote/quoteMaterials";
+import { categoryQuotePanel } from "@/components/quote/quoteMaterials";
 import MagneticBoxesScript from "@/components/magnetic/MagneticBoxesScript";
 import MaterialTabs from "@/components/custom-boxes/MaterialTabs";
 import ReviewsSection from "@/components/home/ReviewsSection";
@@ -171,7 +170,7 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
               )}
             </section>
 
-            <div className="plmb cb-quote" id="quote" tabIndex={-1} dangerouslySetInnerHTML={{ __html: isBagCategory(crumb) ? bagQuotePanel() : quotePanelMarkup }} suppressHydrationWarning />
+            <div className="plmb cb-quote" id="quote" tabIndex={-1} dangerouslySetInnerHTML={{ __html: categoryQuotePanel(crumb) }} suppressHydrationWarning />
 
             {hasGrid && <section className="cb-categories" id="categories" aria-labelledby="cb-cat-title">
               <div className="cb-section-head">

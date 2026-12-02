@@ -636,6 +636,13 @@
 .plmb .quote-panel .price-line strong{color:#ff4343;font-size:clamp(1.1rem,1.3vw,1.45rem);font-weight:800;letter-spacing:-.02em}
 .plmb .quote-panel .price-line small{font-size:.55rem;font-style:italic;font-weight:700}
 .plmb .quote-panel .price-line .quote-info{align-self:center;margin-left:1px}
+/* Price info button and its note (MagneticBoxesScript opens it on click or tap) */
+.plmb .quote-panel .starting-price{position:relative}
+.plmb button.quote-info{display:inline-grid;place-items:center;width:18px;height:18px;margin:-4px -4px -4px -3px;padding:0;border:0;border-radius:50%;background:none;color:#555;cursor:pointer;font:inherit}
+.plmb button.quote-info:hover,.plmb button.quote-info[aria-expanded=true]{color:#0b8743}
+.plmb button.quote-info:focus-visible{outline:2px solid #0b8743;outline-offset:1px}
+.plmb .quote-tip{position:absolute;top:calc(100% + 6px);right:-4px;z-index:5;width:max-content;max-width:min(220px,70vw);padding:8px 10px;border:1px solid #dfe5df;border-radius:6px;background:#fff;box-shadow:0 10px 24px rgba(13,40,24,.14);font-size:.72rem;font-style:normal;font-weight:500;line-height:1.45;color:#1f2a24;text-align:left}
+.plmb .quote-tip[hidden]{display:none}
 /* Design cards: evenly spaced, white, no default selection */
 .plmb .quote-panel .design-picker{margin-bottom:20px}
 .plmb .quote-panel .design-picker>div{gap:clamp(8px,1vw,20px);padding-inline:clamp(0px,.8vw,20px)}

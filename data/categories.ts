@@ -2318,7 +2318,7 @@ export const categories: Record<string, CategoryData> = {
       "Mylar bags are flexible packaging solutions made from polyester film (BoPET) that help protect products against moisture, oxygen, and odors. These bags come in thicknesses from 2.5 mil to 7 mil and are ideal for snacks, coffee, tea, supplements, and pet food. Popular styles include stand-up pouches, flat pouches, gusseted bags, and spout pouches. At Pack Legacy, we offer custom printed mylar bags with an MOQ of 100 units and free shipping.",
     gridTitle: "Mylar Bags Built For Your Product",
     gridIntro: "Browse our full range of styles, sizes, and finishes—from stand-up pouches to child-resistant bags—and choose the option that best elevates your brand.",
-    products: ["die-cut-mylar-bags", "coffee-packaging-bags"],
+    products: ["die-cut-mylar-bags", "coffee-packaging-bags", "mylar-bags-with-window"],
     whyTitle: "Why Choose Our Mylar Bags?",
     whyIntro: "Multi-layer protection, flexible customization and compliance-ready options, plus:",
     contentTitle: "Preserve Freshness with High-Quality Mylar Bags",
@@ -2461,7 +2461,8 @@ export const categories: Record<string, CategoryData> = {
     ],
     productNotes: {
       "die-cut-mylar-bags": "Customizable mylar bags in die-cut designs that enhance shelf appeal, durability, and product visibility.",
-      "coffee-packaging-bags": "Freshness- preserving coffee bags with aroma lock and eco‑friendly branding appeal."
+      "coffee-packaging-bags": "Freshness- preserving coffee bags with aroma lock and eco‑friendly branding appeal.",
+      "mylar-bags-with-window": "High-barrier mylar bags with a clear viewing panel that keeps products safe from oxygen, moisture, and light."
     },
   },
 

@@ -399,7 +399,8 @@
   .plip .ip-rv-tile.is-big .ip-rv-quote { max-height: 4.5em; opacity: 1; transform: none; }
 }
 
-.plip .ip-hreview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
+/* align-items: start: each card is as tall as its own review (no empty space under short ones). */
+.plip .ip-hreview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 22px; margin: 0; padding: 0; list-style: none; }
 .plip .ip-hreview-grid > li { display: flex; min-width: 0; }
 .plip .ip-hreview-grid > li.is-featured { grid-column: span 2; }
 .plip .ip-hreview {

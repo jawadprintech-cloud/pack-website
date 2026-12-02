@@ -1,0 +1,108 @@
+/* /for-startups/ (app/for-startups/page.tsx). Adds to styles/ai-agents.css (.plai). Font: Inter, as in the design. */
+.plai.plst {
+  --st-ink: #1c211e; --st-green: #2e6b3e; --st-dark: #234c31; --st-text: #4a524d; --st-line: #e2e7e1;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--st-ink);
+}
+.plst.plai :is(h1, h2, h3) { color: var(--st-ink); }
+.plst.plai h1 { max-width: 560px; font-size: clamp(2.3rem, 4.2vw, 3.9rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.05em; }
+.plst.plai h1 span { color: var(--st-green); }
+.plst.plai h2 { font-size: clamp(1.6rem, 2.3vw, 2.3rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.04em; }
+.plst.plai h3 { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.01em; }
+.plst.plai .ip-btn { min-height: 46px; padding: 10px 20px; border-radius: 6px; }
+.plst.plai .ip-btn-red { background: #e3262f; }
+.plst.plai .ip-btn-red:hover { background: #c81f27; }
+.plst.plai .ip-btn-outline { border-color: var(--st-dark); color: var(--st-dark); }
+.plst.plai .ip-btn-outline:hover { background: var(--st-dark); color: #fff; }
+
+/* Hero */
+.plst .st-hero { margin-bottom: clamp(28px, 3.4vw, 48px); padding-block: clamp(32px, 4vw, 64px) clamp(24px, 2.6vw, 34px); background: linear-gradient(170deg, #e6efe5 0%, #edf2ea 55%, #f4f2ea 100%); border-bottom: 1px solid #e4e9e3; }
+.plst .st-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.plst .st-lead { max-width: 580px; margin-top: 20px; font-size: clamp(1rem, 1.2vw, 1.14rem); line-height: 1.65; color: var(--st-text); }
+.plst .st-hero .ip-actions { margin-top: 24px; gap: 10px; }
+.plst .st-hero-media img { display: block; width: 100%; max-width: 580px; height: auto; margin-left: auto; border-radius: 12px; box-shadow: 0 22px 48px rgba(28, 60, 36, 0.16); }
+.plst.plai .st-why-title { margin: clamp(22px, 2.6vw, 34px) 0 12px; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+.plst .st-why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.plst .st-why li { display: flex; gap: 12px; padding: 14px 16px; border-radius: 6px; background: #fff; font-size: 0.86rem; line-height: 1.5; color: var(--st-text); }
+.plst .st-why strong { display: block; margin-bottom: 2px; font-size: 0.9rem; color: var(--st-ink); }
+.plst .st-tick { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 50%; background: #e7f0e7; color: var(--st-green); }
+
+/* Side menu */
+.plst.plai .ba-side-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--st-dark); }
+.plst.plai .ba-toc a { font-size: 0.84rem; font-weight: 500; color: var(--st-ink); }
+.plst.plai .ba-toc a:hover, .plst.plai .ba-toc a[aria-current] { color: var(--st-green); }
+
+/* Content */
+.plst.plai .afa-sec > h2 { margin-bottom: 10px; }
+.plst .st-intro { max-width: 760px; margin-bottom: 18px; line-height: 1.65; color: var(--st-text); }
+.plst .st-takeaway { padding: clamp(20px, 2.4vw, 30px); border: 1px solid #dde6dc; border-left: 4px solid var(--st-green); border-radius: 8px; background: #eef3ec; }
+.plst.plai .st-takeaway h2 { margin-bottom: 8px; }
+.plst .st-takeaway p { line-height: 1.65; color: var(--st-text); }
+
+.plst .st-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.plst .st-picks > li { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--st-line); border-radius: 10px; background: #fff; }
+/* The supplied photos are 708 × 616 with the Pack Legacy logo at the top: show them whole, never cropped. */
+.plst .st-picks img { display: block; width: 100%; height: auto; aspect-ratio: 708 / 616; object-fit: cover; }
+.plst .st-pick-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
+.plst.plai .st-pick-body h3 { margin-bottom: 8px; font-size: 1.12rem; }
+.plst .st-pick-body > p { font-size: 0.92rem; line-height: 1.6; color: var(--st-text); }
+.plst.plai .st-pick-body ul { display: grid; gap: 6px; margin: 14px 0 18px; padding-left: 18px; list-style: disc; font-size: 0.88rem; line-height: 1.5; color: var(--st-text); }
+.plst.plai .st-pick-body ul li { display: list-item; }
+.plst .st-link { margin-top: auto; align-self: flex-start; font-size: 0.9rem; font-weight: 700; color: var(--st-dark); text-decoration: underline; text-underline-offset: 3px; }
+.plst .st-link:hover { color: var(--st-green); }
+
+.plst .st-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
+.plst .st-table caption { margin-bottom: 8px; text-align: left; font-size: 0.9rem; font-weight: 700; color: var(--st-ink); }
+.plst .st-table :is(th, td) { padding: 12px 10px; border-bottom: 1px solid var(--st-line); vertical-align: top; }
+.plst .st-table thead th { background: #e7efe6; font-weight: 700; color: var(--st-ink); }
+.plst .st-table tbody th { width: 46%; font-weight: 700; color: var(--st-dark); }
+.plst .st-table td { color: var(--st-text); }
+
+.plst .st-ready { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.plst .st-ready li { padding: 16px 18px; border: 1px solid var(--st-line); border-radius: 8px; background: #f7f8f5; }
+.plst.plai .st-ready h3 { margin-bottom: 4px; font-size: 1rem; }
+.plst .st-ready p { font-size: 0.9rem; line-height: 1.55; color: var(--st-text); }
+
+/* FAQs and closing band */
+.plst.plai .afa-faqs h2 { margin-bottom: 22px; }
+.plst.plai .afa-faqs h2 em { font-style: normal; font-weight: 800; color: var(--st-green); }
+.plst.plai .faqc-grid { text-align: left; }
+.plst.plai .ip-cta { padding-top: 0; }
+.plst.plai .ip-cta-box { padding: clamp(24px, 2.6vw, 34px); border-radius: 14px; background: var(--st-dark); }
+.plst.plai .ip-cta-box h2 { color: #fff; }
+.plst.plai .ip-cta-box p { color: rgba(255, 255, 255, 0.85); }
+.plst.plai .ip-cta-box .ip-btn svg { display: none; }
+.plst.plai .ip-cta-box .ip-btn-outline { border-color: #fff; background: #fff; color: var(--st-dark); }
+.plst.plai .ip-cta-box .ip-btn-outline:hover { background: #eef3ec; }
+
+/* Hover effects (mouse only, so a tap on a phone never leaves a card "stuck" raised) */
+.plst .st-hero-media img, .plst .st-why li, .plst .st-picks > li, .plst .st-ready li, .plst .st-tick { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease; }
+.plst .st-picks img { transition: transform 0.5s ease; }
+.plst .st-table tbody tr { transition: background-color 0.2s; }
+.plst .st-link { transition: color 0.2s, text-underline-offset 0.2s; }
+@media (hover: hover) {
+  .plst .st-hero-media img:hover { transform: translateY(-4px); box-shadow: 0 30px 60px rgba(28, 60, 36, 0.22); }
+  .plst .st-why li:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(28, 60, 36, 0.1); }
+  .plst .st-why li:hover .st-tick { background: var(--st-green); color: #fff; }
+  .plst .st-picks > li:hover { transform: translateY(-4px); border-color: #b9d3bd; box-shadow: 0 18px 36px rgba(28, 60, 36, 0.12); }
+  .plst .st-picks > li:hover img { transform: scale(1.04); }
+  .plst .st-link:hover { text-underline-offset: 5px; }
+  .plst .st-table tbody tr:hover { background: #f4f8f3; }
+  .plst .st-ready li:hover { transform: translateY(-3px); border-color: #b9d3bd; background: #fff; box-shadow: 0 12px 26px rgba(28, 60, 36, 0.08); }
+  .plst.plai .ip-btn-red:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(227, 38, 47, 0.28); }
+}
+.plst .st-picks > li:focus-within { border-color: #b9d3bd; }
+@media (prefers-reduced-motion: reduce) {
+  .plst .st-hero-media img, .plst .st-why li, .plst .st-picks > li, .plst .st-picks img, .plst .st-ready li { transform: none !important; transition: none; }
+}
+
+@media (max-width: 1024px) {
+  .plst .st-why { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .plst .st-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .plst .st-hero-media img { margin-inline: auto; }
+}
+@media (max-width: 600px) {
+  .plst .st-picks, .plst .st-ready { grid-template-columns: minmax(0, 1fr); }
+  .plst .st-table :is(th, td) { padding: 10px 8px; }
+}

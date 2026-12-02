@@ -9,7 +9,7 @@ import "@/styles/home.css";
 const reviews: { name: string; src: "pl" | "clutch" | "trustpilot"; href?: string; text: string }[] = [
   { name: "Lina Karl", src: "pl", text: "I’ve tried other suppliers, but Pack Legacy always delivers on time. Got my printed boxes arrived on time, and with free shipping, too. Well done!" },
   { name: "Emily Ron", src: "pl", text: "The perfume boxes I ordered had foiling and embossing that made my products feel luxurious. Worth every penny." },
-  { name: "Andy Roy", src: "clutch", text: "Pack Legacy successfully delivered the project on time and met the client’s expectations. The team kept the client updated on the progress and was attentive to the client’s needs." },
+  { name: "Anonymous", src: "clutch", text: "I was looking for reliable packaging for my eCommerce store when I came across PackLegacy. I didn’t know much about the different packaging options, but their experts recommended mailer boxes, which turned out to be a perfect fit for my needs. They also printed my custom artwork, and I received the boxes in the exact size I requested. I am very satisfied with their service and would highly recommend them." },
   { name: "Clarke Wayne", src: "pl", text: "Great experience with PL. The communication was excellent, the service was smooth, and my order was shipped right on time. Highly Recommended!" },
   { name: "Carrie Suda", src: "pl", text: "Really happy with the custom boxes for my beauty brand from Pack Legacy. They look nice and the quality is good." },
   { name: "Johnson Ron", src: "trustpilot", href: "https://www.trustpilot.com/reviews/6aba6565e2645ab44be484c5", text: "I received my magnetic closure boxes from pack legacy, and they looked exactly as a expected, with amazing quality. …" },

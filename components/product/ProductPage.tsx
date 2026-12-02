@@ -146,7 +146,7 @@ const REVIEW_LOGOS = {
   pl: { img: "/images/pack-legacy-logo.svg", alt: "Pack Legacy review", note: "Verified customer" },
 } as const;
 const heroReviews: { who: string; text: string; rest?: string; src: keyof typeof REVIEW_LOGOS }[] = [
-  { who: "Andy Roy", src: "clutch", text: "Pack Legacy successfully delivered the project on time and met the client’s expectations.", rest: " The team kept the client updated on the progress and was attentive to the client’s needs. The client was also impressed with the team’s support and how they handled the project overall." },
+  { who: "Anonymous", src: "clutch", text: "I was looking for reliable packaging for my eCommerce store when I came across PackLegacy.", rest: " I didn’t know much about the different packaging options, but their experts recommended mailer boxes, which turned out to be a perfect fit for my needs. They also printed my custom artwork, and I received the boxes in the exact size I requested. I am very satisfied with their service and would highly recommend them." },
   { who: "Emily Ron", src: "pl", text: "The perfume boxes I ordered had foiling and embossing that made my products feel luxurious. Worth every penny." },
   { who: "Olivia", src: "trustpilot", text: "Excellent service from PL. Excellent communication and timely shipped." },
   { who: "Carrie Suda", src: "pl", text: "They look nice and the quality is good." },
@@ -195,8 +195,13 @@ function renderDescription(blocks: Block[]) {
   return out;
 }
 
+/** Products whose "Materials & Options" section leaves out the "Choose your material" step (owner's request). */
+const NO_MATERIAL_STEP = new Set(["mylar-bags-with-window"]);
+
 export default function ProductPage({ product: p }: { product: Product }) {
   const materials = materialsFor(p);
+  const showMaterials = !NO_MATERIAL_STEP.has(p.slug);
+  const step = (n: number) => String(showMaterials ? n : n - 1).padStart(2, "0");
   const cat = categoryOf(p);
   const name = p.title.replace(/^Custom\s+/, "");
   const bag = isBagHref(`/product/${p.slug}/`) || /\bbags?\b/i.test(p.category); // bags have a minimum order
@@ -366,17 +371,21 @@ export default function ProductPage({ product: p }: { product: Product }) {
               <p className="eyebrow">YOUR BRAND. EVERY DETAIL.</p>
               <h2>Materials &amp; Options</h2>
               <div className="options">
-                <h3><span>01</span> Choose your material</h3>
-                <div className="option-grid boards">
-                  {materials.map((m) => (
-                    <div key={m} className="option-card">
-                      <img src={MATERIAL_IMAGES.find(([re]) => re.test(m))?.[1] || p.gallery[0]} alt="" loading="lazy" />
-                      <span><strong>{m}</strong>{materialNote(m) && <small>{materialNote(m)}</small>}</span>
+                {showMaterials && (
+                  <>
+                    <h3><span>01</span> Choose your material</h3>
+                    <div className="option-grid boards">
+                      {materials.map((m) => (
+                        <div key={m} className="option-card">
+                          <img src={MATERIAL_IMAGES.find(([re]) => re.test(m))?.[1] || p.gallery[0]} alt="" loading="lazy" />
+                          <span><strong>{m}</strong>{materialNote(m) && <small>{materialNote(m)}</small>}</span>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-                <hr className="options-divider" />
-                <h3><span>02</span> Select printing &amp; finishes</h3>
+                    <hr className="options-divider" />
+                  </>
+                )}
+                <h3><span>{step(2)}</span> Select printing &amp; finishes</h3>
                 <div className="option-grid">
                   {finishOptions.map(([img, t, d]) => (
                     <div key={t} className="option-card">
@@ -385,7 +394,7 @@ export default function ProductPage({ product: p }: { product: Product }) {
                     </div>
                   ))}
                 </div>
-                <h3><span>03</span> Finalize your custom design</h3>
+                <h3><span>{step(3)}</span> Finalize your custom design</h3>
                 <p>Share your artwork or ask our team for help creating a design that fits your box and brand.</p>
                 <a className="text-link" href="#quote">Get free design assistance <Arrow size={16} /></a>
               </div>

@@ -14,6 +14,24 @@ export default function MagneticBoxesScript() {
     const created: Element[] = [];
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    /* ---------- Price info button (quote form): click or tap shows the note; a click elsewhere or Esc hides it ---------- */
+    const closeTips = (except?: Element) =>
+      document.querySelectorAll<HTMLButtonElement>(".quote-info[aria-expanded='true']").forEach((b) => {
+        if (b === except) return;
+        b.setAttribute("aria-expanded", "false");
+        (b.nextElementSibling as HTMLElement | null)?.setAttribute("hidden", "");
+      });
+    document.addEventListener("click", (e) => {
+      const btn = (e.target as Element | null)?.closest<HTMLButtonElement>("button.quote-info");
+      closeTips(btn || undefined);
+      if (!btn) return;
+      const tip = btn.nextElementSibling as HTMLElement | null;
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      tip?.toggleAttribute("hidden", !open);
+    }, opts);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeTips(); }, opts);
+
     /* ---------- Scroll reveal ---------- */
     let observer: IntersectionObserver | undefined;
     const revealTargets = [

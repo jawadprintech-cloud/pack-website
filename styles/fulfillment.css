@@ -1,0 +1,90 @@
+/* /fulfillment/ (app/fulfillment/page.tsx). Adds to styles/mcp-server.css (.plmcp) and styles/ai-agents.css (.plai). */
+.plful.plmcp.plai h1 { max-width: 640px; color: var(--mcp-ink); letter-spacing: -0.045em; }
+
+/* Hero: copy | photo. As in the design, the green-to-cream colour covers the text side only; the photo side is white. */
+.plful .mcp-hero.ful-hero {
+  margin-bottom: clamp(24px, 3vw, 44px); padding-block: clamp(32px, 4vw, 56px) clamp(26px, 3vw, 40px); border-bottom: 1px solid #e6ebe5;
+  background: linear-gradient(90deg, transparent 0 60%, #fff 60%), linear-gradient(165deg, #e4f1e3 0%, #eef5ea 45%, #f7f4ea 100%);
+}
+.plful .ful-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.plful .ful-hero .mcp-lead { color: #3f4a44; }
+.plful .ful-perks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; font-size: 0.9rem; font-weight: 600; color: #24523a; }
+.plful .ful-perks li { display: inline-flex; align-items: center; gap: 6px; }
+.plful .ful-perks svg { color: var(--mcp-green); }
+.plful .ful-hero-media img { display: block; width: 100%; max-width: 560px; height: auto; margin-left: auto; border-radius: 14px; box-shadow: 0 24px 56px rgba(60, 40, 30, 0.18), 0 6px 16px rgba(60, 40, 30, 0.08); }
+
+/* Four separate cards inside the hero */
+.plful .ful-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: clamp(28px, 3.2vw, 44px); }
+.plful .ful-stats li { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px 14px; border: 1px solid #e3e8e2; border-radius: 8px; background: #fff; }
+.plful .ful-stats li > span:first-child { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 6px; background: #e4f2e7; color: var(--mcp-green); }
+.plful .ful-stats strong { display: block; font-size: 1.02rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: var(--mcp-ink); }
+.plful .ful-stats small { display: block; font-size: 0.8rem; color: #59655e; }
+
+/* Side menu: keep the design's small upper-case label */
+.plful.plmcp.plai .ba-side-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #3f6a52; }
+.plful.plmcp.plai .ba-toc a { color: #1f2a24; }
+.plful.plmcp.plai .ba-toc a[aria-current] { color: var(--mcp-green); }
+
+/* Key Takeaways */
+.plful .ful-takeaway { padding: clamp(20px, 2.4vw, 28px); border: 1px solid #d5e6d9; border-left: 4px solid var(--mcp-green); border-radius: 10px; background: #eff6f0; }
+.plful.plmcp.plai .ful-takeaway h2 { margin-bottom: 12px; }
+.plful .ful-takeaway p { line-height: 1.65; color: #3f4a44; }
+.plful .ful-takeaway p + p { margin-top: 14px; }
+.plful .ful-link { display: inline-block; margin-top: 16px; font-weight: 700; color: var(--mcp-green); text-decoration: underline; text-underline-offset: 3px; }
+.plful .ful-link:hover { color: #165a38; }
+.plful .mcp-text p { color: #3f4a44; }
+
+/* Fulfillment services table */
+.plful .ful-table-wrap { overflow: hidden; border: 1px solid #d8e2da; border-radius: 10px; }
+.plful .ful-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; background: #fff; }
+.plful .ful-table :is(th, td) { padding: 13px 14px; vertical-align: top; line-height: 1.5; }
+.plful .ful-table thead th { background: #edf3ea; font-weight: 600; color: var(--mcp-ink); }
+.plful .ful-table tbody tr { border-top: 1px solid #e3e9e4; }
+.plful .ful-table tbody tr:nth-child(even) { background: #f8faf7; }
+.plful .ful-table tbody th { width: 24%; font-weight: 600; color: var(--mcp-green); }
+.plful .ful-table td { color: #3f4a44; }
+
+/* Print to dispatch */
+.plful.plmcp.plai .ful-steps { display: grid; gap: 14px; padding-left: 26px; list-style: decimal; }
+.plful.plmcp.plai .ful-steps li { display: list-item; padding-left: 4px; }
+.plful .ful-steps li::marker { font-weight: 600; color: var(--mcp-ink); }
+.plful.plmcp.plai .ful-steps h3 { margin-bottom: 2px; font-size: 1.05rem; }
+.plful .ful-steps p { line-height: 1.6; color: #3f4a44; }
+
+/* Card grids (programs, checklist) */
+.plful .ful-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.plful .ful-cards li { padding: 18px; border: 1px solid #e1e6e1; border-radius: 10px; background: #fafaf8; }
+.plful.plmcp.plai .ful-cards h3 { margin-bottom: 6px; font-size: 1.05rem; line-height: 1.3; }
+.plful .ful-cards p { font-size: 0.94rem; line-height: 1.65; color: #4b554f; }
+.plful.plmcp.plai .ful-sub { margin: 0 0 6px; font-size: 1.08rem; }
+.plful .ful-intro { margin-bottom: 16px; line-height: 1.6; color: #3f4a44; }
+.plful .ful-intro.ful-after { margin: 18px 0 0; }
+
+/* Closing band */
+.plful .ful-cta { scroll-margin-top: 16px; }
+.plful.plmcp.plai .ful-cta .ip-cta-box p { max-width: 640px; line-height: 1.6; }
+
+@media (max-width: 1200px) {
+  .plful .ful-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  /* Stacked: the colour runs behind everything */
+  .plful .mcp-hero.ful-hero { background: linear-gradient(165deg, #e4f1e3 0%, #eef5ea 45%, #f7f4ea 100%); }
+  .plful .ful-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .plful .ful-hero-media img { margin-inline: auto; }
+}
+@media (max-width: 600px) {
+  .plful .ful-cards { grid-template-columns: minmax(0, 1fr); }
+  .plful .ful-perks { font-size: 0.84rem; }
+  .plful .ful-stats { gap: 8px; }
+  .plful .ful-stats li { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
+  .plful .ful-stats strong { font-size: 0.95rem; }
+  .plful .ful-stats small { font-size: 0.74rem; }
+  /* Table becomes one card per service */
+  .plful .ful-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .plful .ful-table, .plful .ful-table tbody, .plful .ful-table tr, .plful .ful-table tbody :is(th, td) { display: block; width: 100%; }
+  .plful .ful-table tbody th { padding-bottom: 4px; }
+  .plful .ful-table td { padding-top: 6px; }
+  .plful .ful-table td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 0.76rem; font-weight: 600; color: #6b756f; }
+  .plful .ful-table tbody tr:first-child { border-top: 0; }
+}

@@ -48,7 +48,7 @@ export default async function ThankYouPage({ searchParams }: { searchParams: Pro
                 </p>
               )}
               <div className="st-actions">
-                <a className="st-btn st-btn-red" href="/custom-boxes/">Keep exploring boxes <ArrowRight /></a>
+                <a className="st-btn st-btn-red" href="/shop/">Exploring More Packaging <ArrowRight /></a>
                 <a className="st-btn st-btn-outline" href="/">Back to home</a>
               </div>
             </div>

@@ -28,6 +28,7 @@ const cols = [
       ["FAQs", "/faqs/"],
       ["Track Your Order", "/track-your-order/"],
       ["For AI Agents", "/for-ai-agents/"],
+      ["For Startups", "/for-startups/"],
     ],
   },
   {
@@ -37,6 +38,7 @@ const cols = [
       ["Returns & Refunds", "/refund-and-return-policy/"],
       ["Privacy Policy", "/privacy-policy/"],
       ["Shipping Policy", "/shipping-policy/"],
+      ["Fulfillment & 3PL", "/fulfillment/"],
     ],
   },
 ];

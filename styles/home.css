@@ -473,7 +473,8 @@
 }
 .plh .h-review-track { display: flex; width: max-content; animation: h-review-scroll calc(var(--review-count, 7) * 7s) linear infinite; }
 .plh .h-review-marquee:hover .h-review-track, .plh .h-review-marquee:focus-within .h-review-track { animation-play-state: paused; }
-.plh .h-review-grid { display: flex; gap: var(--review-gap); padding-right: var(--review-gap); }
+/* Each card is as tall as its own review, so a long review doesn't leave empty space in the short ones. */
+.plh .h-review-grid { display: flex; align-items: flex-start; gap: var(--review-gap); padding-right: var(--review-gap); }
 .plh .h-review-grid li { display: flex; flex: none; width: clamp(280px, 30vw, 410px); }
 @keyframes h-review-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .plh .h-review {
