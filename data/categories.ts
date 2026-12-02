@@ -1167,7 +1167,7 @@ export const categories: Record<string, CategoryData> = {
       { q: "What materials are used for custom apparel boxes?", a: "We use cardstock, kraft, corrugated cardboard, and rigid materials depending on your product and packaging needs." },
       { q: "What is the minimum order quantity?", a: "There is no minimum order requirement, so you can order according to your business needs." },
       { q: "Can I get custom sizes and designs?", a: "Yes, all our apparel boxes are fully customizable in size, shape, design, and printing." },
-      { q: "Do you offer free shipping?", a: "Standard shipping is free worldwide on every order, with no minimum. Rush shipping costs extra." },
+      { q: "Do you offer free shipping?", a: "Standard shipping is free on every order, with no minimum. Rush shipping costs extra." },
       { q: "Are these boxes eco-friendly?", a: "Yes, we offer recyclable and sustainable materials like kraft and eco-friendly cardstock options." },
     ],
     productNotes: {
