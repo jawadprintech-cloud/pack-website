@@ -142,7 +142,7 @@ export const categories: Record<string, CategoryData> = {
       { q: "Can I get a sample before placing a bulk order?", a: "Yes. Request a free sample kit before committing to a bulk run. [Contact us](/contact-us/) or visit our [sample kits page](/sample-kits/) to get started." },
       { q: "How long does delivery take?", a: "Standard delivery takes 8 to 10 business days after proof approval and payment, including shipping. Rush orders are available contact us with your deadline." },
       { q: "Can food boxes be printed inside and outside?", a: "Yes. We offer full inside printing, outside printing, or both — perfect for adding a branded unboxing experience." },
-      { q: "Do you charge for shipping, dies, or plates?", a: "There are no die or plate charges. Standard shipping is free worldwide on every order, with no minimum. Rush shipping costs extra." },
+      { q: "Do you charge for shipping, dies, or plates?", a: "There are no die or plate charges. Standard shipping is free on every order, with no minimum. Rush shipping costs extra." },
       { q: "Do you offer eco-friendly food packaging?", a: "Yes. All our materials are 100% recyclable and sustainably sourced — including kraft, cardboard, and paperboard options." },
     ],
     productNotes: {
