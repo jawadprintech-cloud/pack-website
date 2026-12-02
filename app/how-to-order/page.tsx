@@ -75,7 +75,7 @@ const timeline = [
   { when: "After you submit", title: "Custom quote", text: "A specialist emails pricing for your exact size, material and quantity." },
   { when: "Before printing", title: "Digital proof", text: "Review a free 2D proof or 3D mockup and request changes." },
   { when: "After approval", title: "Production", text: "Printing starts once your proof is approved and paid." },
-  { when: "8–10 business days in total", title: "Free delivery worldwide", text: "From proof approval and payment to your door, with tracking via UPS, FedEx or DHL." },
+  { when: "8–10 business days in total", title: "Free delivery", text: "From proof approval and payment to your door, with tracking via UPS, FedEx or DHL." },
 ];
 
 const faqs = [
