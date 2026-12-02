@@ -23667,14 +23667,14 @@
   "faqs": [],
   "related": [
    {
-    "name": "Pillow Boxes",
-    "href": "/product/pillow-boxes/",
-    "img": "/images/pillow-box-folding-cartons.webp"
+    "name": "Cake Boxes",
+    "href": "/product/cake-boxes/",
+    "img": "/images/cake-boxes-bakery.webp"
    },
    {
-    "name": "Handle Boxes",
-    "href": "/product/handle-boxes/",
-    "img": "/images/handle-boxes-folding-cartons.webp"
+    "name": "Cupcake Boxes",
+    "href": "/product/cupcake-boxes/",
+    "img": "/images/cupcake-boxes-bakery.webp"
    },
    {
     "name": "Gable Boxes",
@@ -23682,9 +23682,9 @@
     "img": "/images/gable-box-folding-cartons.webp"
    },
    {
-    "name": "Auto Lock Bottom Boxes",
-    "href": "/product/auto-lock-bottom-boxes/",
-    "img": "/images/auto-lock-bottom-box-folding-cartons.webp"
+    "name": "Donut Boxes",
+    "href": "/product/donut-boxes/",
+    "img": "/images/custom-donut-boxes.webp"
    }
   ]
  },
