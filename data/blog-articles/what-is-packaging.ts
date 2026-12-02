@@ -111,18 +111,6 @@ const article: Article = [
   ] },
   { p: "Die‑cut inserts, foldable cartons, and modular packaging tailored to product needs. They enhance unboxing experiences and protect irregular shapes." },
 
-  { h2: "Product Packaging: Regulatory Standards & Compliance" },
-  { img: { src: "/images/product-packaging.webp", alt: "Product Packaging", width: 780, height: 520 } },
-  { p: "Compliant packaging ensures safety, credibility, and market access. Non‑compliance risks fines, recalls, and reputational damage. Businesses that align with the international standards gain trust and global reach." },
-  { p: "What are the global packaging regulatory standards?" },
-  { ul: [
-    "**ISO 9001:** Quality management systems for consistent performance.",
-    "**ISO 14001:** Environmental management standards for sustainability.",
-    "**FDA packaging regulations:** Critical for food and pharma safety in the U.S.",
-    "**EU Packaging Waste Directive:** Focused on recycling and waste reduction.",
-    "**REACH compliance:** Ensures chemical safety in packaging materials.",
-  ] },
-
   { h2: "What Makes Good Packaging?" },
   { p: "Good packaging blends function, compliance, and creativity." },
   { ul: [
@@ -132,7 +120,7 @@ const article: Article = [
   { ul: [
     "**Compliance**",
   ] },
-  { p: "The best packaging meets all the regulatory standards." },
+  { p: "The best packaging meets the regulatory FDA & EU standards." },
   { ul: [
     "**Sustainability**",
   ] },
@@ -151,7 +139,7 @@ const article: Article = [
   { h2: "How Much Does Good Packaging Cost?" },
   { p: "Packaging costs vary widely, and understanding them helps your business balance budgets with brand impact." },
   { h3: "Material Costs" },
-  { p: "When it comes to packaging costs, material choice drives most of the cost." },
+  { p: "When it comes to [packaging costs](/blog/how-much-does-packaging-cost/), material choice drives most of the cost." },
   { ul: [
     "Paper bags and [kraft boxes](/product/kraft-boxes/): Cost only a few cents per unit. Ideal for bakeries, cafes, and small retailers.",
     "**Plastic pouches and films:** Affordable, lightweight, and scalable. Prices range from cents to under a dollar depending on thickness and barrier properties.",
@@ -232,8 +220,6 @@ const article: Article = [
   { p: "Packaging is divided into three layers: primary packaging (direct product container), secondary packaging (branding and grouping), and tertiary packaging (bulk handling and shipping)." },
   { h3: "What materials are commonly used in packaging?" },
   { p: "Popular materials include paper and paperboard, plastics (PET, HDPE, LDPE), glass, metal (aluminum, tin), and biodegradable options like molded pulp and compostable films." },
-  { h3: "What are the key compliance standards for packaging?" },
-  { p: "Packaging must meet standards like ISO 9001 (quality), ISO 14001 (environment), FDA regulations (food and pharma), and the EU Packaging Waste Directive to ensure safety and sustainability." },
 ];
 
 export default article;
