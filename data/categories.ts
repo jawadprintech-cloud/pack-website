@@ -2202,7 +2202,7 @@ export const categories: Record<string, CategoryData> = {
       { q: "Can mylar packaging bags preserve food items?", a: "Yes. Our mylar bags offer excellent barrier protection to safeguard food items from oxygen, moisture, and odors, keeping them fresh, safe, and market-ready." },
       { q: "Can I order Mylar bags in custom sizes?", a: "Yes. We offer both standard dimensions and fully customizable sizes and shapes to fit your product perfectly." },
       { q: "How long does mylar bag production take?", a: "Our standard delivery time is 8–10 business days, including shipping, with rush options available for urgent orders." },
-      { q: "What’s the shipping fee for printed mylar bags?", a: "Standard shipping is free worldwide on every order, with no minimum. Rush shipping costs extra." },
+      { q: "What’s the shipping fee for printed mylar bags?", a: "Standard shipping is free on every order, with no minimum. Rush shipping costs extra." },
     ],
     productNotes: {
       "die-cut-mylar-bags": "Customizable mylar bags in die-cut designs that enhance shelf appeal, durability, and product visibility.",
