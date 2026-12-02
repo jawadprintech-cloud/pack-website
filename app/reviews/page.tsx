@@ -27,7 +27,7 @@ const reviews: { name: string; src: Source; color: string; featured?: boolean; t
 ];
 
 const sources: Record<Source, { label: string; img: string; w: number; h: number; alt: string; cls: string }> = {
-  pl: { label: "Verified customer", img: "/images/pack-legacy-logo.svg", w: 1283, h: 270, alt: "Pack Legacy review", cls: "is-pl" },
+  pl: { label: "Review on website", img: "/images/pack-legacy-logo.svg", w: 1283, h: 270, alt: "Pack Legacy review", cls: "is-pl" },
   trustpilot: { label: "Review on Trustpilot", img: "/images/r-trustpilot.png", w: 88, h: 41, alt: "Trustpilot review", cls: "is-tp" },
   clutch: { label: "Review on Clutch", img: "/images/r-clutch.webp", w: 107, h: 37, alt: "Clutch review", cls: "is-clutch" },
 };

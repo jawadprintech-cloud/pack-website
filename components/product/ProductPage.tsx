@@ -144,7 +144,7 @@ const REVIEW_LOGOS = {
   clutch: { img: "/images/r-clutch.webp", w: 107, h: 37, alt: "Clutch", note: "Review on Clutch" },
   trustpilot: { img: "/images/r-trustpilot.png", w: 88, h: 41, alt: "Trustpilot", note: "Review on Trustpilot" },
   bark: { img: "/images/r-bark.webp", w: 112, h: 39, alt: "Bark", note: "Review on Bark" },
-  pl: { img: "/images/pack-legacy-logo.svg", w: 1283, h: 270, alt: "Pack Legacy review", note: "Verified customer" },
+  pl: { img: "/images/pack-legacy-logo.svg", w: 1283, h: 270, alt: "Pack Legacy review", note: "Review on website" },
 } as const;
 const heroReviews: { who: string; text: string; rest?: string; src: keyof typeof REVIEW_LOGOS }[] = [
   { who: "Anonymous", src: "clutch", text: "I was looking for reliable packaging for my eCommerce store when I came across PackLegacy.", rest: " I didn’t know much about the different packaging options, but their experts recommended mailer boxes, which turned out to be a perfect fit for my needs. They also printed my custom artwork, and I received the boxes in the exact size I requested. I am very satisfied with their service and would highly recommend them." },
