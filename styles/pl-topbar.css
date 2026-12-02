@@ -135,20 +135,34 @@
     justify-content: space-between;
     padding: 0 10px;
   }
-  .plt-mobile-logo { order: 1; padding: 10px 0; }
+  .plt-mobile-logo { order: 1; padding: 8px 0; }
   .plt-mobile-logo img { width: 220px; height: auto; display: block; }
-  /* ID selector so it beats #plHeader { width: 100% }; keeps the menu button on the logo's row, at the right. */
-  .plt-nav-row > #plHeader { order: 2; width: auto; margin-left: auto; }
+  /* Search button, then the menu button (ID selector so it beats #plHeader { width: 100% }), at the right of the logo. */
+  .plt-nav-row { column-gap: 8px; }
+  .plt-search-toggle {
+    order: 2; margin-left: auto; flex: 0 0 auto;
+    width: 44px; height: 40px; align-items: center; justify-content: center; padding: 0;
+    border: 1px solid #e2e2e2; border-radius: 9px; background: #fff; color: var(--pl-red, #fe4040); cursor: pointer;
+  }
+  .plt-search-toggle:hover { border-color: #d0d0d0; }
+  .plt-search-toggle:focus-visible { outline: 2px solid #1f7a3d; outline-offset: 2px; }
+  .plt-search-toggle svg { width: 20px; height: 20px; }
+  .plt-nav-row > #plHeader { order: 3; width: auto; margin-left: 0; }
   .plt-nav-row > #plHeader .pl-header-inner { height: auto; padding: 0; }
-  .plt-mobile-search { order: 3; width: 100%; padding-bottom: 10px; }
+  /* The search panel opens as a full-width row under the logo. */
+  .plt-mobile-search { order: 4; width: 100%; padding-bottom: 10px; }
+  .plt-mobile-search[hidden] { display: none; }
   .plt-mobile-search .sds-search-container { width: 100%; }
 }
 
 @media (max-width: 767px) {
-  .plt-topbar .plt-inner { padding: 10px 20px; }
-  .plt-nav-row { padding: 0 20px; gap: 13px; }
+  /* Slim announcement bar; the arrows keep a 28px tap area. */
+  .plt-topbar .plt-inner { padding: 2px 12px; }
+  .plt-arrow { width: 28px; height: 28px; align-items: center; justify-content: center; }
+  .plt-arrow svg { width: 13px; height: 13px; }
+  .plt-nav-row { padding: 0 20px; column-gap: 8px; row-gap: 0; }
   .plt-mobile-logo { max-width: 60%; }
-  .plt-mobile-logo img { width: 100%; max-width: 256px; }
-  .plt-carousel { min-width: 0; }
-  .plt-slide { min-width: 0; font-size: 14px; }
+  .plt-mobile-logo img { width: 100%; max-width: 210px; }
+  .plt-carousel { min-width: 0; gap: 4px; }
+  .plt-slide { min-width: 0; font-size: 13px; }
 }

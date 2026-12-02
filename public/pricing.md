@@ -23,7 +23,7 @@
 | Proofs | Digital design proofs available for review before production |
 | Customization | Sizes, structures, materials, print, finishes, and inserts tailored to the project |
 | Bulk orders | Ask for volume-based pricing for larger quantities |
-| Shipping | Free standard shipping worldwide on every order, with no minimum; rush shipping costs extra. See the [shipping policy](https://packlegacy.com/shipping-policy/) |
+| Shipping | Free standard shipping on every order, with no minimum; rush shipping costs extra. See the [shipping policy](https://packlegacy.com/shipping-policy/) |
 
 ## How to interpret the $0.42 starting price
 

@@ -216,7 +216,7 @@
 }
 .pl-footer__copy { margin: 0; font-size: 14px; color: #333; }
 .pl-footer__copy strong { color: var(--pl-text); font-weight: 700; }
-.pl-footer__payment img { max-height: 30px; width: auto; }
+.pl-footer__payment img { max-height: 30px; width: auto; height: auto; }
 
 /* ============ DESKTOP: centred column, bar as a rounded card ============ */
 @media (min-width: 1025px) {

@@ -24,7 +24,7 @@ export function GET() {
     "- No minimum order quantity on custom boxes (custom mylar and paper bags start at 100 units).",
     "- Free design support, digital proofs, and no die or plate charges.",
     "- Standard delivery takes 8–10 business days after proof approval and payment, including shipping; rush orders available.",
-    "- Free standard shipping worldwide on every order, with no minimum (rush shipping costs extra).",
+    "- Free standard shipping on every order, with no minimum (rush shipping costs extra).",
     "- Materials: paperboard/cardboard, kraft, corrugated, rigid stock (chipboard) and BoPET (mylar).",
     "- Printing: CMYK and Pantone, digital and offset, inside and outside. Finishes include foil stamping, embossing, debossing, Spot UV, soft-touch, matte and gloss.",
     `- Contact: ${BUSINESS.email}, ${BUSINESS.phone}, ${a.street}, ${a.city}, ${a.region} ${a.postalCode}, USA.`,

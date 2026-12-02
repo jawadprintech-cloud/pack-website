@@ -20,7 +20,7 @@ export default function QuoteForm() {
       <ul className="quote-perks">
         <li>✓ No Minimum Quantity</li>
         <li>✓ Free Design Support</li>
-        <li>✓ Free Worldwide Shipping</li>
+        <li>✓ Free Shipping</li>
         <li>✓ Custom Printing</li>
       </ul>
 

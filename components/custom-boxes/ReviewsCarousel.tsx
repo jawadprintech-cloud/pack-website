@@ -9,11 +9,11 @@ const reviews = [
   },
   {
     name: "Carrie Suda",
-    text: "Really happy with the custom boxes for my beauty brand from Pack Legacy. They look nice and the quality is good.",
+    text: "I didn't think changing the packaging would make such a difference but my products look so much better in these boxes. Glad I went with Pack Legacy it's nice to finally have packaging I'm happy as packaging with as the product itself...",
   },
   {
-    name: "Emily Ron",
-    text: "The perfume boxes I ordered had foiling and embossing that made my products feel luxurious. Worth every penny.",
+    name: "Owen Parker",
+    text: "Really happy with the boxes I received from Pack Legacy. The quality was good and the whole process was pretty smooth. The team was easy to work with and understood exactly what I needed.",
   },
   {
     name: "Olivia",

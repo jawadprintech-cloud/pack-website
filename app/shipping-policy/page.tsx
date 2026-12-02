@@ -32,7 +32,7 @@ const sections = [
     title: "Free Shipping Offer",
     body: (
       <>
-        <p>We are pleased to offer Free Standard Shipping worldwide on every order.</p>
+        <p>We are pleased to offer Free Standard Shipping on every order.</p>
         <ul>
           <li><strong>Eligibility:</strong> Free standard shipping applies automatically to every order, to every country, with no minimum.</li>
           <li><strong>Carrier Selection:</strong> Pack Legacy will select the most efficient standard shipping method via trusted express carriers, such as UPS, DHL, and FedEx.</li>

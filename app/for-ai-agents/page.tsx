@@ -104,12 +104,12 @@ const capabilities = [
   },
 ];
 
-// `open: false`: only for AI agents. These addresses show an error in a browser, so they aren't links.
-const surfaces: { surface: string; path: string; purpose: string; open?: boolean }[] = [
-  { surface: "MCP server", path: "/mcp", open: false, purpose: "Structured access to packaging discovery, information, planning, and quotation tools" },
+// `open: false`: only for AI agents. These addresses show an error in a browser, so they aren't links. `href` links the row to a
+// page for people instead (the MCP endpoint itself only answers AI clients).
+const surfaces: { surface: string; path: string; purpose: string; open?: boolean; href?: string }[] = [
+  { surface: "MCP server", path: "/mcp", href: "/mcp-server/", purpose: "Structured access to packaging discovery, information, planning, and quotation tools" },
   { surface: "MCP discovery", path: "/.well-known/mcp.json", purpose: "MCP identity and connection metadata" },
   { surface: "MCP server card", path: "/mcp/server-card", purpose: "Alternative server card representation" },
-  { surface: "A2A endpoint", path: "/a2a", open: false, purpose: "Agent-to-agent communication" },
   { surface: "A2A Agent Card", path: "/.well-known/agent-card.json", purpose: "Agent discovery and advertised capabilities" },
   { surface: "Agent guide", path: "/agents.md", purpose: "Instructions for compatible AI agents" },
   { surface: "A2A guide", path: "/a2a.md", purpose: "A2A integration documentation" },
@@ -313,7 +313,7 @@ export default function ForAiAgentsPage() {
                     {surfaces.map((s) => (
                       <tr key={s.path}>
                         <th scope="row">{s.surface}</th>
-                        <td>{s.open === false ? <code>{s.path}</code> : <a href={s.path} target="_blank" rel="noopener"><code>{s.path}</code></a>}</td>
+                        <td>{s.open === false ? <code>{s.path}</code> : <a href={s.href ?? s.path} target="_blank" rel="noopener"><code>{s.path}</code></a>}</td>
                         <td>{s.purpose}</td>
                       </tr>
                     ))}

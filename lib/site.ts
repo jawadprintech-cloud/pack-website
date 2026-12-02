@@ -37,8 +37,10 @@ export function absUrl(path = "/") {
   return SITE_URL + withSlash;
 }
 
-/** Company, policy and help pages (everything that is not a product, category or blog post). */
-export const STATIC_PAGES: { path: string; title: string; priority: number }[] = [
+/** Company, policy and help pages (everything that is not a product, category or blog post).
+ *  `updated` (YYYY-MM-DD) is the sitemap's <lastmod>. Set it only when the page's text really changes; pages
+ *  without it have no <lastmod>, which is better than a wrong date. */
+export const STATIC_PAGES: { path: string; title: string; priority: number; updated?: string }[] = [
   { path: "/", title: "Home", priority: 1 },
   { path: "/custom-boxes/", title: "Custom Boxes", priority: 0.9 },
   { path: "/get-a-quote/", title: "Get a Quote", priority: 0.9 },
@@ -57,9 +59,9 @@ export const STATIC_PAGES: { path: string; title: string; priority: number }[] =
   { path: "/blog/", title: "Blog", priority: 0.7 },
   { path: "/track-your-order/", title: "Track Your Order", priority: 0.4 },
   { path: "/for-ai-agents/", title: "For AI Agents", priority: 0.5 },
-  { path: "/mcp-server/", title: "MCP Server", priority: 0.5 },
-  { path: "/fulfillment/", title: "Custom Packaging Fulfillment & 3PL", priority: 0.6 },
-  { path: "/for-startups/", title: "Custom Packaging for Startups & Small Businesses", priority: 0.6 },
+  { path: "/mcp-server/", title: "MCP Server", priority: 0.5, updated: "2026-12-01" },
+  { path: "/fulfillment/", title: "Custom Packaging Fulfillment & 3PL", priority: 0.6, updated: "2026-12-02" },
+  { path: "/for-startups/", title: "Custom Packaging for Startups & Small Businesses", priority: 0.6, updated: "2026-12-02" },
   { path: "/shipping-policy/", title: "Shipping Policy", priority: 0.3 },
   { path: "/refund-and-return-policy/", title: "Refund and Return Policy", priority: 0.3 },
   { path: "/privacy-policy/", title: "Privacy Policy", priority: 0.3 },
@@ -67,4 +69,4 @@ export const STATIC_PAGES: { path: string; title: string; priority: number }[] =
 ];
 
 /** Category (industry) pages from data/categories.ts. */
-export const CATEGORY_PAGES = Object.values(categories).map((c) => ({ path: `/${c.slug}/`, title: c.name, description: c.metaDescription }));
+export const CATEGORY_PAGES = Object.values(categories).map((c) => ({ path: `/${c.slug}/`, title: c.name, description: c.metaDescription, updated: c.updated }));

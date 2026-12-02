@@ -641,6 +641,7 @@
 
   /* While the drawer is open, hide the header's hamburger and search bar so they don't sit on top of it. */
   #plHeader.pl-header-menu-open .pl-header-hamburger,
+  body.pl-header-no-scroll .plt-search-toggle,
   body.pl-header-no-scroll .plt-mobile-search {
     visibility: hidden !important;
     pointer-events: none;

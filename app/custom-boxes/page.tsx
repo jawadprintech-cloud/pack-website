@@ -6,7 +6,7 @@ export const metadata: Metadata = withSeo("/custom-boxes/", {
   alternates: { canonical: "/custom-boxes/" },
   title: "Custom Boxes | Pack Legacy",
   description:
-    "Custom printed boxes for every product type, with your logo and artwork. No minimums, free design support and free worldwide shipping.",
+    "Custom printed boxes for every product type, with your logo and artwork. No minimums, free design support and free shipping.",
 });
 
 // Product cards, in display order. They link to category pages; Book Boxes is a single product.

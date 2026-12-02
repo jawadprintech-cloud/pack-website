@@ -13,6 +13,55 @@ const turnstileKey = (process.env.TURNSTILE_SITE_KEY || process.env.Turnstile_SI
 const turnstileKeyOk = turnstileKey.length <= 30;
 if (!turnstileKeyOk) console.error("Turnstile is off: the site key is too long and may be the secret key. Check both values in Vercel.");
 
+// ---- Security headers (sent with every response) ----------------------------------------------------------------
+// Content-Security-Policy is in two parts:
+// - CSP_ENFORCED only blocks things the site never does: being framed by other sites, plugins (<object>/<embed>)
+//   and <base> tags. It cannot break a feature.
+// - CSP_REPORT_ONLY is the full list of allowed sources. Browsers do not block anything it does not allow; they report
+//   it to /api/csp-report/, which writes a "CSP report" line to the Vercel logs. After a week or two with no
+//   unexpected reports, it can be renamed to Content-Security-Policy to enforce it.
+// When a new outside service is added (an analytics snippet in the dashboard, an embed, a font), add its domain below.
+// Inline scripts stay allowed: Next.js and the dashboard snippets (Microsoft Clarity) rely on them.
+// Expected report: "script-src eval" on the /tools/ calculators. The zod library in public/toolkit/pack-tools.js tests
+// once whether eval is allowed and works without it, so do not add 'unsafe-eval' for it.
+const CSP_ENFORCED = ["frame-ancestors 'self'", "object-src 'none'", "base-uri 'self'"].join("; ");
+const CSP_REPORT_ONLY = [
+  "default-src 'self'",
+  // Turnstile, reCAPTCHA, Microsoft Clarity and Vercel's preview toolbar.
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.google.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com https://vercel.live",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com",
+  "font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com",
+  // Editors can use images and videos from any https address in the block editor.
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' blob: https:",
+  "connect-src 'self' https://challenges.cloudflare.com https://www.google.com https://*.clarity.ms https://c.bing.com https://vercel.live",
+  "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://recaptcha.google.com https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://vercel.live",
+  "worker-src 'self' blob:",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "report-uri /api/csp-report/",
+  "report-to csp",
+].join("; ");
+const CSP_HEADERS = [
+  { key: "Content-Security-Policy", value: CSP_ENFORCED },
+  { key: "Content-Security-Policy-Report-Only", value: CSP_REPORT_ONLY },
+  { key: "Reporting-Endpoints", value: 'csp="/api/csp-report/"' },
+];
+// These answer with their own, stricter Content-Security-Policy (lib/packlegacy-mcp/web-routes.ts and the dashboard's
+// file downloads in lib/admin/enquiries.ts). A header set here would replace it, so CSP_HEADERS skip them.
+const OWN_CSP = ["admin/api", "tools/box-and-insert-planner", "tools/box-size-planner", "tools/packaging-artwork-checker"];
+const SECURITY_HEADERS = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  // Browser features the site never uses. Clipboard and fullscreen (video embeds) stay allowed.
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), hid=(), midi=(), display-capture=()" },
+  // Two years. includeSubDomains is left out until every packlegacy.com subdomain is confirmed to work over HTTPS
+  // (browsers remember it, so it is hard to undo).
+  { key: "Strict-Transport-Security", value: "max-age=63072000" },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Everything in `env` is public: it is copied into the browser code. Never add a secret here (see lib/turnstile.ts and lib/recaptcha.ts).
@@ -44,8 +93,11 @@ const nextConfig = {
   },
   // Until the live site sets ALLOW_INDEXING=true (see lib/site.ts), tell search engines not to index anything.
   async headers() {
-    if (process.env.ALLOW_INDEXING === "true") return [];
-    return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+    const noindex = process.env.ALLOW_INDEXING === "true" ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+    return [
+      { source: "/:path*", headers: [...SECURITY_HEADERS, ...noindex] },
+      { source: `/:path((?!(?:${OWN_CSP.join("|")})(?:/|$)).*)`, headers: CSP_HEADERS },
+    ];
   },
 };
 

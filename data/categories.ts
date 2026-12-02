@@ -22,6 +22,8 @@ export type ContentSection = {
 };
 export type CategoryData = {
   slug: string;
+  /** Date the page content last changed (YYYY-MM-DD), used as <lastmod> in the sitemap. The block editor sets it on every content save. */
+  updated?: string;
   name: string; // "Food Boxes"
   metaTitle: string;
   metaDescription: string;
@@ -74,6 +76,7 @@ const withSpecs = (overrides: Record<string, string>): SpecRow[] => baseSpecs.ma
 export const categories: Record<string, CategoryData> = {
   "food-boxes": {
     slug: "food-boxes",
+    updated: "2026-12-02",
     name: "Food Boxes",
     metaTitle: "Custom Food Boxes Wholesale | No MOQ & Free Shipping | Pack Legacy",
     metaDescription: "Custom printed food boxes for takeout, delivery and retail. Grease-resistant, food-safe materials, no minimum order and free shipping.",
@@ -377,7 +380,7 @@ export const categories: Record<string, CategoryData> = {
           ],
           [
             "Free shipping:",
-            "Standard shipping is free worldwide on every order. Delivery takes 8–10 business days, including shipping."
+            "Standard shipping is free on every order. Delivery takes 8–10 business days, including shipping."
           ],
           [
             "Rush orders available:",
@@ -397,7 +400,7 @@ export const categories: Record<string, CategoryData> = {
       { q: "Can I get a sample before placing a bulk order?", a: "Yes. Request a free sample kit before committing to a bulk run. [Contact us](/contact-us/) or visit our [sample kits page](/sample-kits/) to get started." },
       { q: "How long does delivery take?", a: "Standard delivery takes 8 to 10 business days after proof approval and payment, including shipping. Rush orders are available contact us with your deadline." },
       { q: "Can food boxes be printed inside and outside?", a: "Yes. We offer full inside printing, outside printing, or both — perfect for adding a branded unboxing experience." },
-      { q: "Do you charge for shipping, dies, or plates?", a: "There are no die or plate charges. Standard shipping is free worldwide on every order, with no minimum. Rush shipping costs extra." },
+      { q: "Do you charge for shipping, dies, or plates?", a: "There are no die or plate charges. Standard shipping is free on every order, with no minimum. Rush shipping costs extra." },
       { q: "Do you offer eco-friendly food packaging?", a: "Yes. All our materials are 100% recyclable and sustainably sourced — including kraft, cardboard, and paperboard options." },
     ],
     productNotes: {
@@ -418,6 +421,7 @@ export const categories: Record<string, CategoryData> = {
 
   "retail-boxes": {
     slug: "retail-boxes",
+    updated: "2026-11-30",
     name: "Retail Boxes",
     metaTitle: "Custom Retail Boxes | No MOQ & Free Shipping | Pack Legacy",
     metaDescription: "Custom printed retail boxes in any size and style. Premium finishes, free design support, no minimum order and free shipping.",
@@ -519,6 +523,7 @@ export const categories: Record<string, CategoryData> = {
 
   "bakery-boxes": {
     slug: "bakery-boxes",
+    updated: "2026-11-30",
     name: "Bakery Boxes",
     metaTitle: "Custom Bakery Boxes Wholesale | No MOQ | Pack Legacy",
     metaDescription: "Custom printed bakery boxes for cakes, cupcakes, cookies and pastries. Food-safe, grease-resistant materials, no minimum order, free shipping.",
@@ -624,6 +629,7 @@ export const categories: Record<string, CategoryData> = {
 
   "cbd-boxes": {
     slug: "cbd-boxes",
+    updated: "2026-11-30",
     name: "CBD Boxes",
     metaTitle: "Custom CBD Boxes at Wholesale Rate | Pack Legacy",
     metaDescription: "Custom CBD packaging for oils, tinctures, gummies, vapes and topicals. Child-resistant options, premium finishes, no minimum order, free shipping.",
@@ -839,6 +845,7 @@ export const categories: Record<string, CategoryData> = {
 
   "gift-boxes": {
     slug: "gift-boxes",
+    updated: "2026-11-30",
     name: "Gift Boxes",
     metaTitle: "Custom Gift Boxes | Wholesale and No Minimums | Pack Legacy",
     metaDescription: "Custom printed gift boxes for corporate gifts, weddings, holidays and launches. Premium finishes, no minimum order and free shipping.",
@@ -954,6 +961,7 @@ export const categories: Record<string, CategoryData> = {
 
   "cosmetic-boxes": {
     slug: "cosmetic-boxes",
+    updated: "2026-12-02",
     name: "Cosmetic Boxes",
     metaTitle: "Custom Cosmetic & Makeup Packaging Boxes | Pack Legacy",
     metaDescription: "Custom printed cosmetic boxes for lipstick, foundation, skincare and perfume. Premium finishes, inserts, no minimum order and free shipping.",
@@ -1045,7 +1053,7 @@ export const categories: Record<string, CategoryData> = {
       { q: "How many minimum boxes should I order?", a: "We have no minimum order quantity requirement; you can order as many boxes as you need." },
       { q: "When will I receive my custom box order?", a: "Standard delivery takes 8 to 10 business days after proof approval and payment, including shipping. If you need a rush order, you can discuss it with us." },
       { q: "Will I receive any proof for my custom boxes?", a: "Yes. You can request a 3D mockup or 2D proof of your box from our design support team. Once you approve the digital proof, we will start the manufacturing process." },
-      { q: "Do I have to pay the shipping fee?", a: "Standard shipping is free worldwide on every order, with no minimum. Rush shipping costs extra." },
+      { q: "Do I have to pay the shipping fee?", a: "Standard shipping is free on every order, with no minimum. Rush shipping costs extra." },
     ],
     productNotes: {
       "bath-bomb-boxes": "Trendy custom cream boxes in vibrant colors and precise sizes to display your cream products beautifully.",
@@ -1069,6 +1077,7 @@ export const categories: Record<string, CategoryData> = {
 
   "apparel-boxes": {
     slug: "apparel-boxes",
+    updated: "2026-12-02",
     name: "Apparel Boxes",
     metaTitle: "Custom Apparel Boxes Wholesale | Pack Legacy",
     metaDescription: "Custom apparel boxes for t-shirts, hoodies, dresses and accessories. Logo printing, premium finishes, no minimum order and free shipping.",
@@ -1167,7 +1176,7 @@ export const categories: Record<string, CategoryData> = {
       { q: "What materials are used for custom apparel boxes?", a: "We use cardstock, kraft, corrugated cardboard, and rigid materials depending on your product and packaging needs." },
       { q: "What is the minimum order quantity?", a: "There is no minimum order requirement, so you can order according to your business needs." },
       { q: "Can I get custom sizes and designs?", a: "Yes, all our apparel boxes are fully customizable in size, shape, design, and printing." },
-      { q: "Do you offer free shipping?", a: "Standard shipping is free worldwide on every order, with no minimum. Rush shipping costs extra." },
+      { q: "Do you offer free shipping?", a: "Standard shipping is free on every order, with no minimum. Rush shipping costs extra." },
       { q: "Are these boxes eco-friendly?", a: "Yes, we offer recyclable and sustainable materials like kraft and eco-friendly cardstock options." },
     ],
     productNotes: {
@@ -1183,6 +1192,7 @@ export const categories: Record<string, CategoryData> = {
 
   "candle-boxes": {
     slug: "candle-boxes",
+    updated: "2026-11-30",
     name: "Candle Boxes",
     metaTitle: "Custom Candle Boxes | Wholesale Rates & Free Shipping | Pack Legacy",
     metaDescription: "Custom printed candle boxes for jar, taper and votive candles. Kraft, rigid and corrugated options, no minimum order and free shipping.",
@@ -1299,6 +1309,7 @@ export const categories: Record<string, CategoryData> = {
 
   "display-boxes": {
     slug: "display-boxes",
+    updated: "2026-12-02",
     name: "Display Boxes",
     metaTitle: "Custom Printed Display Boxes Wholesale | Pack Legacy",
     metaDescription: "Custom counter, PDQ, pop-up and shelf-ready display boxes that boost visibility at checkout. No minimum order and free shipping.",
@@ -1437,7 +1448,7 @@ export const categories: Record<string, CategoryData> = {
       },
       {
         "q": "What is your minimum order quantity for cardboard display boxes?",
-        "a": "We do not have any minimum order quantity for cardboard display boxes. You can order as many as you need or as few as one box. Check out clients’ testimonials about our packaging solutions Verified Customer Reviews \"Great experience with PL. The communication was excellent, the service was smooth, and my order was shipped right on time. Highly Recommended!\" \"Really happy with the custom boxes for my beauty brand form Pack Legacy. They look nice and the quality is good.\" \"I've tried other suppliers, but Pack Legacy always delivers on time. Got my printed boxes arrived on time, and with free shipping, too. Well done!\" \"The perfume boxes I ordered had foiling and embossing that made my products feel luxurious. Worth every penny.\" \"Excellent service from PL. excellent communication and timely shipped\""
+        "a": "We do not have any minimum order quantity for cardboard display boxes. You can order as many as you need or as few as one box. Check out clients’ testimonials about our packaging solutions Verified Customer Reviews \"Great experience with PL. The communication was excellent, the service was smooth, and my order was shipped right on time. Highly Recommended!\" \"I didn't think changing the packaging would make such a difference but my products look so much better in these boxes. Glad I went with Pack Legacy it's nice to finally have packaging I'm happy as packaging with as the product itself...\" \"I've tried other suppliers, but Pack Legacy always delivers on time. Got my printed boxes arrived on time, and with free shipping, too. Well done!\" \"Really happy with the boxes I received from Pack Legacy. The quality was good and the whole process was pretty smooth. The team was easy to work with and understood exactly what I needed.\" \"Excellent service from PL. excellent communication and timely shipped\""
       }
     ],
     productNotes: {
@@ -1454,6 +1465,7 @@ export const categories: Record<string, CategoryData> = {
 
   "rigid-boxes": {
     slug: "rigid-boxes",
+    updated: "2026-12-01",
     name: "Rigid Boxes",
     metaTitle: "Order Custom Rigid Boxes at Wholesale Rates",
     metaDescription: "Order luxury rigid boxes at wholesale rates for high-end products. Customize them with your brand's stunning designs for a lasting impression and unboxing experience.",
@@ -1638,6 +1650,7 @@ export const categories: Record<string, CategoryData> = {
 
   "mailer-boxes": {
     slug: "mailer-boxes",
+    updated: "2026-11-30",
     name: "Mailer Boxes",
     metaTitle: "Custom Mailer Boxes | No Minimum Order | Pack Legacy",
     metaDescription: "Custom printed corrugated mailer boxes for eCommerce, subscriptions and PR kits. Inside printing, inserts, no minimum order and free shipping.",
@@ -1752,6 +1765,7 @@ export const categories: Record<string, CategoryData> = {
   },
   "corrugated-boxes": {
     slug: "corrugated-boxes",
+    updated: "2026-11-30",
     name: "Corrugated Boxes",
     metaTitle: "Custom Corrugated & Shipping Boxes | No Minimum Order | Pack Legacy",
     metaDescription: "Custom printed corrugated shipping boxes in E-flute and B-flute, single, double or triple wall. Custom sizes, inserts, no minimum order and free shipping.",
@@ -1933,6 +1947,7 @@ export const categories: Record<string, CategoryData> = {
 
   "jewelry-boxes": {
     slug: "jewelry-boxes",
+    updated: "2026-11-30",
     name: "Jewelry Boxes",
     metaTitle: "Custom Jewelry Packaging Boxes at Wholesale Rates | Pack Legacy",
     metaDescription: "Custom jewelry boxes for retail, wholesale and bulk orders. Ring, earring, necklace and bracelet boxes with your logo. No minimum order and free shipping.",
@@ -2061,6 +2076,7 @@ export const categories: Record<string, CategoryData> = {
 
   "folding-cartons": {
     slug: "folding-cartons",
+    updated: "2026-11-30",
     name: "Folding Cartons",
     metaTitle: "Custom Folding Cartons | Wholesale, No MOQ, Free Shipping | Pack Legacy",
     metaDescription: "Custom folding cartons in any size, style and print. Order folding cartons at wholesale prices with free design support, no minimum order and free shipping.",
@@ -2183,6 +2199,7 @@ export const categories: Record<string, CategoryData> = {
 
   "soap-boxes": {
     slug: "soap-boxes",
+    updated: "2026-12-01",
     name: "Soap Boxes",
     metaTitle: "Custom Soap Boxes | Wholesale & No Minimums | Pack Legacy",
     metaDescription: "Custom soap boxes made for retail impact at wholesale prices, with fast turnaround, no minimum order and free shipping. Get a free quote.",
@@ -2306,6 +2323,7 @@ export const categories: Record<string, CategoryData> = {
 
   "custom-mylar-bags": {
     slug: "custom-mylar-bags",
+    updated: "2026-12-02",
     name: "Mylar Bags",
     metaTitle: "Custom Mylar Bags at Wholesale Prices | Pack Legacy",
     metaDescription: "Custom mylar bags that preserve freshness and support compliance, at wholesale prices. Stand-up pouches and child-resistant bags with free shipping.",
@@ -2439,7 +2457,7 @@ export const categories: Record<string, CategoryData> = {
       ["Dimensions", "All Custom Sizes & Shapes"],
       ["Styles", "Flat, Gusseted, Stand-Up, Ziplock, Spout, Child-Resistant"],
       ["Material", "Polyester Films (BoPET) in Metalized Films or White Films"],
-      ["Stock Thickness", "2.5mil, 3mil, 4mil, 5mil, 7mil (depending on product needs)"],
+      ["Stock Thickness", "2.5mil, 3mil, 4mil, 5mil, 7.5mil (depending on product needs)"],
       ["Color Print", "CMYK, Pantone (PMS)"],
       ["Printing Options", "Digital Printing, Rotogravure Printing"],
       ["Coating & Laminations", "Gloss, Matte, Spot UV, Soft Touch, Metallic, Anti-Scratch Lamination"],
@@ -2457,7 +2475,7 @@ export const categories: Record<string, CategoryData> = {
       { q: "Can mylar packaging bags preserve food items?", a: "Yes. Our mylar bags offer excellent barrier protection to safeguard food items from oxygen, moisture, and odors, keeping them fresh, safe, and market-ready." },
       { q: "Can I order Mylar bags in custom sizes?", a: "Yes. We offer both standard dimensions and fully customizable sizes and shapes to fit your product perfectly." },
       { q: "How long does mylar bag production take?", a: "Our standard delivery time is 8–10 business days, including shipping, with rush options available for urgent orders." },
-      { q: "What’s the shipping fee for printed mylar bags?", a: "Standard shipping is free worldwide on every order, with no minimum. Rush shipping costs extra." },
+      { q: "What’s the shipping fee for printed mylar bags?", a: "Standard shipping is free on every order, with no minimum. Rush shipping costs extra." },
     ],
     productNotes: {
       "die-cut-mylar-bags": "Customizable mylar bags in die-cut designs that enhance shelf appeal, durability, and product visibility.",
@@ -2468,6 +2486,7 @@ export const categories: Record<string, CategoryData> = {
 
   "custom-paper-bags": {
     slug: "custom-paper-bags",
+    updated: "2026-11-30",
     name: "Paper Bags",
     metaTitle: "Custom Paper Bags | Low MOQ & Wholesale Prices | Pack Legacy",
     metaDescription: "Custom paper bags with your logo, brand colors and premium finishes. Order from 100 bags, with free design support and free shipping.",
@@ -2587,6 +2606,7 @@ export const categories: Record<string, CategoryData> = {
   },
   "packaging-inserts": {
     slug: "packaging-inserts",
+    updated: "2026-11-30",
     name: "Packaging Inserts",
     metaTitle: "Custom Box Inserts & Packaging Inlays",
     metaDescription: "Protect your delicate and luxurious products with the help of custom packaging box inserts while enhancing the unboxing experience. Free shipping.",

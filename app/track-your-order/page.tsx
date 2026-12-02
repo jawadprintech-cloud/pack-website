@@ -17,7 +17,7 @@ const journey = [
   { title: "In production", text: "We print and build your boxes.", icon: <Icons.box /> },
   { title: "Quality check", text: "Every order is inspected before it is packed.", icon: <Icons.shield /> },
   { title: "Shipped", text: "We email your tracking number and carrier link.", icon: <Icons.mail />, mail: true },
-  { title: "In transit", text: "On its way, with free worldwide shipping. Standard orders take 8–10 business days in total.", icon: <Icons.truck /> },
+  { title: "In transit", text: "On its way, with free shipping. Standard orders take 8–10 business days in total.", icon: <Icons.truck /> },
   { title: "Delivered", text: "Your boxes arrive, ready to fill.", icon: <Icons.flag /> },
 ];
 

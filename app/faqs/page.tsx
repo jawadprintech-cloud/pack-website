@@ -21,7 +21,7 @@ const faqs = [
   { q: "Do I have to pay for any hidden fees? What about die and plate costs?", a: "No, we don’t charge our clients any hidden fees, and you will not have to pay for die and plate costs, either." },
   { q: "When will I receive my custom box order?", a: "Standard delivery takes 8 to 10 business days after proof approval and payment, including shipping. If you need a rush order, you can discuss it with us." },
   { q: "Do you provide eco-friendly options?", a: "Yes, we use materials like kraft, paperboard, and cardboard for eco-friendly custom boxes." },
-  { q: "Do I have to pay the shipping fee?", a: "Standard shipping is free worldwide on every order, with no minimum. Rush shipping costs extra." },
+  { q: "Do I have to pay the shipping fee?", a: "Standard shipping is free on every order, with no minimum. Rush shipping costs extra." },
 ];
 
 export default function FaqsPage() {

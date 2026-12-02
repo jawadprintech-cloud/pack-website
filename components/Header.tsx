@@ -1,7 +1,7 @@
 "use client";
 
 // Header copied from https://packlegacy.com/ (top bar, logo row and main navigation).
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import SearchBox from "@/components/SearchBox";
 import { NO_MOQ_MESSAGE, isBagHref } from "@/lib/moq";
@@ -69,10 +69,11 @@ function TopCarousel() {
 const NOJS_MENU =
   `<a class="pl-header-hamburger pl-nojs-burger" href="#plMainNav" aria-label="Open menu"><svg class="pli pli-bars" aria-hidden="true"><use href="#i-bars"></use></svg></a>` +
   `<style>@media (max-width:1024px){` +
-  `#plHeader #plHamburger,#plHeader #plMobileClose{display:none!important}` +
+  `#plHeader #plHamburger,#plHeader #plMobileClose,.plt-search-toggle{display:none!important}` +
+  `.plt-nav-row>#plHeader{margin-left:auto}` +
   `#plHeader .pl-nojs-burger,#plHeader .pl-nojs-close{display:inline-flex!important;position:relative;z-index:1102}` +
   `#plHeader .pl-header-nav:target{opacity:1;visibility:visible;pointer-events:auto;transform:none}` +
-  `#plHeader:has(#plMainNav:target) .pl-nojs-burger,body:has(#plMainNav:target) .plt-mobile-search{visibility:hidden}` +
+  `#plHeader:has(#plMainNav:target) .pl-nojs-burger,body:has(#plMainNav:target) .plt-mobile-search,body:has(#plMainNav:target) .plt-search-toggle{visibility:hidden}` +
   `#plHeader .pl-header-has-dropdown>.pl-header-dropdown{display:block!important;padding:4px 0 10px}` +
   `#plHeader .pl-header-has-dropdown>.pl-header-mega{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;padding:6px 0 14px}` +
   `#plHeader .pl-header-dropdown-arrow{display:none}` +
@@ -241,11 +242,11 @@ const mega = [
       ["Mailer Boxes", "/mailer-boxes/"],
       ["Corrugated Boxes", "/corrugated-boxes/"],
       ["Subscription Boxes", "/product/subscription-boxes/"],
-      ["Kraft Boxes", "/product/kraft-boxes/"],
-      ["Die-Cut Boxes", "/product/die-cut-boxes/"],
-      ["Auto-Lock Bottom", "/product/auto-lock-bottom-boxes/"],
-      ["123 Bottom Boxes", "/product/123-bottom-boxes/"],
-      ["Handle Boxes", "/product/handle-boxes/"],
+      ["Corrugated Mailer Boxes", "/product/corrugated-mailer-boxes/"],
+      ["White Mailer Boxes", "/product/white-mailer-boxes/"],
+      ["Black Mailer Boxes", "/product/black-mailer-boxes/"],
+      ["Colored Mailer Boxes", "/product/colored-mailer-boxes/"],
+      ["Literature Mailer Boxes", "/product/literature-mailer-boxes/"],
     ],
   },
   {
@@ -271,7 +272,7 @@ const mega = [
       ["Dispenser Boxes", "/product/dispenser-boxes/"],
       ["Front Cut-Out Display", "/product/front-cut-out-display-boxes/"],
       ["Perforated Boxes", "/product/perforated-boxes/"],
-      ["Bath Bomb Boxes", "/product/bath-bomb-boxes/"],
+      ["PDQ Display Boxes", "/product/pdq-boxes/"],
     ],
   },
   {
@@ -311,6 +312,49 @@ function IconSprite() {
         <symbol id="i-phone" viewBox="0 0 512 512"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z" /></symbol>
       </defs>
     </svg>
+  );
+}
+
+/* Tablet/mobile search: a search button beside the menu button opens a panel under the logo row. The search box is
+   only mounted while the panel is open, and gets focus when it opens. Escape in an empty box closes the panel. */
+function MobileSearch() {
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (open) panel.current?.querySelector("input")?.focus();
+  }, [open]);
+  const close = () => {
+    setOpen(false);
+    button.current?.focus();
+  };
+  return (
+    <>
+      <button
+        ref={button}
+        type="button"
+        className="plt-search-toggle plt-mobile"
+        aria-label={open ? "Close search" : "Search products"}
+        aria-expanded={open}
+        aria-controls="plMobileSearch"
+        onClick={() => (open ? close() : setOpen(true))}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          {open ? <path d="M18 6 6 18M6 6l12 12" /> : <><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></>}
+        </svg>
+      </button>
+      <div
+        ref={panel}
+        className="plt-mobile-search plt-mobile"
+        id="plMobileSearch"
+        hidden={!open}
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && !(e.target as HTMLInputElement).value) close();
+        }}
+      >
+        {open && <SearchBox />}
+      </div>
+    </>
   );
 }
 
@@ -374,11 +418,9 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Row 3: main navigation (desktop) / logo + search + hamburger (mobile) */}
+      {/* Row 3: main navigation (desktop) / logo + search button + hamburger, with the search panel below (mobile) */}
       <div className="plt-nav-row">
-        <div className="plt-mobile-search plt-mobile">
-          <SearchBox />
-        </div>
+        <MobileSearch />
         <div className="plt-mobile-logo plt-mobile">
           <a href="/">
             <img src="/images/pack-legacy-logo.svg" alt="Pack legacy Logo" width={1283} height={270} />
@@ -472,18 +514,20 @@ export default function Header() {
                 <li className="pl-header-has-dropdown">
                   <div className="pl-header-top-item">
                     <button type="button" className="pl-header-nav-link pl-header-parent-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="pl-dd-styles">
-                      Box By Styles
+                      Box by Style
                     </button>
-                    <Arrow controls="pl-dd-styles" label="Open Box By Styles menu" />
+                    <Arrow controls="pl-dd-styles" label="Open Box by Style menu" />
                   </div>
                   <div className="pl-header-dropdown" id="pl-dd-styles">
                     <ul>
-                      <li><a href={`${SITE}/mailer-boxes/`}>Mailer Boxes</a></li>
-                      <li><a href={`${SITE}/product/tray-sleeve-boxes/`}>Tray And Sleeve Boxes</a></li>
-                      <li><a href={`${SITE}/display-boxes/`}>Display Boxes</a></li>
-                      <li><a href={`${SITE}/product/gable-boxes/`}>Gable Boxes</a></li>
                       <li><a href={`${SITE}/product/straight-tuck-end-boxes/`}>Straight Tuck End Boxes</a></li>
-                      <li><a className="pl-header-viewall" href={`${SITE}/box-by-style/`}>View Box By Style</a></li>
+                      <li><a href={`${SITE}/product/reverse-tuck-end-boxes/`}>Reverse Tuck End Boxes</a></li>
+                      <li><a href={`${SITE}/product/auto-lock-bottom-boxes/`}>Auto-Lock Bottom Boxes</a></li>
+                      <li><a href={`${SITE}/product/123-bottom-boxes/`}>1-2-3 Bottom Boxes</a></li>
+                      <li><a href={`${SITE}/product/roll-end-tuck-top-boxes/`}>Roll End Tuck Top Boxes</a></li>
+                      <li><a href={`${SITE}/product/tray-sleeve-boxes/`}>Tray and Sleeve Boxes</a></li>
+                      <li><a href={`${SITE}/product/gable-boxes/`}>Gable Boxes</a></li>
+                      <li><a className="pl-header-viewall" href={`${SITE}/box-by-style/`}>View All Box Styles</a></li>
                     </ul>
                   </div>
                 </li>

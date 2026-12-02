@@ -10,14 +10,6 @@ type Card = { name: string; href: string; img: string };
 export type ShopTab = { id: string; tab: string; title: string; page?: string; cards: Card[] };
 type Sort = "featured" | "az" | "za";
 
-const LayersIcon = () => (
-  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="m12 2 10 5-10 5L2 7l10-5z" />
-    <path d="m2 12 10 5 10-5" />
-    <path d="m2 17 10 5 10-5" />
-  </svg>
-);
-
 const styles = (n: number) => `${n} ${n === 1 ? "style" : "styles"}`;
 
 function Grid({ cards, sort }: { cards: Card[]; sort: Sort }) {
@@ -36,8 +28,8 @@ function Grid({ cards, sort }: { cards: Card[]; sort: Sort }) {
                 <span className="cb-badge">Instock</span>
               </span>
               <span className="cb-chips">
-                <span className="cb-chip"><span className="cb-chip-icon"><LayersIcon /></span>{moqLabel(c.href)}</span>
-                <span className="cb-chip"><span className="cb-chip-icon"><LayersIcon /></span>Free Shipping</span>
+                <span className="cb-chip"><span className="cb-chip-icon" aria-hidden="true" />{moqLabel(c.href)}</span>
+                <span className="cb-chip"><span className="cb-chip-icon" aria-hidden="true" />Free Shipping</span>
               </span>
             </span>
           </a>

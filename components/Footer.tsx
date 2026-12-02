@@ -228,7 +228,7 @@ export default function Footer() {
             </p>
             <div className="pl-footer__payment">
               <span className="pl-footer__pay-label">Accepted payments</span>
-              <img src="/images/payments.png" alt="Accepted payment methods" />
+              <img src="/images/payments.png" alt="Accepted payment methods" width={288} height={18} loading="lazy" />
             </div>
           </div>
         </div>

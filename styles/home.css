@@ -491,6 +491,9 @@
 .plh .h-review blockquote { margin: 20px 0 0; color: var(--h-ink); font-size: 1.08rem; line-height: 1.65; }
 .plh .h-review figcaption { margin-top: auto; padding-top: 16px; border-top: 1px solid #ecece8; font-size: 1.05rem; color: var(--h-ink); }
 .plh .h-review blockquote + figcaption { margin-top: 28px; }
+.plh .h-review-more { display: inline; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--h-green); cursor: pointer; white-space: nowrap; }
+.plh .h-review-more:hover { text-decoration: underline; }
+.plh .h-review-more:focus-visible { outline: 2px solid var(--h-green); outline-offset: 2px; border-radius: 2px; }
 
 /* CTA */
 .plh .h-cta {

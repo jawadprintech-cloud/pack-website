@@ -32,7 +32,7 @@ const faqs = [
   { q: "Can I order a sample before placing a bulk order for my custom box?", a: "Yes, you can contact our customer representative to order a box sample." },
   { q: "Are there hidden fees, or die and plate costs?", a: "No. There are no hidden fees, and you never pay for dies or printing plates." },
   { q: "When will I receive my custom box order?", a: "Standard delivery takes 8 to 10 business days after proof approval and payment, including shipping. Need them sooner? Ask us about a rush order." },
-  { q: "Do I pay for shipping, and do you ship outside the US?", a: "Standard shipping is free worldwide on every order, with no minimum. Rush shipping costs extra. Yes, we ship worldwide." },
+  { q: "Do I pay for shipping, and do you ship outside the US?", a: "Standard shipping is free on every order, with no minimum. Rush shipping costs extra. Yes, we ship worldwide." },
 ];
 
 export default function GetAQuotePage() {

@@ -2,8 +2,8 @@
 // The list is rendered twice (second copy aria-hidden) so the CSS loop is seamless. Styles: styles/magnetic-boxes.css.
 const reviews: [string, string][] = [
   ["Clarke Wayne", "…my order was shipped right on time."],
-  ["Emily Ron", "The perfume boxes I ordered had foiling and embossing that made my products feel luxurious. Worth every penny."],
-  ["Carrie Suda", "They look nice and the quality is good."],
+  ["Owen Parker", "Really happy with the boxes I received from Pack Legacy. The quality was good and the whole process was pretty smooth. The team was easy to work with and understood exactly what I needed."],
+  ["Carrie Suda", "I didn't think changing the packaging would make such a difference but my products look so much better in these boxes."],
   ["Olivia", "Excellent service from PL. Excellent communication and timely shipped."],
 ];
 

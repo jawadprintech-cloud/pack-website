@@ -5,6 +5,7 @@ import FaqCards from "@/components/FaqCards";
 import { moqLabel } from "@/lib/moq";
 import { QUOTE_ENDPOINT, submitQuote, thankYouUrl } from "@/lib/quote";
 import quoteTickerMarkup from "@/components/quote/quoteTicker";
+import { photoAlt } from "@/lib/imageAlt";
 
 
 export const ArrowUpRight = () => (
@@ -89,7 +90,7 @@ export function HeroSlider() {
     heroSlides.map((s, i) => (
       <li key={(copy ? "b" : "a") + s.img} className="h-hero-slide" style={{ "--i": i } as React.CSSProperties} aria-hidden={copy || undefined}>
         <a href={s.href} tabIndex={copy ? -1 : undefined}>
-          <img src={s.img} alt="" width={600} height={600} loading={i < 2 && !copy ? "eager" : "lazy"} style={s.pos ? { objectPosition: s.pos } : undefined} />
+          <img src={s.img} alt={copy ? "" : photoAlt(s.img, s.name)} width={600} height={600} loading={i < 2 && !copy ? "eager" : "lazy"} style={s.pos ? { objectPosition: s.pos } : undefined} />
           <span className="h-hero-shine" aria-hidden="true" />
           <span className="h-hero-cap">
             {s.name}
@@ -156,7 +157,7 @@ export function FormatGrid() {
           <li key={f.href}>
             <a className="h-format-card" href={f.href}>
               <span className="h-format-img">
-                <img src={f.img} alt="" width={600} height={600} loading="lazy" />
+                <img src={f.img} alt={photoAlt(f.img, f.name)} width={600} height={600} loading="lazy" />
                 <span className="h-format-tag">{tag}</span>
               </span>
               <span className="h-format-body">

@@ -16,7 +16,8 @@ export type EditorData = { format: Format; title: string; blocks: unknown[]; met
 const { POSTS, OVERVIEWS, ARTICLES, CATEGORIES, POST_CATEGORIES } = site;
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 /** Category text edited beside the blocks. Specifications and product lists keep their own screen. */
-const CATEGORY_META = ["name", "intro", "strong", "takeaway", "gridTitle", "gridIntro", "whyTitle", "whyIntro", "whyBullets", "moqLabel", "faqs"];
+const CATEGORY_META = ["name", "updated", "intro", "strong", "takeaway", "gridTitle", "gridIntro", "whyTitle", "whyIntro", "whyBullets", "moqLabel", "faqs"];
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const POST_META = ["date", "category", "image", "excerpt"];
 
 const articleFile = (slug: string) => {
@@ -77,7 +78,7 @@ export async function save(kind: string, slug: string, hash: string, doc: { titl
     checkBlocks("article", blocks, old.blocks);
     checkMeta(meta, old.meta, [...POST_META, "overview"]);
     if (!POST_CATEGORIES.includes(meta.category)) throw new AdminError("Unknown blog category");
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date) || Number.isNaN(Date.parse(meta.date))) throw new AdminError("Choose a valid date");
+    if (!DATE.test(meta.date) || Number.isNaN(Date.parse(meta.date))) throw new AdminError("Choose a valid date");
     if (!imageOk(meta.image)) throw new AdminError("Choose a featured image");
     // Work out every file before writing any of them.
     const writes: [string, string][] = [];
@@ -100,6 +101,9 @@ export async function save(kind: string, slug: string, hash: string, doc: { titl
     const changes = changed({ h1: title.trim(), ...pick(meta, CATEGORY_META) }, { h1: old.title, ...old.meta });
     // From the first content change on, the page shows `blocks`; the old sections are emptied so there is only one copy.
     if (!equal(blocks, old.blocks)) Object.assign(changes, { blocks, contentIntro: "", sections: [] });
+    // `updated` is the sitemap's <lastmod>. A content change sets it to today unless the date was changed by hand.
+    if ("updated" in changes && (!DATE.test(changes.updated) || Number.isNaN(Date.parse(changes.updated)))) throw new AdminError("Choose a valid date");
+    if (Object.keys(changes).some((k) => k !== "updated") && !("updated" in changes)) changes.updated = new Date().toISOString().slice(0, 10);
     const text = src.updateEntry(CATEGORIES, old.text, "categories", slug, changes);
     if (text !== old.text) await writeFile(CATEGORIES, text);
   } else {

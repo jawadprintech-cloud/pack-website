@@ -157,7 +157,7 @@ export default function AboutPage() {
             <div className="abt-b abt-b-wide">
               <div>
                 <span className="ip-icon-badge"><Icons.truck /></span>
-                <h3>Fast turnaround, free worldwide shipping</h3>
+                <h3>Fast turnaround, free shipping</h3>
                 <p>8–10 business days from proof approval and payment to your door, with tracking.</p>
               </div>
               <ol className="abt-mini-timeline" aria-label="Order timeline">

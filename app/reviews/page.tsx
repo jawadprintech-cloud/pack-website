@@ -17,28 +17,28 @@ export const metadata: Metadata = withSeo("/reviews/", {
 type Source = "pl" | "trustpilot" | "clutch";
 const reviews: { name: string; src: Source; color: string; featured?: boolean; text: string }[] = [
   { name: "Clarke Wayne", src: "pl", color: "#0b8743", featured: true, text: "Great experience with PL. The communication was excellent, the service was smooth, and my order was shipped right on time. Highly Recommended!" },
-  { name: "Emily Ron", src: "pl", color: "#2f6b3c", text: "Our perfume boxes with foiling and embossing feel so luxurious. Worth every penny." },
-  { name: "Carrie Suda", src: "pl", color: "#ff4343", text: "Really happy with the custom boxes for my beauty brand from Pack Legacy. They look nice and the quality is good." },
-  // Olivia and Johnson Ron are the two reviews on https://www.trustpilot.com/review/packlegacy.com
+  { name: "Owen Parker", src: "trustpilot", color: "#2f6b3c", text: "Really happy with the boxes I received from Pack Legacy. The quality was good and the whole process was pretty smooth. The team was easy to work with and understood exactly what I needed." },
+  { name: "Carrie Suda", src: "trustpilot", color: "#ff4343", text: "I didn't think changing the packaging would make such a difference but my products look so much better in these boxes. Glad I went with Pack Legacy it's nice to finally have packaging I'm happy as packaging with as the product itself..." },
+  // Owen Parker, Carrie Suda, Johnson Ron and Olivia are the four reviews on https://www.trustpilot.com/review/packlegacy.com
   { name: "Johnson Ron", src: "trustpilot", color: "#1d1d1b", featured: true, text: "I received my magnetic closure boxes from pack legacy, and they looked exactly as a expected, with amazing quality. …" },
   { name: "Olivia", src: "trustpilot", color: "#c4935c", text: "Excellent service from PL. excellent communication and timely shipped" },
   { name: "Lina Karl", src: "pl", color: "#5fa04e", text: "Unlike other suppliers I have used, Pack Legacy actually delivers on time. My printed boxes arrived on schedule with free shipping." },
   { name: "Anonymous", src: "clutch", color: "#b03a12", text: "I was looking for reliable packaging for my eCommerce store when I came across PackLegacy. I didn’t know much about the different packaging options, but their experts recommended mailer boxes, which turned out to be a perfect fit for my needs. They also printed my custom artwork, and I received the boxes in the exact size I requested. I am very satisfied with their service and would highly recommend them." },
 ];
 
-const sources: Record<Source, { label: string; img: string; alt: string; cls: string }> = {
-  pl: { label: "Verified customer", img: "/images/pack-legacy-logo.svg", alt: "Pack Legacy review", cls: "is-pl" },
-  trustpilot: { label: "Review on Trustpilot", img: "/images/r-trustpilot.png", alt: "Trustpilot review", cls: "is-tp" },
-  clutch: { label: "Review on Clutch", img: "/images/r-clutch.webp", alt: "Clutch review", cls: "is-clutch" },
+const sources: Record<Source, { label: string; img: string; w: number; h: number; alt: string; cls: string }> = {
+  pl: { label: "Verified customer", img: "/images/pack-legacy-logo.svg", w: 1283, h: 270, alt: "Pack Legacy review", cls: "is-pl" },
+  trustpilot: { label: "Review on Trustpilot", img: "/images/r-trustpilot.png", w: 88, h: 41, alt: "Trustpilot review", cls: "is-tp" },
+  clutch: { label: "Review on Clutch", img: "/images/r-clutch.webp", w: 107, h: 37, alt: "Clutch review", cls: "is-clutch" },
 };
 const initials = (n: string) => n.split(" ").map((w) => w[0]).join("").slice(0, 2);
 
 // Hero photo collage: each tile shows boxes a reviewer talked about. Hover zooms the photo and reveals the quote.
 // `pos` keeps the boxes in frame.
 const heroTiles = [
-  { img: "/images/cat-gift.webp", pos: "50% 50%", href: "/gift-boxes/", title: "Luxury gift boxes", name: "Emily Ron", quote: "Feel so luxurious. Worth every penny.", big: true },
-  { img: "/images/cat-magnetic.webp", pos: "50% 60%", href: "/product/magnetic-closure-boxes/", title: "Magnetic closure boxes", name: "Johnson Ron", quote: "…with amazing quality." },
-  { img: "/images/cat-cosmetic.webp", pos: "50% 60%", href: "/cosmetic-boxes/", title: "Cosmetic boxes", name: "Carrie Suda", quote: "They look nice and the quality is good." },
+  { img: "/images/cat-gift.webp", w: 708, h: 616, pos: "50% 50%", href: "/gift-boxes/", title: "Luxury gift boxes", name: "Owen Parker", quote: "The quality was good and the whole process was pretty smooth.", big: true },
+  { img: "/images/cat-magnetic.webp", w: 650, h: 650, pos: "50% 60%", href: "/product/magnetic-closure-boxes/", title: "Magnetic closure boxes", name: "Johnson Ron", quote: "…with amazing quality." },
+  { img: "/images/cat-cosmetic.webp", w: 708, h: 616, pos: "50% 60%", href: "/cosmetic-boxes/", title: "Cosmetic boxes", name: "Carrie Suda", quote: "…my products look so much better in these boxes." },
 ];
 
 const platforms = [
@@ -60,7 +60,7 @@ export default function ReviewsPage() {
           <div className="ip-rv-collage">
             {heroTiles.map((t) => (
               <a key={t.title} className={`ip-rv-tile${t.big ? " is-big" : ""}`} href={t.href}>
-                <img src={t.img} alt={t.title} style={{ objectPosition: t.pos }} loading="eager" />
+                <img src={t.img} alt={t.title} width={t.w} height={t.h} style={{ objectPosition: t.pos }} loading="eager" />
                 <span className="ip-rv-cap">
                   <strong>{t.title}</strong>
                   <span className="ip-rv-quote">“{t.quote}” <em>— {t.name}</em></span>
@@ -95,11 +95,11 @@ export default function ReviewsPage() {
                       <span className="ip-hreview-stars"><Stars size={20} /></span>
                       {r.src === "pl" ? (
                         <span className={`ip-hreview-badge ${s.cls}`}>
-                          <img src={s.img} alt={s.alt} loading="lazy" />
+                          <img src={s.img} alt={s.alt} width={s.w} height={s.h} loading="lazy" />
                         </span>
                       ) : (
                         <a className={`ip-hreview-badge ${s.cls}`} {...reviewLinkProps(r.src)}>
-                          <img src={s.img} alt={`Read this review on ${r.src === "clutch" ? "Clutch" : "Trustpilot"}`} loading="lazy" />
+                          <img src={s.img} alt={`Read this review on ${r.src === "clutch" ? "Clutch" : "Trustpilot"}`} width={s.w} height={s.h} loading="lazy" />
                         </a>
                       )}
                     </div>

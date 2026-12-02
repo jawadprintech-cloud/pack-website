@@ -43,6 +43,12 @@
   backdrop-filter: blur(2px);
   transform: scale(0.7); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* Instagram logo, drawn here once instead of as an inline SVG on every photo. */
+.insta-marquee .insta-logo::before {
+  content: ""; width: 26px; height: 26px; background: currentColor;
+  -webkit-mask: var(--insta-logo) center / contain no-repeat; mask: var(--insta-logo) center / contain no-repeat;
+}
+.insta-marquee { --insta-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='5.5'/%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Ccircle cx='17.4' cy='6.6' r='0.6' fill='%23000' stroke='none'/%3E%3C/svg%3E"); }
 .insta-marquee .insta-label {
   font-size: 0.85rem; font-weight: 700; letter-spacing: 0.02em;
   transform: translateY(8px); opacity: 0; transition: transform 0.45s ease 0.05s, opacity 0.35s ease 0.05s;

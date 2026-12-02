@@ -48,14 +48,6 @@ const faqs: FaqItem[] = [
   { q: "Do you offer free design support?", a: "Yes. Our design team helps you create, adjust or optimize your artwork so it is print-ready." },
 ];
 
-const LayersIcon = () => (
-  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="m12 2 10 5-10 5L2 7l10-5z" />
-    <path d="m2 12 10 5 10-5" />
-    <path d="m2 17 10 5 10-5" />
-  </svg>
-);
-
 export default function IndustriesPage() {
   return (
     <>
@@ -80,9 +72,9 @@ export default function IndustriesPage() {
                   <strong>4.9</strong> <span className="cb-stars" aria-label="4.9 out of 5 stars">★★★★★</span>
                   <small>Verified Customer Reviews</small>
                 </a>
-                <a {...reviewLinkProps("clutch")}><img src={"/images/r-clutch.webp"} alt="Pack Legacy reviews on Clutch" height={26} /></a>
-                <a {...reviewLinkProps("bark")}><img src={"/images/r-bark.webp"} alt="Pack Legacy reviews on Bark" height={26} /></a>
-                <a {...reviewLinkProps("trustpilot")}><img src={"/images/r-trustpilot.png"} alt="Pack Legacy reviews on Trustpilot" height={26} /></a>
+                <a {...reviewLinkProps("clutch")}><img src={"/images/r-clutch.webp"} alt="Pack Legacy reviews on Clutch" width={107} height={37} /></a>
+                <a {...reviewLinkProps("bark")}><img src={"/images/r-bark.webp"} alt="Pack Legacy reviews on Bark" width={112} height={39} /></a>
+                <a {...reviewLinkProps("trustpilot")}><img src={"/images/r-trustpilot.png"} alt="Pack Legacy reviews on Trustpilot" width={88} height={41} /></a>
               </div>
             </section>
 
@@ -106,8 +98,8 @@ export default function IndustriesPage() {
                           <span className="cb-badge">Instock</span>
                         </span>
                         <span className="cb-chips">
-                          <span className="cb-chip"><span className="cb-chip-icon"><LayersIcon /></span>No MOQ</span>
-                          <span className="cb-chip"><span className="cb-chip-icon"><LayersIcon /></span>Free Shipping</span>
+                          <span className="cb-chip"><span className="cb-chip-icon" aria-hidden="true" />No MOQ</span>
+                          <span className="cb-chip"><span className="cb-chip-icon" aria-hidden="true" />Free Shipping</span>
                         </span>
                       </span>
                     </a>

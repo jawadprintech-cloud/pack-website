@@ -3,6 +3,7 @@
 // a green tint and the Instagram logo with "View on Instagram" over that photo.
 // The list is drawn twice so the loop is seamless; the copy is hidden from screen readers and keyboard.
 // Styles: styles/insta-marquee.css (loaded in app/layout.tsx).
+import { photoAlt } from "@/lib/imageAlt";
 const INSTAGRAM = "https://www.instagram.com/pack_legacy/";
 
 export default function InstaMarquee({ images }: { images: string[] }) {
@@ -16,15 +17,9 @@ export default function InstaMarquee({ images }: { images: string[] }) {
             {set.map((src, i) => (
               <li key={`${src}-${i}`}>
                 <a href={INSTAGRAM} rel="nofollow" aria-label="View on Instagram" tabIndex={copy === 1 ? -1 : undefined}>
-                  <img src={src} alt="" width={400} height={400} loading="lazy" />
+                  <img src={src} alt={copy === 1 ? "" : photoAlt(src, "Custom packaging by Pack Legacy")} width={400} height={400} loading="lazy" />
                   <span className="insta-hover" aria-hidden="true">
-                    <span className="insta-logo">
-                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
-                        <circle cx="12" cy="12" r="4.2" />
-                        <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none" />
-                      </svg>
-                    </span>
+                    <span className="insta-logo" />
                     <span className="insta-label">View on Instagram</span>
                   </span>
                 </a>

@@ -23,7 +23,7 @@ export const metadata: Metadata = withSeo("/", {
   alternates: { canonical: "/" },
   title: "Custom Packaging & Printed Boxes | Pack Legacy",
   description:
-    "Custom packaging for brands of every size. No minimum order, free design support and free worldwide shipping on custom mailer boxes, rigid boxes and folding cartons.",
+    "Custom packaging for brands of every size. No minimum order, free design support and free shipping on custom mailer boxes, rigid boxes and folding cartons.",
 });
 
 
@@ -50,7 +50,7 @@ const perks = [
     ),
   },
   {
-    title: "Free worldwide shipping",
+    title: "Free shipping",
     text: "From production to your doorstep.",
     icon: (
       <>
@@ -118,9 +118,9 @@ export default function HomePage() {
                 <span><strong>4.9</strong> <Stars label="4.9 out of 5 stars" /></span>
                 <small>Verified Customer Reviews</small>
               </a>
-              <a {...reviewLinkProps("clutch")}><img src={"/images/r-clutch.webp"} alt="Pack Legacy reviews on Clutch" height={32} /></a>
-              <a {...reviewLinkProps("bark")}><img src={"/images/r-bark.webp"} alt="Pack Legacy reviews on Bark" height={32} /></a>
-              <a {...reviewLinkProps("trustpilot")}><img src={"/images/r-trustpilot.png"} alt="Pack Legacy reviews on Trustpilot" height={32} /></a>
+              <a {...reviewLinkProps("clutch")}><img src={"/images/r-clutch.webp"} alt="Pack Legacy reviews on Clutch" width={107} height={37} /></a>
+              <a {...reviewLinkProps("bark")}><img src={"/images/r-bark.webp"} alt="Pack Legacy reviews on Bark" width={112} height={39} /></a>
+              <a {...reviewLinkProps("trustpilot")}><img src={"/images/r-trustpilot.png"} alt="Pack Legacy reviews on Trustpilot" width={88} height={41} /></a>
             </div>
           </div>
           <HeroSlider />

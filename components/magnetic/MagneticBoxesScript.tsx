@@ -118,7 +118,8 @@ export default function MagneticBoxesScript() {
         const selected = thumbs[current];
         const source = selected.querySelector("img")!.getAttribute("src") || "";
         if (main) setBg(main, source);
-        const alt = (selected.getAttribute("aria-label") || "").replace(/^Show /, "");
+        // Product pages give each photo its description in data-alt; the Magnetic Closure Boxes page uses the button label.
+        const alt = selected.dataset.alt || (selected.getAttribute("aria-label") || "").replace(/^Show /, "");
         thumbs.forEach((t, i) => t.setAttribute("aria-pressed", String(i === current)));
         images.forEach((img) => {
           if (img.getAttribute("src") === source) return;

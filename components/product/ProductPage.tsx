@@ -9,6 +9,7 @@ import FaqCards from "@/components/FaqCards";
 import products from "@/data/products.json";
 import { categoryPageFor } from "@/data/categories";
 import { reviewLinkProps } from "@/lib/reviewProfiles";
+import { photoAlt } from "@/lib/imageAlt";
 import { isBagHref } from "@/lib/moq";
 
 export type Block = { t: string; html?: string; items?: string[]; src?: string; alt?: string; head?: string[]; rows?: string[][]; caption?: string; align?: Align; extra?: Extra };
@@ -140,16 +141,16 @@ const finishOptions = [
 // `src` is where the review was posted (same attribution as app/reviews/page.tsx); "pl" = collected directly by
 // Pack Legacy, shown with our own logo as on the Reviews page. `rest` is the part hidden behind "Read more".
 const REVIEW_LOGOS = {
-  clutch: { img: "/images/r-clutch.webp", alt: "Clutch", note: "Review on Clutch" },
-  trustpilot: { img: "/images/r-trustpilot.png", alt: "Trustpilot", note: "Review on Trustpilot" },
-  bark: { img: "/images/r-bark.webp", alt: "Bark", note: "Review on Bark" },
-  pl: { img: "/images/pack-legacy-logo.svg", alt: "Pack Legacy review", note: "Verified customer" },
+  clutch: { img: "/images/r-clutch.webp", w: 107, h: 37, alt: "Clutch", note: "Review on Clutch" },
+  trustpilot: { img: "/images/r-trustpilot.png", w: 88, h: 41, alt: "Trustpilot", note: "Review on Trustpilot" },
+  bark: { img: "/images/r-bark.webp", w: 112, h: 39, alt: "Bark", note: "Review on Bark" },
+  pl: { img: "/images/pack-legacy-logo.svg", w: 1283, h: 270, alt: "Pack Legacy review", note: "Verified customer" },
 } as const;
 const heroReviews: { who: string; text: string; rest?: string; src: keyof typeof REVIEW_LOGOS }[] = [
   { who: "Anonymous", src: "clutch", text: "I was looking for reliable packaging for my eCommerce store when I came across PackLegacy.", rest: " I didn’t know much about the different packaging options, but their experts recommended mailer boxes, which turned out to be a perfect fit for my needs. They also printed my custom artwork, and I received the boxes in the exact size I requested. I am very satisfied with their service and would highly recommend them." },
-  { who: "Emily Ron", src: "pl", text: "The perfume boxes I ordered had foiling and embossing that made my products feel luxurious. Worth every penny." },
+  { who: "Owen Parker", src: "trustpilot", text: "Really happy with the boxes I received from Pack Legacy. The quality was good and the whole process was pretty smooth.", rest: " The team was easy to work with and understood exactly what I needed." },
   { who: "Olivia", src: "trustpilot", text: "Excellent service from PL. Excellent communication and timely shipped." },
-  { who: "Carrie Suda", src: "pl", text: "They look nice and the quality is good." },
+  { who: "Carrie Suda", src: "trustpilot", text: "I didn't think changing the packaging would make such a difference but my products look so much better in these boxes.", rest: " Glad I went with Pack Legacy it's nice to finally have packaging I'm happy as packaging with as the product itself..." },
 ];
 
 /** Related cards: the ones listed on packlegacy.com, topped up with products from the same category. */
@@ -240,13 +241,13 @@ export default function ProductPage({ product: p }: { product: Product }) {
                   <div className="gallery" aria-label="Product gallery">
                     <div className="thumbs">
                       {gallery.map((src, i) => (
-                        <button key={src} type="button" aria-pressed={i === 0} aria-label={`Show ${p.title} image ${i + 1}`} style={{ "--bg": `url("${src}")` } as React.CSSProperties}>
-                          <img src={src} alt="" width={650} height={650} />
+                        <button key={src} type="button" aria-pressed={i === 0} aria-label={`Show ${p.title} image ${i + 1}`} data-alt={photoAlt(src, p.title)} style={{ "--bg": `url("${src}")` } as React.CSSProperties}>
+                          <img src={src} alt={photoAlt(src, p.title)} width={650} height={650} />
                         </button>
                       ))}
                     </div>
                     <div className="gallery-main" style={{ "--bg": `url("${gallery[0]}")` } as React.CSSProperties}>
-                      <img src={gallery[0]} alt={`${p.title} image 1`} width={650} height={650} fetchPriority="high" />
+                      <img src={gallery[0]} alt={photoAlt(gallery[0], p.title)} width={650} height={650} fetchPriority="high" />
                       <button type="button" className="expand icon-button" aria-label="Enlarge product image">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="m15 15 6 6" /><path d="m15 9 6-6" /><path d="M21 16v5h-5" /><path d="M21 8V3h-5" /><path d="M3 16v5h5" /><path d="m3 21 6-6" /><path d="M3 8V3h5" /><path d="M9 9 3 3" />
@@ -260,7 +261,7 @@ export default function ProductPage({ product: p }: { product: Product }) {
                     </div>
                     <dialog className="lightbox" aria-label="Enlarged product image">
                       <div>
-                        <img src={gallery[0]} alt={`${p.title} image 1`} width={650} height={650} />
+                        <img src={gallery[0]} alt={photoAlt(gallery[0], p.title)} width={650} height={650} />
                         <button type="button" className="expand icon-button" aria-label="Close image">
                           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M18 6 6 18" /><path d="m6 6 12 12" />
@@ -304,9 +305,9 @@ export default function ProductPage({ product: p }: { product: Product }) {
                           <div className="review-footer">
                             <div><span className="review-name">{who}</span><small>{REVIEW_LOGOS[src].note}</small></div>
                             {src === "pl" ? (
-                              <img className="review-source" src={REVIEW_LOGOS[src].img} alt={REVIEW_LOGOS[src].alt} height={22} loading="lazy" />
+                              <img className="review-source" src={REVIEW_LOGOS[src].img} alt={REVIEW_LOGOS[src].alt} width={REVIEW_LOGOS[src].w} height={REVIEW_LOGOS[src].h} loading="lazy" />
                             ) : (
-                              <a {...reviewLinkProps(src)}><img className="review-source" src={REVIEW_LOGOS[src].img} alt={`Read this review on ${REVIEW_LOGOS[src].alt}`} height={22} loading="lazy" /></a>
+                              <a {...reviewLinkProps(src)}><img className="review-source" src={REVIEW_LOGOS[src].img} alt={`Read this review on ${REVIEW_LOGOS[src].alt}`} width={REVIEW_LOGOS[src].w} height={REVIEW_LOGOS[src].h} loading="lazy" /></a>
                             )}
                           </div>
                         </figure>
@@ -377,7 +378,7 @@ export default function ProductPage({ product: p }: { product: Product }) {
                     <div className="option-grid boards">
                       {materials.map((m) => (
                         <div key={m} className="option-card">
-                          <img src={MATERIAL_IMAGES.find(([re]) => re.test(m))?.[1] || p.gallery[0]} alt="" loading="lazy" />
+                          <img src={MATERIAL_IMAGES.find(([re]) => re.test(m))?.[1] || p.gallery[0]} alt="" width={620} height={200} loading="lazy" />
                           <span><strong>{m}</strong>{materialNote(m) && <small>{materialNote(m)}</small>}</span>
                         </div>
                       ))}
@@ -389,7 +390,7 @@ export default function ProductPage({ product: p }: { product: Product }) {
                 <div className="option-grid">
                   {finishOptions.map(([img, t, d]) => (
                     <div key={t} className="option-card">
-                      <img src={img} alt="" loading="lazy" />
+                      <img src={img} alt="" width={450} height={200} loading="lazy" />
                       <span><strong>{t}</strong><small>{d}</small></span>
                     </div>
                   ))}

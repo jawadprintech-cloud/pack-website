@@ -61,14 +61,6 @@ const reasons = [
 
 const instagram = ["/images/cat-cbd.webp", "/images/cat-magnetic.webp", "/images/ig-cake.webp", "/images/ig-cookie.webp", "/images/ig-pastry.webp", "/images/cat-cosmetic.webp"];
 
-const LayersIcon = () => (
-  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="m12 2 10 5-10 5L2 7l10-5z" />
-    <path d="m2 12 10 5 10-5" />
-    <path d="m2 17 10 5 10-5" />
-  </svg>
-);
-
 const Arrow = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M5 12h14" />
@@ -194,10 +186,10 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
                         {c.note && <span className="cb-card-note">{c.note}</span>}
                         <span className="cb-chips">
                           <span className="cb-chip">
-                            <span className="cb-chip-icon"><LayersIcon /></span>{moqLabel ?? "No MOQ"}
+                            <span className="cb-chip-icon" aria-hidden="true" />{moqLabel ?? "No MOQ"}
                           </span>
                           <span className="cb-chip">
-                            <span className="cb-chip-icon"><LayersIcon /></span>Free Shipping
+                            <span className="cb-chip-icon" aria-hidden="true" />Free Shipping
                           </span>
                         </span>
                       </span>
