@@ -790,7 +790,7 @@ export const categories: Record<string, CategoryData> = {
       { q: "How many minimum boxes should I order?", a: "We have no minimum order quantity requirement; you can order as many boxes as you need." },
       { q: "When will I receive my custom box order?", a: "Standard delivery takes 8 to 10 business days after proof approval and payment, including shipping. If you need a rush order, you can discuss it with us." },
       { q: "Will I receive any proof for my custom boxes?", a: "Yes. You can request a 3D mockup or 2D proof of your box from our design support team. Once you approve the digital proof, we will start the manufacturing process." },
-      { q: "Do I have to pay the shipping fee?", a: "Standard shipping is free worldwide on every order, with no minimum. Rush shipping costs extra." },
+      { q: "Do I have to pay the shipping fee?", a: "Standard shipping is free on every order, with no minimum. Rush shipping costs extra." },
     ],
     productNotes: {
       "bath-bomb-boxes": "Trendy custom cream boxes in vibrant colors and precise sizes to display your cream products beautifully.",
