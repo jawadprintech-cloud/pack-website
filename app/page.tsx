@@ -50,7 +50,7 @@ const perks = [
     ),
   },
   {
-    title: "Free worldwide shipping",
+    title: "Free shipping",
     text: "From production to your doorstep.",
     icon: (
       <>
