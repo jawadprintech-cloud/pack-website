@@ -73,6 +73,48 @@ const withSpecs = (overrides: Record<string, string>): SpecRow[] => baseSpecs.ma
 
 export const categories: Record<string, CategoryData> = {
   "food-boxes": {
+    blocks: [
+      { h2: "Choose the Right Food Box for What You’re Packaging" },
+      { p: "" },
+      { table: { head: ["Food Type", "Recommended Packaging", "Important Feature"], rows: [["Burgers & sandwiches", "Clamshell or tuck‑style box", "Grease resistance + ventilation"], ["Pizza", "Corrugated pizza box", "Heat retention + airflow"], ["Fries", "Open‑top fry carton", "Grease resistance"], ["Cakes & pastries", "Paperboard or corrugated bakery box", "Structural support"], ["Chocolates & truffles", "Folding or rigid box with inserts", "Product separation"], ["Frozen food", "Coated paperboard or corrugated", "Moisture resistance"], ["Takeout meals", "Secure takeout box", "Leak resistance"], ["Cereal & dry foods", "Folding carton", "Shelf presentation"]] }, start: true },
+      { h3: "Get the Right Packaging for Hot, Cold, Frozen, Greasy & Dry Foods" },
+      { p: "Different food conditions demand specialized solutions. For every demand, we have the ideal food packaging solution." },
+      { ul: ["**Hot foods (burgers, pizza, fries, noodles):** Get food packaging with ventilation to prevent sogginess, grease‑resistant linings, and heat‑retention design.", "**Cold & refrigerated foods (desserts, chilled meals, bakery):** We provide custom food boxes with moisture‑resistant coatings and condensation protection to preserve texture.", "**Greasy foods (fried chicken, burgers, fries):** Benefit from oil‑resistant barriers and leak‑proof closures on our [burger boxes](/product/burger-boxes/) and [french fry boxes](/product/french-fry-boxes/).", "**Dry foods (tea, cereal, candy, cookies):** Get the right boxes with secure closures and moisture control to extend shelf life.", "**Frozen foods (meals, pizza, desserts):** Our frozen food packaging includes low‑temperature durability and moisture‑resistant boards to prevent freezer burn."] },
+      { h3: "Which Material Works Best for Food Boxes" },
+      { table: { head: ["Material", "Best For", "Main Benefit"], rows: [["Paperboard", "Cereal, tea, bakery, candy", "Lightweight, highly printable"], ["Kraft", "Takeout, bakery, natural brands", "Rustic, eco‑friendly look"], ["Corrugated", "Pizza, delivery, heavy food", "Crush protection, durability"], ["Rigid stock", "Chocolates, gourmet gifts", "Premium presentation"]] } },
+      { h3: "Grease, Moisture & Food‑Contact Protection" },
+      { p: "Functional coatings make packaging practical. Our food packaging boxes are designed with:" },
+      { ul: ["Grease‑resistant barriers to keep burgers and fries fresh without leaks.", "Moisture‑resistant coatings that protect refrigerated and frozen foods.", "Ventilation features to prevent sogginess in hot meals.", "Direct‑contact liners that ensure safety for foods touching the box.", "Window films to allow visibility while maintaining hygiene."] },
+      { h3: "Popular Food Box Styles & When to Use Them" },
+      { p: "Structural design matters as much as material. Therefore, we provide popular food box styles you can choose from." },
+      { ul: ["**Tuck‑End Boxes:** Rectangular folding carton with flaps that tuck into the ends. Best for tea, cereal, candy, and dry foods where shelf presentation matters.", "**Auto‑Bottom Boxes:** Folding carton with a pre‑glued bottom that locks automatically. Ideal for heavier food products like jars, sauces, or bulk snacks.", "**Gable Boxes:** Rectangular base with triangular top panels forming a carry handle for bakery items and takeaway meals.", "**Takeout Boxes:** Sturdy boxes with flaps that fold over for closure, ideal for delivery meals, heavier items, and foods that need durability.", "**Tray Sleeve Packaging:** Outer sleeve that slides over a tray or carton for prepared meals, premium retail foods, and upscale presentation."] },
+      { h3: "Food Packaging for Every Type of Food Business" },
+      { p: "Different businesses need different solutions, and we provide custom packaging solutions you need, including:" },
+      { ul: ["**Restaurants:** Takeout, delivery, burgers, fries, meal boxes.", "**Bakeries:** Custom boxes for cakes, pastries, cupcakes, cookies, macarons.", "**Cafés:** Branded packaging for tea, bakery items, takeaway snacks.", "**Food Trucks:** Compact, easy‑to‑assemble packaging.", "**Catering Companies:** Larger meal boxes and carry packaging.", "**Retail Food Brands:** Shelf‑ready packaging, cereal boxes, tea boxes, frozen food packaging."] },
+      { h3: "How to Choose the Right Custom Food Packaging" },
+      { p: "Choosing the right packaging is about balancing food safety, functionality, and brand impact." },
+      { p: "Here are the factors you must consider when it comes to custom food packaging." },
+      { ul: ["Will the food touch the packaging directly?"] },
+      { p: "If the food touches the box, use food‑safe coatings or liners.", start: true },
+      { ul: ["Is your food hot, cold, frozen, greasy, or dry?"] },
+      { p: "Hot foods need ventilation, greasy foods need oil‑resistant barriers, and frozen foods need moisture‑resistant boards.", start: true },
+      { ul: ["Will it be eaten immediately, delivered, or sold in retail?"] },
+      { p: "Immediate consumption favors lightweight trays, delivery requires sturdy corrugated boxes, and retail needs printable cartons.", start: true },
+      { ul: ["How heavy or fragile is your food item?"] },
+      { p: "Heavy food items need reinforced bases; delicate foods benefit from inserts or rigid stock.", start: true },
+      { ul: ["Do you need windows, dividers, ventilation, or special closures?"] },
+      { p: "Functional add‑ons elevate both usability and brand perception." },
+      { p: "By answering these questions, you ensure your food packaging is not only fit for purpose but also a powerful marketing tool that reinforces your brand." },
+      { h3: "Build a Complete Branded Food Packaging Line" },
+      { p: "A branded packaging line works best when each box type has a distinct structure but shares a unified design language." },
+      { p: "Build a complete branded food packaging line with our wide range of options below." },
+      { ul: ["Custom Food Boxes — Versatile boxes for everyday meals and takeout.", "[Custom Bakery Boxes](/bakery-boxes/) — Paperboard or corrugated boxes with optional windows for cakes and pastries.", "[Custom Burger Boxes](/product/burger-boxes/) — Hinged clamshell design with grease‑resistant lining and ventilation slots.", "[Custom Pizza Boxes](/product/pizza-boxes/) — Corrugated square boxes with fold‑over lids and airflow holes to keep pizzas hot.", "[Custom Cake Boxes](/product/cake-boxes/) — Tall boxes with reinforced bases, handles, or windows for celebration cakes.", "[Custom Cupcake Boxes](/product/cupcake-boxes/) — Folding cartons with inserts to secure and showcase cupcakes.", "[Custom Dessert Boxes](/product/dessert-boxes/) — Moisture‑resistant boxes designed for chilled sweets and delicate desserts.", "[Custom Chocolate Boxes](/product/chocolate-boxes/) — Rigid boxes or folding cartons with dividers and luxury finishes for premium chocolates.", "[Custom Cereal Boxes](/product/cereal-boxes/) — Lightweight tuck‑end cartons with large printable panels for retail shelf appeal.", "[Custom Tea Boxes](/product/tea-boxes/) — Compact tuck‑end cartons or sleeves with storytelling space for tea branding.", "Custom Food Bags — Eco‑friendly kraft or paper bags with gusseted bases and optional handles."] },
+      { h3: "Wholesale Food Boxes — No MOQ, Free Shipping" },
+      { p: "Get wholesale rates on custom food packaging boxes designed for restaurants, bakeries, cafés, and food brands of every size." },
+      { p: "We provide [high-quality custom boxes](/custom-boxes/) with:" },
+      { ul: ["**No minimum order quantity (no‑MOQ):** Order exactly what you need, from 50 boxes for a pop‑up stall to 50,000 for a national rollout.", "**Transparent pricing:** No hidden fees, die costs, or plate charges.", "**Free shipping:** Standard shipping is free on every order. Delivery takes 8–10 business days, including shipping.", "**Rush orders available:** Need packaging faster? Contact us to discuss expedited timelines."] },
+      { p: "Simply get a free quote to start designing your custom food boxes today!" },
+    ],
     slug: "food-boxes",
     name: "Food Boxes",
     metaTitle: "Custom Food Boxes Wholesale | No MOQ & Free Shipping | Pack Legacy",
@@ -91,304 +133,7 @@ export const categories: Record<string, CategoryData> = {
     whyIntro: "We supply restaurants, bakeries, cafés and food brands of every size with wholesale food packaging, and every order includes:",
     contentTitle: "Choose the Right Food Box for What You’re Packaging",
     contentIntro: "",
-    sections: [
-      {
-        "title": "",
-        "paragraphs": [],
-        "table": {
-          "head": [
-            "Food Type",
-            "Recommended Packaging",
-            "Important Feature"
-          ],
-          "rows": [
-            [
-              "Burgers & sandwiches",
-              "Clamshell or tuck‑style box",
-              "Grease resistance + ventilation"
-            ],
-            [
-              "Pizza",
-              "Corrugated pizza box",
-              "Heat retention + airflow"
-            ],
-            [
-              "Fries",
-              "Open‑top fry carton",
-              "Grease resistance"
-            ],
-            [
-              "Cakes & pastries",
-              "Paperboard or corrugated bakery box",
-              "Structural support"
-            ],
-            [
-              "Chocolates & truffles",
-              "Folding or rigid box with inserts",
-              "Product separation"
-            ],
-            [
-              "Frozen food",
-              "Coated paperboard or corrugated",
-              "Moisture resistance"
-            ],
-            [
-              "Takeout meals",
-              "Secure takeout box",
-              "Leak resistance"
-            ],
-            [
-              "Cereal & dry foods",
-              "Folding carton",
-              "Shelf presentation"
-            ]
-          ]
-        },
-        "after": []
-      },
-      {
-        "title": "Get the Right Packaging for Hot, Cold, Frozen, Greasy & Dry Foods",
-        "paragraphs": [
-          "Different food conditions demand specialized solutions. For every demand, we have the ideal food packaging solution."
-        ],
-        "bullets": [
-          [
-            "Hot foods (burgers, pizza, fries, noodles):",
-            "Get food packaging with ventilation to prevent sogginess, grease‑resistant linings, and heat‑retention design."
-          ],
-          [
-            "Cold & refrigerated foods (desserts, chilled meals, bakery):",
-            "We provide custom food boxes with moisture‑resistant coatings and condensation protection to preserve texture."
-          ],
-          [
-            "Greasy foods (fried chicken, burgers, fries):",
-            "Benefit from oil‑resistant barriers and leak‑proof closures on our [burger boxes](/product/burger-boxes/) and [french fry boxes](/product/french-fry-boxes/)."
-          ],
-          [
-            "Dry foods (tea, cereal, candy, cookies):",
-            "Get the right boxes with secure closures and moisture control to extend shelf life."
-          ],
-          [
-            "Frozen foods (meals, pizza, desserts):",
-            "Our frozen food packaging includes low‑temperature durability and moisture‑resistant boards to prevent freezer burn."
-          ]
-        ],
-        "after": []
-      },
-      {
-        "title": "Which Material Works Best for Food Boxes",
-        "paragraphs": [],
-        "table": {
-          "head": [
-            "Material",
-            "Best For",
-            "Main Benefit"
-          ],
-          "rows": [
-            [
-              "Paperboard",
-              "Cereal, tea, bakery, candy",
-              "Lightweight, highly printable"
-            ],
-            [
-              "Kraft",
-              "Takeout, bakery, natural brands",
-              "Rustic, eco‑friendly look"
-            ],
-            [
-              "Corrugated",
-              "Pizza, delivery, heavy food",
-              "Crush protection, durability"
-            ],
-            [
-              "Rigid stock",
-              "Chocolates, gourmet gifts",
-              "Premium presentation"
-            ]
-          ]
-        },
-        "after": []
-      },
-      {
-        "title": "Grease, Moisture & Food‑Contact Protection",
-        "paragraphs": [
-          "Functional coatings make packaging practical. Our food packaging boxes are designed with:"
-        ],
-        "list": [
-          "Grease‑resistant barriers to keep burgers and fries fresh without leaks.",
-          "Moisture‑resistant coatings that protect refrigerated and frozen foods.",
-          "Ventilation features to prevent sogginess in hot meals.",
-          "Direct‑contact liners that ensure safety for foods touching the box.",
-          "Window films to allow visibility while maintaining hygiene."
-        ],
-        "after": []
-      },
-      {
-        "title": "Popular Food Box Styles & When to Use Them",
-        "paragraphs": [
-          "Structural design matters as much as material. Therefore, we provide popular food box styles you can choose from."
-        ],
-        "bullets": [
-          [
-            "Tuck‑End Boxes:",
-            "Rectangular folding carton with flaps that tuck into the ends. Best for tea, cereal, candy, and dry foods where shelf presentation matters."
-          ],
-          [
-            "Auto‑Bottom Boxes:",
-            "Folding carton with a pre‑glued bottom that locks automatically. Ideal for heavier food products like jars, sauces, or bulk snacks."
-          ],
-          [
-            "Gable Boxes:",
-            "Rectangular base with triangular top panels forming a carry handle for bakery items and takeaway meals."
-          ],
-          [
-            "Takeout Boxes:",
-            "Sturdy boxes with flaps that fold over for closure, ideal for delivery meals, heavier items, and foods that need durability."
-          ],
-          [
-            "Tray Sleeve Packaging:",
-            "Outer sleeve that slides over a tray or carton for prepared meals, premium retail foods, and upscale presentation."
-          ]
-        ],
-        "after": []
-      },
-      {
-        "title": "Food Packaging for Every Type of Food Business",
-        "paragraphs": [
-          "Different businesses need different solutions, and we provide custom packaging solutions you need, including:"
-        ],
-        "bullets": [
-          [
-            "Restaurants:",
-            "Takeout, delivery, burgers, fries, meal boxes."
-          ],
-          [
-            "Bakeries:",
-            "Custom boxes for cakes, pastries, cupcakes, cookies, macarons."
-          ],
-          [
-            "Cafés:",
-            "Branded packaging for tea, bakery items, takeaway snacks."
-          ],
-          [
-            "Food Trucks:",
-            "Compact, easy‑to‑assemble packaging."
-          ],
-          [
-            "Catering Companies:",
-            "Larger meal boxes and carry packaging."
-          ],
-          [
-            "Retail Food Brands:",
-            "Shelf‑ready packaging, cereal boxes, tea boxes, frozen food packaging."
-          ]
-        ],
-        "after": []
-      },
-      {
-        "title": "How to Choose the Right Custom Food Packaging",
-        "paragraphs": [
-          "Choosing the right packaging is about balancing food safety, functionality, and brand impact.",
-          "Here are the factors you must consider when it comes to custom food packaging."
-        ],
-        "list": [
-          "Will the food touch the packaging directly?"
-        ],
-        "after": []
-      },
-      {
-        "title": "",
-        "paragraphs": [
-          "If the food touches the box, use food‑safe coatings or liners."
-        ],
-        "list": [
-          "Is your food hot, cold, frozen, greasy, or dry?"
-        ],
-        "after": []
-      },
-      {
-        "title": "",
-        "paragraphs": [
-          "Hot foods need ventilation, greasy foods need oil‑resistant barriers, and frozen foods need moisture‑resistant boards."
-        ],
-        "list": [
-          "Will it be eaten immediately, delivered, or sold in retail?"
-        ],
-        "after": []
-      },
-      {
-        "title": "",
-        "paragraphs": [
-          "Immediate consumption favors lightweight trays, delivery requires sturdy corrugated boxes, and retail needs printable cartons."
-        ],
-        "list": [
-          "How heavy or fragile is your food item?"
-        ],
-        "after": []
-      },
-      {
-        "title": "",
-        "paragraphs": [
-          "Heavy food items need reinforced bases; delicate foods benefit from inserts or rigid stock."
-        ],
-        "list": [
-          "Do you need windows, dividers, ventilation, or special closures?"
-        ],
-        "after": [
-          "Functional add‑ons elevate both usability and brand perception.",
-          "By answering these questions, you ensure your food packaging is not only fit for purpose but also a powerful marketing tool that reinforces your brand."
-        ]
-      },
-      {
-        "title": "Build a Complete Branded Food Packaging Line",
-        "paragraphs": [
-          "A branded packaging line works best when each box type has a distinct structure but shares a unified design language.",
-          "Build a complete branded food packaging line with our wide range of options below."
-        ],
-        "list": [
-          "Custom Food Boxes — Versatile boxes for everyday meals and takeout.",
-          "[Custom Bakery Boxes](/bakery-boxes/) — Paperboard or corrugated boxes with optional windows for cakes and pastries.",
-          "[Custom Burger Boxes](/product/burger-boxes/) — Hinged clamshell design with grease‑resistant lining and ventilation slots.",
-          "[Custom Pizza Boxes](/product/pizza-boxes/) — Corrugated square boxes with fold‑over lids and airflow holes to keep pizzas hot.",
-          "[Custom Cake Boxes](/product/cake-boxes/) — Tall boxes with reinforced bases, handles, or windows for celebration cakes.",
-          "[Custom Cupcake Boxes](/product/cupcake-boxes/) — Folding cartons with inserts to secure and showcase cupcakes.",
-          "[Custom Dessert Boxes](/product/dessert-boxes/) — Moisture‑resistant boxes designed for chilled sweets and delicate desserts.",
-          "[Custom Chocolate Boxes](/product/chocolate-boxes/) — Rigid boxes or folding cartons with dividers and luxury finishes for premium chocolates.",
-          "[Custom Cereal Boxes](/product/cereal-boxes/) — Lightweight tuck‑end cartons with large printable panels for retail shelf appeal.",
-          "[Custom Tea Boxes](/product/tea-boxes/) — Compact tuck‑end cartons or sleeves with storytelling space for tea branding.",
-          "Custom Food Bags — Eco‑friendly kraft or paper bags with gusseted bases and optional handles."
-        ],
-        "after": []
-      },
-      {
-        "title": "Wholesale Food Boxes — No MOQ, Free Shipping",
-        "paragraphs": [
-          "Get wholesale rates on custom food packaging boxes designed for restaurants, bakeries, cafés, and food brands of every size.",
-          "We provide [high-quality custom boxes](/custom-boxes/) with:"
-        ],
-        "bullets": [
-          [
-            "No minimum order quantity (no‑MOQ):",
-            "Order exactly what you need, from 50 boxes for a pop‑up stall to 50,000 for a national rollout."
-          ],
-          [
-            "Transparent pricing:",
-            "No hidden fees, die costs, or plate charges."
-          ],
-          [
-            "Free shipping:",
-            "Standard shipping is free worldwide on every order. Delivery takes 8–10 business days, including shipping."
-          ],
-          [
-            "Rush orders available:",
-            "Need packaging faster? Contact us to discuss expedited timelines."
-          ]
-        ],
-        "after": [
-          "Simply get a free quote to start designing your custom food boxes today!"
-        ]
-      }
-    ],
+    sections: [],
     specs: baseSpecs,
     faqs: [
       { q: "What is the minimum order quantity for custom food boxes?", a: "We have no minimum order quantity (no MOQ). Order as few or as many boxes as your business needs." },
