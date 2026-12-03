@@ -1,8 +1,7 @@
 // "Overview:" box in each article's hero (app/blog/[slug]/page.tsx), keyed by post slug (data/blog-posts.ts).
 // A short summary of what the article covers.
 export const blogOverviews: Record<string, string> = {
-  "perfume-packaging-guide-materials-designs-examples-and-tips-for-choosing-the-right-packaging": "Write the overview here.",
-  "delta-8-packaging-guide": "Covers what Delta-8 packaging is, why product protection and stability matter, packaging needs for gummies, tinctures, and vape products, plus branding, dosage information, safety warnings, labeling, and regulatory considerations for hemp brands.",
+    "delta-8-packaging-guide": "Covers what Delta-8 packaging is, why product protection and stability matter, packaging needs for gummies, tinctures, and vape products, plus branding, dosage information, safety warnings, labeling, and regulatory considerations for hemp brands.",
   "benefits-of-custom-rigid-boxes": "Defines rigid boxes, explains why brands use them for e-commerce and retail, and covers product protection, premium presentation, customer unboxing, brand recognition, perceived value, and their role in encouraging loyalty and repeat purchases.",
   "cbd-labeling-requirements": "Covers US CBD label requirements, federal FDA and FTC oversight, state-specific rules, product classification, THC thresholds, required label information, potency disclosures, QR codes, warnings, batch tracking, and common compliance mistakes.",
   "how-to-make-custom-magnetic-closure-boxes": "Walks through making magnetic closure rigid boxes, from choosing chipboard, wrapping paper, and magnets to setting dimensions, printing, applying finishes, and assembling the structure. It also explains each material's role in box construction.",
