@@ -10,7 +10,7 @@ export function inline(text: string, linkClass?: string): ReactNode[] {
     nodes.map((n, i) => {
       if (typeof n === "string") return <Fragment key={i}>{n}</Fragment>;
       if (n.t === "br") return <br key={i} />;
-      if (n.t === "a") return <a key={i} href={n.href} className={linkClass}>{draw(n.c)}</a>;
+      if (n.t === "a") return <a key={i} href={n.href} className={linkClass} rel={n.nofollow ? "nofollow" : undefined}>{draw(n.c)}</a>;
       return n.t === "strong" ? <strong key={i}>{draw(n.c)}</strong> : <em key={i}>{draw(n.c)}</em>;
     });
   return draw(parseInline(text));

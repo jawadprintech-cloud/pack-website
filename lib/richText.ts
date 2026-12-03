@@ -1,9 +1,9 @@
 // Inline formatting used in article, category and extra-block text. Shared by the site and the dashboard editor.
-// **bold**, __italic__, [link text](/path/), a line break is "\n". A backslash shows the next symbol as it is: \* \_ \[ \] \\
+// **bold**, __italic__, [link text](/path/), [link text](https://… "nofollow") for a rel="nofollow" link, a line break is "\n". A backslash shows the next symbol as it is: \* \_ \[ \] \\
 
-export type Inline = string | { t: "strong" | "em"; c: Inline[] } | { t: "a"; href: string; c: Inline[] } | { t: "br" };
+export type Inline = string | { t: "strong" | "em"; c: Inline[] } | { t: "a"; href: string; nofollow?: boolean; c: Inline[] } | { t: "br" };
 
-const TOKEN = /\\([\\*_[\]])|\*\*((?:\\[\s\S]|[^\\])+?)\*\*|__((?:\\[\s\S]|[^\\])+?)__|\[((?:\\[\s\S]|[^\]\\])+)\]\(([^)\s]+)\)|\n/g;
+const TOKEN = /\\([\\*_[\]])|\*\*((?:\\[\s\S]|[^\\])+?)\*\*|__((?:\\[\s\S]|[^\\])+?)__|\[((?:\\[\s\S]|[^\]\\])+)\]\(([^)\s]+)( "nofollow")?\)|\n/g;
 
 export function parseInline(text: string): Inline[] {
   const out: Inline[] = [];
@@ -18,7 +18,7 @@ export function parseInline(text: string): Inline[] {
     if (m[1] !== undefined) add(m[1]);
     else if (m[2] !== undefined) out.push({ t: "strong", c: parseInline(m[2]) });
     else if (m[3] !== undefined) out.push({ t: "em", c: parseInline(m[3]) });
-    else if (m[4] !== undefined) out.push({ t: "a", href: m[5], c: parseInline(m[4]) });
+    else if (m[4] !== undefined) out.push({ t: "a", href: m[5], ...(m[6] ? { nofollow: true } : {}), c: parseInline(m[4]) });
     else out.push({ t: "br" });
     last = m.index + m[0].length;
   }
@@ -42,7 +42,7 @@ const toHtml = (nodes: Inline[]): string =>
     .map((n) => {
       if (typeof n === "string") return escapeHtml(n);
       if (n.t === "br") return "<br>";
-      if (n.t === "a") return `<a href="${escapeHtml(n.href).replace(/"/g, "&quot;")}">${toHtml(n.c)}</a>`;
+      if (n.t === "a") return `<a href="${escapeHtml(n.href).replace(/"/g, "&quot;")}"${n.nofollow ? ' rel="nofollow"' : ""}>${toHtml(n.c)}</a>`;
       return `<${n.t}>${toHtml(n.c)}</${n.t}>`;
     })
     .join("");
@@ -64,7 +64,8 @@ export function htmlToMd(html: string) {
       if (/^<br\s*\/?>$/.test(part)) return "\n";
       const a = /^<a href="([^"]*)"/.exec(part);
       if (a) {
-        hrefs.push(unescapeHtml(a[1]).replace(/\(/g, "%28").replace(/\)/g, "%29").replace(/\s/g, "%20"));
+        const nofollow = /\srel="[^"]*\bnofollow\b/.test(part) ? ' "nofollow"' : "";
+        hrefs.push(unescapeHtml(a[1]).replace(/\(/g, "%28").replace(/\)/g, "%29").replace(/\s/g, "%20") + nofollow);
         return "[";
       }
       if (part === "</a>") return `](${hrefs.pop()})`;

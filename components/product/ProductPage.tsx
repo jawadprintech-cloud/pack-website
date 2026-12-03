@@ -92,6 +92,8 @@ const DEFAULT_MATERIALS = ["Grey Chipboard", "Thick Cardstock", "Duplex Chipboar
 const materialNote = (name: string) => MATERIAL_NOTES.find(([re]) => re.test(name))?.[1];
 // Photos for the material cards, first match wins. Anything else (mylar film, foam...) shows the product's own photo.
 const MATERIAL_IMAGES: [RegExp, string][] = [
+  [/waterproof/i, "/images/waterproof-paper.webp"],
+  [/foil-lined/i, "/images/foil-lined-paper.webp"],
   [/grey chipboard|rigid/i, "/images/grey-chipboard.webp"],
   [/duplex/i, "/images/duplex-chipboard-layers-with-green-checkmark.webp"],
   [/corrugated/i, "/images/e-flute.webp"],

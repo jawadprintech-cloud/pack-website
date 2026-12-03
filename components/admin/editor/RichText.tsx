@@ -19,7 +19,7 @@ export function cleanInline(root: Node): string {
     const bold = weight ? /^(bold|bolder|[6-9]00)$/.test(weight) : /^(B|STRONG)$/.test(n.tagName);
     const italic = n.style.fontStyle ? n.style.fontStyle === "italic" : /^(I|EM)$/.test(n.tagName);
     const href = n.tagName === "A" ? (n.getAttribute("href") || "").trim() : "";
-    if (href && safeHref(href) && !on.includes("a")) wraps.push(["a", `<a href="${escapeHtml(href).replace(/"/g, "&quot;")}">`]);
+    if (href && safeHref(href) && !on.includes("a")) wraps.push(["a", `<a href="${escapeHtml(href).replace(/"/g, "&quot;")}"${/\bnofollow\b/i.test(n.getAttribute("rel") || "") ? ' rel="nofollow"' : ""}>`]);
     if (bold && !on.includes("strong")) wraps.push(["strong", "<strong>"]);
     if (italic && !on.includes("em")) wraps.push(["em", "<em>"]);
     const inner = kids(n, [...on, ...wraps.map(([t]) => t)]);
