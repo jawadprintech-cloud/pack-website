@@ -21,7 +21,7 @@ export function GET() {
     "",
     "Pack Legacy is a US custom packaging manufacturer. Key facts:",
     "",
-    "- No minimum order quantity on custom boxes (custom mylar and paper bags start at 100 units).",
+    "- No minimum order quantity on custom boxes (custom mylar bags start at 500 units and paper bags at 100 units).",
     "- Free design support, digital proofs, and no die or plate charges.",
     "- Standard delivery takes 8–10 business days after proof approval and payment, including shipping; rush orders available.",
     "- Free standard shipping on every order, with no minimum (rush shipping costs extra).",

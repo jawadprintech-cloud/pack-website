@@ -48,6 +48,13 @@ type Card = {
 };
 type Tab = { label: string; cards: Card[] };
 
+/** "Printing Sides" text on bag pages. The Materials and Thickness cards describe box board, so they keep their text. */
+const BAG_TEXT: Record<string, string> = {
+  Inside: "Print a message, pattern or color inside the bag.",
+  Outside: "Full branding on the outside of the bag.",
+  "No Print": "Plain bags without any printing.",
+};
+
 const tabs: Tab[] = [
   {
     label: "Materials",
@@ -100,7 +107,8 @@ const tabs: Tab[] = [
   },
 ];
 
-export default function MaterialTabs() {
+/** `bag`: bag category pages, where the "Printing Sides" cards and the tab list name the bag. */
+export default function MaterialTabs({ bag = false }: { bag?: boolean }) {
   const [active, setActive] = useState(0);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -116,7 +124,7 @@ export default function MaterialTabs() {
 
   return (
     <div className="cb-tabs">
-      <div className="cb-tablist" role="tablist" aria-label="Box options" onKeyDown={onKey}>
+      <div className="cb-tablist" role="tablist" aria-label={bag ? "Bag options" : "Box options"} onKeyDown={onKey}>
         {tabs.map((t, i) => (
           <button
             key={t.label}
@@ -165,7 +173,7 @@ export default function MaterialTabs() {
               </div>
               <div className="cb-option-body">
                 <div className="cb-option-title">{c.title}</div>
-                <p>{c.text}</p>
+                <p>{bag ? BAG_TEXT[c.title] ?? c.text : c.text}</p>
                 {c.features && (
                   <ul className="cb-option-features">
                     {c.features.map(([icon, label]) => (

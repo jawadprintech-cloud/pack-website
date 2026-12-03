@@ -72,7 +72,7 @@ export const shopCategories: ShopCategory[] = [
     id: "bakery", tab: "Bakery", title: "Bakery Boxes", page: "/bakery-boxes/",
     cards: [
       ["Macaron Boxes", "macaron-boxes"], ["Pie Boxes", "pie-boxes"], ["Donut Boxes", "donut-boxes"], ["Cupcake Boxes", "cupcake-boxes"],
-      ["Cookie Boxes", "cookie-boxes"], ["Cake Boxes", "cake-boxes"], ["Panettone Boxes", "panettone-boxes"], ["Dessert Boxes", "dessert-boxes"],
+      ["Cookie Boxes", "cookie-boxes"], ["Christmas Cookie Boxes", "christmas-cookie-boxes"], ["Cake Boxes", "cake-boxes"], ["Panettone Boxes", "panettone-boxes"], ["Dessert Boxes", "dessert-boxes"],
       ["Pastry Boxes", "pastry-boxes"],
     ],
   },

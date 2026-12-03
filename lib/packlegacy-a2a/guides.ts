@@ -148,7 +148,7 @@ Both use the same website snapshot, pricing guide and business rules. See https:
 
 ## Ordering facts
 
-- Custom boxes have no minimum order. Custom mylar and paper bags start at 100 units. Ask sales about other minimums.
+- Custom boxes have no minimum order. Custom mylar bags start at 500 units and custom paper bags at 100 units. Ask sales about other minimums.
 - Standard delivery takes 8 to 10 business days after proof approval and payment, including shipping. The delivery date for a specific order is confirmed with its quote.
 - Standard shipping is free on every order. Rush shipping costs extra.
 - Starting prices are only a guide. Don't multiply one by a quantity and present it as a quote. Sales confirms the final price.

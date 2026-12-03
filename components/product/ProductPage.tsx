@@ -4,7 +4,7 @@
 import type { ReactNode } from "react";
 import ExtraBlock from "@/components/blocks/ExtraBlock";
 import type { Align, Extra } from "@/lib/blocks";
-import { bagQuotePanel, isBagCategory, quotePanelFor } from "@/components/quote/quoteMaterials";
+import { BAG_MATERIALS, bagQuotePanel, isBagCategory, materialsLine, quotePanelFor } from "@/components/quote/quoteMaterials";
 import FaqCards from "@/components/FaqCards";
 import products from "@/data/products.json";
 import { categoryPageFor } from "@/data/categories";
@@ -205,6 +205,8 @@ export default function ProductPage({ product: p }: { product: Product }) {
   const step = (n: number) => String(showMaterials ? n : n - 1).padStart(2, "0");
   const cat = categoryOf(p);
   const name = p.title.replace(/^Custom\s+/, "");
+  // Bag products list the quote form's bag materials in the "Materials" strip; other products keep the box board line.
+  const [matLine1, matLine2] = isBagCategory(cat) ? materialsLine(BAG_MATERIALS) : ["Corrugated, kraft, cardboard", "& rigid stock options"];
   const bag = isBagHref(`/product/${p.slug}/`) || /\bbags?\b/i.test(p.category); // bags have a minimum order
   const moqSpec = spec(p, /minimum order|\bmoqs?\b/i); // a "Minimum Order Quantity" row in the product's own table
   const gallery = p.gallery.length ? p.gallery : ["/images/hero.webp"];
@@ -325,7 +327,7 @@ export default function ProductPage({ product: p }: { product: Product }) {
               </section>
               {/* Same benefit copy as the Magnetic page, so the strip stays one tidy row on every product. */}
               <div className="benefits">
-                <div><img src={"/images/materials.webp"} alt="" width={39} height={39} /><div><strong>Materials</strong><small>Corrugated, kraft, cardboard<br />&amp; rigid stock options</small></div></div>
+                <div><img src={"/images/materials.webp"} alt="" width={39} height={39} /><div><strong>Materials</strong><small>{matLine1}<br />{matLine2}</small></div></div>
                 <div><img src={"/images/printing.webp"} alt="" width={39} height={39} /><div><strong>Printing</strong><small>CMYK &amp; PMS colors<br />Digital and offset printing</small></div></div>
                 <div><img src={"/images/turnaround.webp"} alt="" width={39} height={39} /><div><strong>Turnaround</strong><small>Rush, standard &amp; economy<br />Confirm timing with your quote</small></div></div>
                 <div><img src={"/images/shipping.webp"} alt="" width={39} height={39} /><div><strong>Free Shipping</strong><small>From our team<br />to your doorstep</small></div></div>
@@ -349,14 +351,14 @@ export default function ProductPage({ product: p }: { product: Product }) {
 
         <section className="wide-wrap section" id="glance">
           <div className="reading-width">
-            <p className="eyebrow">A LITTLE BOX. A BIG BRAND MOMENT.</p>
+            <p className="eyebrow">{bag ? "A LITTLE BAG. A BIG BRAND MOMENT." : "A LITTLE BOX. A BIG BRAND MOMENT."}</p>
             <div className="section-intro">
               <h2>{name} specifications.</h2>
             </div>
             <div className="specs">
               <div><strong>At a glance</strong><span>THE ESSENTIALS</span></div>
               <dl>
-                <div><dt>Box style</dt><dd>{p.title}</dd></div>
+                <div><dt>{bag ? "Bag style" : "Box style"}</dt><dd>{p.title}</dd></div>
                 {p.specs.map(([k, v]) => (
                   <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
                 ))}
@@ -396,7 +398,7 @@ export default function ProductPage({ product: p }: { product: Product }) {
                   ))}
                 </div>
                 <h3><span>{step(3)}</span> Finalize your custom design</h3>
-                <p>Share your artwork or ask our team for help creating a design that fits your box and brand.</p>
+                <p>Share your artwork or ask our team for help creating a design that fits your {bag ? "bag" : "box"} and brand.</p>
                 <a className="text-link" href="#quote">Get free design assistance <Arrow size={16} /></a>
               </div>
             </div>
@@ -408,7 +410,7 @@ export default function ProductPage({ product: p }: { product: Product }) {
             <aside className="detail-aside">
               <div>
                 <div className="eyebrow">BUILT AROUND YOUR PRODUCT</div>
-                <h3>Box details</h3>
+                <h3>{bag ? "Bag details" : "Box details"}</h3>
                 <dl>
                   <dt>Size</dt><dd>{spec(p, /dimension/i) || "Custom dimensions"}</dd>
                   <dt>Inserts</dt><dd>{spec(p, /insert/i) || "Available on request"}</dd>
@@ -457,14 +459,14 @@ export default function ProductPage({ product: p }: { product: Product }) {
         </section>
 
         <section className="wrap section process">
-          <p className="eyebrow">FROM FIRST IDEA TO FINAL BOX</p>
+          <p className="eyebrow">{bag ? "FROM FIRST IDEA TO FINAL BAG" : "FROM FIRST IDEA TO FINAL BOX"}</p>
           <h2>A simple path to your packaging.</h2>
           <ol>
             {[
               ["Share your requirements", "Tell us your size, quantity and finish."],
               ["Get a custom quote", "Review pricing and options with the team."],
-              ["Review your proof", "Check the artwork and box specifications."],
-              ["Approve production", "We make your boxes to the approved spec."],
+              ["Review your proof", `Check the artwork and ${bag ? "bag" : "box"} specifications.`],
+              ["Approve production", `We make your ${bag ? "bags" : "boxes"} to the approved spec.`],
               ["Shipping & delivery", "Your packaging ships to your door."],
             ].map(([t, d], i) => (
               <li key={t}><span>{pad(i + 1)}</span><h3>{t}</h3><p>{d}</p></li>
@@ -484,7 +486,11 @@ export default function ProductPage({ product: p }: { product: Product }) {
           <p className="eyebrow">FIND YOUR PERFECT FIT</p>
           <div className="related-heading">
             <h2>More ways to package your story.</h2>
-            <a className="text-link" href="/custom-boxes/">View all box types <Arrow size={15} /></a>
+            {bag && cat && categoryPageFor[cat] ? (
+              <a className="text-link" href={categoryPageFor[cat]}>View all {cat.toLowerCase()} <Arrow size={15} /></a>
+            ) : (
+              <a className="text-link" href="/custom-boxes/">View all box types <Arrow size={15} /></a>
+            )}
           </div>
           <div className="related-grid">
             {related.map((r) => (

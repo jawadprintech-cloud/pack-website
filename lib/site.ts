@@ -16,7 +16,7 @@ export const BUSINESS = {
   name: "Pack Legacy",
   legalName: "Pack Legacy",
   description:
-    "Custom printed packaging boxes, rigid boxes, folding cartons and mailer boxes with no minimum order, plus mylar and paper bags from 100 units. Free design support and free shipping.",
+    "Custom printed packaging boxes, rigid boxes, folding cartons and mailer boxes with no minimum order, plus mylar bags from 500 units and paper bags from 100 units. Free design support and free shipping.",
   email: "sales@packlegacy.com",
   phone: "+1-424-321-6460",
   logo: "/images/pack-legacy-logo.webp",
@@ -60,6 +60,8 @@ export const STATIC_PAGES: { path: string; title: string; priority: number; upda
   { path: "/track-your-order/", title: "Track Your Order", priority: 0.4 },
   { path: "/for-ai-agents/", title: "For AI Agents", priority: 0.5 },
   { path: "/mcp-server/", title: "MCP Server", priority: 0.5, updated: "2026-12-01" },
+  { path: "/integrations/", title: "Integrations", priority: 0.5, updated: "2026-12-03" },
+  { path: "/agentic-commerce/", title: "Agentic Commerce", priority: 0.5, updated: "2026-12-03" },
   { path: "/fulfillment/", title: "Custom Packaging Fulfillment & 3PL", priority: 0.6, updated: "2026-12-02" },
   { path: "/for-startups/", title: "Custom Packaging for Startups & Small Businesses", priority: 0.6, updated: "2026-12-02" },
   { path: "/shipping-policy/", title: "Shipping Policy", priority: 0.3 },

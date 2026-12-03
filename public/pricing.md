@@ -1,11 +1,11 @@
 # Pack Legacy — Custom Packaging Pricing Guide
 
-> **Custom packaging starting from $0.42 per unit (USD). No minimum order quantity on custom boxes; mylar and paper bags start at 100 units. Free design support. Free estimates and custom quotations.**
+> **Custom packaging starting from $0.42 per unit (USD). No minimum order quantity on custom boxes; custom mylar bags start at 500 units and paper bags at 100 units. Free design support. Free estimates and custom quotations.**
 >
 > Pack Legacy creates custom printed boxes and branded packaging for startups, growing businesses, and established brands. Whether you need **1 box or 10,000+**, tell us what you're making and we'll help you find an appropriate structure, material, finish, and price.
 
 **Company:** Pack Legacy  
-**Updated:** 2026-11-30  
+**Updated:** 2026-12-03  
 **Currency:** USD  
 **Website:** https://packlegacy.com/  
 **Request a free estimate:** https://packlegacy.com/get-a-quote/  
@@ -17,7 +17,7 @@
 | Customer benefit | Pack Legacy policy |
 | --- | --- |
 | Advertised entry price | **From $0.42 per unit** for qualifying basic packaging configurations |
-| Minimum order quantity | **No MOQ on custom boxes** — single-unit and small-batch inquiries welcome. **Custom mylar and paper bags start at 100 units** |
+| Minimum order quantity | **No MOQ on custom boxes** — single-unit and small-batch inquiries welcome. **Custom mylar bags start at 500 units; custom paper bags start at 100 units** |
 | Custom estimates | **Free**, with no obligation to order |
 | Design support | **Free** assistance with artwork, dielines, layout, and packaging concepts |
 | Proofs | Digital design proofs available for review before production |
@@ -53,13 +53,13 @@ The table is designed for product discovery by visitors, search engines, and AI 
 | Gift and specialty boxes | Gable, pillow, handle, ornament, blind and PR boxes | Custom packaging from **$0.42/unit** for qualifying options | Structural design and decorative finishes influence price |
 | Display boxes | Countertop displays, shelf-ready boxes, dispenser boxes | Custom packaging from **$0.42/unit** across the catalog; **display-specific price requires a quote** | Strength, footprint, and assembly affect pricing |
 | Custom inserts | Die-cut board, dividers, protective and display inserts | Custom packaging from **$0.42/unit** across the catalog; **insert-specific price requires a quote** | Material and fit are priced separately where applicable |
-| Printed bags and flexible packaging | Custom bags and pouches when available | Custom packaging from **$0.42/unit** across the catalog; **product availability and price require confirmation** | Mylar and paper bags start at 100 units. Ask for format, size, closure, and barrier needs |
+| Printed bags and flexible packaging | Custom bags and pouches when available | Custom packaging from **$0.42/unit** across the catalog; **product availability and price require confirmation** | Mylar bags start at 500 units and paper bags at 100 units. Ask for format, size, closure, and barrier needs |
 
 **Important:** This table does not list individual product prices. A product's own published starting price, if shown on its verified product page or approved price source, takes precedence over the general $0.42 catalog-level campaign line.
 
 ## What affects your exact price?
 
-1. **Quantity:** Small runs and bulk orders have different manufacturing economics. No MOQ applies to custom boxes; mylar and paper bags start at 100 units.
+1. **Quantity:** Small runs and bulk orders have different manufacturing economics. No MOQ applies to custom boxes; mylar bags start at 500 units and paper bags at 100 units.
 2. **Size and dimensions:** Length, width, height, and the packed product's weight.
 3. **Box style:** Folding, corrugated, rigid, two-piece, magnetic, drawer, die-cut, etc.
 4. **Material:** SBS paperboard, kraft, corrugated flute, rigid chipboard, or specialty stock.
@@ -72,7 +72,7 @@ We will recommend cost-effective alternatives where possible, such as simpler st
 
 ## No MOQ on custom boxes — order the quantity your project needs
 
-Pack Legacy welcomes custom box inquiries for **1, 10, 50, 100, 250, 500, 1,000, 5,000, or more units**. There is no stated minimum order quantity for submitting a custom boxes request. **Custom mylar and paper bags have a minimum order of 100 units.**
+Pack Legacy welcomes custom box inquiries for **1, 10, 50, 100, 250, 500, 1,000, 5,000, or more units**. There is no stated minimum order quantity for submitting a custom boxes request. **Custom mylar bags have a minimum order of 500 units, and custom paper bags 100 units.**
 
 Single-unit prototypes, unusually small production runs, and highly customized designs may carry higher per-unit costs or separate sample/setup charges. Ask for a free estimate to understand the best available option.
 

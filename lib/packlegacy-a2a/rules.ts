@@ -11,7 +11,7 @@ export const rules = {
   rules: [
     'Only name, email and phone are required to submit a customer-requested enquiry.',
     'Packaging specifications, quantity, design instructions and artwork are optional.',
-    'Custom boxes have no minimum order, so a customer may request one. Custom mylar and paper bags start at 100 units. Confirm other minimums with sales.',
+    'Custom boxes have no minimum order, so a customer may request one. Custom mylar bags start at 500 units and custom paper bags at 100 units. Confirm other minimums with sales.',
     'Free design support uses the same enquiry.',
     'Published starting prices are indicative. Sales handles specifications, pricing and follow-up.',
     policy.note,

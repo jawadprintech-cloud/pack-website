@@ -6,7 +6,7 @@ import ExtraBlock, { inline } from "@/components/blocks/ExtraBlock";
 import type { Article, ArticleBlock } from "@/data/blog-articles/types";
 import { categorySections } from "@/lib/blocks";
 import Footer from "@/components/Footer";
-import { categoryQuotePanel } from "@/components/quote/quoteMaterials";
+import { categoryQuotePanel, isBagCategory } from "@/components/quote/quoteMaterials";
 import MagneticBoxesScript from "@/components/magnetic/MagneticBoxesScript";
 import MaterialTabs from "@/components/custom-boxes/MaterialTabs";
 import ReviewsSection from "@/components/home/ReviewsSection";
@@ -115,6 +115,7 @@ export function CategoryContent({ article }: { article: Article }) {
 
 export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid, why, content, specs, faqs, maxFaqs, faqTitle, moqLabel }: CategoryPageProps) {
   const isHub = crumb === "Custom boxes";
+  const bag = isBagCategory(crumb); // Mylar Bags and Paper Bags: template wording says "bag" instead of "box"
   const hasGrid = grid.cards.length > 0;
   const allReasons = why.reorder ? [...reasons, { label: "Easy Reordering", icon: "/images/w-reorder.svg" }] : reasons;
   const whyReasons = moqLabel ? allReasons.map((r) => (r.icon === "/images/w-no-moq.svg" ? { ...r, label: moqLabel } : r)) : allReasons;
@@ -142,7 +143,7 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
                 </a>
                 {hasGrid && (
                   <a className="cb-btn cb-btn-outline" href="#categories">
-                    Explore box types
+                    {bag ? "Explore bag types" : "Explore box types"}
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M12 5v14" />
                       <path d="m19 12-7 7-7-7" />
@@ -264,7 +265,7 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
 
         <section className="cb-section cb-options" aria-label="Materials, printing and finishing options">
           <div className="cb-wrap">
-            <MaterialTabs />
+            <MaterialTabs bag={bag} />
           </div>
         </section>
 
@@ -318,7 +319,7 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
             <div>
               <h2 id="cb-cta-title">Can’t Find the Right {isHub ? "Custom Box" : crumb.replace(/es$/, "").replace(/s$/, "")}?</h2>
               <p>
-                Need something specific? Fill out the form and our team will create a custom box solution that’s made
+                Need something specific? Fill out the form and our team will create a custom {bag ? "bag" : "box"} solution that’s made
                 to fit your product perfectly.
               </p>
             </div>
