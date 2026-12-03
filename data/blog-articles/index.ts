@@ -1,5 +1,6 @@
 // Generated list of blog article bodies. Each file is data/blog-articles/<slug>.ts.
 import type { Article } from "./types";
+import p_perfume_packaging_guide_materials_designs_examples_and_tips_for_choosing_the_right_packaging from "./perfume-packaging-guide-materials-designs-examples-and-tips-for-choosing-the-right-packaging";
 import a0 from "./bakery-packaging-guide";
 import a1 from "./bakery-packaging-ideas";
 import a2 from "./bakery-packaging-material-guide";
@@ -47,6 +48,7 @@ import a43 from "./what-is-spot-uv";
 import a44 from "./why-do-you-need-retail-boxes-for-your-business";
 
 export const articles: Record<string, Article> = {
+  "perfume-packaging-guide-materials-designs-examples-and-tips-for-choosing-the-right-packaging": p_perfume_packaging_guide_materials_designs_examples_and_tips_for_choosing_the_right_packaging,
   "bakery-packaging-guide": a0,
   "bakery-packaging-ideas": a1,
   "bakery-packaging-material-guide": a2,
