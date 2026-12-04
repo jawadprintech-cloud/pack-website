@@ -520,11 +520,11 @@ export default function Header() {
                   </div>
                   <div className="pl-header-dropdown" id="pl-dd-styles">
                     <ul>
-                      <li><a href={`${SITE}/product/straight-tuck-end-boxes/`}>Straight Tuck End Boxes</a></li>
-                      <li><a href={`${SITE}/product/reverse-tuck-end-boxes/`}>Reverse Tuck End Boxes</a></li>
-                      <li><a href={`${SITE}/product/auto-lock-bottom-boxes/`}>Auto-Lock Bottom Boxes</a></li>
-                      <li><a href={`${SITE}/product/123-bottom-boxes/`}>123 Bottom Boxes</a></li>
-                      <li><a href={`${SITE}/product/roll-end-tuck-top-boxes/`}>Roll End Tuck Top Boxes</a></li>
+                      <li><a href={`${SITE}/product/straight-tuck-end-boxes/`}>Straight Tuck End</a></li>
+                      <li><a href={`${SITE}/product/reverse-tuck-end-boxes/`}>Reverse Tuck End</a></li>
+                      <li><a href={`${SITE}/product/auto-lock-bottom-boxes/`}>Auto-Lock Bottom</a></li>
+                      <li><a href={`${SITE}/product/123-bottom-boxes/`}>123 Bottom</a></li>
+                      <li><a href={`${SITE}/product/roll-end-tuck-top-boxes/`}>Roll End Tuck Top</a></li>
                       <li><a href={`${SITE}/product/tray-sleeve-boxes/`}>Tray and Sleeve Boxes</a></li>
                       <li><a href={`${SITE}/product/gable-boxes/`}>Gable Boxes</a></li>
                       <li><a className="pl-header-viewall" href={`${SITE}/box-by-style/`}>View All Box Styles</a></li>
