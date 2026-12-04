@@ -351,5 +351,9 @@
   },
   "/mcp-server/": {
     "description": "Connect your AI assistant to Pack Legacy’s MCP server to find custom packaging, plan inserts, run basic artwork checks, and submit quote requests."
+  },
+  "/product/auto-lock-bottom-boxes/": {
+    "title": "Premium Quality Custom Auto Lock Bottom Boxes",
+    "description": "Match your packaging to your product’s size and weight. Get custom auto lock bottom boxes for candles, jars, and cosmetics, with free design support."
   }
 }
