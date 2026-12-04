@@ -87,6 +87,12 @@
 .ad-side nav a:hover { background: #1b3d2a; color: #fff; transform: translateX(3px); } .ad-side nav a:hover svg { transform: scale(1.12); }
 .ad-side nav a[aria-current] { background: #1f8a4c; color: #fff; }
 .ad-visit { margin-left: 44px; color: #8fd0a6; } .ad-visit:hover { color: #fff; }
+/* Publish status under "View site" (Dashboard.tsx Publishing). */
+.ad-publish { margin: 6px 0 0 44px; font-size: 12.5px; line-height: 1.4; color: #bfd2c5; }
+.ad-publish.busy::before, .ad-publish.slow::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: #f0c44c; animation: ad-pulse 1.2s ease-in-out infinite; }
+.ad-publish.live { color: #8fd0a6; font-weight: 600; } .ad-publish.error { color: #f3b0a8; }
+@keyframes ad-pulse { 50% { opacity: 0.3; } }
+@media (max-width: 820px) { .ad-publish { margin-left: 0; } }
 .ad-side :focus-visible { outline-color: #8fd0a6; }
 .ad-head { padding-bottom: 16px; border-bottom: 1px solid var(--ln); } .ad h1 { font-size: 26px; font-weight: 700; }
 .ad-card, .ad-table, .ad-stats a { box-shadow: var(--shadow); }

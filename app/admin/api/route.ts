@@ -4,7 +4,7 @@ import * as auth from "@/lib/admin/auth";
 import * as editor from "@/lib/admin/editor";
 import * as enquiries from "@/lib/admin/enquiries";
 import * as site from "@/lib/admin/site";
-import { AdminError, history, restore } from "@/lib/admin/store";
+import { AdminError, history, publishStatus, restore } from "@/lib/admin/store";
 
 export const dynamic = "force-dynamic";
 
@@ -57,10 +57,11 @@ const actions: Record<string, (b: any) => Promise<unknown>> = {
   deleteMedia: (b) => site.deleteMedia(b.rel),
   history: () => history(),
   restore: (b) => restore(b.time, b.file),
+  publishStatus: () => publishStatus(),
 };
 
 /** Actions that do not change the site's files; they run straight away instead of waiting behind saves. */
-const READS = new Set(["overview", "pages", "content", "editor", "record", "redirects", "snippets", "media", "mediaInfo", "history", "enquiries", "enquiry", "enquiryCount", "exportEnquiries", "setEnquiry", "deleteEnquiry"]);
+const READS = new Set(["overview", "pages", "content", "editor", "record", "redirects", "snippets", "media", "mediaInfo", "history", "enquiries", "enquiry", "enquiryCount", "exportEnquiries", "setEnquiry", "deleteEnquiry", "publishStatus"]);
 
 /** Log-in actions; each returns the session cookie to set. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

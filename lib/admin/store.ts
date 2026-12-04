@@ -279,6 +279,26 @@ export async function walk(dir: string): Promise<string[]> {
   return out;
 }
 
+/**
+ * Whether the live site already shows the latest save. In production each save is a GitHub commit, and Vercel then
+ * builds and publishes the site (about a minute); the deployment answering this request was built from
+ * VERCEL_GIT_COMMIT_SHA. `published` is true once that build includes the newest commit on the branch.
+ * Locally saves change the files directly, so there is nothing to wait for (`remote: false`).
+ */
+export async function publishStatus() {
+  if (!remote()) return { remote: false, published: true };
+  const { branch } = remoteConfig();
+  const live = process.env.VERCEL_GIT_COMMIT_SHA || "";
+  const head = (await github<{ commit: { sha: string } }>(`branches/${encodeURIComponent(branch)}`)).commit.sha;
+  let published = live === head;
+  if (!published && live) {
+    // The live build may be newer than the branch head this request saw (a push in between): "ahead" also counts.
+    const c = await github<{ status: string }>(`compare/${head}...${live}`).catch(() => null);
+    published = c?.status === "identical" || c?.status === "ahead";
+  }
+  return { remote: true, published, live: live.slice(0, 7), head: head.slice(0, 7) };
+}
+
 export async function history() {
   if (remote()) {
     const { branch } = remoteConfig();

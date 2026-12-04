@@ -24,8 +24,11 @@ export async function send(body: FormData | object): Promise<Any> {
   const j = await res.json().catch(() => ({ ok: false, error: "The server did not answer. Is it still running?" }));
   if (res.status === 401 && j.error === "Please log in") dispatchEvent(new Event("pl-admin-expired"));
   if (!j.ok) throw new Error(j.error);
+  if (form || SAVES.has((body as { action?: string }).action || "")) dispatchEvent(new Event("pl-admin-saved"));
   return j.result;
 }
+/** Actions that change the site (uploads too). In production each one is published by a new Vercel build. */
+const SAVES = new Set(["saveContent", "item", "saveEditor", "saveRecord", "create", "remove", "saveSeo", "saveRedirects", "saveSnippets", "deleteMedia", "restore"]);
 export const api = (action: string, data: object = {}) => send({ ...data, action });
 
 type Ctx = { toast: (m: string, bad?: boolean) => void; go: (to: string) => void; pick: (cb: (url: string) => void) => void; setDirty: (d: boolean) => void; media: Media[]; reloadMedia: () => void };
@@ -96,6 +99,50 @@ export default function App() {
     </>
   );
 }
+/**
+ * After a save on the live dashboard: "Publishing to the site…" until Vercel's new build (about a minute) serves the
+ * change, then "Live on the site". Checks lib/admin/store.ts publishStatus; shows nothing on the local dashboard.
+ */
+function Publishing() {
+  const [state, setState] = useState<"idle" | "busy" | "slow" | "live" | "error">("idle");
+  const run = useRef(0);
+  useEffect(() => {
+    const start = () => {
+      const id = ++run.current;
+      const began = Date.now();
+      let fails = 0;
+      setState("busy");
+      const look = async () => {
+        if (id !== run.current) return; // a newer save started its own check
+        try {
+          const s = await api("publishStatus");
+          if (id !== run.current) return;
+          if (!s.remote) return setState("idle");
+          if (s.published) { setState("live"); setTimeout(() => { if (id === run.current) setState("idle"); }, 60_000); return; }
+          fails = 0;
+        } catch {
+          if (++fails >= 3) return setState("error");
+        }
+        const age = Date.now() - began;
+        if (age > 20 * 60_000) return setState("error");
+        if (age > 4 * 60_000) setState("slow");
+        setTimeout(look, age > 4 * 60_000 ? 30_000 : 8_000);
+      };
+      setTimeout(look, 5_000);
+    };
+    addEventListener("pl-admin-saved", start);
+    return () => { removeEventListener("pl-admin-saved", start); run.current++; };
+  }, []);
+  if (state === "idle") return null;
+  const text = {
+    busy: "Publishing to the site… (about a minute)",
+    slow: "Still publishing… taking longer than usual",
+    live: "✓ Live on the site",
+    error: "Couldn’t confirm it’s live. Check the site in a few minutes.",
+  }[state];
+  return <p className={"ad-publish " + state} role="status" aria-live="polite">{text}</p>;
+}
+
 function Expired({ onDone }: { onDone: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => { ref.current?.showModal(); }, []);
@@ -160,6 +207,7 @@ function Dashboard({ user, passwordManaged, onLoggedOut }: { user: string; passw
             {NAV.map(([id, label]) => <a key={id} href={"#" + id} aria-current={(view === id || (view === "edit" && KINDS[id]?.kinds.includes(a)) || (view === "product-layout" && id === "products")) ? "page" : undefined}><Icon id={id} />{label}{id === "enquiries" && !!fresh && <span className="ad-count" aria-label={`${fresh} new`}>{fresh}</span>}</a>)}
           </nav>
           <a className="ad-visit" href="/" target="_blank" rel="noreferrer">View site ↗</a>
+          <Publishing />
           <div className="ad-user">
             <a href="#account" aria-current={view === "account" ? "page" : undefined}><span aria-hidden="true">{user[0].toUpperCase()}</span><b>{user}</b></a>
             <button onClick={() => logout(false)}>Log out</button>
@@ -654,7 +702,7 @@ function Redirects() {
   const set = (i: number, p: Partial<Redirect>) => setDraft(list.map((r, j) => (j === i ? { ...r, ...p } : r)));
   const save = async () => {
     setBusy(true);
-    try { await api("saveRedirects", { list }); setDraft(null); await reload(); toast("Saved. Restart the server to use the new redirects."); } catch (e) { toast(msg(e), true); }
+    try { await api("saveRedirects", { list }); setDraft(null); await reload(); toast("Redirects saved. Live after publishing (on the local dashboard: restart the server)."); } catch (e) { toast(msg(e), true); }
     setBusy(false);
   };
   return (
