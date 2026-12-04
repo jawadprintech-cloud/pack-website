@@ -21,20 +21,20 @@ if (!turnstileKeyOk) console.error("Turnstile is off: the site key is too long a
 //   it to /api/csp-report/, which writes a "CSP report" line to the Vercel logs. After a week or two with no
 //   unexpected reports, it can be renamed to Content-Security-Policy to enforce it.
 // When a new outside service is added (an analytics snippet in the dashboard, an embed, a font), add its domain below.
-// Inline scripts stay allowed: Next.js and the dashboard snippets (Microsoft Clarity) rely on them.
+// Inline scripts stay allowed: Next.js and the dashboard snippets (Microsoft Clarity, Google Analytics) rely on them.
 // Expected report: "script-src eval" on the /tools/ calculators. The zod library in public/toolkit/pack-tools.js tests
 // once whether eval is allowed and works without it, so do not add 'unsafe-eval' for it.
 const CSP_ENFORCED = ["frame-ancestors 'self'", "object-src 'none'", "base-uri 'self'"].join("; ");
 const CSP_REPORT_ONLY = [
   "default-src 'self'",
-  // Turnstile, reCAPTCHA, Microsoft Clarity and Vercel's preview toolbar.
-  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.google.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com https://vercel.live",
+  // Turnstile, reCAPTCHA, Microsoft Clarity, Google Analytics 4 and Vercel's preview toolbar.
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.google.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com https://*.googletagmanager.com https://vercel.live",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com",
   "font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com",
   // Editors can use images and videos from any https address in the block editor.
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https:",
-  "connect-src 'self' https://challenges.cloudflare.com https://www.google.com https://*.clarity.ms https://c.bing.com https://vercel.live",
+  "connect-src 'self' https://challenges.cloudflare.com https://www.google.com https://*.clarity.ms https://c.bing.com https://*.googletagmanager.com https://vercel.live",
   "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://recaptcha.google.com https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://vercel.live",
   "worker-src 'self' blob:",
   "form-action 'self'",

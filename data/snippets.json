@@ -7,5 +7,14 @@
     "pages": [],
     "active": true,
     "code": "<script type=\"text/javascript\">     (function(c,l,a,r,i,t,y){         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};         t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);     })(window, document, \"clarity\", \"script\", \"vlukyxr8qk\"); </script>"
+  },
+  {
+    "id": "s-62ppg5wn4x8",
+    "name": "Google Analytics 4",
+    "type": "html",
+    "location": "head",
+    "pages": [],
+    "active": true,
+    "code": "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-67JCM7XHM9\"></script>\n<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n  gtag('config', 'G-67JCM7XHM9');\n</script>"
   }
 ]
