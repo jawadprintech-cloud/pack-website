@@ -57,6 +57,10 @@
 .plip .ip-btn:hover svg { transform: translateX(3px); }
 .plip .ip-btn-red { background: var(--ip-red); color: #fff; }
 .plip .ip-btn-red:hover { background: var(--ip-red-dark); box-shadow: 0 10px 24px rgba(255, 67, 67, 0.3); transform: translateY(-2px); }
+/* Same look as the header's "Get a Quote" button (styles/pl-header.css .pl-header-cta). */
+.plip .ip-btn-cta, .plip .ip-prose a.ip-btn-cta { color: #fff; text-decoration: none; }
+.plip .ip-btn-cta { min-height: 0; padding: 12px 26px; border: 0; border-radius: 10px; font-size: 16px; font-weight: 600; line-height: 1; box-shadow: 0 8px 18px rgba(255, 59, 63, 0.26); }
+.plip .ip-btn-cta:hover { transform: translateY(-1px); }
 .plip .ip-btn-green { background: var(--ip-green); color: #fff; }
 .plip .ip-btn-green:hover { background: var(--ip-green-dark); transform: translateY(-2px); }
 .plip .ip-btn-outline { background: #fff; color: var(--ip-ink); border-color: var(--ip-ink); }

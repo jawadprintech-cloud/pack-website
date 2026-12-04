@@ -65,8 +65,8 @@ const sections = [
     title: "Dieline",
     body: (
       <>
-        <p>Select the correct dieline for your box and <a href="/free-dieline-templates/">download it</a>. Your artwork must align with the dieline, keeping key elements within the safe area and extending the background to the bleed line. This guarantees accurate cutting and prevents design errors during production.</p>
-        <p><a className="ip-btn ip-btn-red" href={QUOTE_HREF}>Get Instant Quote</a></p>
+        <p>Select the correct <a href="/free-dieline-templates/">dieline</a> for your box and download it. Your artwork must align with the dieline, keeping key elements within the safe area and extending the background to the bleed line. This guarantees accurate cutting and prevents design errors during production.</p>
+        <p><a className="ip-btn ip-btn-red ip-btn-cta" href={QUOTE_HREF}>Get a Quote</a></p>
       </>
     ),
   },
