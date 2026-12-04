@@ -78,7 +78,8 @@
     "description": "Shop custom box styles — mailer, gable, auto-lock, rigid, display & more. Built to your size, printed with your brand. No MOQ & free shipping. Get a quote!"
   },
   "/get-a-quote/": {
-    "title": "Get a Quote - Pack Legacy"
+    "title": "Get a Quote - Pack Legacy",
+    "description": "Get a free custom packaging quote from Pack Legacy. Share your packaging type, dimensions, quantity, and printing needs so we can tailor pricing to your project."
   },
   "/reviews/": {
     "title": "Reviews - Pack Legacy"
