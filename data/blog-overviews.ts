@@ -1,6 +1,7 @@
 // "Overview:" box in each article's hero (app/blog/[slug]/page.tsx), keyed by post slug (data/blog-posts.ts).
 // A short summary of what the article covers.
 export const blogOverviews: Record<string, string> = {
+  "testing123": "Write the overview here.",
   "perfume-packaging-guide": "Covers the three layers of perfume packaging, bottle and box materials such as glass, plastic, aluminium, paperboard and rigid board, common perfume box styles, inserts, design ideas by fragrance type, FDA labelling basics, sustainable choices, and how to pack perfume for shipping.",
   "delta-8-packaging-guide": "Covers what Delta-8 packaging is, why product protection and stability matter, packaging needs for gummies, tinctures, and vape products, plus branding, dosage information, safety warnings, labeling, and regulatory considerations for hemp brands.",
   "benefits-of-custom-rigid-boxes": "Defines rigid boxes, explains why brands use them for e-commerce and retail, and covers product protection, premium presentation, customer unboxing, brand recognition, perceived value, and their role in encouraging loyalty and repeat purchases.",
