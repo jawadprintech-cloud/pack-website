@@ -1,12 +1,10 @@
 import type { Article } from "./types";
 
 const article: Article = [
-  { p: "Write your introduction here." },
-  { h2: "First heading" },
-  { p: "Write a paragraph here." },
-  { ul: ["First point", "Second point"] },
-  { img: { src: "/images/feature-blog.webp", alt: "Describe the image", width: 780, height: 520 } },
+  { ol: ["**__This is just a testing__**"] },
+  { img: { src: "/images/accessory-collections.webp", alt: "Describe the image", width: 750, height: 499 } },
   { tip: "Write a tip here." },
+  { p: "yes please ignore" },
 ];
 
 export default article;
