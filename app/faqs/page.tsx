@@ -27,7 +27,7 @@ const faqs = [
 export default function FaqsPage() {
   return (
     <InfoShell>
-      <FaqSchema items={faqs.map((f) => ({ q: f.q, text: f.a }))} />
+      <FaqSchema items={faqs.map((f) => ({ q: f.q, text: f.a }))} path="/faqs/" />
       <PageHero
         crumb="FAQs"
         eyebrow="Help center"

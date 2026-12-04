@@ -77,6 +77,7 @@ const sections = [
 export default function RefundPage() {
   return (
     <PolicyPage
+      path="/refund-and-return-policy/"
       crumb="Refund And Return Policy"
       title={<>Refund And <em>Return Policy</em></>}
       lead="Because all products manufactured by Pack Legacy are custom-made to your exact commercial specifications, our return and refund guidelines are strictly governed by the terms below. We require all clients to thoroughly inspect their shipments immediately upon arrival."

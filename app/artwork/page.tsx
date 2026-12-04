@@ -75,6 +75,7 @@ const sections = [
 export default function ArtworkPage() {
   return (
     <PolicyPage
+      path="/artwork/"
       crumb="Artwork"
       title={<>Artwork <em>Guidelines</em></>}
       lead="Ensure your artwork is printed accurately on your custom packaging & boxes. We have curated a guide on how you can make a perfect, ready-to-print artwork file."

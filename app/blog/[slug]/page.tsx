@@ -56,7 +56,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <InfoShell>
-      <JsonLd data={schema} />
+      <JsonLd data={schema} path={path} />
       <article className="ba">
         {/* Hero: breadcrumb, topic, title and Overview box beside the article image */}
         <header className="ba-hero">

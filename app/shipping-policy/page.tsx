@@ -83,6 +83,7 @@ const sections = [
 export default function ShippingPolicyPage() {
   return (
     <PolicyPage
+      path="/shipping-policy/"
       crumb="Shipping Policy"
       title={<>Shipping <em>Policy</em></>}
       lead="At Pack Legacy, we understand that reliable timelines are critical to your supply chain. Because our commercial packaging products are made to order, your delivery time covers both production and shipping."

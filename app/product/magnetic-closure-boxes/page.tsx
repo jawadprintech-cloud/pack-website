@@ -38,7 +38,7 @@ const schema = [
 export default function ProductPage() {
   return (
     <>
-      <JsonLd data={schema} />
+      <JsonLd data={schema} path={PATH} />
       <Header />
       {/* Product page body from packlegacy-magnetic-boxes (its own header and footer are not used). */}
       <div className="plmb pl-product-page pl-magnetic-page" dangerouslySetInnerHTML={{ __html: markup }} suppressHydrationWarning />

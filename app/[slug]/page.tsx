@@ -31,7 +31,7 @@ export default async function CustomPageRoute({ params }: { params: Promise<{ sl
   if (!p) notFound();
   return (
     <InfoShell>
-      <PageHero crumb={p.title} eyebrow="Pack Legacy" title={<>{p.title}</>} lead={p.lead} />
+      <PageHero crumb={p.title} eyebrow="Pack Legacy" title={<>{p.title}</>} lead={p.lead} path={`/${p.slug}/`} />
       <section className="ip-section">
         <div className="ip-wrap ip-prose ip-article">
           {p.image && <img src={p.image} alt={p.title} style={{ maxWidth: "100%", height: "auto", borderRadius: 12 }} />}

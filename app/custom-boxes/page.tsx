@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { withSeo } from "@/lib/seo";
 import CategoryPage, { type ContentBlock } from "@/components/category/CategoryPage";
+import { JsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = withSeo("/custom-boxes/", {
   alternates: { canonical: "/custom-boxes/" },
@@ -125,6 +126,8 @@ const faqs = [
 
 export default function CustomBoxesPage() {
   return (
+    <>
+    <JsonLd data={[]} path="/custom-boxes/" />
     <CategoryPage
       crumb="Custom boxes"
       h1="Custom Boxes"
@@ -156,5 +159,6 @@ export default function CustomBoxesPage() {
       maxFaqs={faqs.length}
       faqs={faqs}
     />
+    </>
   );
 }

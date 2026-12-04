@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { withSeo } from "@/lib/seo";
 import ToolkitShell from "@/components/tools/ToolkitShell";
 import html from "@/data/toolkit/tools";
+import { JsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = withSeo("/tools/", {
   alternates: { canonical: "/tools/" },
@@ -10,5 +11,5 @@ export const metadata: Metadata = withSeo("/tools/", {
 });
 
 export default function ToolkitPage() {
-  return <ToolkitShell html={html} script="/toolkit/directory.js" />;
+  return <><JsonLd data={[]} path="/tools/" /><ToolkitShell html={html} script="/toolkit/directory.js" /></>;
 }

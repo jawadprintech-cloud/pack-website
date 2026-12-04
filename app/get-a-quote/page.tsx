@@ -40,7 +40,7 @@ export default function GetAQuotePage() {
     <>
       <Header />
       <main className="plh gq" id="main">
-        <FaqSchema items={faqs.map((f) => ({ q: f.q, text: f.a }))} />
+        <FaqSchema items={faqs.map((f) => ({ q: f.q, text: f.a }))} path="/get-a-quote/" />
 
         <section className="h-wrap h-section h-split h-process" aria-labelledby="gq-title">
           <div>

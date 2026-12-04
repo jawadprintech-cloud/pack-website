@@ -53,7 +53,7 @@ export default function AboutPage() {
       <section className="abt-hero">
         <div className="ip-wrap abt-hero-grid">
           <div className="abt-hero-copy">
-            <Crumbs items={[{ label: "About Us" }]} />
+            <Crumbs items={[{ label: "About Us" }]} path="/about-us/" />
             <p className="ip-eyebrow">About Pack Legacy</p>
             <h1>Unboxing excellence, <em>redefined.</em></h1>
             <p className="ip-lead">We started Pack Legacy to make premium custom boxes flexible, high-quality and affordable, for brands of every size.</p>

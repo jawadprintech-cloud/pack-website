@@ -15,6 +15,7 @@ export default function MaterialsPage() {
   return (
     <InfoShell>
       <PageHero
+        path="/materials/"
         crumb="Materials"
         eyebrow="Get Our Professional Support"
         title={<>Materials & <em>Options Library</em></>}

@@ -3,6 +3,7 @@ import { withSeo } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import ToolkitShell from "@/components/tools/ToolkitShell";
 import { toolkitPages } from "@/data/toolkit";
+import { JsonLd } from "@/lib/schema";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -20,5 +21,5 @@ export default async function ToolPage({ params }: { params: Promise<{ tool: str
   const { tool } = await params;
   const t = toolkitPages[tool];
   if (!t) notFound();
-  return <ToolkitShell html={t.html} script={tool === "dimensional-weight-calculator" ? "/toolkit/dimensional-weight-calculator.js" : "/toolkit/pack-tools.js"} />;
+  return <><JsonLd data={[]} path={`/tools/${tool}/`} /><ToolkitShell html={t.html} script={tool === "dimensional-weight-calculator" ? "/toolkit/dimensional-weight-calculator.js" : "/toolkit/pack-tools.js"} /></>;
 }

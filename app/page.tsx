@@ -92,7 +92,7 @@ const Stars = ({ label = "5 out of 5 stars" }: { label?: string }) => (
 export default function HomePage() {
   return (
     <>
-      <JsonLd data={ratingSchema()} />
+      <JsonLd data={ratingSchema()} path="/" />
       <Header />
       <main className="plh" id="main">
         {/* Hero */}

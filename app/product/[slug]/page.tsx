@@ -46,7 +46,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
   return (
     <>
-      <JsonLd data={schema} />
+      <JsonLd data={schema} path={path} />
       <Header />
       <div className="plmb pl-product-page">
         <ProductPage product={p} />

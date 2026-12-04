@@ -33,7 +33,7 @@ export default function ContactPage() {
       <section className="ctc-hero">
         <div className="ip-wrap ctc-hero-grid">
           <div className="ctc-hero-copy">
-            <Crumbs items={[{ label: "Contact Us" }]} />
+            <Crumbs items={[{ label: "Contact Us" }]} path="/contact-us/" />
             <p className="ip-eyebrow">Contact us</p>
             <h1>Contact <em>Us</em></h1>
             <p className="ip-lead">

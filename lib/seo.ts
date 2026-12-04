@@ -12,6 +12,10 @@ export type SeoOverride = {
   ogDescription?: string;
   ogImage?: string;
   noindex?: boolean;
+  /** Links on the page are not followed by search engines (robots "nofollow"). */
+  nofollow?: boolean;
+  /** Custom JSON-LD, merged into the page's generated schema (lib/schemaCheck.ts). Key "*" holds the site-wide schema. */
+  schema?: string;
 };
 export const seoOverrides = overrides as Record<string, SeoOverride>;
 export const isNoindex = (path: string) => !!seoOverrides[path]?.noindex;
@@ -27,7 +31,7 @@ export function withSeo(path: string, base: Metadata): Metadata {
   if (o.description) m.description = o.description;
   if (o.keywords) m.keywords = o.keywords;
   if (o.canonical) m.alternates = { ...base.alternates, canonical: o.canonical };
-  if (o.noindex) m.robots = { index: false, follow: true };
+  if (o.noindex || o.nofollow) m.robots = { index: !o.noindex, follow: !o.nofollow };
   const ogTitle = o.ogTitle || o.title;
   const ogDescription = o.ogDescription || o.description;
   const ownImages = [base.openGraph?.images ?? []].flat().filter(Boolean);

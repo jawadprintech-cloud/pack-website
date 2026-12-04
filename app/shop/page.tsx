@@ -57,7 +57,7 @@ const perks = [
 export default function ShopPage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema([{ name: "Shop", path: "/shop/" }])} />
+      <JsonLd data={breadcrumbSchema([{ name: "Shop", path: "/shop/" }])} path="/shop/" />
       <Header />
       <main className="plcb shop" id="main">
         <div className="cb-wrap">

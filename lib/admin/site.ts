@@ -2,6 +2,7 @@
 import path from "node:path";
 import sharp from "sharp";
 import type { SeoOverride } from "@/lib/seo";
+import { schemaError } from "@/lib/schemaCheck";
 import * as src from "./source";
 import { AdminError, DATA_FILES, ROOT, backup, deleteFile, exists, fileStat, hashOf, mediaPath, readBinary, readText, sourcePath, walk, writeFile } from "./store";
 
@@ -289,17 +290,31 @@ export async function remove(kind: string, slug: string) {
 
 // ---- SEO and redirects -----------------------------------------------------
 
+/** The SEO entry for the site-wide schema (Organization, WebSite) printed on every page by app/layout.tsx. */
+export const SITE_WIDE = "*";
+
 export async function seoList() {
   const { data } = await readJson<Record<string, SeoOverride>>(DATA_FILES.seo);
   return (await listPages()).map((p) => ({ ...p, seo: data[p.path] || {} }));
 }
+/** The saved site-wide schema text (SEO screen → "Site-wide schema"). */
+export async function siteSchema() {
+  const { data } = await readJson<Record<string, SeoOverride>>(DATA_FILES.seo);
+  return data[SITE_WIDE]?.schema || "";
+}
 export async function saveSeo(route: string, o: SeoOverride) {
-  if (!(await listPages()).some((p) => p.path === route)) throw new AdminError("Page not found", 404);
+  if (route !== SITE_WIDE && !(await listPages()).some((p) => p.path === route)) throw new AdminError("Page not found", 404);
   const { data } = await readJson<Record<string, SeoOverride>>(DATA_FILES.seo);
   const clean: Json = {};
-  for (const k of ["title", "description", "keywords", "canonical", "ogTitle", "ogDescription", "ogImage"] as const) if (typeof o[k] === "string" && o[k]!.trim()) clean[k] = o[k]!.trim();
+  for (const k of ["title", "description", "keywords", "canonical", "ogTitle", "ogDescription", "ogImage"] as const) if (route !== SITE_WIDE && typeof o[k] === "string" && o[k]!.trim()) clean[k] = o[k]!.trim();
   if (clean.canonical && !/^(\/|https:\/\/)/.test(clean.canonical as string)) throw new AdminError("The canonical URL must start with / or https://");
-  if (o.noindex) clean.noindex = true;
+  if (route !== SITE_WIDE && o.noindex) clean.noindex = true;
+  if (route !== SITE_WIDE && o.nofollow) clean.nofollow = true;
+  if (typeof o.schema === "string" && o.schema.trim()) {
+    const problem = schemaError(o.schema);
+    if (problem) throw new AdminError(`Schema: ${problem}`);
+    clean.schema = o.schema.trim();
+  }
   if (Object.keys(clean).length) data[route] = clean;
   else delete data[route];
   await writeFile(DATA_FILES.seo, JSON.stringify(data, null, 2) + "\n");

@@ -50,7 +50,7 @@ const platforms = [
 export default function ReviewsPage() {
   return (
     <InfoShell>
-      <JsonLd data={ratingSchema()} />
+      <JsonLd data={ratingSchema()} path="/reviews/" />
       <PageHero
         crumb="Reviews"
         eyebrow="Customer reviews"

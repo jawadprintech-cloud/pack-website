@@ -71,7 +71,8 @@ export function InfoShell({ children }: { children: ReactNode }) {
   );
 }
 
-export function Crumbs({ items, schema: withSchema = true }: { items: { label: string; href?: string }[]; schema?: boolean }) {
+/** `path`: the page's address, so its saved schema (dashboard SEO → Schema) is merged into this JsonLd. */
+export function Crumbs({ items, schema: withSchema = true, path }: { items: { label: string; href?: string }[]; schema?: boolean; path?: string }) {
   // BreadcrumbList schema; the current page (no href) is the last item and needs no URL.
   const schema = {
     "@context": "https://schema.org",
@@ -85,7 +86,7 @@ export function Crumbs({ items, schema: withSchema = true }: { items: { label: s
   };
   return (
     <nav className="ip-crumbs" aria-label="Breadcrumb">
-      {withSchema && <JsonLd data={schema} />}
+      {withSchema && <JsonLd data={schema} path={path} />}
       <a href="/">Home</a>
       {items.map((c) => (
         <span key={c.label} style={{ display: "contents" }}>
@@ -105,6 +106,7 @@ export function PageHero({
   children,
   media,
   blend,
+  path,
 }: {
   crumb: string;
   eyebrow: string;
@@ -114,10 +116,12 @@ export function PageHero({
   media?: ReactNode;
   /** Fades the image into the banner's background instead of showing it as a box. Made for a wide photo with its subject on the right. */
   blend?: boolean;
+  /** The page's address, for its saved schema (see Crumbs). */
+  path?: string;
 }) {
   const copy = (
     <div className="ip-hero-copy">
-      <Crumbs items={[{ label: crumb }]} />
+      <Crumbs items={[{ label: crumb }]} path={path} />
       <p className="ip-eyebrow">{eyebrow}</p>
       <h1>{title}</h1>
       {lead && <p className="ip-lead">{lead}</p>}
@@ -180,10 +184,10 @@ export function CtaBand({
 export type PolicySection = { id: string; title: string; body: ReactNode };
 
 /** Long-form policy text with a numbered table of contents. */
-export function PolicyPage({ crumb, title, lead, updated, sections }: { crumb: string; title: ReactNode; lead: ReactNode; updated?: string; sections: PolicySection[] }) {
+export function PolicyPage({ crumb, title, lead, updated, sections, path }: { crumb: string; title: ReactNode; lead: ReactNode; updated?: string; sections: PolicySection[]; path: string }) {
   return (
     <InfoShell>
-      <PageHero crumb={crumb} eyebrow="Policies" title={title} lead={lead}>
+      <PageHero crumb={crumb} eyebrow="Policies" title={title} lead={lead} path={path}>
         {updated && (
           <p className="ip-hero-meta">
             <span>Last updated <strong>{updated}</strong></span>
@@ -232,11 +236,12 @@ export function FaqList({ items, openFirst }: { items: { q: string; a: ReactNode
 }
 
 /** FAQPage structured data for search engines. */
-export function FaqSchema({ items }: { items: { q: string; text: string }[] }) {
+/** FAQPage schema. `path`: the page's address, so its saved schema (dashboard SEO → Schema) is merged in (see JsonLd). */
+export function FaqSchema({ items, path }: { items: { q: string; text: string }[]; path?: string }) {
   const data = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.text } })),
   };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <JsonLd data={data} path={path} />;
 }

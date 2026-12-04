@@ -1,11 +1,20 @@
 // schema.org structured data (JSON-LD) builders and the <JsonLd> tag that prints them.
 import { BUSINESS, SITE_URL, absUrl } from "@/lib/site";
+import { seoOverrides } from "@/lib/seo";
+import { mergeSchema, schemaNodes } from "@/lib/schemaCheck";
 
 type Json = Record<string, unknown>;
 
-export function JsonLd({ data }: { data: Json | Json[] }) {
+/**
+ * Prints JSON-LD. With `path`, the schema saved for that page in the dashboard (SEO → Schema) is merged in, so pass it
+ * on exactly one JsonLd per page; path "*" is the site-wide schema in app/layout.tsx. Prints nothing when empty.
+ */
+export function JsonLd({ data, path }: { data: Json | Json[]; path?: string }) {
+  const list = [data].flat().filter(Boolean);
+  const all = path ? mergeSchema(list, schemaNodes(seoOverrides[path]?.schema)) : list;
+  if (!all.length) return null;
   // Escape "<" so text inside the JSON can never close the script tag.
-  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  const json = JSON.stringify(Array.isArray(data) || all.length > 1 ? all : all[0]).replace(/</g, "\\u003c");
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
 }
 

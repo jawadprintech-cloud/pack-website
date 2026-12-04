@@ -106,7 +106,7 @@ const Check = () => (
 export default function StartupsPage() {
   return (
     <InfoShell>
-      <JsonLd data={[breadcrumbSchema([{ name: "Custom Packaging for Startups & Small Businesses", path: PATH }]), faqSchema(faqs, faqs.length)].filter((x): x is Record<string, unknown> => !!x)} />
+      <JsonLd data={[breadcrumbSchema([{ name: "Custom Packaging for Startups & Small Businesses", path: PATH }]), faqSchema(faqs, faqs.length)].filter((x): x is Record<string, unknown> => !!x)} path={PATH} />
       <div className="plai plst">
         <section className="st-hero" aria-labelledby="st-h1">
           <div className="ip-wrap">

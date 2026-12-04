@@ -101,6 +101,7 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <PolicyPage
+      path="/privacy-policy/"
       crumb="Privacy Policy"
       title={<>Privacy <em>Policy</em></>}
       lead="Pack Legacy (“we,” “our,” or “us”) values your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our packaging services."

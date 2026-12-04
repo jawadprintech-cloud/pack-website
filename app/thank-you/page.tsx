@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { AnimatedBox, ArrowRight, Confetti, PopularProducts } from "@/components/status/StatusParts";
 import "@/styles/status-pages.css";
+import { JsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = withSeo("/thank-you/", {
   title: "Thank You | Pack Legacy",
@@ -26,6 +27,7 @@ export default async function ThankYouPage({ searchParams }: { searchParams: Pro
 
   return (
     <>
+      <JsonLd data={[]} path="/thank-you/" />
       <Header />
       <main className="plst" id="main">
         <section className="st-hero st-hero-thanks" aria-labelledby="st-title">

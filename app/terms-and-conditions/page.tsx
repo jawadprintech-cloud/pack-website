@@ -71,6 +71,7 @@ const sections = [
 export default function TermsPage() {
   return (
     <PolicyPage
+      path="/terms-and-conditions/"
       crumb="Terms And Conditions"
       title={<>Terms And <em>Conditions</em></>}
       lead={

@@ -102,7 +102,7 @@ function StyleGrid({ items }: { items: [string, string][] }) {
 export default function BoxByStylePage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema([{ name: "Box By Style", path: "/box-by-style/" }])} />
+      <JsonLd data={breadcrumbSchema([{ name: "Box By Style", path: "/box-by-style/" }])} path="/box-by-style/" />
       <Header />
       <main className="plcb" id="main">
         <div className="cb-wrap">

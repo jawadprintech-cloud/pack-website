@@ -2,13 +2,14 @@
 // The dashboard at /admin/ (npm run admin). Talks to app/admin/api/route.ts.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
-import BlockEditor from "./editor/BlockEditor";
-import PageEditor from "./editor/PageEditor";
+import StudioEditor from "./editor/StudioEditor";
+import FieldStudio from "./editor/FieldStudio";
 import Enquiries, { LatestEnquiries } from "./Enquiries";
 import Login, { Account } from "./Login";
 import Snippets from "./Snippets";
+import { schemaError } from "@/lib/schemaCheck";
 
-type Seo = { title?: string; description?: string; keywords?: string; canonical?: string; ogTitle?: string; ogDescription?: string; ogImage?: string; noindex?: boolean };
+type Seo = { title?: string; description?: string; keywords?: string; canonical?: string; ogTitle?: string; ogDescription?: string; ogImage?: string; noindex?: boolean; nofollow?: boolean; schema?: string };
 export type Page = { path: string; title: string; kind: string; slug: string; baseTitle: string; baseDescription: string; image?: string; seo: Seo };
 export type Field = { id: string; label: string; type: "text" | "image" | "link"; value: string; group: string; path: string[]; options?: string[]; item?: { start: number; end: number; index: number; count: number } };
 export type Doc = { file: string; hash: string; title: string; note?: string; fields: Field[] };
@@ -217,13 +218,13 @@ function Dashboard({ user, passwordManaged, onLoggedOut }: { user: string; passw
           {view === "" && <Home />}
           {KINDS[view] && <List view={view} />}
           {view === "edit" && <Edit kind={a} slug={b} />}
-          {view === "fields" && <><p className="ad-crumb"><a href={`#edit|${a}|${b}`}>← Back to the editor</a></p><Head title="Specifications and shared sections" /><Content kind={a} slug={b} /></>}
+          {view === "fields" && <FieldStudio kind={a} slug={b} heading="Specifications and shared sections" back={[`#edit|${a}|${b}`, "Back to the editor"]} />}
           {view === "enquiries" && <Enquiries />}
           {view === "media" && <MediaScreen />}
           {view === "seo" && <SeoScreen />}
-          {view === "menus" && <><Head title="Header & footer" /><Content kind="menus" slug="" /></>}
-          {view === "settings" && <><Head title="Settings" /><Content kind="settings" slug="" /></>}
-          {view === "product-layout" && <><Head title="Product page layout" /><Content kind="product-layout" slug="" /></>}
+          {view === "menus" && <FieldStudio kind="menus" slug="" heading="Header & footer" back={["#", "Dashboard"]} />}
+          {view === "settings" && <FieldStudio kind="settings" slug="" heading="Settings" back={["#", "Dashboard"]} />}
+          {view === "product-layout" && <FieldStudio kind="product-layout" slug="" heading="Product page layout" back={["#products", "Products"]} />}
           {view === "snippets" && <Snippets />}
           {view === "redirects" && <Redirects />}
           {view === "account" && <Account user={user} passwordManaged={passwordManaged} onLogout={logout} />}
@@ -359,30 +360,12 @@ function AddForm({ noun, onSubmit }: { noun: string; onSubmit: (title: string, s
 
 function Edit({ kind, slug }: { kind: string; slug: string }) {
   const { value, error, reload } = useLoad<Page[]>("pages");
-  const [tab, setTab] = useState<"content" | "seo">("content");
-  const { setDirty } = useApp();
-  const changeTab = (t: "content" | "seo") => {
-    if (t === tab || (document.querySelector("[data-dirty='1']") && !confirm("Leave without saving your changes?"))) return;
-    setDirty(false);
-    setTab(t);
-  };
   if (!value) return <Loading error={error} />;
   const page = value.find((p) => p.kind === kind && p.slug === slug);
   if (!page) return <Loading error="This page does not exist." />;
-  if (["post", "product", "category", "custom"].includes(kind)) return <BlockEditor kind={kind} slug={slug} page={page} pages={value} onSaved={reload} />;
-  if (kind === "page") return <PageEditor kind={kind} slug={slug} page={page} pages={value} onSaved={reload} />;
-  const back = Object.entries(KINDS).find(([, k]) => k.kinds.includes(kind))?.[0] || "";
-  return (
-    <>
-      <p className="ad-crumb"><a href={"#" + back}>← {KINDS[back]?.title}</a></p>
-      <Head title={page.title}><a className="ad-btn" href={page.path} target="_blank" rel="noreferrer">View page ↗</a></Head>
-      <div className="ad-tabs">
-        <button aria-pressed={tab === "content"} onClick={() => changeTab("content")}>Content</button>
-        <button aria-pressed={tab === "seo"} onClick={() => changeTab("seo")}>SEO</button>
-      </div>
-      {tab === "seo" ? <SeoForm page={page} onSaved={reload} /> : <Content kind={kind} slug={slug} />}
-    </>
-  );
+  if (["post", "product", "category", "custom"].includes(kind)) return <StudioEditor kind={kind} slug={slug} page={page} pages={value} onSaved={reload} />;
+  const list = Object.entries(KINDS).find(([, k]) => k.kinds.includes(kind));
+  return <FieldStudio kind={kind} slug={slug} heading={page.title} back={list ? ["#" + list[0], list[1].title] : ["#", "Dashboard"]} page={page} pages={value} onSaved={reload} />;
 }
 
 export function ImageInput({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {
@@ -404,92 +387,7 @@ export function Auto({ value, onChange, label, changed }: { value: string; onCha
   return <textarea className={changed ? "changed" : ""} aria-label={label} rows={rows} value={value} onChange={(e) => onChange(e.target.value)} />;
 }
 
-function Content({ kind, slug }: { kind: string; slug: string }) {
-  const { value, error, reload } = useLoad<Doc[]>("content", { kind, slug });
-  const [open, setOpen] = useState(0);
-  const { setDirty } = useApp();
-  if (!value) return <Loading error={error} />;
-  if (!value.length) return <p className="ad-muted">There is no editable content here.</p>;
-  const i = Math.min(open, value.length - 1);
-  return (
-    <div className="ad-content">
-      {value.length > 1 && (
-        <div className="ad-docs" role="group" aria-label="Parts of this page">
-          {value.map((d, n) => (
-            <button key={n} aria-pressed={n === i} onClick={() => {
-              if (n === i || (document.querySelector("[data-dirty='1']") && !confirm("Leave without saving your changes?"))) return;
-              setDirty(false);
-              setOpen(n);
-            }}>{d.title}</button>
-          ))}
-        </div>
-      )}
-      <DocEditor key={i + value[i].hash} doc={value[i]} reload={reload} />
-    </div>
-  );
-}
-
-function DocEditor({ doc, reload }: { doc: Doc; reload: () => Promise<void> }) {
-  const { toast, setDirty, reloadMedia } = useApp();
-  const [edits, setEdits] = useState<Record<string, string>>({});
-  const [q, setQ] = useState("");
-  const [busy, setBusy] = useState(false);
-  const n = Object.keys(edits).length;
-  useEffect(() => { setDirty(n > 0); }, [n, setDirty]);
-  const set = (f: Field, v: string) => setEdits((e) => { const next = { ...e }; if (v === f.value) delete next[f.id]; else next[f.id] = v; return next; });
-  const run = async (fn: () => Promise<unknown>, done: string) => {
-    setBusy(true);
-    try { await fn(); setEdits({}); setDirty(false); toast(done); reloadMedia(); await reload(); } catch (e) { toast(msg(e), true); }
-    setBusy(false);
-  };
-  const save = () => run(() => api("saveContent", { file: doc.file, hash: doc.hash, edits: Object.entries(edits).map(([id, value]) => ({ id, value })) }), "Saved");
-  const item = (f: Field, op: "duplicate" | "remove") => {
-    if (n) return toast("Save your changes first", true);
-    if (op === "remove" && !confirm("Remove this item?")) return;
-    run(() => api("item", { file: doc.file, hash: doc.hash, start: f.item!.start, op }), op === "remove" ? "Removed" : "Duplicated");
-  };
-  const groups = useMemo(() => {
-    const m = new Map<string, Field[]>();
-    for (const f of doc.fields) if (!q || (f.value + f.label + f.group).toLowerCase().includes(q.toLowerCase())) m.set(f.group, [...(m.get(f.group) || []), f]);
-    return [...m];
-  }, [doc, q]);
-  let lastItem = -1;
-  return (
-    <div data-dirty={n ? "1" : "0"}>
-      {doc.note && <p className="ad-note">{doc.note}</p>}
-      <input className="ad-search" type="search" placeholder="Find text on this page" aria-label="Find text" value={q} onChange={(e) => setQ(e.target.value)} />
-      {groups.map(([name, fields], gi) => (
-        <details className="ad-card" key={name} open={!!q || gi < 4 || undefined}>
-          <summary>{name}<span className="ad-muted">{fields.length}</span></summary>
-          {fields.map((f) => {
-            const first = f.item && f.item.start !== lastItem;
-            if (f.item) lastItem = f.item.start;
-            const value = edits[f.id] ?? f.value;
-            return (
-              <div key={f.id}>
-                {first && (
-                  <div className="ad-item">Item {f.item!.index + 1} of {f.item!.count}
-                    <button className="ad-link" disabled={busy} onClick={() => item(f, "duplicate")}>Duplicate</button>
-                    {f.item!.count > 1 && <button className="ad-link danger" disabled={busy} onClick={() => item(f, "remove")}>Remove</button>}
-                  </div>
-                )}
-                <div className="ad-field">
-                  <span className="ad-label">{f.label.replace(/^./, (c) => c.toUpperCase())}</span>
-                  {f.options ? <select aria-label={f.label} value={value} onChange={(e) => set(f, e.target.value)}>{f.options.map((o) => <option key={o}>{o}</option>)}</select>
-                    : f.type === "image" ? <ImageInput label={f.label} value={value} onChange={(v) => set(f, v)} />
-                    : <Auto label={f.label} value={value} changed={f.id in edits} onChange={(v) => set(f, v)} />}
-                </div>
-              </div>
-            );
-          })}
-        </details>
-      ))}
-      {!groups.length && <p className="ad-muted">Nothing matches.</p>}
-      <SaveBar dirty={n > 0} busy={busy} onSave={save} onDiscard={() => setEdits({})} label={`${n} unsaved ${n === 1 ? "change" : "changes"}`} />
-    </div>
-  );
-}
-function SaveBar({ dirty, busy, onSave, onDiscard, label = "Unsaved changes" }: { dirty: boolean; busy: boolean; onSave: () => void; onDiscard: () => void; label?: string }) {
+export function SaveBar({ dirty, busy, onSave, onDiscard, label = "Unsaved changes" }: { dirty: boolean; busy: boolean; onSave: () => void; onDiscard: () => void; label?: string }) {
   if (!dirty) return null;
   return <div className="ad-save"><span>{label}</span><button className="ad-btn" disabled={busy} onClick={onDiscard}>Discard</button><button className="ad-btn primary" disabled={busy} onClick={onSave}>{busy ? "Saving…" : "Save changes"}</button></div>;
 }
@@ -534,34 +432,135 @@ export function Value({ k, v, kind, onChange }: { k: string; v: Any; kind: strin
 
 // ---- SEO ---------------------------------------------------------------------------
 
-export function SeoForm({ page, onSaved }: { page: Page; onSaved: () => void }) {
-  const { toast, setDirty } = useApp();
+/**
+ * A page's SEO overrides. `part` shows only the search part or only the schema: each part saves just its own fields,
+ * so two parts can be open side by side (the page editor's SEO and Schema tabs). `onDirty` replaces the dashboard's
+ * unsaved-changes flag when the parent keeps its own.
+ */
+export function SeoForm({ page, onSaved, part, onDirty }: { page: Page; onSaved: () => void; part?: "seo" | "schema"; onDirty?: (d: boolean) => void }) {
+  const { toast, setDirty: setAppDirty } = useApp();
+  const setDirty = onDirty || setAppDirty;
   const [s, setS] = useState<Seo>(page.seo);
   const [busy, setBusy] = useState(false);
-  const dirty = JSON.stringify(s) !== JSON.stringify(page.seo);
+  const mine = (k: string) => !part || (part === "schema") === (k === "schema");
+  const own = (o: Seo) => JSON.stringify(Object.entries(o).filter(([k]) => mine(k)).sort());
+  const dirty = own(s) !== own(page.seo);
   useEffect(() => { setDirty(dirty); }, [dirty, setDirty]);
   const set = (k: keyof Seo, v: string | boolean) => setS((o) => { const n: Any = { ...o, [k]: v }; if (!v) delete n[k]; return n; });
   const title = s.title || page.baseTitle, description = s.description || page.baseDescription;
   const save = async () => {
+    const problem = mine("schema") && schemaError(s.schema || "");
+    if (problem) return toast(`Schema: ${problem}`, true);
     setBusy(true);
-    try { await api("saveSeo", { path: page.path, seo: s }); setDirty(false); toast("SEO saved"); onSaved(); } catch (e) { toast(msg(e), true); }
+    // Only this part's fields change; the others keep their saved values.
+    const seo = Object.fromEntries([...Object.entries(page.seo).filter(([k]) => !mine(k)), ...Object.entries(s).filter(([k]) => mine(k))]);
+    try { await api("saveSeo", { path: page.path, seo }); setDirty(false); toast(part === "schema" ? "Schema saved" : "SEO saved"); onSaved(); } catch (e) { toast(msg(e), true); }
     setBusy(false);
   };
+  const discard = () => setS((o) => Object.fromEntries([...Object.entries(o).filter(([k]) => !mine(k)), ...Object.entries(page.seo).filter(([k]) => mine(k))]));
   const count = (n: number, max: number) => <span className={n > max ? "ad-over" : "ad-muted"}>{n} / {max}</span>;
   return (
     <div className="ad-form" data-dirty={dirty ? "1" : "0"}>
-      <div className="ad-serp" aria-label="Search preview"><small>packlegacy.com{page.path}</small><strong>{title || "No title"}</strong><p>{description || "No description"}</p></div>
-      <label><span>Meta title {count(title.length, 60)}</span><input value={s.title || ""} placeholder={page.baseTitle} onChange={(e) => set("title", e.target.value)} /></label>
-      <label><span>Meta description {count(description.length, 160)}</span><textarea rows={3} value={s.description || ""} placeholder={page.baseDescription} onChange={(e) => set("description", e.target.value)} /></label>
-      <label>Keywords<input value={s.keywords || ""} onChange={(e) => set("keywords", e.target.value)} /></label>
-      <label>Canonical URL<input value={s.canonical || ""} placeholder={page.path} onChange={(e) => set("canonical", e.target.value)} /></label>
-      <h2>Social sharing</h2>
-      <label>Title<input value={s.ogTitle || ""} placeholder={title} onChange={(e) => set("ogTitle", e.target.value)} /></label>
-      <label>Description<textarea rows={2} value={s.ogDescription || ""} placeholder={description} onChange={(e) => set("ogDescription", e.target.value)} /></label>
-      <div className="ad-field"><span className="ad-label">Image</span><ImageInput label="Social image" value={s.ogImage || ""} onChange={(v) => set("ogImage", v)} /></div>
-      <label className="ad-check"><input type="checkbox" checked={!!s.noindex} onChange={(e) => set("noindex", e.target.checked)} /> Hide this page from search engines (noindex, removed from the sitemap)</label>
-      <p className="ad-muted">Leave a box empty to use the page’s own value.</p>
-      <SaveBar dirty={dirty} busy={busy} onSave={save} onDiscard={() => setS(page.seo)} />
+      {part !== "schema" && (
+        <>
+          <div className="ad-serp" aria-label="Search preview"><small>packlegacy.com{page.path}</small><strong>{title || "No title"}</strong><p>{description || "No description"}</p></div>
+          <label><span>Meta title {count(title.length, 60)}</span><input value={s.title || ""} placeholder={page.baseTitle} onChange={(e) => set("title", e.target.value)} /></label>
+          <label><span>Meta description {count(description.length, 160)}</span><textarea rows={3} value={s.description || ""} placeholder={page.baseDescription} onChange={(e) => set("description", e.target.value)} /></label>
+          <label>Keywords<input value={s.keywords || ""} onChange={(e) => set("keywords", e.target.value)} /></label>
+          <label>Canonical URL<input value={s.canonical || ""} placeholder={page.path} onChange={(e) => set("canonical", e.target.value)} /></label>
+          <h2>Social sharing</h2>
+          <label>Title<input value={s.ogTitle || ""} placeholder={title} onChange={(e) => set("ogTitle", e.target.value)} /></label>
+          <label>Description<textarea rows={2} value={s.ogDescription || ""} placeholder={description} onChange={(e) => set("ogDescription", e.target.value)} /></label>
+          <div className="ad-field"><span className="ad-label">Image</span><ImageInput label="Social image" value={s.ogImage || ""} onChange={(v) => set("ogImage", v)} /></div>
+          <label className="ad-check"><input type="checkbox" checked={!!s.noindex} onChange={(e) => set("noindex", e.target.checked)} /> Hide this page from search engines (noindex, removed from the sitemap)</label>
+          <label className="ad-check"><input type="checkbox" checked={!!s.nofollow} onChange={(e) => set("nofollow", e.target.checked)} /> Don’t let search engines follow this page’s links (nofollow)</label>
+          <p className="ad-muted">Leave a box empty to use the page’s own value.</p>
+        </>
+      )}
+      {part !== "seo" && (
+        <>
+          {!part && <h2>Schema (JSON-LD)</h2>}
+          <SchemaField value={s.schema || ""} onChange={(v) => set("schema", v)} livePath={page.path} />
+          {schemaError(s.schema || "") && <p className="ad-error">Fix the schema before saving.</p>}
+        </>
+      )}
+      <SaveBar dirty={dirty} busy={busy} onSave={save} onDiscard={discard} label={part === "schema" ? "Unsaved schema" : part === "seo" ? "Unsaved SEO changes" : undefined} />
+    </div>
+  );
+}
+
+/** The JSON-LD a live page prints now (read from the page itself), pretty-printed. */
+async function liveSchema(path: string): Promise<string> {
+  const res = await fetch(path, { cache: "no-store" });
+  if (!res.ok) throw new Error(`The page answered ${res.status}`);
+  const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+  const blocks = [...doc.querySelectorAll('script[type="application/ld+json"]')].flatMap((s) => {
+    try { return [JSON.parse(s.textContent || "")]; } catch { return []; }
+  });
+  return JSON.stringify(blocks.length === 1 ? blocks[0] : blocks, null, 2);
+}
+
+/**
+ * Custom JSON-LD for a page (or the site-wide entry). Checked while typing with lib/schemaCheck.ts. A saved item with
+ * the same @id or main type (Product, FAQPage, BreadcrumbList…) updates the page's generated one; others are added.
+ */
+function SchemaField({ value, onChange, livePath }: { value: string; onChange: (v: string) => void; livePath: string }) {
+  const error = schemaError(value);
+  const [current, setCurrent] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const show = async () => {
+    setLoading(true);
+    try { setCurrent(await liveSchema(livePath)); } catch (e) { setCurrent(`Couldn’t read the page: ${msg(e)}`); }
+    setLoading(false);
+  };
+  return (
+    <div className="ad-schema">
+      <p className="ad-muted">Paste JSON-LD to add to this page’s schema or change it. An item with the same <code>@id</code> or main type (Product, FAQPage, BreadcrumbList, Organization…) updates the one the page already has; any other item is added. Leave it empty to use only the page’s own schema.</p>
+      <textarea rows={10} spellCheck={false} aria-label="Schema JSON-LD" aria-invalid={!!error} placeholder={'{\n  "@context": "https://schema.org",\n  "@type": "Product",\n  "name": "…"\n}'} value={value} onChange={(e) => onChange(e.target.value)} />
+      <p className={error ? "ad-error" : "ad-ok"} role="status">{value.trim() ? (error || "JSON-LD format is valid.") : "No custom schema: the page uses its own."}</p>
+      <div className="ad-row">
+        {value.trim() && <button type="button" className="ad-btn" onClick={() => { if (confirm("Clear the custom schema?")) onChange(""); }}>Clear schema</button>}
+        <button type="button" className="ad-btn" onClick={show} disabled={loading}>{loading ? "Reading…" : "Show the page’s current schema"}</button>
+        <a className="ad-btn" href={`https://search.google.com/test/rich-results?url=${encodeURIComponent("https://packlegacy.com" + (livePath === "*" ? "/" : livePath))}`} target="_blank" rel="noreferrer">Google Rich Results Test ↗</a>
+      </div>
+      {current !== null && (
+        <div className="ad-schema-live">
+          <p className="ad-muted">What the {livePath === "/" ? "home page" : "page"} prints now{livePath === "/" ? " (including the site-wide schema)" : ""}. Saved changes show here after publishing.</p>
+          <pre>{current}</pre>
+          {/^[[{]/.test(current) && (
+            <p className="ad-row">
+              <button type="button" className="ad-btn" onClick={() => { if (!value.trim() || confirm("Replace the text in the editor?")) onChange(current); }}>Copy into the editor</button>
+              <span className="ad-muted">Copied items replace the page’s own until you clear them, so remove any you don’t change.</span>
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Schema printed on every page (Organization and WebSite in app/layout.tsx), saved under the SEO key "*". */
+function SiteSchemaForm({ onSaved }: { onSaved: () => void }) {
+  const { toast, setDirty } = useApp();
+  const { value: saved, error: loadError } = useLoad<string>("siteSchema");
+  const [text, setText] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const v = text ?? saved ?? "";
+  const dirty = text !== null && text !== saved;
+  useEffect(() => { setDirty(dirty); }, [dirty, setDirty]);
+  if (saved === null) return <Loading error={loadError} />;
+  const save = async () => {
+    const problem = schemaError(v);
+    if (problem) return toast(`Schema: ${problem}`, true);
+    setBusy(true);
+    try { await api("saveSeo", { path: "*", seo: { schema: v } }); setDirty(false); toast("Site-wide schema saved"); onSaved(); } catch (e) { toast(msg(e), true); }
+    setBusy(false);
+  };
+  return (
+    <div className="ad-form" data-dirty={dirty ? "1" : "0"}>
+      <p className="ad-muted">Every page prints the business details (Organization) and the site (WebSite). Change them here, e.g. add <code>sameAs</code> profile links, a logo or contact points.</p>
+      <SchemaField value={v} onChange={setText} livePath="/" />
+      <SaveBar dirty={dirty} busy={busy} onSave={save} onDiscard={() => setText(null)} />
     </div>
   );
 }
@@ -581,6 +580,7 @@ function SeoScreen() {
       <div className="ad-bar">
         <input className="ad-search" type="search" placeholder="Search pages" aria-label="Search pages" value={q} onChange={(e) => setQ(e.target.value)} />
         <label className="ad-check"><input type="checkbox" checked={only} onChange={(e) => setOnly(e.target.checked)} /> Only pages with suggestions</label>
+        <button className="ad-btn" onClick={() => setOpen("*")}>Site-wide schema</button>
       </div>
       <table className="ad-table">
         <thead><tr><th>Page</th><th>Title and description</th><th>Suggestions</th><th><span className="ad-sr">Actions</span></th></tr></thead>
@@ -589,13 +589,14 @@ function SeoScreen() {
             <tr key={p.path}>
               <td className="ad-path">{p.path}</td>
               <td><strong>{eff(p).title}</strong><br /><span className="ad-muted">{eff(p).description}</span></td>
-              <td>{p.seo.noindex && <span className="ad-tag">noindex</span>}{bad.map((b) => <span className="ad-tag warn" key={b}>{b}</span>)}</td>
+              <td>{p.seo.noindex && <span className="ad-tag">noindex</span>}{p.seo.nofollow && <span className="ad-tag">nofollow</span>}{p.seo.schema && <span className="ad-tag">schema</span>}{bad.map((b) => <span className="ad-tag warn" key={b}>{b}</span>)}</td>
               <td className="ad-actions"><button className="ad-btn" onClick={() => setOpen(p.path)}>Edit</button></td>
             </tr>
           ))}
         </tbody>
       </table>
       {page && <Modal title={page.title} onClose={() => { setDirty(false); setOpen(null); }}><SeoForm page={page} onSaved={reload} /></Modal>}
+      {open === "*" && <Modal title="Site-wide schema" onClose={() => { setDirty(false); setOpen(null); }}><SiteSchemaForm onSaved={reload} /></Modal>}
     </>
   );
 }

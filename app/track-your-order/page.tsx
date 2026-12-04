@@ -48,7 +48,7 @@ export default function TrackPage() {
       <section className="trk-hero">
         <div className="ip-wrap trk-hero-grid">
           <div className="trk-hero-copy">
-            <Crumbs items={[{ label: "Track Your Order" }]} />
+            <Crumbs items={[{ label: "Track Your Order" }]} path="/track-your-order/" />
             <p className="ip-eyebrow">Order tracking</p>
             <h1>Where’s my <em>box?</em></h1>
             <p className="ip-lead">Paste the tracking number from your shipping email. We’ll spot the carrier and open live updates from UPS, FedEx or DHL.</p>

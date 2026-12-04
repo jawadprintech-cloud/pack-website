@@ -300,7 +300,9 @@ function topLevel(sf: ts.SourceFile, name: string) {
 /** Adds code as the first entry of a top-level array or object. */
 export function insertFirst(file: string, text: string, name: string, code: string) {
   const n = topLevel(parse(file, text), name);
-  return check(file, text.slice(0, n.getStart() + 1) + `\n  ${code},` + text.slice(n.getStart() + 1));
+  // Same indentation as the entries already there.
+  const indent = /^[ \t]*\r?\n([ \t]*)\S/.exec(text.slice(n.getStart() + 1))?.[1] ?? "  ";
+  return check(file, text.slice(0, n.getStart() + 1) + `\n${indent}${code},` + text.slice(n.getStart() + 1));
 }
 
 /** Removes the array object whose slug matches, or the object property with that key. */
@@ -312,7 +314,9 @@ export function removeEntry(file: string, text: string, name: string, slug: stri
   else if (ts.isObjectLiteralExpression(n)) target = n.properties.find((p) => p.name && propName(p.name) === slug);
   if (!target) return text;
   const tail = /^\s*,[ \t]*\r?\n?/.exec(text.slice(target.getEnd()))?.[0] || "";
-  return check(file, text.slice(0, target.getStart()) + text.slice(target.getEnd() + tail.length));
+  // When the entry had a line of its own, its indentation goes too, so the next line keeps its own.
+  const indent = tail.endsWith("\n") ? /[ \t]*$/.exec(text.slice(0, target.getStart()))![0].length : 0;
+  return check(file, text.slice(0, target.getStart() - indent) + text.slice(target.getEnd() + tail.length));
 }
 
 // ---- Block editor helpers ---------------------------------------------------

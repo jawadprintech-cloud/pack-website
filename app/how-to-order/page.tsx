@@ -93,7 +93,7 @@ export default function HowToOrderPage() {
         <section className="hto-hero">
           <div className="ip-wrap hto-hero-grid">
             <div className="hto-hero-copy">
-              <Crumbs items={[{ label: "How To Order" }]} />
+              <Crumbs items={[{ label: "How To Order" }]} path="/how-to-order/" />
               <p className="ip-eyebrow">Ordering guide</p>
               <h1>
                 How To Order <em>Custom Boxes & Packaging?</em>

@@ -59,7 +59,8 @@ export type EBlock = {
 type Any = any;
 
 export const newId = () => "b" + Math.random().toString(36).slice(2, 10);
-const signature = (b: EBlock) => JSON.stringify(b, (k, v) => (k === "id" || k === "native" || k === "sig" ? undefined : v));
+/** A block's content, for telling whether it changed since it was loaded (toNative keeps unchanged blocks as they were). */
+export const signature = (b: EBlock) => JSON.stringify(b, (k, v) => (k === "id" || k === "native" || k === "sig" ? undefined : v));
 /** Leaves out empty settings. */
 const tidy = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== false && v !== "")) as T;
 

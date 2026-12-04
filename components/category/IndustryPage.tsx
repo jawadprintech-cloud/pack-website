@@ -37,7 +37,7 @@ export default function IndustryPage({ slug }: { slug: string }) {
 
   return (
     <>
-    <JsonLd data={schema} />
+    <JsonLd data={schema} path={`/${c.slug}/`} />
     <CategoryPage
       crumb={c.name}
       h1={c.h1}

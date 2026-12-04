@@ -188,7 +188,7 @@ const Check = () => (
 export default function ForAiAgentsPage() {
   return (
     <InfoShell>
-      <JsonLd data={breadcrumbSchema([{ name: "For AI Agents", path: PATH }])} />
+      <JsonLd data={breadcrumbSchema([{ name: "For AI Agents", path: PATH }])} path={PATH} />
       <div className="plai">
         {/* Hero */}
         <section className="afa-hero" aria-labelledby="afa-h1">

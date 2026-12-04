@@ -42,6 +42,7 @@ const actions: Record<string, (b: any) => Promise<unknown>> = {
   create: (b) => site.create(b.kind, b.title, b.slug, b.copyFrom),
   remove: (b) => site.remove(b.kind, b.slug),
   saveSeo: (b) => site.saveSeo(b.path, b.seo),
+  siteSchema: () => site.siteSchema(),
   redirects: () => site.getRedirects(),
   saveRedirects: (b) => site.saveRedirects(b.list),
   snippets: () => getSnippets(),
@@ -61,7 +62,7 @@ const actions: Record<string, (b: any) => Promise<unknown>> = {
 };
 
 /** Actions that do not change the site's files; they run straight away instead of waiting behind saves. */
-const READS = new Set(["overview", "pages", "content", "editor", "record", "redirects", "snippets", "media", "mediaInfo", "history", "enquiries", "enquiry", "enquiryCount", "exportEnquiries", "setEnquiry", "deleteEnquiry", "publishStatus"]);
+const READS = new Set(["overview", "pages", "content", "editor", "record", "redirects", "snippets", "media", "mediaInfo", "history", "enquiries", "enquiry", "enquiryCount", "exportEnquiries", "setEnquiry", "deleteEnquiry", "publishStatus", "siteSchema"]);
 
 /** Log-in actions; each returns the session cookie to set. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

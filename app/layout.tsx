@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <BodySnippets at="body_start" />
-        <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <JsonLd data={[organizationSchema(), websiteSchema()]} path="*" />
         {children}
         <BodySnippets at="body_end" />
         <TargetedSnippets />

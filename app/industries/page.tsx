@@ -51,7 +51,7 @@ const faqs: FaqItem[] = [
 export default function IndustriesPage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema([{ name: "Industries", path: "/industries/" }])} />
+      <JsonLd data={breadcrumbSchema([{ name: "Industries", path: "/industries/" }])} path="/industries/" />
       <Header />
       <main className="plcb" id="main">
         <div className="cb-wrap">

@@ -29,6 +29,7 @@ export default function DielinesPage() {
   return (
     <InfoShell>
       <PageHero
+        path="/free-dieline-templates/"
         crumb="Free Dieline Templates"
         eyebrow="Free dieline templates"
         title={<>Get Free Dieline Templates <em>For Custom boxes</em></>}

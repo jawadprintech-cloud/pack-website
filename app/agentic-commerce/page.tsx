@@ -96,7 +96,7 @@ export default function AgenticCommercePage() {
   return (
     <InfoShell>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" precedence="default" />
-      <JsonLd data={schema} />
+      <JsonLd data={schema} path={PATH} />
       <div className="plai plmcp plint">
         <section className="mcp-hero" aria-labelledby="ac-h1">
           <div className="ip-wrap mcp-hero-grid">

@@ -56,7 +56,7 @@ export default function SampleKitsPage() {
       <section className="smp-hero">
         <div className="ip-wrap smp-hero-grid">
           <div className="smp-hero-copy">
-            <Crumbs items={[{ label: "Sample Kits" }]} />
+            <Crumbs items={[{ label: "Sample Kits" }]} path="/sample-kits/" />
             <h1>Be Confident <em>Before You Order in Bulk</em></h1>
             <p className="ip-lead">
               Order with confidence before committing to bulk production. Get a <a className="ip-link" href="/custom-boxes/">custom packaging</a> sample to experience the material, print quality, and product fit firsthand. <strong>Samples start at just ${LOWEST}.</strong>

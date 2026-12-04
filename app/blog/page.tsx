@@ -17,6 +17,7 @@ export default function BlogPage() {
   return (
     <InfoShell>
       <PageHero
+        path="/blog/"
         crumb="Blog"
         eyebrow="Pack Legacy Blog"
         title={<>Explore packaging <em>ideas, news</em> and insights.</>}
