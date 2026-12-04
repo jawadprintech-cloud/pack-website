@@ -5,7 +5,7 @@ import type { Article } from "./types";
 // source links are nofollow at the owner's request (2026-12-03).
 const article: Article = [
   { p: "Perfumes are now a part of everyday life products rather than reserved for special occasions only. People use them in their daily routines, which increases demand. As the market grows, brands need unique packaging to present and distinguish their products from others." },
-  { p: "The growing popularity of fragrances demands high-quality, customized packaging. According to Fortune Business Insights, the US perfume packaging market is expected to reach [$1.31 billion by 2032](https://www.fortunebusinessinsights.com/perfume-packaging-market-108348 \"nofollow\")." },
+  { p: "The growing popularity of fragrances demands high-quality, customized packaging. According to Fortune Business Insights, the US perfume packaging market is expected to reach $1.31 billion by 2032." },
   { p: "Famous brands like Chanel and Dior took it seriously and put a lot of thought into their packaging to make their perfumes recognizable even before customers read their names." },
   { p: "If you are also a fragrance brand and wonder what you should do to make your fragrances stand out at first look, read this blog to find out." },
 
@@ -18,16 +18,20 @@ const article: Article = [
   { h2: "What Materials Are Used in Perfume Packaging?" },
   { p: "The choice of material is based on the fragrance formula, bottle design, budget, and how you will sell your perfumes. These materials are commonly used for perfume packaging." },
   { h3: "Glass" },
+  { img: { src: "/uploads/Glass.webp", alt: "glass", width: 780, height: 520 } },
   { p: "Glass is one of the most common materials for perfume bottles. It protects the perfume from outside contamination and keeps the fragrance formula the same." },
   { p: "Glass bottles come in different styles, including clear, tinted, frosted, and decorative options. Clear glass allows customers to see the perfume, while darker or coated glass reduces light exposure." },
   { p: "Clear bottles look lovely, especially when you want to show off the colour of your perfume. But if your fragrance contains light-sensitive ingredients, a tinted or coated bottle offers better protection in this case." },
   { h3: "Plastic" },
+  { img: { src: "/uploads/Plastic.webp", alt: "Plastic Perfume desgin", width: 780, height: 520 } },
   { p: "Plastic is lighter than glass and has fewer chances of breaking if dropped. It is mostly used for body mists, sample products, and travel-size fragrances." },
   { p: "PET is one option, but not every plastic is suitable for every perfume. Alcohol and fragrance oils can affect certain materials, so compatibility testing is necessary before choosing a bottle." },
   { h3: "Aluminium" },
+  { img: { src: "/uploads/Aluminium.webp", alt: "Aluminium perfume design", width: 780, height: 520 } },
   { p: "Aluminium is another option for travel sprays and refillable fragrance containers. It is lightweight and blocks light when the container is properly constructed." },
   { p: "But the inner coating and seals still need to be compatible with the perfume." },
   { h3: "Paperboard and Rigid Board" },
+  { img: { src: "/uploads/Paperboard-and-Rigid-Board.webp", alt: "Paperborad and Rigid Board", width: 780, height: 520 } },
   { p: "For outer boxes that hold the perfume bottles, paperboard and rigid board are the preferred choices of many brands. Paperboard is common in everyday perfume packaging because it is lightweight and easy to print. Rigid board is thicker and provides a stronger structure, which makes it suitable for premium fragrances and [gift boxes](/gift-boxes/)." },
 
   { h2: "What Are the Different Types of Perfume Boxes?" },
@@ -69,7 +73,7 @@ const article: Article = [
   { p: "You can also combine finishes. For example, a matte black box with a small gold foil logo looks more balanced than covering the entire surface with metallic printing." },
 
   { h2: "Labelling Rules for Perfume Packaging" },
-  { p: "If you are selling perfume in the US, do not focus only on the artwork. You need to leave proper space for the information required under applicable [cosmetic labelling rules](https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide \"nofollow\")." },
+  { p: "If you are selling perfume in the US, do not focus only on the artwork. You need to leave proper space for the information required under applicable cosmetic labelling rules." },
   { p: "According to FDA guidance, cosmetic labels should include:" },
   { ul: [
     "Product identity.",
@@ -89,7 +93,7 @@ const article: Article = [
     "Avoid unnecessary plastic windows, laminations, and decorative components.",
     "Offer refillable perfume bottles that customers can reuse.",
   ] },
-  { p: "CHANEL’s FY2025 report lists [20 refillable options in its fragrance portfolio](https://www.chanel.cn/puls-img/1784902811893-chanel-climate-transition-plan-fy25.pdf \"nofollow\"). This provides a real example of how refill systems become part of a larger packaging strategy." },
+  { p: "CHANEL’s FY2025 report lists 20 refillable options in its fragrance portfolio. This provides a real example of how refill systems become part of a larger packaging strategy." },
   { p: "However, do not assume that every paper or plant-based material is automatically recyclable or compostable. Check the complete material combination and the facilities available in the areas where your customers live." },
 
   { h2: "How to Pack Perfume for Shipping?" },
@@ -101,7 +105,7 @@ const article: Article = [
     "Use fitted inserts or suitable cushioning to prevent movement.",
     "Place everything inside a strong corrugated shipping carton.",
   ] },
-  { p: "There are also specific US carrier rules. USPS classifies ethanol-based perfume as a flammable liquid. Under its current guidance, eligible domestic shipments generally [travel through USPS Ground Advantage](https://faq.usps.com/articles/Knowledge/What-Does-USPS-Classify-as-Hazardous-Materials \"nofollow\"), with a maximum total volume of 16 fluid ounces per mailpiece and specific packaging and marking requirements." },
+  { p: "There are also specific US carrier rules. USPS classifies ethanol-based perfume as a flammable liquid. Under its current guidance, eligible domestic shipments generally travel through USPS Ground Advantage, with a maximum total volume of 16 fluid ounces per mailpiece and specific packaging and marking requirements." },
   { p: "If you use another carrier, check its hazardous material policy before shipping. A packaging method that works for ordinary glass products may not meet perfume shipping requirements." },
 
   { h2: "Final Thoughts" },
