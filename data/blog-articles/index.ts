@@ -1,5 +1,6 @@
 // Generated list of blog article bodies. Each file is data/blog-articles/<slug>.ts.
 import type { Article } from "./types";
+import p_testing123 from "./testing123";
 import a0 from "./bakery-packaging-guide";
 import a1 from "./bakery-packaging-ideas";
 import a2 from "./bakery-packaging-material-guide";
@@ -48,6 +49,7 @@ import a44 from "./why-do-you-need-retail-boxes-for-your-business";
 import a45 from "./perfume-packaging-guide";
 
 export const articles: Record<string, Article> = {
+  "testing123": p_testing123,
   "bakery-packaging-guide": a0,
   "bakery-packaging-ideas": a1,
   "bakery-packaging-material-guide": a2,
