@@ -361,5 +361,9 @@
   },
   "/product/candy-boxes/": {
     "description": "Order custom candy boxes with personalized designs, premium materials, and vibrant printing at wholesale prices. Enjoy free design tool and no minimum order."
+  },
+  "/product/cardboard-inserts/": {
+    "title": "Custom Cardboard Inserts for Packaging | Wholesale Prices",
+    "description": "Order custom cardboard inserts at wholesale prices. Get precision die-cut shapes, single or multi-compartment layouts, free design tool, and no MOQ."
   }
 }
