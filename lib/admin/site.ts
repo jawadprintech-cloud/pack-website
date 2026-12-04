@@ -237,6 +237,17 @@ async function freeSlug(kind: string, slug: string) {
   const taken = (await listPages()).some((p) => p.path === route) || (kind === "product" && (await readJson<Rec[]>(DATA_FILES.products)).data.some((r) => r.slug === slug));
   if (taken || (kind === "custom" && (/^(admin|api|mcp|tools|health|product)$/.test(slug) || (await exists(path.join(ROOT, "public", slug)))))) throw new AdminError("That URL is already used");
 }
+/**
+ * The specification table most products use, for a new product to start with (it can be changed afterwards).
+ * Worked out from the products themselves, so a change made across the products carries over to new ones.
+ */
+function standardSpecs(products: Rec[]): string[][] {
+  const counts = new Map<string, number>();
+  for (const p of products) if (Array.isArray(p.specs) && p.specs.length) { const k = JSON.stringify(p.specs); counts.set(k, (counts.get(k) || 0) + 1); }
+  const top = [...counts].sort((a, b) => b[1] - a[1])[0];
+  return top ? JSON.parse(top[0]) : [["Dimensions", "All Custom Sizes & Shapes"]];
+}
+
 export async function create(kind: string, title: string, slug: string, copyFrom?: string) {
   if (!title?.trim()) throw new AdminError("Title is required");
   if (!SLUG.test(slug || "")) throw new AdminError("The URL slug may only use lowercase letters, numbers and dashes");
@@ -266,7 +277,7 @@ export async function create(kind: string, title: string, slug: string, copyFrom
     const base = data.find((r) => r.slug === copyFrom);
     rec = base
       ? { ...structuredClone(base), slug, title, metaTitle: `${title} | Pack Legacy`, updated: today }
-      : { slug, title, metaTitle: `${title} | Pack Legacy`, metaDescription: "", category: "Folding Cartons", gallery: (data[0].gallery as string[]).slice(0, 1), hero: { body: ["Write the introduction here."], cta: "Request a free quote." }, takeaway: "", updated: today, intro: ["Write the introduction here."], whatYouGet: [], whyUs: [], quickFaqs: [], description: [{ t: "h2", html: title }, { t: "p", html: "Write the description here." }], specs: [["Dimensions", "All custom sizes & shapes"]], faqs: [], related: [] };
+      : { slug, title, metaTitle: `${title} | Pack Legacy`, metaDescription: "", category: "Folding Cartons", gallery: (data[0].gallery as string[]).slice(0, 1), hero: { body: ["Write the introduction here."], cta: "Request a free quote." }, takeaway: "", updated: today, intro: ["Write the introduction here."], whatYouGet: [], whyUs: [], quickFaqs: [], description: [{ t: "h2", html: title }, { t: "p", html: "Write the description here." }], specs: standardSpecs(data), faqs: [], related: [] };
   } else rec = { slug, title, description: "", image: "", lead: "Write a short introduction here.", blocks: [{ h2: "First heading" }, { p: "Write a paragraph here." }] };
   data.push(rec);
   await writeFile(fileFor(kind), lines(data));
