@@ -348,5 +348,8 @@
   "/blog/perfume-packaging-guide/": {
     "title": "Perfume Packaging Guide: Materials, Boxes & Design Tips",
     "description": "Explore perfume packaging materials, box styles, inserts, and design tips, plus US labeling basics and shipping advice for your fragrance brand."
+  },
+  "/mcp-server/": {
+    "description": "Connect your AI assistant to Pack Legacy’s MCP server to find custom packaging, plan inserts, run basic artwork checks, and submit quote requests."
   }
 }
