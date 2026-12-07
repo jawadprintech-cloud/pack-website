@@ -413,5 +413,8 @@
   },
   "/product/coaster-boxes/": {
     "description": "Get custom coaster packaging with your logo at competitive wholesale prices, with free design tool and free shipping on every order."
+  },
+  "/product/christmas-boxes/": {
+    "description": "Celebrate the festive season with our premium custom Christmas boxes, designed to make your products shine."
   }
 }
