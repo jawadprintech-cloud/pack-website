@@ -198,7 +198,7 @@
 .plcb .cb-table td:last-child { font-weight: 700; color: var(--cb-ink); }
 .plcb .cb-table tbody tr:nth-child(even) td { background: #f8faf7; }
 .plcb .cb-tips { margin-top: 12px; display: grid; gap: 6px; }
-.plcb .cb-tips li { position: relative; padding-left: 20px; }
+.plcb .cb-tips li { position: relative; padding-left: 20px; font-size: 16px; }
 .plcb .cb-tips li::before { content: ""; position: absolute; left: 4px; top: 0.68em; width: 6px; height: 6px; border-radius: 50%; background: var(--cb-green); }
 .plcb .cb-tips strong { color: var(--cb-ink); }
 

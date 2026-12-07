@@ -24,7 +24,7 @@
 .plmb .prod-get { margin-top: 30px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 12px; background: #fafbf8; }
 .plmb .prod-get h3 { margin-top: 0; }
 .plmb .prod-ticks { margin: 10px 0 0; padding: 0; list-style: none; }
-.plmb .prod-ticks li { position: relative; padding-left: 22px; margin-top: 7px; font-size: 0.86rem; color: #26302a; }
+.plmb .prod-ticks li { position: relative; padding-left: 22px; margin-top: 7px; font-size: 16px; color: #26302a; }
 .plmb .prod-ticks li::before {
   content: ""; position: absolute; left: 2px; top: 0.35em; width: 11px; height: 6px;
   border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg);

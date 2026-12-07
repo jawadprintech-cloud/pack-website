@@ -195,7 +195,7 @@
 .plmb .related-card:hover{box-shadow:0 4px 15px #173c1720}
 .plmb .related-card img{width:100%;aspect-ratio:708/616;object-fit:cover;object-position:center top}
 .plmb .related-card>div{padding:12px}
-.plmb .related-card h3{font-size:1rem}
+.plmb .related-card h3{font-size:1rem;overflow-wrap:break-word;hyphens:auto}
 .plmb .related-card p{margin-block:4px 7px;color:var(--muted);font-size:.8rem}
 @media(max-width:1000px){.plmb .wrap{width:calc(100% - 54px)}
 .plmb .gallery{grid-template-columns:55px minmax(0,1fr);gap:8px}
