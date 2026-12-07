@@ -8,6 +8,7 @@ import { faqDetailsToCards } from "@/components/FaqCards";
 // Same FAQ card design as the other product pages.
 const markup = faqDetailsToCards(baseMarkup);
 import MagneticBoxesScript from "@/components/magnetic/MagneticBoxesScript";
+import { dielineAttrs, dielineForProduct } from "@/lib/dielines";
 import { getProduct } from "@/components/product/ProductPage";
 import { JsonLd, breadcrumbSchema, faqSchema, productSchema } from "@/lib/schema";
 import "@/styles/magnetic-boxes.css";
@@ -41,7 +42,7 @@ export default function ProductPage() {
       <JsonLd data={schema} path={PATH} />
       <Header />
       {/* Product page body from packlegacy-magnetic-boxes (its own header and footer are not used). */}
-      <div className="plmb pl-product-page pl-magnetic-page" dangerouslySetInnerHTML={{ __html: markup }} suppressHydrationWarning />
+      <div className="plmb pl-product-page pl-magnetic-page" {...dielineAttrs(dielineForProduct("magnetic-closure-boxes", "Rigid Boxes"))} dangerouslySetInnerHTML={{ __html: markup }} suppressHydrationWarning />
       <MagneticBoxesScript />
       <Footer />
     </>

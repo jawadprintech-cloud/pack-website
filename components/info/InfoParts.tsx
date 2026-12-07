@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FaqCards from "@/components/FaqCards";
+import CtaBanner from "@/components/CtaBanner";
 import { absUrl } from "@/lib/site";
 import { JsonLd } from "@/lib/schema";
 import "@/styles/info-pages.css";
@@ -165,17 +166,7 @@ export function CtaBand({
   return (
     <section className="ip-cta">
       <div className="ip-wrap">
-        <div className="ip-cta-box">
-          <div>
-            {eyebrow && <p className="ip-eyebrow ip-cta-eyebrow">{eyebrow}</p>}
-            <h2>{title}</h2>
-            <p>{text}</p>
-          </div>
-          <div className="ip-actions">
-            <a className="ip-btn ip-btn-red" href={primary.href}>{primary.label} <Icons.arrow size={16} /></a>
-            {secondary && <a className="ip-btn ip-btn-outline" href={secondary.href}>{secondary.label}</a>}
-          </div>
-        </div>
+        <CtaBanner eyebrow={eyebrow} title={title} text={text} primary={primary} secondary={secondary} />
       </div>
     </section>
   );

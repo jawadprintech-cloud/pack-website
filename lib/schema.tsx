@@ -42,14 +42,17 @@ export function organizationSchema(): Json {
   };
 }
 
-/** The company's average rating. Only for pages that show the rating and customer reviews (the homepage and /reviews/). */
+/** The company's average rating (the 4.9 shown on the homepage, /reviews/, product and category pages). One place to update it. */
+export const AGGREGATE_RATING = { "@type": "AggregateRating", ratingValue: 4.9, bestRating: 5, worstRating: 1, ratingCount: 7 } as const;
+
+/** Organization with the average rating. Used on pages that show the rating: homepage, /reviews/ and the category pages. */
 export function ratingSchema(): Json {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": ORG_ID,
     name: BUSINESS.name,
-    aggregateRating: { "@type": "AggregateRating", ratingValue: 4.9, bestRating: 5, worstRating: 1, ratingCount: 7 },
+    aggregateRating: AGGREGATE_RATING,
   };
 }
 
@@ -88,6 +91,7 @@ export function productSchema(p: { name: string; path: string; description: stri
     brand: { "@type": "Brand", name: BUSINESS.name },
     manufacturer: { "@id": ORG_ID },
     ...(p.category ? { category: p.category } : {}),
+    aggregateRating: AGGREGATE_RATING, // product pages show "4.9 ★★★★★"
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "USD",

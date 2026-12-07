@@ -1,5 +1,6 @@
 // Shared layout for /custom-boxes/ and the industry pages (/food-boxes/, /cosmetic-boxes/ …).
 // Same markup and styles as the original Custom Boxes page: styles/custom-boxes.css + styles/magnetic-boxes.css (quote panel).
+import CtaBanner from "@/components/CtaBanner";
 import type { ReactNode } from "react";
 import Header from "@/components/Header";
 import ExtraBlock, { inline } from "@/components/blocks/ExtraBlock";
@@ -14,6 +15,7 @@ import FaqCards, { type FaqItem } from "@/components/FaqCards";
 import InstaMarquee from "@/components/InstaMarquee";
 import "@/styles/magnetic-boxes.css";
 import "@/styles/custom-boxes.css";
+import { dielineAttrs, dielineForCategory } from "@/lib/dielines";
 
 
 export type GridCard = { name: string; href: string; img: string; note?: string };
@@ -163,7 +165,7 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
               )}
             </section>
 
-            <div className="plmb cb-quote" id="quote" tabIndex={-1} dangerouslySetInnerHTML={{ __html: categoryQuotePanel(crumb) }} suppressHydrationWarning />
+            <div className="plmb cb-quote" id="quote" tabIndex={-1} {...dielineAttrs(dielineForCategory(crumb))} dangerouslySetInnerHTML={{ __html: categoryQuotePanel(crumb) }} suppressHydrationWarning />
 
             {hasGrid && <section className="cb-categories" id="categories" aria-labelledby="cb-cat-title">
               <div className="cb-section-head">
@@ -315,23 +317,13 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
         </section>
 
         <section className="cb-wrap cb-cta-wrap" aria-labelledby="cb-cta-title">
-          <div className="cb-cta">
-            <div>
-              <h2 id="cb-cta-title">Can’t Find the Right {isHub ? "Custom Box" : crumb.replace(/es$/, "").replace(/s$/, "")}?</h2>
-              <p>
-                Need something specific? Fill out the form and our team will create a custom {bag ? "bag" : "box"} solution that’s made
-                to fit your product perfectly.
-              </p>
-            </div>
-            <div className="cb-cta-actions">
-              <a className="cb-btn cb-btn-red" href="#quote">
-                Get a Quote
-              </a>
-              <a className="cb-btn cb-btn-outline" href="/shop/">
-                Explore All Packaging
-              </a>
-            </div>
-          </div>
+          <CtaBanner
+            titleId="cb-cta-title"
+            title={<>Can’t Find the Right {isHub ? "Custom Box" : crumb.replace(/es$/, "").replace(/s$/, "")}?</>}
+            text={<>Need something specific? Fill out the form and our team will create a custom {bag ? "bag" : "box"} solution that’s made to fit your product perfectly.</>}
+            primary={{ label: "Get a Quote", href: "#quote" }}
+            secondary={{ label: "Explore All Packaging", href: "/shop/" }}
+          />
         </section>
       </main>
       <MagneticBoxesScript />

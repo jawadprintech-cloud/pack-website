@@ -1,3 +1,4 @@
+import CtaBanner from "@/components/CtaBanner";
 import type { Metadata } from "next";
 import { withSeo } from "@/lib/seo";
 import Header from "@/components/Header";
@@ -202,18 +203,14 @@ export default function HomePage() {
         <OrderSection />
 
         {/* CTA */}
-        <section className="h-wrap h-cta" aria-labelledby="h-cta-title">
-          <div>
-            <p className="h-eyebrow h-eyebrow-light">Need Custom Packaging?</p>
-            <h2 className="h-display" id="h-cta-title">Did not find what you were looking for?</h2>
-            <p>
-              Contact our live chat support team and let us know your packaging requirements. We’ll help you find the
-              right solution for your products.
-            </p>
-          </div>
-          <a className="h-btn h-btn-cream" href="/contact-us/">
-            Contact Us <ArrowUpRight />
-          </a>
+        <section className="h-wrap h-cta-wrap" aria-labelledby="h-cta-title">
+          <CtaBanner
+            eyebrow="Need Custom Packaging?"
+            titleId="h-cta-title"
+            title="Did not find what you were looking for?"
+            text="Contact our live chat support team and let us know your packaging requirements. We’ll help you find the right solution for your products."
+            primary={{ label: "Contact Us", href: "/contact-us/" }}
+          />
         </section>
 
         <section className="h-wrap h-section h-ruled" id="faq" aria-label="Frequently asked questions">

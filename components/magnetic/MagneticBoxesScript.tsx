@@ -188,15 +188,41 @@ export default function MagneticBoxesScript() {
         uploadText.querySelector("small")!.textContent = "PDF, PNG or JPG, up to 4 MB · Optional";
         hint.textContent = required ? "Attach your print artwork now, or send it later." : "Our team can help prepare the design for print.";
         if (design === "Download templates") {
-          hint.textContent = "Grab a ";
           const link = document.createElement("a");
-          link.href = "/free-dieline-templates/";
-          link.textContent = "free dieline template";
-          hint.append(link, ", add your artwork, then send us your specs.");
+          if (dieline) {
+            // This page has its own dieline (lib/dielines.ts): the hint offers it again in case the download was blocked.
+            link.href = dieline.url;
+            link.download = "";
+            link.textContent = "download it again";
+            hint.textContent = `Your ${dieline.name} dieline is downloading. Add your artwork, then send us your specs, or `;
+            hint.append(link, ".");
+          } else {
+            hint.textContent = "Grab a ";
+            link.href = "/free-dieline-templates/";
+            link.textContent = "free dieline template";
+            hint.append(link, ", add your artwork, then send us your specs.");
+          }
         }
       };
 
-      form.querySelectorAll('input[name="design"]').forEach((i) => i.addEventListener("change", updateArtwork, opts));
+      // "Download Templates" downloads this page's dieline straight away, when it has one.
+      // The page puts its dieline on the quote container (lib/dielines.ts, dielineAttrs).
+      const dielineEl = document.querySelector<HTMLElement>("[data-dieline]");
+      const dieline = dielineEl ? { url: dielineEl.dataset.dieline!, name: dielineEl.dataset.dielineName || "box" } : null;
+      const downloadDieline = () => {
+        if (!dieline || designField()?.value !== "Download templates") return;
+        const a = document.createElement("a");
+        a.href = dieline.url;
+        a.download = "";
+        document.body.append(a);
+        a.click();
+        a.remove();
+      };
+
+      form.querySelectorAll('input[name="design"]').forEach((i) => {
+        i.addEventListener("change", updateArtwork, opts);
+        i.addEventListener("change", downloadDieline, opts);
+      });
       root.querySelector('.options a[href="#quote"]')?.addEventListener("click", () => {
         const design = designField();
         if (design) design.value = "Design support";

@@ -3,6 +3,7 @@ import { withSeo } from "@/lib/seo";
 import { CtaBand, Icons, InfoShell, PageHero, QUOTE_HREF } from "@/components/info/InfoParts";
 import InfoForm from "@/components/info/InfoForm";
 import DielineShowcase from "@/components/info/DielineShowcase";
+import { DIELINES, dielineUrl } from "@/lib/dielines";
 import "@/styles/dielines.css";
 
 export const metadata: Metadata = withSeo("/free-dieline-templates/", {
@@ -12,18 +13,7 @@ export const metadata: Metadata = withSeo("/free-dieline-templates/", {
 });
 
 
-const templates = [
-  { name: "Mailer Boxes", file: "Mailer-Box-Dieline", img: "/images/mailer-box-dieline.webp", text: "Mailer boxes are perfect for e-commerce packaging, offering durability and a self-locking design. These customizable boxes protect products during shipping while enhancing your brand unboxing experience." },
-  { name: "Shipping Boxes", file: "Shipping-Box-Dieline", img: "/images/shipping-box-dieline.webp", text: "Shipping boxes are designed for heavy-duty protection during transit. They are sturdy and versatile to ensure safe delivery of bulk items and fragile products." },
-  { name: "Pillow Box", file: "Pillow-Box-Dieline", img: "/images/pillow-box-dieline.webp", text: "Pillow boxes are ideal for gifts, cosmetics, and small accessories as they are sleek and stylish. Their curved shape and customizable design make them an attractive packaging option for retail." },
-  { name: "Two Piece Box", file: "Two-Piece-Box-Dieline", img: "/images/two-piece-box-dieline.webp", text: "They come with a separate lid and base. Two-piece boxes are perfect for luxury items. They offer a premium unboxing experience and can be customized with various finishes." },
-  { name: "Reverse Tuck End Boxes", file: "Reverse-Tuckend-Box-Dieline", img: "/images/reverse-tuckend-box-dieline.webp", text: "Reverse tuck end boxes have tucked flaps on opposite sides for easy assembly and secure closure. They’re widely used for cosmetics, pharmaceuticals, and small retail products." },
-  { name: "Straight Tuck End Boxes", file: "Straight-Box-Dieline", img: "/images/straight-box-dieline.webp", text: "Straight tuck end boxes feature tucks on the same side for a neat finish. They are commonly used for electronics, health products, and luxury packaging due to their clean look." },
-  { name: "Auto Lock Bottom Box", file: "Auto-Lock-Box-Dieline", img: "/images/auto-lock-box-dieline.webp", text: "Auto-lock bottom boxes have a pre-glued base that snaps into place. They are ideal for heavier items needing secure packaging." },
-  { name: "Snap Lock Bottom Box", file: "Snap-Lock-Box-Dieline", img: "/images/snap-lock-box-dieline.webp", text: "These boxes have interlocking flaps for a secure bottom. Snap lock bottom boxes are great for retail products, providing durability without requiring adhesives." },
-  { name: "Cereal Box", file: "Cereal-Box-Dieline", img: "/images/cereal-box-dieline.webp", text: "Cereal boxes are lightweight yet sturdy. They are made from food-grade materials, offering enough space for branding and nutritional information." },
-  { name: "Pizza Box", file: "Pizza-Box-Dieline", img: "/images/pizza-box-dieline.webp", text: "Corrugated pizza boxes retain heat and prevent sogginess. They offer enough surface space for branding and ensure safe food delivery." },
-];
+const templates = Object.values(DIELINES);
 
 export default function DielinesPage() {
   return (
@@ -67,7 +57,7 @@ export default function DielinesPage() {
                   <h3>{t.name} Template</h3>
                   <p>{t.text}</p>
                   <div className="ip-die-actions">
-                    <a className="ip-btn ip-btn-green ip-btn-sm" href={`/pages/dielines/${t.file}.pdf`} download>
+                    <a className="ip-btn ip-btn-green ip-btn-sm" href={dielineUrl(t)} download>
                       <Icons.download size={16} /> Download
                     </a>
                   </div>

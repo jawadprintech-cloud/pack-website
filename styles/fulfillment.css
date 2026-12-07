@@ -62,7 +62,6 @@
 
 /* Closing band */
 .plful .ful-cta { scroll-margin-top: 16px; }
-.plful.plmcp.plai .ful-cta .ip-cta-box p { max-width: 640px; line-height: 1.6; }
 
 @media (max-width: 1200px) {
   .plful .ful-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -35,7 +35,7 @@ const article: Article = [
   { p: "The final stage is all about detail. Foil stamping adds metallic shine. Embossing and debossing create tactile appeal. Spot UV highlights logos or patterns. Interior printing adds surprise when the box is opened. Every detail is checked for perfection before shipping." },
 
   { h2: "Rigid Boxes vs. Folding Cartons vs. Corrugated Boxes" },
-  { img: { src: "/images/rigid-boxes-vs.-folding-cartons.webp", alt: "Rigid Boxes vs  Folding Cartons", width: 780, height: 520 } },
+  { img: { src: "/images/rigid-boxes-vs.-folding-cartons.webp", alt: "Rigid Boxes vs Folding Cartons", width: 780, height: 520 } },
   { p: "Rigid boxes, folding cartons, and corrugated boxes each serve distinct roles as [packaging solutions](/) for different business needs." },
   { ul: [
     "Rigid boxes excel at presentation and luxury branding.",

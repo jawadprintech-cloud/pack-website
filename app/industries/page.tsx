@@ -1,11 +1,12 @@
 // "Custom Boxes for Every Industry" (/industries/), built from the reference PDF and https://packlegacy.com/industries/.
 // Layout: hero + rating, industry grid with the shared quote form on the right, builder banner, FAQs, reviews,
 // Instagram strip and closing call to action. Card and section styles come from custom-boxes.css (.plcb).
+import CtaBanner from "@/components/CtaBanner";
 import type { Metadata } from "next";
 import { withSeo } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { JsonLd, breadcrumbSchema } from "@/lib/schema";
+import { JsonLd, breadcrumbSchema, ratingSchema } from "@/lib/schema";
 import InstaMarquee from "@/components/InstaMarquee";
 import FaqCards, { type FaqItem } from "@/components/FaqCards";
 import ReviewsSection from "@/components/home/ReviewsSection";
@@ -51,7 +52,7 @@ const faqs: FaqItem[] = [
 export default function IndustriesPage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema([{ name: "Industries", path: "/industries/" }])} path="/industries/" />
+      <JsonLd data={[breadcrumbSchema([{ name: "Industries", path: "/industries/" }]), ratingSchema()]} path="/industries/" />
       <Header />
       <main className="plcb" id="main">
         <div className="cb-wrap">
@@ -142,19 +143,13 @@ export default function IndustriesPage() {
         </section>
 
         <section className="cb-wrap cb-cta-wrap" aria-labelledby="ind-cta-title">
-          <div className="cb-cta">
-            <div>
-              <h2 id="ind-cta-title">Can’t Find the Right Packaging for Your Industry?</h2>
-              <p>
-                Not finding the perfect packaging solution for your products? No worries! Share your requirements with us, and
-                our packaging experts will help you create custom boxes tailored to your industry, products, and budget.
-              </p>
-            </div>
-            <div className="cb-cta-actions">
-              <a className="cb-btn cb-btn-red" href="#quote">Get a Quote</a>
-              <a className="cb-btn cb-btn-outline" href="/shop/">Explore All Packaging</a>
-            </div>
-          </div>
+          <CtaBanner
+            titleId="ind-cta-title"
+            title="Can’t Find the Right Packaging for Your Industry?"
+            text="Not finding the perfect packaging solution for your products? No worries! Share your requirements with us, and our packaging experts will help you create custom boxes tailored to your industry, products, and budget."
+            primary={{ label: "Get a Quote", href: "#quote" }}
+            secondary={{ label: "Explore All Packaging", href: "/shop/" }}
+          />
         </section>
       </main>
       <MagneticBoxesScript />

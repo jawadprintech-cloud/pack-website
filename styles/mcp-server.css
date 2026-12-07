@@ -147,9 +147,6 @@
 .plmcp.plai .faqc-grid { font-family: "Inter", system-ui, sans-serif; text-align: left; }
 .plmcp.plai .faqc-grid h3 { font-size: 0.95rem; font-weight: 600; letter-spacing: 0; }
 .plmcp.plai .ip-cta { padding-top: 0; }
-.plmcp.plai .ip-cta-box { padding: clamp(26px, 2.6vw, 38px); border-radius: 14px; background: linear-gradient(100deg, #165a38, #1b7f47); }
-.plmcp.plai .ip-cta-box h2 { color: #fff; }
-.plmcp.plai .ip-cta-box .ip-btn svg { display: none; }
 
 /* The quote column is narrower than on other pages: keep the form title on one line. */
 .plmcp.plai .afa-quote .quote-panel .quote-title { font-size: clamp(1.25rem, 1.45vw, 1.6rem); }

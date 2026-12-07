@@ -1,8 +1,8 @@
 /* Extra styles for the shared product template (components/product/ProductPage.tsx).
    Everything else comes from magnetic-boxes.css. Scoped to .plmb .prod-* */
-.plmb .prod-copy h2 { font-size: clamp(1.35rem, 1.8vw, 1.9rem); line-height: 1.2; margin-top: 34px; }
+.plmb .prod-copy h2 { font-size: clamp(1.35rem, 1.8vw, 1.9rem); line-height: 1.2; margin-top: 24px; }
 .plmb .prod-copy > .eyebrow + h2 { margin-top: 0; font-size: clamp(1.75rem, 2.4vw, 2.65rem); }
-.plmb .prod-copy h3 { font-size: 1.08rem; margin-top: 22px; }
+.plmb .prod-copy h3 { font-size: 1.08rem; margin-top: 16px; }
 /* Body copy uses a near-black so long descriptions stay easy to read. */
 .plmb .prod-copy p:not(.eyebrow) { max-width: 70ch; margin-top: 10px; color: #26302a; }
 .plmb .prod-copy ul { max-width: 70ch; margin: 12px 0 0; padding-left: 0; list-style: none; }

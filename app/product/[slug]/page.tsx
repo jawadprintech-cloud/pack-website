@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MagneticBoxesScript from "@/components/magnetic/MagneticBoxesScript";
 import ProductPage, { allProducts, categoryOf, getProduct } from "@/components/product/ProductPage";
+import { dielineAttrs, dielineForProduct } from "@/lib/dielines";
 import { categoryPageFor } from "@/data/categories";
 import { JsonLd, breadcrumbSchema, faqSchema, productSchema } from "@/lib/schema";
 import "@/styles/magnetic-boxes.css";
@@ -48,7 +49,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <>
       <JsonLd data={schema} path={path} />
       <Header />
-      <div className="plmb pl-product-page">
+      <div className="plmb pl-product-page" {...dielineAttrs(dielineForProduct(p.slug, p.category || category))}>
         <ProductPage product={p} />
       </div>
       <MagneticBoxesScript />

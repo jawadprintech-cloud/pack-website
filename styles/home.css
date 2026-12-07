@@ -496,16 +496,8 @@
 .plh .h-review-more:focus-visible { outline: 2px solid var(--h-green); outline-offset: 2px; border-radius: 2px; }
 
 /* CTA */
-.plh .h-cta {
-  display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; margin-block: var(--section-y);
-  padding: clamp(20px, 2.4vw, 36px) clamp(20px, 3vw, 48px); border-radius: 10px; background: var(--h-green); color: var(--h-cream);
-}
-.plh .h-cta .h-display { color: var(--h-cream); font-size: clamp(1.8rem, 3.2vw, 3rem); }
-.plh .h-cta p:last-child { margin-top: 12px; max-width: 640px; font-size: 1.05rem; }
-/* The site-wide p rule forces dark grey (!important); keep the text on the green banner bright. */
-.plh .h-cta p { color: #f8f4e6 !important; }
-.plh .h-cta .h-eyebrow { color: var(--h-cream) !important; }
-.plh .h-cta .h-btn { flex: none; }
+/* The banner itself is the shared CtaBanner (styles/cta-banner.css); this keeps its space in the page. */
+.plh .h-cta-wrap { margin-block: var(--section-y); }
 
 /* "Material Options:" / "Finishing Options:" label above the option pills */
 .plh .h-options-label { margin-top: 22px; font-size: 0.92rem; font-weight: 700; color: var(--h-ink); }
@@ -619,7 +611,7 @@
   .plh .h-insta-grid li:nth-child(n + 4) { display: none; }
 }
 @media (max-width: 640px) {
-  .plh .h-head, .plh .h-cta, .plh .h-insta-head { flex-direction: column; align-items: flex-start; }
+  .plh .h-head, .plh .h-insta-head { flex-direction: column; align-items: flex-start; }
   .plh .h-actions .h-btn { flex: 1 1 100%; }
   /* "Start with the right box" on phones: two compact cards per row, styled like the Custom Boxes page cards
      (photo, name with a short green underline, No MOQ / Free Shipping chips). Tag, description, arrow and badge are hidden. */

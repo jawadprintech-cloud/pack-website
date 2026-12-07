@@ -148,18 +148,7 @@
 
 /* CTA band */
 .plip .ip-cta { padding-block: var(--section-y); }
-.plip .ip-cta-box {
-  position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center;
-  padding: clamp(28px, 4vw, 52px); border-radius: 20px; color: #fff;
-  background: radial-gradient(600px 300px at 100% 0%, rgba(95, 192, 100, 0.35), transparent 70%), linear-gradient(135deg, #0b8743, #065a2c);
-}
-.plip .ip-cta-box h2 { color: #fff; }
-.plip .ip-cta-box .ip-cta-eyebrow { margin: 0 0 12px; color: rgba(255, 255, 255, 0.85); }
-.plip .ip-cta-box .ip-cta-eyebrow::before { background: #fff; }
-.plip .ip-cta-box p { margin-top: 10px; color: rgba(255, 255, 255, 0.85); max-width: 560px; }
-.plip .ip-cta-box .ip-actions { margin-top: 0; }
-.plip .ip-cta-box .ip-btn-outline { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.7); }
-.plip .ip-cta-box .ip-btn-outline:hover { background: #fff; color: var(--ip-ink); }
+/* The banner itself is the shared CtaBanner (styles/cta-banner.css). */
 
 /* Policy layout */
 .plip .ip-policy { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; align-items: start; }
@@ -187,9 +176,9 @@
 .plip .ip-note { margin-top: 16px; padding: 14px 18px; border-left: 4px solid var(--ip-green); border-radius: 8px; background: var(--ip-green-soft); color: var(--ip-ink); }
 /* Blog article body (components/info/ArticleBody.tsx). */
 .plip .ip-article { font-size: 1.04rem; line-height: 1.75; }
-.plip .ip-article h2 { margin-top: 40px; scroll-margin-top: 24px; }
+.plip .ip-article h2 { margin-top: 28px; scroll-margin-top: 24px; }
 .plip .ip-article h2:first-child { margin-top: 0; }
-.plip .ip-article h3 { margin-top: 26px; }
+.plip .ip-article h3 { margin-top: 18px; }
 .plip .ip-article > p, .plip .ip-article > ul, .plip .ip-article > ol, .plip .ip-article > .ip-table-wrap { margin-top: 14px; }
 .plip .ip-article ol { display: grid; gap: 8px; padding-left: 0; counter-reset: art; }
 .plip .ip-article ol li { position: relative; padding-left: 34px; counter-increment: art; }
@@ -595,7 +584,6 @@
   .plip .ip-hero-grid, .plip .ip-split, .plip .ip-contact-grid, .plip .ip-step, .plip .ip-post-feature, .plip .ip-ai { grid-template-columns: minmax(0, 1fr); }
   .plip .ip-step:nth-child(even) .ip-step-media { order: 0; }
   .plip .ip-grid-3, .plip .ip-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .plip .ip-cta-box { grid-template-columns: minmax(0, 1fr); }
   .plip .ip-track-row { grid-template-columns: minmax(0, 1fr); }
   .plip .ip-tier { grid-template-columns: minmax(0, 1fr) auto; }
   .plip .ip-tier p { grid-column: 1 / -1; grid-row: 2; }

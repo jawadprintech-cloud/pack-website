@@ -16,7 +16,7 @@
 .plmb :focus-visible{outline:3px solid #24844c;outline-offset:3px}
 .plmb section[id]{scroll-margin-top:76px}
 .plmb .wrap{width:min(1260px,calc(100% - 88px));margin-inline:auto}
-.plmb .section{padding-block:78px}
+.plmb .section{padding-block:var(--section-y)}
 .plmb .sage{background:var(--sage)}
 .plmb .stone{background:var(--stone)}
 .plmb .muted,.plmb .section-intro p,.plmb .feature-text p,.plmb .options p,.plmb .quote-aside>p:not(.eyebrow),.plmb .details-grid article>p:not(.eyebrow){color:var(--muted)}
@@ -202,7 +202,7 @@
 .plmb .thumbs{gap:7px}
 .plmb .hero{gap:25px}
 .plmb .desktop-break{display:none}
-.plmb .section{padding-block:57px}
+.plmb .section{padding-block:var(--section-y)}
 .plmb .faq{padding-top:22px}
 }
 @media(max-width:760px){.plmb .wrap{width:calc(100% - 34px)}

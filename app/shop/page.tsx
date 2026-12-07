@@ -1,5 +1,6 @@
 // "All Products" (/shop/): hero, perks, category tabs with every product beside the shared quote form, the box builder,
 // Instagram strip and a closing call to action. Data: data/shop.ts (from https://packlegacy.com/shop/).
+import CtaBanner from "@/components/CtaBanner";
 import type { Metadata } from "next";
 import { withSeo } from "@/lib/seo";
 import Header from "@/components/Header";
@@ -121,19 +122,13 @@ export default function ShopPage() {
         </div>
 
         <section className="cb-wrap cb-cta-wrap" aria-labelledby="shop-cta-title">
-          <div className="cb-cta shop-cta">
-            <div>
-              <h2 id="shop-cta-title">Can’t Find the Right Custom Box?</h2>
-              <p>
-                Need something specific? Fill out the form and our team will create a custom box solution that’s made to fit your
-                product — perfectly.
-              </p>
-            </div>
-            <div className="cb-cta-actions">
-              <a className="cb-btn cb-btn-red" href="#quote">Get A Quote</a>
-              <a className="cb-btn cb-btn-outline" href="/contact-us/">Talk to Expert</a>
-            </div>
-          </div>
+          <CtaBanner
+            titleId="shop-cta-title"
+            title="Can’t Find the Right Custom Box?"
+            text="Need something specific? Fill out the form and our team will create a custom box solution that’s made to fit your product — perfectly."
+            primary={{ label: "Get A Quote", href: "#quote" }}
+            secondary={{ label: "Talk to Expert", href: "/contact-us/" }}
+          />
         </section>
       </main>
       <MagneticBoxesScript />

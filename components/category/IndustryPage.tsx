@@ -4,7 +4,7 @@ import { withSeo } from "@/lib/seo";
 import CategoryPage from "@/components/category/CategoryPage";
 import { allProducts } from "@/components/product/ProductPage";
 import { categories } from "@/data/categories";
-import { JsonLd, breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { JsonLd, breadcrumbSchema, faqSchema, ratingSchema } from "@/lib/schema";
 
 export function industryMetadata(slug: string): Metadata {
   const c = categories[slug];
@@ -32,6 +32,7 @@ export default function IndustryPage({ slug }: { slug: string }) {
 
   const schema = [
     breadcrumbSchema([{ name: c.name, path: `/${c.slug}/` }]),
+    ratingSchema(), // the page shows "4.9 customer rating"
     faqSchema(c.faqs.map((f) => ({ q: f.q, a: f.a.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1") })), c.faqs.length), // category pages show every FAQ (see CategoryPage)
   ].filter(Boolean) as Record<string, unknown>[];
 

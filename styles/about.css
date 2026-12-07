@@ -58,7 +58,7 @@
   background: #fff; box-shadow: 0 22px 44px rgba(13, 15, 14, 0.14); font-size: 0.92rem; color: var(--ip-muted);
 }
 .plip .abt-story-card strong { color: var(--ip-ink); }
-.plip .abt-story-card-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--ip-green); color: #fff; }
+.plip .abt-story-card-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(90deg, #8dc867 0%, #56aa57 50%, #0d8541 100%); /* the greens of the Pack Legacy logo cube */ color: #fff; }
 .plip .abt-text { margin-top: 14px; color: var(--ip-muted); }
 .plip .abt-ticks { display: grid; gap: 10px; margin: 20px 0 22px; }
 .plip .abt-ticks li { display: flex; gap: 10px; align-items: center; font-weight: 600; color: var(--ip-ink); }

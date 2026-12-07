@@ -9,6 +9,7 @@ import "../styles/pl-topbar.css";
 import "../styles/pl-footer.css";
 import "../styles/faq-cards.css";
 import "../styles/insta-marquee.css";
+import "../styles/cta-banner.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

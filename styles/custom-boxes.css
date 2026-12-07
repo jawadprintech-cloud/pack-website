@@ -170,11 +170,11 @@
 .plcb .cb-content > p { margin-top: 10px; font-size: 0.9rem; }
 .plcb .cb-content > p + p { margin-top: 8px; }
 /* Tight spacing between long-form blocks; only the last block keeps bottom space before the next section */
-.plcb .cb-content-block { margin-top: 22px; font-size: 0.9rem; }
+.plcb .cb-content-block { margin-top: 16px; font-size: 0.9rem; }
 .plcb .cb-content-block:last-child { padding-bottom: 24px; }
 /* Specifications table at the top of the section, then the long-form heading below it */
 .plcb .cb-content-specs { margin-top: 0; }
-.plcb .cb-content-specs + h2 { margin-top: 32px; }
+.plcb .cb-content-specs + h2 { margin-top: 24px; }
 .plcb .cb-content-block > :is(h2, h3) { font-size: clamp(1.25rem, 1.6vw, 1.75rem); margin-bottom: 8px; }
 /* Section photo: text wraps beside it on wide screens */
 .plcb .cb-content-img { float: right; width: min(42%, 340px); margin: 4px 0 14px 24px; border-radius: 12px; }
@@ -301,9 +301,7 @@
 
 /* Closing call to action */
 .plcb .cb-cta-wrap { padding-bottom: var(--section-y); }
-.plcb .cb-cta { display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; padding: clamp(24px, 3vw, 48px); border-radius: 16px; background: var(--cb-sage-2); }
-.plcb .cb-cta p { margin-top: 8px; max-width: 760px; }
-.plcb .cb-cta-actions { display: flex; flex-direction: column; gap: 10px; min-width: 190px; }
+/* The banner itself is the shared CtaBanner (styles/cta-banner.css). */
 
 /* Responsive */
 @media (max-width: 1150px) {
@@ -321,7 +319,7 @@
   .plcb .cb-faq-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
-  .plcb .cb-section-head, .plcb .cb-insta-head, .plcb .cb-cta { flex-direction: column; align-items: flex-start; }
+  .plcb .cb-section-head, .plcb .cb-insta-head { flex-direction: column; align-items: flex-start; }
   .plcb .cb-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .plcb .cb-tablist { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding-bottom: 6px; margin-inline: -16px; padding-inline: 16px; }
   .plcb .cb-tablist button { flex-shrink: 0; }
@@ -337,7 +335,6 @@
   .plcb .cb-option-features svg { width: 16px; height: 16px; }
   .plcb .cb-reviews-grid { grid-template-columns: minmax(0, 1fr); }
   .plcb .cb-insta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .plcb .cb-cta-actions { width: 100%; }
 }
 /* Hover effects (only on devices that can hover, so taps on phones don't leave cards stuck "lifted") */
 @media (hover: hover) {
@@ -389,8 +386,6 @@
   .plcb .cb-social a { transition: background-color 0.15s, transform 0.2s; }
   .plcb .cb-social a:hover { transform: translateY(-3px) scale(1.05); }
 
-  .plcb .cb-cta { transition: box-shadow 0.3s; }
-  .plcb .cb-cta:hover { box-shadow: 0 14px 34px rgba(20, 32, 26, 0.08); }
 }
 
 @media (prefers-reduced-motion: reduce) {

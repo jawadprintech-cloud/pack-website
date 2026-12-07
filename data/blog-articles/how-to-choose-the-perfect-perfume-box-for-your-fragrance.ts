@@ -36,7 +36,7 @@ const article: Article = [
   { h3: "Engineer the Interior Insert" },
   { img: { src: "/uploads/Interior-Insert.webp", alt: "Interior-Insert", width: 780, height: 520 } },
   { p: "Never design your outer box without first mapping your interior support. A loose perfume bottle will rattle inside its packaging. Fragile glass necks, heavy metal caps, and delicate spray pumps can easily break if the bottle shifts during shipping." },
-  { p: "Use the [insert](https://packlegacy.com/product/packaging-inserts/) types that match your needs, such as:" },
+  { p: "Use the [insert](https://packlegacy.com/packaging-inserts/) types that match your needs, such as:" },
   { ul: ["Custom [EVA Foam](https://packlegacy.com/product/eva-foam-inserts/): Dense, high-end foam routed or die-cut to your bottle's exact silhouette. Offers maximum impact absorption for heavy luxury glass.", "Molded Pulp: Eco-friendly trays made from recycled paper fibers. Perfect for natural, organic, and sustainability-focused fragrance brands.", "[Cardboard Inserts](https://packlegacy.com/product/cardboard-inserts/): Folded interior walls and platforms made from matching cardstock. Ideal for lightweight folding cartons and completely plastic-free unboxing."] },
   { p: "When designing inserts, remember to design for extraction. " },
   { p: "**Ask yourself**: Can the customer easily remove the bottle from the box? If the fit is too tight, they will struggle, tear the paperboard, or drop the bottle. Always engineer a thumb notch, finger recess, or fabric pull ribbon into your insert design so the bottle glides out effortlessly." },

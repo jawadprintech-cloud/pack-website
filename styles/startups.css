@@ -67,12 +67,6 @@
 .plst.plai .afa-faqs h2 em { font-style: normal; font-weight: 800; color: var(--st-green); }
 .plst.plai .faqc-grid { text-align: left; }
 .plst.plai .ip-cta { padding-top: 0; }
-.plst.plai .ip-cta-box { padding: clamp(24px, 2.6vw, 34px); border-radius: 14px; background: var(--st-dark); }
-.plst.plai .ip-cta-box h2 { color: #fff; }
-.plst.plai .ip-cta-box p { color: rgba(255, 255, 255, 0.85); }
-.plst.plai .ip-cta-box .ip-btn svg { display: none; }
-.plst.plai .ip-cta-box .ip-btn-outline { border-color: #fff; background: #fff; color: var(--st-dark); }
-.plst.plai .ip-cta-box .ip-btn-outline:hover { background: #eef3ec; }
 
 /* Hover effects (mouse only, so a tap on a phone never leaves a card "stuck" raised) */
 .plst .st-hero-media img, .plst .st-why li, .plst .st-picks > li, .plst .st-ready li, .plst .st-tick { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease; }

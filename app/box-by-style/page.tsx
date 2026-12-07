@@ -1,11 +1,12 @@
 // "Box By Style" (/box-by-style/), built from the reference PDF and https://packlegacy.com/box-by-style/.
 // Layout: hero + rating, two style grids with the shared quote form on the right and the specifications between them,
 // then FAQs, reviews, Instagram strip and closing call to action. Styles: custom-boxes.css (.plcb) + industries.css.
+import CtaBanner from "@/components/CtaBanner";
 import type { Metadata } from "next";
 import { withSeo } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { JsonLd, breadcrumbSchema } from "@/lib/schema";
+import { JsonLd, breadcrumbSchema, ratingSchema } from "@/lib/schema";
 import InstaMarquee from "@/components/InstaMarquee";
 import FaqCards, { type FaqItem } from "@/components/FaqCards";
 import ReviewsSection from "@/components/home/ReviewsSection";
@@ -102,7 +103,7 @@ function StyleGrid({ items }: { items: [string, string][] }) {
 export default function BoxByStylePage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema([{ name: "Box By Style", path: "/box-by-style/" }])} path="/box-by-style/" />
+      <JsonLd data={[breadcrumbSchema([{ name: "Box By Style", path: "/box-by-style/" }]), ratingSchema()]} path="/box-by-style/" />
       <Header />
       <main className="plcb" id="main">
         <div className="cb-wrap">
@@ -201,19 +202,13 @@ export default function BoxByStylePage() {
         </section>
 
         <section className="cb-wrap cb-cta-wrap" aria-labelledby="bbs-cta-title">
-          <div className="cb-cta">
-            <div>
-              <h2 id="bbs-cta-title">Can’t Find the Right Custom Box?</h2>
-              <p>
-                Need something specific? Fill out the form and our team will create a custom box solution that’s made to fit your
-                product perfectly.
-              </p>
-            </div>
-            <div className="cb-cta-actions">
-              <a className="cb-btn cb-btn-red" href="#quote">Get a Quote</a>
-              <a className="cb-btn cb-btn-outline" href="/shop/">Explore All Packaging</a>
-            </div>
-          </div>
+          <CtaBanner
+            titleId="bbs-cta-title"
+            title="Can’t Find the Right Custom Box?"
+            text="Need something specific? Fill out the form and our team will create a custom box solution that’s made to fit your product perfectly."
+            primary={{ label: "Get a Quote", href: "#quote" }}
+            secondary={{ label: "Explore All Packaging", href: "/shop/" }}
+          />
         </section>
       </main>
       <MagneticBoxesScript />
