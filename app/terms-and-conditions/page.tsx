@@ -13,7 +13,7 @@ const sections = [
   {
     id: "copyrights",
     title: "Copyrights",
-    body: <p>Copyright (c) 2025 Pack Legacy™.Pack legacy reserves all rights of the company. It is strictly not allowed to use, copy, or publish any kind of material, software, images, products, or any of the website’s content.</p>,
+    body: <p>Copyright (c) 2026 Pack Legacy™.Pack Legacy reserves all rights of the company. It is strictly not allowed to use, copy, or publish any kind of material, software, images, products, or any of the website’s content.</p>,
   },
   {
     id: "customer-content",
