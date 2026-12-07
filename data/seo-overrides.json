@@ -400,5 +400,8 @@
   },
   "/product/perforated-boxes/": {
     "description": "Order custom perforated boxes with tear-away panels, custom sizes and logo printing for shelf-ready retail displays. No minimum order and free shipping."
+  },
+  "/product/packaging-sleeves/": {
+    "description": "Brand existing boxes with custom printed packaging sleeves and paper belly bands. Choose custom sizes, premium finishes, no minimum order and free shipping."
   }
 }
