@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DEFAULT_SHARE_IMAGE, INDEXABLE, SITE_URL } from "@/lib/site";
 import { JsonLd, organizationSchema, websiteSchema } from "@/lib/schema";
 import { BodySnippets, HeadSnippets, TargetedSnippets } from "@/lib/snippets";
+import PhoneFieldGuard from "@/components/PhoneFieldGuard";
 import "./globals.css";
 import "../styles/pl-header.css";
 import "../styles/pl-topbar.css";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <BodySnippets at="body_start" />
         <JsonLd data={[organizationSchema(), websiteSchema()]} path="*" />
+        <PhoneFieldGuard />
         {children}
         <BodySnippets at="body_end" />
         <TargetedSnippets />

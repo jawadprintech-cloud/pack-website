@@ -953,16 +953,13 @@ export const categories: Record<string, CategoryData> = {
       "Candle boxes come in magnetic closure, drawer, two-piece, mailer, and window styles. Optional inserts secure glass jars, while specialty finishes and dust covers enhance presentation for individual candles and collections.",
     gridTitle: "Explore Our Range of Custom Candle Boxes",
     gridIntro: "Pack Legacy offers a wide range of custom candle boxes. Browse below and select the one that suits your needs the most:",
-    products: [],
+    products: ["luxury-candle-boxes", "candle-window-boxes", "candle-jar-boxes"],
     customCards: [
-      { name: "Luxury Candle Boxes", img: "/images/luxury-candle-boxes-candle.webp" },
       { name: "Two Piece Candle Boxes", img: "/images/two-piece-candle-box.webp" },
       { name: "Kraft Candle Boxes", img: "/images/kraft-candle-boxes.webp" },
       { name: "Mailer Candle Boxes", img: "/images/mailer-candle-boxes.webp" },
       { name: "Taper Candle Boxes", img: "/images/taper-candle-boxes.webp" },
       { name: "Candle Dust Covers", img: "/images/candle-dust-covers.webp" },
-      { name: "Candle Window Boxes", img: "/images/candle-window-boxes.webp" },
-      { name: "Jar Candle Boxes", img: "/images/jar-candle-boxes.webp" },
       { name: "Votive Candle Boxes", img: "/images/votive-candle-boxes.webp" },
     ],
     whyTitle: "Why Choose Pack Legacy For Candle Boxes?",
@@ -2510,4 +2507,5 @@ export const categoryPageFor: Record<string, string> = {
   "Box By Styles": "/box-by-style/",
   "Mylar Bags": "/custom-mylar-bags/",
   "Packaging Inserts": "/packaging-inserts/",
+  "Candle Boxes": "/candle-boxes/",
 };

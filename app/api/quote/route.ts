@@ -79,6 +79,11 @@ async function handle(req: Request): Promise<Response> {
 
   const email = String(form.get("email") || "").trim();
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ message: "Please enter a valid email address." }, 400);
+  // Phone: phone characters only (an "ext"/"x" extension is allowed for AI-agent requests) and at least 7 digits.
+  const phone = String(form.get("phone") || "").trim();
+  if (phone && (!/^[0-9+().\-\s/]+(?:(?:ext\.?|x)\s*\d+)?$/i.test(phone) || phone.replace(/\D/g, "").length < 7)) {
+    return json({ message: "Please enter a valid phone number." }, 400);
+  }
 
   // Collect text fields in form order (repeated names, e.g. checkboxes, are joined).
   const rows = new Map<string, string[]>();
