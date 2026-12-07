@@ -32,6 +32,8 @@ export type Product = {
   quickFaqs?: string[];
   description: Block[];
   specs: [string, string][];
+  /** "table": show the specs as the green "Specifications" table used on category pages, instead of the "At a glance" box. */
+  specStyle?: "table";
   faqs: { q: string; a: string }[];
   related: { name: string; href: string; img: string }[];
 };
@@ -352,6 +354,21 @@ export default function ProductPage({ product: p }: { product: Product }) {
         </div>
 
         <section className="wide-wrap section" id="glance">
+          {p.specStyle === "table" ? (
+          <div className="reading-width pl-spec">
+            <h2>Specifications</h2>
+            <table className="pl-spec-table">
+              <tbody>
+                {p.specs.map(([k, v]) => (
+                  <tr key={k}>
+                    <th scope="row">{k}</th>
+                    <td>{v}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          ) : (
           <div className="reading-width">
             <p className="eyebrow">{bag ? "A LITTLE BAG. A BIG BRAND MOMENT." : "A LITTLE BOX. A BIG BRAND MOMENT."}</p>
             <div className="section-intro">
@@ -368,6 +385,7 @@ export default function ProductPage({ product: p }: { product: Product }) {
               </dl>
             </div>
           </div>
+          )}
         </section>
 
         <section className="sage section" id="materials">

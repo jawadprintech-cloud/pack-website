@@ -1,5 +1,5 @@
 // schema.org structured data (JSON-LD) builders and the <JsonLd> tag that prints them.
-import { BUSINESS, SITE_URL, absUrl } from "@/lib/site";
+import { BUSINESS, DEFAULT_SHARE_IMAGE, SITE_URL, absUrl } from "@/lib/site";
 import { seoOverrides } from "@/lib/seo";
 import { mergeSchema, schemaNodes } from "@/lib/schemaCheck";
 
@@ -31,6 +31,8 @@ export function organizationSchema(): Json {
     name: BUSINESS.name,
     url: absUrl("/"),
     logo: absUrl(BUSINESS.logo),
+    // Google's local business check asks for an image; the brand share image (logo + a packed mailer box) is the one used for sharing.
+    image: absUrl(DEFAULT_SHARE_IMAGE.url),
     description: BUSINESS.description,
     email: BUSINESS.email,
     telephone: BUSINESS.phone,

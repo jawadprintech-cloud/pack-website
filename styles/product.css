@@ -31,3 +31,18 @@
 }
 .plmb .prod-copy .prod-ticks li::before { border-radius: 0; background: none; width: 11px; height: 6px; top: 0.35em; left: 2px; }
 .plmb .faq-grid details p a { color: var(--green); text-decoration: underline; }
+
+/* Green "Specifications" table (product.specStyle === "table"), matching the category pages' spec sheet in custom-boxes.css */
+.plmb .pl-spec h2:not(#quote-title):not(.takeaway h2) { font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: normal; color: #14743c; font-weight: 700; font-size: clamp(1.35rem, 1.75vw, 1.95rem); line-height: 1.2; margin: 0; }
+.plmb .pl-spec-table { font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif; width: 100%; margin-top: 12px; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid #e1e5dc; border-radius: 12px; font-size: 0.88rem; line-height: 1.6; }
+.plmb .pl-spec-table th, .plmb .pl-spec-table td { padding: 11px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid #e1e5dc; }
+.plmb .pl-spec-table tr:last-child > * { border-bottom: 0; }
+.plmb .pl-spec-table tr > * + * { border-left: 1px solid #e1e5dc; }
+.plmb .pl-spec-table th { width: 34%; font-weight: 700; color: #14201a; background: #f5f7f3; }
+.plmb .pl-spec-table td { color: #4e5951; background: #fff; }
+.plmb .pl-spec-table tr:hover td { background: #fafbf9; }
+@media (max-width: 640px) {
+  .plmb .pl-spec-table th, .plmb .pl-spec-table td { display: block; width: 100%; }
+  .plmb .pl-spec-table th { border-bottom: 0; padding-bottom: 4px; }
+  .plmb .pl-spec-table tr > * + * { border-left: 0; }
+}
