@@ -10,9 +10,13 @@
   font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif !important;
 }
 
-/* Headings and text use the site-wide sizes from app/globals.css (same as the homepage). Lists match the 16px text. */
-.pl-product-page li:not(:where(form *, .quote-panel *, .quote-rail *, .quote-ticker *)) { font-size: 16px; }
+/* Product pages only (owner's sizes): H1 27px, H2 24px, H3 22px, H4 20px, all Poppins. Other pages use app/globals.css. */
+.pl-product-page h1 { font-size: 27px !important; }
+.pl-product-page h2 { font-size: 24px !important; }
+.pl-product-page h3:not(:where(.faqc-card *)) { font-size: 22px !important; } /* FAQ cards keep their own size (styles/faq-cards.css) */
 .pl-product-page h4 { font-size: 20px !important; }
+/* Lists match the 16px text. */
+.pl-product-page li:not(:where(form *, .quote-panel *, .quote-rail *, .quote-ticker *)) { font-size: 16px; }
 
 /* Quote form title ("Fill Out The Quote Form") on product pages. */
 .pl-product-page .quote-title { font-size: 24px !important; }
