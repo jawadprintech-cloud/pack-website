@@ -3,11 +3,10 @@
 // Interactive parts of the blog article layout (app/blog/[slug]/page.tsx). Styles: styles/blog.css (.ba-*).
 //  - ArticleToc: table of contents that highlights the section being read
 //  - ShareArticle: Facebook / LinkedIn / X share links + copy link
-//  - AskAi: opens ChatGPT, Perplexity or Google AI Mode with the site's shared question, or copies the prompt
+//  - AskAi: opens ChatGPT, Perplexity or Google AI Mode asking for a summary of this article, or copies that prompt
 //  - QuickQuote: short quote form (name, email, phone) posting to the same /api/quote/ as every other form
 import { useEffect, useRef, useState } from "react";
 import { aiLinks } from "@/components/Footer";
-import { AI_QUESTION, AI_QUESTION_TEXT } from "@/lib/aiQuestion";
 import { QUOTE_ENDPOINT, submitQuote, thankYouUrl } from "@/lib/quote";
 
 const ico = (d: React.ReactNode, size = 16) => (
@@ -116,10 +115,14 @@ export function ShareArticle({ url, title }: { url: string; title: string }) {
 // Logos are shared with the footer; Google AI Mode uses the Gemini mark.
 const aiLogo = (name: string) => aiLinks.find((a) => a.name === name)?.path || "";
 
-export function AskAi() {
+/** The prompt each blog article sends to the AI assistants (owner's wording). */
+export const articleAiPrompt = (title: string, url: string) =>
+  `summarize the article "${title}, - Pack Legacy", highlight its key takeaways, and explain the most important insights: ${url}`;
+
+export function AskAi({ title, url }: { title: string; url: string }) {
   const { copied, copy } = useCopy();
-  const prompt = AI_QUESTION_TEXT;
-  const q = AI_QUESTION;
+  const prompt = articleAiPrompt(title, url);
+  const q = encodeURIComponent(prompt);
   const tools = [
     { name: "ChatGPT", logo: aiLogo("ChatGPT"), href: `https://chatgpt.com/?q=${q}`, cls: "is-chatgpt" },
     { name: "Perplexity", logo: aiLogo("Perplexity"), href: `https://www.perplexity.ai/search?q=${q}`, cls: "is-perplexity" },
@@ -131,7 +134,7 @@ export function AskAi() {
         {ico(<><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" /></>, 18)}
         Ask AI about Pack Legacy
       </p>
-      <p className="ba-ai-text">Learn about our products, MOQ and shipping in your favorite AI assistant.</p>
+      <p className="ba-ai-text">Get a summary and the key takeaways of this article in your favorite AI assistant.</p>
       <div className="ba-ai-row">
         {tools.map((t) => (
           <a key={t.name} className={`ba-ai-btn ${t.cls}`} href={t.href} target="_blank" rel="noopener noreferrer">

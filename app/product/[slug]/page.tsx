@@ -49,7 +49,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <>
       <JsonLd data={schema} path={path} />
       <Header />
-      <div className="plmb pl-product-page" {...dielineAttrs(dielineForProduct(p.slug, p.category || category))}>
+      <div className="plmb pl-product-page" {...dielineAttrs(dielineForProduct(p.slug, p.category || category), p.title)}>
         <ProductPage product={p} />
       </div>
       <MagneticBoxesScript />

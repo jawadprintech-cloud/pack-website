@@ -42,7 +42,7 @@ export default function ProductPage() {
       <JsonLd data={schema} path={PATH} />
       <Header />
       {/* Product page body from packlegacy-magnetic-boxes (its own header and footer are not used). */}
-      <div className="plmb pl-product-page pl-magnetic-page" {...dielineAttrs(dielineForProduct("magnetic-closure-boxes", "Rigid Boxes"))} dangerouslySetInnerHTML={{ __html: markup }} suppressHydrationWarning />
+      <div className="plmb pl-product-page pl-magnetic-page" {...dielineAttrs(dielineForProduct("magnetic-closure-boxes", "Rigid Boxes"), "Custom Magnetic Closure Boxes")} dangerouslySetInnerHTML={{ __html: markup }} suppressHydrationWarning />
       <MagneticBoxesScript />
       <Footer />
     </>

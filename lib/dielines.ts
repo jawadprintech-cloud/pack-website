@@ -3,8 +3,12 @@
 // category pages put their dieline on the quote container (data-dieline), and components/magnetic/MagneticBoxesScript.tsx
 // downloads it when the option is picked. A product uses its category's dieline unless PRODUCT_DIELINE says otherwise,
 // so new products get one automatically. null = no matching template: the form links to /free-dieline-templates/.
+// The structure (which PDF) and the displayed name are separate: { use, name } lets several products share one
+// template while each shows its own name. The shared entries in DIELINES are never renamed per product.
 
 export type Dieline = { name: string; file: string; img: string; text: string };
+/** A template as one page offers it: the shared structure plus the name shown for that page. */
+export type PageDieline = { dieline: Dieline; name: string; named: boolean };
 
 export const DIELINES = {
   mailer: { name: "Mailer Boxes", file: "Mailer-Box-Dieline", img: "/images/mailer-box-dieline.webp", text: "Mailer boxes are perfect for e-commerce packaging, offering durability and a self-locking design. These customizable boxes protect products during shipping while enhancing your brand unboxing experience." },
@@ -19,10 +23,27 @@ export const DIELINES = {
   pizza: { name: "Pizza Box", file: "Pizza-Box-Dieline", img: "/images/pizza-box-dieline.webp", text: "Corrugated pizza boxes retain heat and prevent sogginess. They offer enough surface space for branding and ensure safe food delivery." },
 } satisfies Record<string, Dieline>;
 
-type DielineKey = keyof typeof DIELINES;
+/** Templates offered only through product and category quote forms (not listed on /free-dieline-templates/).
+ *  Built 2026-12-08 at true size from the box editor's templates (editor.packlegacy.com); Display Box is the owner's own PDF. */
+const PAGE_TEMPLATES = {
+  magneticClosure: { name: "Magnetic Closure Box", file: "Magnetic-Closure-Box-Dieline", img: "", text: "" },
+  shoulderNeck: { name: "Shoulder Neck Rigid Box", file: "Shoulder-Neck-Rigid-Box-Dieline", img: "", text: "" },
+  rigidDrawer: { name: "Rigid Drawer Box", file: "Rigid-Drawer-Box-Dieline", img: "", text: "" },
+  matchSlide: { name: "Match Slide Box", file: "Match-Slide-Box-Dieline", img: "", text: "" },
+  collapsible: { name: "Collapsible Rigid Box", file: "Collapsible-Rigid-Box-Dieline", img: "", text: "" },
+  book: { name: "Book Box", file: "Book-Box-Dieline", img: "", text: "" },
+  flipTop: { name: "Flip Top Box", file: "Flip-Top-Box-Dieline", img: "", text: "" },
+  display: { name: "Display Box", file: "Display-Box-Dieline", img: "", text: "" },
+} satisfies Record<string, Dieline>;
+
+const ALL_TEMPLATES = { ...DIELINES, ...PAGE_TEMPLATES };
+type DielineKey = keyof typeof ALL_TEMPLATES;
+
+/** A template assignment: a key, null (none), or { use, name } to show a page's own name on a shared template. */
+type Assignment = DielineKey | null | { use: DielineKey | null; name: string };
 
 /** Category name → the template that fits most of its boxes. */
-const CATEGORY_DIELINE: Record<string, DielineKey | null> = {
+const CATEGORY_DIELINE: Record<string, Assignment> = {
   "Mailer Boxes": "mailer",
   "Corrugated Boxes": "shipping",
   "Folding Cartons": "straightTuck",
@@ -36,7 +57,7 @@ const CATEGORY_DIELINE: Record<string, DielineKey | null> = {
   "Apparel Boxes": "mailer",
   "Display Boxes": "mailer", // roll-end tuck-front counter displays
   "Gift Boxes": "twoPiece",
-  "Rigid Boxes": "twoPiece",
+  "Rigid Boxes": { use: "magneticClosure", name: "Custom Rigid Boxes" }, // owner: the Rigid Boxes page uses the magnetic closure structure; two-piece is never a fallback
   "Jewelry Boxes": "twoPiece",
   "Box By Styles": "autoLock",
   "Mylar Bags": null,
@@ -45,7 +66,26 @@ const CATEGORY_DIELINE: Record<string, DielineKey | null> = {
 };
 
 /** Products whose style differs from their category's usual one. */
-const PRODUCT_DIELINE: Record<string, DielineKey | null> = {
+const PRODUCT_DIELINE: Record<string, Assignment> = {
+  // Mailer box structure, shown under each product's own name (owner, 2026-12-08)
+  "pr-boxes": { use: "mailer", name: "PR Boxes" },
+  "white-mailer-boxes": { use: "mailer", name: "White Mailer Boxes" },
+  "black-mailer-boxes": { use: "mailer", name: "Black Mailer Boxes" },
+  "colored-mailer-boxes": { use: "mailer", name: "Colored Mailer Boxes" },
+  "corrugated-mailer-boxes": { use: "mailer", name: "Corrugated Mailer Boxes" },
+  "literature-mailer-boxes": { use: "mailer", name: "Literature Mailer Boxes" },
+  // Owner's mapping (2026-12-08): each product's own structure, shown under its own name
+  "subscription-boxes": { use: "magneticClosure", name: "Subscription Boxes" }, // Rigid Boxes structure (same as the Rigid Boxes page)
+  "display-mailer-boxes": { use: "display", name: "Display Mailer Boxes" },
+  "shoulder-neck-rigid-boxes": { use: "shoulderNeck", name: "Shoulder Neck Rigid Boxes" },
+  "rigid-drawer-boxes": { use: "rigidDrawer", name: "Custom Rigid Drawer Boxes" },
+  "match-slide-boxes": { use: "matchSlide", name: "Match Slide Boxes" },
+  "magnetic-closure-boxes": { use: "magneticClosure", name: "Custom Magnetic Closure Boxes" },
+  "collapsible-rigid-boxes": { use: "collapsible", name: "Collapsible Rigid Boxes" },
+  "book-boxes": { use: "book", name: "Custom Book Boxes" },
+  "flip-top-boxes": { use: "flipTop", name: "Custom Flip Top Boxes" },
+  "watch-boxes": { use: "magneticClosure", name: "Custom Watch Boxes" },
+  "two-piece-rigid-boxes": "twoPiece",
   // Folding cartons
   "123-bottom-boxes": "snapLock",
   "auto-lock-bottom-boxes": "autoLock",
@@ -78,7 +118,6 @@ const PRODUCT_DIELINE: Record<string, DielineKey | null> = {
   "custom-cigar-boxes": "twoPiece",
   "cbd-medicine-boxes": "reverseTuck",
   // Gift
-  "pr-boxes": "mailer",
   "die-cut-boxes": "mailer",
   "custom-blind-boxes": "reverseTuck",
   // Apparel
@@ -91,12 +130,6 @@ const PRODUCT_DIELINE: Record<string, DielineKey | null> = {
   "perforated-boxes": "shipping",
   "shelf-ready-boxes": "shipping",
   "pdq-boxes": "shipping",
-  // Rigid: drawer, magnetic, book and flip-top boxes have no matching template
-  "rigid-drawer-boxes": null,
-  "match-slide-boxes": null,
-  "magnetic-closure-boxes": null,
-  "book-boxes": null,
-  "flip-top-boxes": null,
   // Candle
   "luxury-candle-boxes": "twoPiece",
 };
@@ -106,17 +139,29 @@ const categoryKey = (name = "") => name.replace(/\s+Custom$/i, "").trim();
 
 export const dielineUrl = (d: Dieline) => `/pages/dielines/${d.file}.pdf`;
 
-const pick = (key: DielineKey | null | undefined) => (key ? DIELINES[key] : null);
+/** Without its own name, a page shows the template's name in the singular ("Mailer Box"), as before. */
+const pick = (a: Assignment | undefined): PageDieline | null => {
+  if (!a) return null;
+  if (typeof a === "string") return { dieline: ALL_TEMPLATES[a], name: ALL_TEMPLATES[a].name.replace(/es$/, ""), named: false };
+  return a.use ? { dieline: ALL_TEMPLATES[a.use], name: a.name, named: true } : null;
+};
 
-export function dielineForCategory(name: string): Dieline | null {
+export function dielineForCategory(name: string): PageDieline | null {
   return pick(CATEGORY_DIELINE[categoryKey(name)]);
 }
 
-export function dielineForProduct(slug: string, category = ""): Dieline | null {
+export function dielineForProduct(slug: string, category = ""): PageDieline | null {
   return slug in PRODUCT_DIELINE ? pick(PRODUCT_DIELINE[slug]) : dielineForCategory(category);
 }
 
-/** Attributes for the quote container, read by MagneticBoxesScript. */
-export function dielineAttrs(d: Dieline | null): Record<string, string> {
-  return d ? { "data-dieline": dielineUrl(d), "data-dieline-name": d.name.replace(/es$/, "") } : {};
+/** The downloaded file is saved under the page's own name ("White Mailer Boxes" → White-Mailer-Boxes-Dieline.pdf);
+ *  the shared PDF on the server keeps its name. */
+const dielineFileName = (name: string) => `${name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}-Dieline.pdf`;
+
+/** Attributes for the quote container, read by MagneticBoxesScript. pageName: the product title or category heading,
+ *  used for the file name unless the product has its own dieline name in PRODUCT_DIELINE. */
+export function dielineAttrs(d: PageDieline | null, pageName = ""): Record<string, string> {
+  if (!d) return {};
+  const fileName = d.named ? d.name : pageName.trim() || d.dieline.name;
+  return { "data-dieline": dielineUrl(d.dieline), "data-dieline-name": d.name, "data-dieline-file": dielineFileName(fileName) };
 }

@@ -1703,7 +1703,7 @@ export const categories: Record<string, CategoryData> = {
       "Jewelry boxes are designed to package and present valuable jewelry items, including rings, necklaces, earrings, bracelets, and watches. These boxes are made from premium materials, including rigid board, chipboard, and thick cardboard, and can be customized with foam, velvet, and fabric-lined inserts for added protection. At Pack Legacy, we offer custom jewelry boxes with no minimums, plus free shipping and design support.",
     gridTitle: "Popular Box Styles For Jewelry",
     gridIntro: "The best box structure depends on how you are going to sell, handle, display, and deliver your jewelry. We match each box style to your product, price point, and sales channel so the packaging performs as well as it looks.",
-    products: ["magnetic-closure-boxes", "rigid-drawer-boxes", "two-piece-rigid-boxes", "watch-boxes", "eva-foam-inserts", "die-cut-inserts"],
+    products: ["magnetic-closure-boxes", "rigid-drawer-boxes", "two-piece-rigid-boxes", "watch-boxes"],
     whyTitle: "Why Choose Pack Legacy For Custom Jewelry Boxes?",
     whyIntro: "From a first collection to a growing retail brand, we make packaging that fits your products, budget and order size, with:",
     contentTitle: "Custom Boxes Engineered for All Types of Jewelry",

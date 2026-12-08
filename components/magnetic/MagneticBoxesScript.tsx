@@ -192,7 +192,7 @@ export default function MagneticBoxesScript() {
           if (dieline) {
             // This page has its own dieline (lib/dielines.ts): the hint offers it again in case the download was blocked.
             link.href = dieline.url;
-            link.download = "";
+            link.download = dieline.file;
             link.textContent = "download it again";
             hint.textContent = `Your ${dieline.name} dieline is downloading. Add your artwork, then send us your specs, or `;
             hint.append(link, ".");
@@ -208,12 +208,12 @@ export default function MagneticBoxesScript() {
       // "Download Templates" downloads this page's dieline straight away, when it has one.
       // The page puts its dieline on the quote container (lib/dielines.ts, dielineAttrs).
       const dielineEl = document.querySelector<HTMLElement>("[data-dieline]");
-      const dieline = dielineEl ? { url: dielineEl.dataset.dieline!, name: dielineEl.dataset.dielineName || "box" } : null;
+      const dieline = dielineEl ? { url: dielineEl.dataset.dieline!, name: dielineEl.dataset.dielineName || "box", file: dielineEl.dataset.dielineFile || "" } : null;
       const downloadDieline = () => {
         if (!dieline || designField()?.value !== "Download templates") return;
         const a = document.createElement("a");
         a.href = dieline.url;
-        a.download = "";
+        a.download = dieline.file; // saved under this page's name (lib/dielines.ts)
         document.body.append(a);
         a.click();
         a.remove();

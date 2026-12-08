@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Crumbs, CtaBand, Icons, InfoShell } from "@/components/info/InfoParts";
 import { BLOG_AUTHOR, blogPosts, formatDate } from "@/data/blog-posts";
 import { blogOverviews } from "@/data/blog-overviews";
+import { postPreview, postSummary } from "@/lib/blogSummary";
 import { articles } from "@/data/blog-articles";
 import ArticleBody, { articleToc } from "@/components/info/ArticleBody";
 import { ArticleToc, AskAi, QuickQuote, ShareArticle } from "@/components/info/ArticleTools";
@@ -32,9 +33,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const path = `/blog/${post.slug}/`;
   return withSeo(path, {
     title: `${post.title} | Pack Legacy`,
-    description: post.excerpt,
+    description: postSummary(post),
     alternates: { canonical: path },
-    openGraph: { type: "article", url: path, title: post.title, description: post.excerpt, images: [post.image], publishedTime: post.date, authors: [BLOG_AUTHOR] },
+    openGraph: { type: "article", url: path, title: post.title, description: postSummary(post), images: [post.image], publishedTime: post.date, authors: [BLOG_AUTHOR] },
   });
 }
 
@@ -50,7 +51,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const path = `/blog/${post.slug}/`;
   const url = absUrl(path);
   const schema = [
-    articleSchema({ title: post.title, path, description: post.excerpt, image: post.image, date: post.date, author: BLOG_AUTHOR }),
+    articleSchema({ title: post.title, path, description: postSummary(post), image: post.image, date: post.date, author: BLOG_AUTHOR }),
     breadcrumbSchema([{ name: "Blog", path: "/blog/" }, { name: post.title, path }]),
   ];
 
@@ -127,7 +128,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 </svg>
                 Add to Preferred Sources
               </a>
-              <AskAi />
+              <AskAi title={post.title} url={url} />
             </div>
           </aside>
         </div>
@@ -147,6 +148,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     <span className="ip-post-img"><img src={p.image} alt="" width={600} height={375} loading="lazy" /></span>
                     <span className="ip-post-body">
                       <h3>{p.title}</h3>
+                      <p>{postPreview(p)}</p>
                       <span className="ip-post-meta"><span>{formatDate(p.date)}</span><Icons.arrow size={16} /></span>
                     </span>
                   </a>

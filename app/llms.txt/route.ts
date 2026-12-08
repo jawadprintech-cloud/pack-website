@@ -2,6 +2,7 @@
 // Built from the site's own data, so new products, categories and posts appear automatically.
 import products from "@/data/products.json";
 import { blogPosts } from "@/data/blog-posts";
+import { postSummary } from "@/lib/blogSummary";
 import { BUSINESS, CATEGORY_PAGES, STATIC_PAGES, absUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -54,7 +55,7 @@ export function GET() {
     "",
     "## Guides and blog",
     "",
-    ...blogPosts.map((p) => link(p.title, `/blog/${p.slug}/`, p.excerpt)),
+    ...blogPosts.map((p) => link(p.title, `/blog/${p.slug}/`, postSummary(p))),
     "",
     "## Policies",
     "",

@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { BLOG_CATEGORY_EVENT, BLOG_SEARCH_EVENT } from "@/components/info/BlogSearch";
 import { BLOG_AUTHOR, BLOG_CATEGORIES, blogPosts, categorySlug, formatDate, type BlogCategory } from "@/data/blog-posts";
+import { postPreview } from "@/lib/blogSummary";
 
 export default function BlogGrid() {
   const [cat, setCat] = useState<BlogCategory | "All">("All");
@@ -40,7 +41,7 @@ export default function BlogGrid() {
   const list = blogPosts.filter((p) => {
     if (cat !== "All" && p.category !== cat) return false;
     if (!words.length) return true;
-    const text = `${p.title} ${p.excerpt} ${p.category}`.toLowerCase();
+    const text = `${p.title} ${postPreview(p)} ${p.category}`.toLowerCase();
     return words.every((w) => text.includes(w));
   });
   // The newest post gets a large card when nothing is filtered.
@@ -59,7 +60,7 @@ export default function BlogGrid() {
           <span className="ip-post-body">
             <span className="ip-post-cat">Latest · {featured.category}</span>
             <h3>{featured.title}</h3>
-            <p>{featured.excerpt}</p>
+            <p>{postPreview(featured)}</p>
             <span className="ip-post-meta"><span>{BLOG_AUTHOR}</span><time dateTime={featured.date}>{formatDate(featured.date)}</time></span>
           </span>
         </a>
@@ -74,7 +75,7 @@ export default function BlogGrid() {
                 <span className="ip-post-body">
                   <span className="ip-post-cat">{p.category}</span>
                   <h3>{p.title}</h3>
-                  <p>{p.excerpt}</p>
+                  <p>{postPreview(p)}</p>
                   <span className="ip-post-meta"><span>{BLOG_AUTHOR}</span><time dateTime={p.date}>{formatDate(p.date)}</time></span>
                 </span>
               </a>

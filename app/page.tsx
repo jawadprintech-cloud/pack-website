@@ -8,6 +8,8 @@ import OrderSection from "@/components/home/OrderSection";
 import ReviewsSection from "@/components/home/ReviewsSection";
 import { reviewLinkProps } from "@/lib/reviewProfiles";
 import { JsonLd, ratingSchema } from "@/lib/schema";
+import { blogPosts } from "@/data/blog-posts";
+import { postPreview } from "@/lib/blogSummary";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -236,7 +238,7 @@ export default function HomePage() {
               <span className="h-note-body">
                 <span className="h-note-tag">01 / Measuring</span>
                 <strong>Measure your box dimensions</strong>
-                <span className="h-note-desc">Find the length, width and height before you request a quote.</span>
+                <span className="h-note-desc">{postPreview(blogPosts.find((p) => p.slug === "measure-your-box-dimensions") ?? { slug: "measure-your-box-dimensions", excerpt: "" })}</span>
               </span>
               <span className="h-note-arrow"><ArrowUpRight /></span>
             </a>

@@ -165,7 +165,7 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
               )}
             </section>
 
-            <div className="plmb cb-quote" id="quote" tabIndex={-1} {...dielineAttrs(dielineForCategory(crumb))} dangerouslySetInnerHTML={{ __html: categoryQuotePanel(crumb) }} suppressHydrationWarning />
+            <div className="plmb cb-quote" id="quote" tabIndex={-1} {...dielineAttrs(dielineForCategory(crumb), h1)} dangerouslySetInnerHTML={{ __html: categoryQuotePanel(crumb) }} suppressHydrationWarning />
 
             {hasGrid && <section className="cb-categories" id="categories" aria-labelledby="cb-cat-title">
               <div className="cb-section-head">

@@ -528,6 +528,8 @@
 .plip .ip-post h3 { font-size: 1.08rem; transition: color 0.2s; }
 .plip .ip-post:hover h3 { color: var(--ip-green); }
 .plip .ip-post-body p { font-size: 0.9rem; color: var(--ip-muted); }
+/* Blog cards: summary is at most 3 lines. */
+.plip .ip-post-body > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 .plip .ip-post-meta { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--ip-line); display: flex; justify-content: space-between; gap: 10px; font-size: 0.82rem; color: var(--ip-muted); }
 .plip .ip-post-feature { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); margin-bottom: 30px; }
 .plip .ip-post-feature .ip-post-img { aspect-ratio: auto; min-height: 320px; }
