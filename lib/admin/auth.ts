@@ -15,7 +15,7 @@ const MAX_TRIES = 5;
 const LOCK_MS = 5 * 60 * 1000;
 const remote = () => process.env.NODE_ENV === "production" && process.env.PL_ADMIN === "1";
 
-type Auth = { username: string; salt: string; hash: string; sessions: { id: string; expires: number }[] };
+type Auth = { username: string; salt: string; hash: string; sessions: { id: string; expires: number; mfa?: boolean }[] };
 
 const derive = (password: string, salt: string) =>
   new Promise<Buffer>((ok, bad) => scrypt(password, salt, 64, { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 }, (e, k) => (e ? bad(e) : ok(k))));
@@ -95,9 +95,11 @@ function remoteUser(req: Request) {
   } catch { return null; }
 }
 
+/** Opens a session. Every caller has already checked the code when two-step login is on (or is changing the password
+ *  inside such a session), so the session is marked as passed. */
 async function open(a: Auth, remember: boolean) {
   const token = randomBytes(32).toString("base64url");
-  a.sessions.push({ id: digest(token), expires: Date.now() + (remember ? LONG : SHORT) * 1000 });
+  a.sessions.push({ id: digest(token), expires: Date.now() + (remember ? LONG : SHORT) * 1000, ...(totpSecret() ? { mfa: true } : {}) });
   await store(a);
   return cookie(token, remember ? LONG : null);
 }
@@ -109,18 +111,21 @@ export async function currentUser(req: Request) {
   const token = tokenOf(req);
   if (!a || !token) return null;
   const id = digest(token);
-  return a.sessions.some((s) => s.id === id && s.expires > Date.now()) ? a.username : null;
+  const needCode = !!totpSecret(); // sessions from before two-step login was turned on no longer count
+  return a.sessions.some((s) => s.id === id && s.expires > Date.now() && (!needCode || s.mfa)) ? a.username : null;
 }
 export async function status(req: Request) {
   if (remote()) return { needsSetup: false, user: remoteUser(req), passwordManaged: true, twoStep: !!totpSecret() };
-  return { needsSetup: !(await load()), user: await currentUser(req) };
+  return { needsSetup: !(await load()), user: await currentUser(req), twoStep: !!totpSecret() };
 }
-export async function setup(username: unknown, password: unknown) {
+export async function setup(username: unknown, password: unknown, code?: unknown) {
   if (remote()) throw new AdminError("Set the admin login in the Vercel environment variables.", 403);
   if (await load()) throw new AdminError("An account already exists", 403);
   const name = String(username || "").trim();
   if (!/^[\w.@+-]{3,80}$/.test(name)) throw new AdminError("The username needs 3 to 80 letters or numbers, without spaces");
   checkNew(password);
+  checkLock();
+  secondStep(code); // with two-step login on, a new account also needs a code from the app
   const salt = randomBytes(16).toString("hex");
   const a: Auth = { username: name, salt, hash: (await derive(password, salt)).toString("hex"), sessions: [] };
   return open(a, false);

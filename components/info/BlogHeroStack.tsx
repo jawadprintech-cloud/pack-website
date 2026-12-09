@@ -21,7 +21,7 @@ export default function BlogHeroStack() {
       <div className="bhs-mosaic">
         {picks.map((p, i) => (
           <a key={p.slug} className={`bhs-tile${i === 0 ? " bhs-tile-big" : ""}`} href={`/blog/${p.slug}/`}>
-            <img src={p.image} alt="" width={600} height={400} loading={i === 0 ? "eager" : "lazy"} />
+            <img src={p.image} alt="" width={600} height={400} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined} />
             <span className="bhs-tile-body">
               <span className={`bhs-tag ${topics[p.category].cls}`}>{p.category}</span>
               <span className="bhs-tile-title">{p.title}</span>

@@ -50,7 +50,7 @@
 .plcb .cb-stars { color: var(--cb-star); letter-spacing: 2px; }
 
 /* Breadcrumb */
-.plcb .cb-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 16px 14px; font-size: 0.8rem; color: #7b8178; }
+.plcb .cb-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 16px 14px; font-size: 0.8rem; color: #6b7168; }
 .plcb .cb-breadcrumb a:hover { color: var(--cb-green); }
 .plcb .cb-breadcrumb [aria-current] { color: var(--cb-ink); font-weight: 500; }
 
@@ -75,7 +75,7 @@
 .plcb .cb-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .plcb .cb-rating { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 18px; font-size: 0.85rem; color: var(--cb-ink); }
 .plcb .cb-rating strong { font-size: 1rem; }
-.plcb .cb-rating-note { width: 100%; font-size: 0.75rem; color: #7b8178; }
+.plcb .cb-rating-note { width: 100%; font-size: 0.75rem; color: #6b7168; }
 /* "Key Takeaways" summary box under the hero rating (set per category in data/categories.ts). */
 .plcb .cb-takeaway {
   margin-top: 22px; padding: 18px 22px; border-radius: 12px;
@@ -377,9 +377,8 @@
 
   .plcb .cb-insta-grid a { position: relative; }
   .plcb .cb-insta-grid a::after {
-    content: "\f16d"; font-family: "Font Awesome 5 Brands"; font-weight: 400;
-    position: absolute; inset: 0; display: grid; place-items: center;
-    font-size: 1.9rem; color: #fff; background: rgba(20, 116, 60, 0.55);
+    content: ""; position: absolute; inset: 0; /* Instagram icon (components/Fa.tsx) over a green tint */
+    background: var(--pl-insta-icon) center / auto 1.9rem no-repeat, rgba(20, 116, 60, 0.55);
     opacity: 0; transition: opacity 0.3s;
   }
   .plcb .cb-insta-grid a:hover::after { opacity: 1; }

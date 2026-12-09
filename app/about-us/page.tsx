@@ -70,7 +70,7 @@ export default function AboutPage() {
 
           <div className="abt-collage">
             <div className="abt-collage-main"><img src={`/images/background-23-1.webp`} alt="" width={575} height={400} /></div>
-            <a className="abt-badge" href="/about-us/#reviews" aria-label="4.9 verified reviews: see what clients say">
+            <a className="abt-badge" href="/about-us/#reviews">
               <Stars size={13} label="4.9 out of 5 stars" />
               <strong>4.9</strong>
               <span>Verified reviews</span>

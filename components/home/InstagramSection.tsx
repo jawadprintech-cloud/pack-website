@@ -1,4 +1,5 @@
 // "Follow Packlegacy on Instagram" strip on the homepage and About Us. Outside the homepage, wrap it in <div className="plh">.
+import Fa from "@/components/Fa";
 import InstaMarquee from "@/components/InstaMarquee";
 import "@/styles/home.css";
 
@@ -14,7 +15,7 @@ export default function InstagramSection() {
         </p>
         <div className="h-social">
           <a href="https://www.instagram.com/pack_legacy/" rel="nofollow" aria-label="Instagram">
-            <i className="fab fa-instagram" aria-hidden="true"></i>
+            <Fa name="instagram" brand />
           </a>
         </div>
       </div>

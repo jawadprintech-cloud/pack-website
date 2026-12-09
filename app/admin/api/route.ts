@@ -67,7 +67,7 @@ const READS = new Set(["overview", "pages", "content", "editor", "record", "redi
 /** Log-in actions; each returns the session cookie to set. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function authAction(req: Request, b: any): Promise<string | null> {
-  if (b.action === "setup") return auth.setup(b.username, b.password);
+  if (b.action === "setup") return auth.setup(b.username, b.password, b.code);
   if (b.action === "login") return auth.login(b.username, b.password, b.remember === true, b.code);
   if (b.action === "logout" || b.action === "changePassword") {
     if (!(await auth.currentUser(req))) throw new AdminError("Please log in", 401);

@@ -156,7 +156,6 @@ const quoteMarkup = quoteSimpleMarkup.replace(">Submit</button>", ">Get My Quote
 export default function McpServerPage() {
   return (
     <InfoShell>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" precedence="default" />
       <JsonLd data={breadcrumbSchema([{ name: "For AI Agents", path: "/for-ai-agents/" }, { name: "MCP Server", path: "/mcp-server/" }])} path="/mcp-server/" />
       <div className="plai plmcp">
         <section className="mcp-hero" aria-labelledby="mcp-h1">

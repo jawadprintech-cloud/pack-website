@@ -4,7 +4,7 @@ import sharp from "sharp";
 import type { SeoOverride } from "@/lib/seo";
 import { schemaError } from "@/lib/schemaCheck";
 import * as src from "./source";
-import { AdminError, DATA_FILES, ROOT, backup, deleteFile, exists, fileStat, hashOf, mediaPath, readBinary, readText, sourcePath, walk, writeFile } from "./store";
+import { AdminError, DATA_FILES, ROOT, backup, deleteFile, exists, fileStat, hashOf, mediaPath, readBinary, readText, sourcePath, walk, writeFile, writeFiles } from "./store";
 
 sharp.cache(false); // on Windows a cached file stays locked
 
@@ -350,16 +350,30 @@ export async function saveRedirects(list: Redirect[]) {
 const MEDIA = /\.(webp|png|jpe?g|gif|svg|avif|pdf|mp4|webm)$/i;
 const toUrl = (rel: string) => "/" + rel.split("/").map(encodeURIComponent).join("/");
 
+// Upload times, so the media library lists the newest uploads first. Production files come from GitHub, which has no
+// file dates, so each upload records its time here (in the same commit as the file). Kept outside app/, components/,
+// data/, lib/ and styles/ so that mediaInfo does not count this list as a page using the file.
+const MEDIA_TIMES = "admin-media-times.json";
+async function mediaTimes(): Promise<Record<string, number>> {
+  try { return JSON.parse(await readText(MEDIA_TIMES)); } catch { return {}; }
+}
+/** Saves an uploaded file together with its upload time. */
+async function saveUpload(rel: string, data: Buffer) {
+  const times = await mediaTimes();
+  times[rel] = Date.now();
+  await writeFiles([{ rel: `public/${rel}`, content: data }, { rel: MEDIA_TIMES, content: JSON.stringify(times, null, 1) + "\n" }]);
+}
+
 export async function listMedia() {
   const pub = path.join(ROOT, "public");
-  const files = (await walk(pub)).filter((f) => MEDIA.test(f));
+  const [files, times] = await Promise.all([walk(pub).then((l) => l.filter((f) => MEDIA.test(f))), mediaTimes()]);
   return Promise.all(
     files.map(async (f) => {
       const rel = path.relative(pub, f).split(path.sep).join("/");
       const st = await fileStat(f);
-      return { rel, url: toUrl(rel), name: path.basename(f), size: st.size, time: st.mtimeMs };
+      return { rel, url: toUrl(rel), name: path.basename(f), size: st.size, time: Math.max(times[rel] || 0, st.mtimeMs) };
     })
-  ).then((l) => l.sort((a, b) => b.time - a.time));
+  ).then((l) => l.sort((a, b) => b.time - a.time || a.rel.localeCompare(b.rel))); // newest first
 }
 export async function mediaInfo(rel: string) {
   const { abs } = mediaPath(rel);
@@ -384,6 +398,15 @@ export async function upload(file: File, folder: string, replace: string, toWebp
   let data: Buffer = Buffer.from(await file.arrayBuffer());
   let ext = path.extname(file.name).toLowerCase();
   const raster = /^\.(webp|png|jpe?g|avif)$/;
+  // A large WebP is saved again at quality 85 when that makes it at least 30% smaller: many exported WebPs are
+  // near-lossless and several times heavier than they look, which slows pages on phones (PageSpeed).
+  const lighten = async (buf: Buffer, type: string) => {
+    if (type !== ".webp" || buf.length < 120 * 1024) return buf;
+    const meta = await sharp(buf).metadata();
+    if ((meta.pages || 1) > 1) return buf; // animated
+    const out = await sharp(buf).rotate().webp({ quality: 85 }).toBuffer();
+    return out.length < buf.length * 0.7 ? out : buf;
+  };
   try {
     if (replace) {
       // Keep the address: convert to the old file's format.
@@ -394,13 +417,14 @@ export async function upload(file: File, folder: string, replace: string, toWebp
         if (!raster.test(want) || !raster.test(ext)) throw new AdminError(`Choose a ${want} file to replace this one`);
         data = await sharp(data).rotate().toFormat(want.slice(1).replace("jpg", "jpeg") as "webp").toBuffer();
       }
-      await writeFile(target.rel, data);
+      await saveUpload(target.rel.slice("public/".length), await lighten(data, want));
       return toUrl(replace);
     }
     if (toWebp && /^\.(png|jpe?g)$/.test(ext)) {
       data = await sharp(data).rotate().webp({ quality: 85 }).toBuffer();
       ext = ".webp";
     }
+    data = await lighten(data, ext);
   } catch (e) {
     if (e instanceof AdminError) throw e;
     throw new AdminError("That image could not be read");
@@ -411,7 +435,7 @@ export async function upload(file: File, folder: string, replace: string, toWebp
     const rel = `${dir}/${base}${i ? `-${i}` : ""}${ext}`;
     const target = mediaPath(rel);
     if (await exists(target.abs)) continue;
-    await writeFile(target.rel, data);
+    await saveUpload(target.rel.slice("public/".length), data);
     return toUrl(rel);
   }
 }

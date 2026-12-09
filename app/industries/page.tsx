@@ -1,6 +1,7 @@
 // "Custom Boxes for Every Industry" (/industries/), built from the reference PDF and https://packlegacy.com/industries/.
 // Layout: hero + rating, industry grid with the shared quote form on the right, builder banner, FAQs, reviews,
 // Instagram strip and closing call to action. Card and section styles come from custom-boxes.css (.plcb).
+import Fa from "@/components/Fa";
 import CtaBanner from "@/components/CtaBanner";
 import type { Metadata } from "next";
 import { withSeo } from "@/lib/seo";
@@ -135,7 +136,7 @@ export default function IndustriesPage() {
             </h2>
             <div className="cb-social">
               <a href="https://www.instagram.com/pack_legacy/" rel="nofollow" aria-label="Instagram">
-                <i className="fab fa-instagram" aria-hidden="true"></i>
+                <Fa name="instagram" brand />
               </a>
             </div>
           </div>

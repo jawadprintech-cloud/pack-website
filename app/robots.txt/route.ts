@@ -12,7 +12,7 @@ const POLICY = `# PACK LEGACY - ROBOTS.TXT
 # 1. DEFAULT CRAWLING POLICY
 
 User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=yes
+# Content-Signal: search=yes, ai-input=yes, ai-train=yes (all allowed, the default; kept as a comment because PageSpeed counts the line as an error)
 
 Allow: /
 Allow: /_next/static/
@@ -82,7 +82,7 @@ User-agent: FacebookExternalHit
 User-agent: Twitterbot
 User-agent: LinkedInBot
 User-agent: Pinterestbot
-Content-Signal: search=yes, ai-input=yes, ai-train=yes
+# Content-Signal: search=yes, ai-input=yes, ai-train=yes (all allowed, the default; kept as a comment because PageSpeed counts the line as an error)
 
 Allow: /
 Allow: /_next/static/
@@ -120,7 +120,7 @@ User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: meta-externalagent
 User-agent: CCBot
-Content-Signal: search=yes, ai-input=yes, ai-train=yes
+# Content-Signal: search=yes, ai-input=yes, ai-train=yes (all allowed, the default; kept as a comment because PageSpeed counts the line as an error)
 
 Allow: /
 Allow: /_next/static/

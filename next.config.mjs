@@ -29,12 +29,12 @@ const CSP_REPORT_ONLY = [
   "default-src 'self'",
   // Turnstile, reCAPTCHA, Microsoft Clarity, Google Analytics 4 and Vercel's preview toolbar.
   "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.google.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com https://*.googletagmanager.com https://vercel.live",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com",
-  "font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
   // Editors can use images and videos from any https address in the block editor.
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https:",
-  "connect-src 'self' https://challenges.cloudflare.com https://www.google.com https://*.clarity.ms https://c.bing.com https://*.googletagmanager.com https://vercel.live",
+  "connect-src 'self' https://challenges.cloudflare.com https://www.google.com https://*.clarity.ms https://c.bing.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://vercel.live",
   "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://recaptcha.google.com https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://vercel.live",
   "worker-src 'self' blob:",
   "form-action 'self'",
@@ -73,6 +73,8 @@ const nextConfig = {
   // Every page URL ends with "/" (e.g. /about-us/). Links without it redirect (308) to the "/" version.
   // Files such as /robots.txt, /llms.txt and /sitemap_index.xml are served without a slash.
   trailingSlash: true,
+  // Put the CSS inside each page instead of 5 separate files, so a phone can paint without waiting for them (PageSpeed: render-blocking requests).
+  experimental: { inlineCss: true },
   // MCP server (lib/packlegacy-mcp): the artwork checker loads sharp by path inside a worker thread,
   // so make sure sharp and its native binaries ship with the routes that use it.
   serverExternalPackages: ["sharp"],
@@ -97,6 +99,8 @@ const nextConfig = {
     return [
       { source: "/:path*", headers: [...SECURITY_HEADERS, ...noindex] },
       { source: `/:path((?!(?:${OWN_CSP.join("|")})(?:/|$)).*)`, headers: CSP_HEADERS },
+      // Font files never change under the same name (styles/fonts.css): cache them for a year.
+      { source: "/fonts/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     ];
   },
 };

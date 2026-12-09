@@ -47,10 +47,10 @@
 .plcb .shop-layout { display: grid; grid-template-columns: minmax(0, 1fr) max(360px, calc((100% - var(--cb-gap)) / 2.7)); column-gap: var(--cb-gap); align-items: start; padding-top: 24px; }
 .plcb .shop-layout .cb-quote { grid-area: auto; }
 .plcb .shop-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 20px; }
-.plcb .shop-count { color: #7b8178; font-size: 0.82rem; }
+.plcb .shop-count { color: #6b7168; font-size: 0.82rem; }
 .plcb .shop-count strong { margin-right: 6px; color: #111; font-size: 1.12rem; font-weight: 600; }
 .plcb .shop-tools { display: flex; gap: 8px; min-width: 0; }
-.plcb .shop-search { display: flex; align-items: center; gap: 8px; min-width: 0; padding-inline: 12px; border: 1px solid var(--cb-line); border-radius: 6px; color: #7b8178; transition: border-color 0.2s, box-shadow 0.2s; }
+.plcb .shop-search { display: flex; align-items: center; gap: 8px; min-width: 0; padding-inline: 12px; border: 1px solid var(--cb-line); border-radius: 6px; color: #6b7168; transition: border-color 0.2s, box-shadow 0.2s; }
 .plcb .shop-search:hover, .plcb .shop-sort:hover { border-color: var(--cb-green); }
 .plcb .shop-search:focus-within { border-color: var(--cb-green); box-shadow: 0 0 0 3px rgba(20, 116, 60, 0.14); }
 .plcb .shop-search svg { flex: none; }

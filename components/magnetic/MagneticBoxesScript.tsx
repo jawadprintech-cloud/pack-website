@@ -116,7 +116,8 @@ export default function MagneticBoxesScript() {
       const showImage = (index: number) => {
         current = (index + thumbs.length) % thumbs.length;
         const selected = thumbs[current];
-        const source = selected.querySelector("img")!.getAttribute("src") || "";
+        // Thumbnails can be small copies (lib/thumbs.ts): data-full is the full-size photo.
+        const source = selected.dataset.full || selected.querySelector("img")!.getAttribute("src") || "";
         if (main) setBg(main, source);
         // Product pages give each photo its description in data-alt; the Magnetic Closure Boxes page uses the button label.
         const alt = selected.dataset.alt || (selected.getAttribute("aria-label") || "").replace(/^Show /, "");

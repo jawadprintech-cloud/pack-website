@@ -1,6 +1,7 @@
 // "Box By Style" (/box-by-style/), built from the reference PDF and https://packlegacy.com/box-by-style/.
 // Layout: hero + rating, two style grids with the shared quote form on the right and the specifications between them,
 // then FAQs, reviews, Instagram strip and closing call to action. Styles: custom-boxes.css (.plcb) + industries.css.
+import Fa from "@/components/Fa";
 import CtaBanner from "@/components/CtaBanner";
 import type { Metadata } from "next";
 import { withSeo } from "@/lib/seo";
@@ -194,7 +195,7 @@ export default function BoxByStylePage() {
             </h2>
             <div className="cb-social">
               <a href="https://www.instagram.com/pack_legacy/" rel="nofollow" aria-label="Instagram">
-                <i className="fab fa-instagram" aria-hidden="true"></i>
+                <Fa name="instagram" brand />
               </a>
             </div>
           </div>

@@ -10,6 +10,7 @@ import products from "@/data/products.json";
 import { categoryPageFor } from "@/data/categories";
 import { reviewLinkProps } from "@/lib/reviewProfiles";
 import { photoAlt } from "@/lib/imageAlt";
+import { thumbFor } from "@/lib/thumbs";
 import { isBagHref } from "@/lib/moq";
 
 export type Block = { t: string; html?: string; items?: string[]; src?: string; alt?: string; head?: string[]; rows?: string[][]; caption?: string; align?: Align; extra?: Extra };
@@ -247,8 +248,9 @@ export default function ProductPage({ product: p }: { product: Product }) {
                   <div className="gallery" aria-label="Product gallery">
                     <div className="thumbs">
                       {gallery.map((src, i) => (
-                        <button key={src} type="button" aria-pressed={i === 0} aria-label={`Show ${p.title} image ${i + 1}`} data-alt={photoAlt(src, p.title)} style={{ "--bg": `url("${src}")` } as React.CSSProperties}>
-                          <img src={src} alt={photoAlt(src, p.title)} width={650} height={650} />
+                        <button key={src} type="button" aria-pressed={i === 0} aria-label={`Show ${p.title} image ${i + 1}`} data-alt={photoAlt(src, p.title)} data-full={src} style={{ "--bg": `url("${thumbFor(src)}")` } as React.CSSProperties}>
+                          {/* A small copy (lib/thumbs.ts); data-full is the photo the main view shows. */}
+                          <img src={thumbFor(src)} alt={photoAlt(src, p.title)} width={650} height={650} loading="lazy" />
                         </button>
                       ))}
                     </div>

@@ -83,7 +83,7 @@ export default function AiVisibility({ robot }: { robot: string }) {
         <p>Ask your favorite AI assistant about Pack Legacy. Each button opens it with the question ready to go.</p>
 
         {/* Fake prompt bar */}
-        <a className="abt-ai-prompt" href={current.href} target="_blank" rel="noopener nofollow" aria-label={`Ask ${current.name}: ${QUESTION}`}>
+        <a className="abt-ai-prompt" href={current.href} target="_blank" rel="noopener nofollow" aria-label={`Ask ${current.name} ${QUESTION}`}>
           <span className="abt-ai-who" key={current.name}>
             <Logo d={current.logo} />
             {current.name}

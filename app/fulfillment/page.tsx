@@ -102,7 +102,6 @@ const Check = () => (
 export default function FulfillmentPage() {
   return (
     <InfoShell>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" precedence="default" />
       <JsonLd data={[breadcrumbSchema([{ name: "Custom Packaging Fulfillment & 3PL", path: PATH }]), faqSchema(faqs, faqs.length)].filter((x): x is Record<string, unknown> => !!x)} path={PATH} />
       <div className="plai plmcp plful">
         <section className="mcp-hero ful-hero" aria-labelledby="ful-h1">

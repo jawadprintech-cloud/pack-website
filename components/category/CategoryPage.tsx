@@ -1,5 +1,6 @@
 // Shared layout for /custom-boxes/ and the industry pages (/food-boxes/, /cosmetic-boxes/ …).
 // Same markup and styles as the original Custom Boxes page: styles/custom-boxes.css + styles/magnetic-boxes.css (quote panel).
+import Fa from "@/components/Fa";
 import CtaBanner from "@/components/CtaBanner";
 import type { ReactNode } from "react";
 import Header from "@/components/Header";
@@ -309,7 +310,7 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
             </h2>
             <div className="cb-social">
               <a href="https://www.instagram.com/pack_legacy/" rel="nofollow" aria-label="Instagram">
-                <i className="fab fa-instagram" aria-hidden="true"></i>
+                <Fa name="instagram" brand />
               </a>
             </div>
           </div>

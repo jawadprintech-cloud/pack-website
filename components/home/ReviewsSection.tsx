@@ -45,7 +45,7 @@ export default function ReviewsSection() {
       <div className="h-review-marquee" style={{ "--review-count": reviews.length } as React.CSSProperties}>
       <div className="h-review-track">
       {[0, 1].map((copy) => (
-      <ul className="h-review-grid" key={copy} aria-hidden={copy === 1 || undefined}>
+      <ul className="h-review-grid" key={copy} aria-hidden={copy === 1 || undefined} inert={copy === 1 || undefined}>
         {reviews.map((r) => (
           <li key={r.name}>
             <figure className="h-review">

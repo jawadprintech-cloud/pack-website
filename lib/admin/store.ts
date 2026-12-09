@@ -258,6 +258,29 @@ export async function writeFile(rel: string, content: string | Buffer) {
   await fs.rename(tmp, abs);
 }
 
+/** Writes several files as one change: in production one GitHub commit (so one site build), locally one by one. */
+export async function writeFiles(files: { rel: string; content: string | Buffer }[]) {
+  const list = files.map((f) => ({ rel: inside(f.rel).rel, bytes: Buffer.isBuffer(f.content) ? f.content : Buffer.from(f.content, "utf8") }));
+  if (!remote()) {
+    for (const f of list) await writeFile(f.rel, f.bytes);
+    return;
+  }
+  const { branch } = remoteConfig();
+  const head = `git/refs/heads/${branch.split("/").map(encodeURIComponent).join("/")}`;
+  const parent = (await github<{ object: { sha: string } }>(head.replace("git/refs/", "git/ref/"))).object.sha;
+  const baseTree = (await github<{ tree: { sha: string } }>(`git/commits/${parent}`)).tree.sha;
+  const items = [];
+  for (const f of list) {
+    const b = await github<{ sha: string }>("git/blobs", { method: "POST", body: JSON.stringify({ content: f.bytes.toString("base64"), encoding: "base64" }) });
+    items.push({ path: f.rel, mode: "100644", type: "blob", sha: b.sha });
+  }
+  const tree = await github<{ sha: string }>("git/trees", { method: "POST", body: JSON.stringify({ base_tree: baseTree, tree: items }) });
+  const commit = await github<{ sha: string }>("git/commits", { method: "POST", body: JSON.stringify({ message: `Pack Legacy admin edit: ${list[0].rel}`, tree: tree.sha, parents: [parent] }) });
+  // Not forced: if another save landed in between, this fails and can be retried instead of overwriting it.
+  await github(head, { method: "PATCH", body: JSON.stringify({ sha: commit.sha }) });
+  forgetTree();
+}
+
 export async function readText(rel: string) {
   const clean = inside(rel).rel;
   return remote() ? (await remoteBuffer(clean)).toString("utf8") : fs.readFile(path.join(ROOT, clean), "utf8");

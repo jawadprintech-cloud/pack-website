@@ -3,6 +3,7 @@ import { DEFAULT_SHARE_IMAGE, INDEXABLE, SITE_URL } from "@/lib/site";
 import { JsonLd, organizationSchema, websiteSchema } from "@/lib/schema";
 import { BodySnippets, HeadSnippets, TargetedSnippets } from "@/lib/snippets";
 import PhoneFieldGuard from "@/components/PhoneFieldGuard";
+import "../styles/fonts.css";
 import "./globals.css";
 import "../styles/pl-header.css";
 import "../styles/pl-topbar.css";
@@ -10,6 +11,11 @@ import "../styles/pl-footer.css";
 import "../styles/faq-cards.css";
 import "../styles/insta-marquee.css";
 import "../styles/cta-banner.css";
+
+// Looping decorative animations (hero drift, review marquee, floating cards) wait until the visitor scrolls, taps or types,
+// or 3 s after the page has loaded, so a phone spends its first seconds drawing the page (PageSpeed: LCP render delay).
+// The elements' own CSS takes over again afterwards, so hover-to-pause still works. One-off entrance animations are untouched.
+const CALM_START = "(function(){if(!document.getAnimations)return;var held=[],done=0,ev=[\"pointerdown\",\"keydown\",\"touchstart\",\"scroll\",\"wheel\",\"mousemove\"];\ndocument.getAnimations().forEach(function(a){var e=a.effect,t=e&&e.getTiming(),el=e&&e.target;if(t&&t.iterations===Infinity&&el&&el.style&&!e.pseudoElement&&held.indexOf(el)<0){el.style.animationPlayState=\"paused\";held.push(el)}});\nfunction go(){if(done)return;done=1;ev.forEach(function(n){removeEventListener(n,go)});held.forEach(function(el){el.style.animationPlayState=\"\"})}\nev.forEach(function(n){addEventListener(n,go,{passive:true})});function later(){setTimeout(go,3000)}\nif(document.readyState===\"complete\")later();else addEventListener(\"load\",later)})();";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -29,17 +35,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Libre+Franklin:wght@400;500;600;700&family=Montserrat:wght@500&family=Poppins:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-        {/* Font Awesome icons used by the footer (same as packlegacy.com) */}
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
-        />
+        {/* Fonts are served from this site (styles/fonts.css); the body text weights load first. Icons are inline (components/Fa.tsx). */}
+        <link rel="preload" href="/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
         <HeadSnippets />
       </head>
       <body>
@@ -49,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <BodySnippets at="body_end" />
         <TargetedSnippets />
+        <script id="pl-calm-start" dangerouslySetInnerHTML={{ __html: CALM_START }} />
       </body>
     </html>
   );

@@ -59,7 +59,7 @@ export default function BlogGrid() {
           <span className="ip-post-img"><img src={featured.image} alt="" width={800} height={500} /></span>
           <span className="ip-post-body">
             <span className="ip-post-cat">Latest · {featured.category}</span>
-            <h3>{featured.title}</h3>
+            <h2>{featured.title}</h2>
             <p>{postPreview(featured)}</p>
             <span className="ip-post-meta"><span>{BLOG_AUTHOR}</span><time dateTime={featured.date}>{formatDate(featured.date)}</time></span>
           </span>
@@ -74,7 +74,7 @@ export default function BlogGrid() {
                 <span className="ip-post-img"><img src={p.image} alt="" width={600} height={375} loading="lazy" /></span>
                 <span className="ip-post-body">
                   <span className="ip-post-cat">{p.category}</span>
-                  <h3>{p.title}</h3>
+                  <h2>{p.title}</h2>
                   <p>{postPreview(p)}</p>
                   <span className="ip-post-meta"><span>{BLOG_AUTHOR}</span><time dateTime={p.date}>{formatDate(p.date)}</time></span>
                 </span>

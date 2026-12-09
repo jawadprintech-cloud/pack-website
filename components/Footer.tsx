@@ -1,5 +1,6 @@
 "use client";
 
+import Fa from "@/components/Fa";
 import { useState } from "react";
 import { AI_QUESTION, AI_QUESTION_TEXT } from "@/lib/aiQuestion";
 
@@ -154,7 +155,7 @@ export default function Footer() {
             <div className="pl-footer__col pl-footer__col--contact">
               <ul className="pl-footer__contact">
                 <li>
-                  <i className="fas fa-envelope" aria-hidden="true"></i>
+                  <Fa name="envelope" />
                   {M_MAIL}
                   <a href="mailto:sales@packlegacy.com">sales@packlegacy.com</a>
                   {M_ARROW}
@@ -170,7 +171,7 @@ export default function Footer() {
                   {M_ARROW}
                 </li>
                 <li>
-                  <i className="fas fa-map-marker-alt" aria-hidden="true"></i>
+                  <Fa name="map-marker-alt" />
                   {M_PIN}
                   <span className="pl-footer__addr">520 Vetterlein Ave Hamilton Township, NJ 08619, USA</span>
                 </li>
@@ -180,10 +181,10 @@ export default function Footer() {
                 <span className="pl-footer__follow-label">Follow us:</span>
                 <span className="pl-footer__follow-m">Let’s stay connected</span>
                 <div className="pl-footer__social">
-                  <a href="https://www.facebook.com/people/Pack-Legacy/61577888315684/" rel="nofollow" aria-label="Facebook"><i className="fab fa-facebook-f" aria-hidden="true"></i></a>
-                  <a href="https://www.pinterest.com/PackLegacy/" rel="nofollow" aria-label="Pinterest"><i className="fab fa-pinterest-p" aria-hidden="true"></i></a>
-                  <a href="https://www.linkedin.com/company/packlegacy/" rel="nofollow" aria-label="LinkedIn"><i className="fab fa-linkedin-in" aria-hidden="true"></i></a>
-                  <a href="https://www.instagram.com/pack_legacy/" rel="nofollow" aria-label="Instagram"><i className="fab fa-instagram" aria-hidden="true"></i></a>
+                  <a href="https://www.facebook.com/people/Pack-Legacy/61577888315684/" rel="nofollow" aria-label="Facebook"><Fa name="facebook-f" brand /></a>
+                  <a href="https://www.pinterest.com/PackLegacy/" rel="nofollow" aria-label="Pinterest"><Fa name="pinterest-p" brand /></a>
+                  <a href="https://www.linkedin.com/company/packlegacy/" rel="nofollow" aria-label="LinkedIn"><Fa name="linkedin-in" brand /></a>
+                  <a href="https://www.instagram.com/pack_legacy/" rel="nofollow" aria-label="Instagram"><Fa name="instagram" brand /></a>
                 </div>
               </div>
             </div>

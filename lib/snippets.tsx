@@ -1,6 +1,6 @@
 // Code snippets added in the dashboard (data/snippets.json), output by app/layout.tsx.
 import { createElement, type ReactNode } from "react";
-import { parseFragment } from "parse5";
+import { parseFragment, serialize } from "parse5";
 import list from "@/data/snippets.json";
 
 export type Snippet = {
@@ -24,12 +24,39 @@ type Node5 = { nodeName: string; tagName?: string; value?: string; attrs?: { nam
 const PROPS: Record<string, string> = { class: "className", charset: "charSet", crossorigin: "crossOrigin", "http-equiv": "httpEquiv", referrerpolicy: "referrerPolicy", fetchpriority: "fetchPriority", nomodule: "noModule", hreflang: "hrefLang", imagesrcset: "imageSrcSet" };
 const BOOL = /^(async|defer|nomodule)$/;
 
+// Snippet scripts (analytics such as Google Analytics and Microsoft Clarity) start after the visitor's first scroll, tap,
+// key press or mouse move, or 10 seconds after the page has loaded, whichever comes first. Until then they are inert
+// (type="text/plain", src kept in data-src), so they do not slow the page down while it loads (PageSpeed, Core Web Vitals).
+// Scripts with a data type, such as JSON-LD, are left alone.
+const RUNS = (type: string | undefined) => !type || /^(text\/javascript|application\/javascript|module)$/i.test(type.trim());
+/** Makes a parsed <script> inert; DELAY_LOADER brings it back to life. */
+function delayScript(n: Node5) {
+  if (n.tagName !== "script") return;
+  const attrs = n.attrs || [];
+  const type = attrs.find((a) => a.name === "type")?.value;
+  if (!RUNS(type)) return;
+  n.attrs = [
+    ...attrs.filter((a) => a.name !== "type").map((a) => (/^(src|async|defer)$/.test(a.name) ? { name: `data-${a.name}`, value: a.value || "1" } : a)),
+    ...(type ? [{ name: "data-type", value: type }] : []),
+    { name: "type", value: "text/plain" },
+    { name: "data-pl-delay", value: "" },
+  ];
+}
+const DELAY_LOADER = `(function(){var done=0,ev=["pointerdown","keydown","touchstart","scroll","mousemove","wheel"];
+function go(){if(done)return;done=1;ev.forEach(function(e){removeEventListener(e,go,{passive:true})});
+document.querySelectorAll("script[data-pl-delay]").forEach(function(o){var s=document.createElement("script"),d=o.dataset;
+for(var i=0;i<o.attributes.length;i++){var a=o.attributes[i];if(!/^(type|data-pl-delay|data-type|data-src|data-async|data-defer)$/.test(a.name))s.setAttribute(a.name,a.value)}
+if(d.type)s.type=d.type;if(d.src){s.src=d.src;s.async=!!d.async;if(d.defer)s.defer=true}s.text=o.text;o.parentNode.insertBefore(s,o.nextSibling)})}
+ev.forEach(function(e){addEventListener(e,go,{passive:true})});
+function later(){setTimeout(go,10000)}if(document.readyState==="complete")later();else addEventListener("load",later)})();`;
+
 /** Tags for <head>, which React needs as elements. */
 function headTags(html: string, key: string): ReactNode[] {
   const root = parseFragment(html) as unknown as Node5;
   return (root.childNodes || [])
     .filter((n) => n.tagName)
     .map((n, i) => {
+      delayScript(n);
       const props: Record<string, unknown> = { key: `${key}-${i}`, suppressHydrationWarning: true };
       for (const a of n.attrs || []) if (a.name !== "style") props[PROPS[a.name] || a.name] = BOOL.test(a.name) ? true : a.value;
       const inner = (n.childNodes || []).map((c) => c.value || "").join("");
@@ -38,12 +65,26 @@ function headTags(html: string, key: string): ReactNode[] {
     });
 }
 
+/** Body snippets, with their scripts made inert in the same way. */
+function delayAll(html: string) {
+  const root = parseFragment(html) as unknown as Node5;
+  const visit = (n: Node5) => { delayScript(n); (n.childNodes || []).forEach(visit); };
+  visit(root);
+  return serialize(root as never);
+}
+
 export function HeadSnippets() {
-  return <>{all.filter((s) => direct(s) && s.location === "head").map((s) => headTags(markup(s), s.id))}</>;
+  const own = all.filter((s) => direct(s));
+  return (
+    <>
+      {own.filter((s) => s.location === "head").map((s) => headTags(markup(s), s.id))}
+      {own.length > 0 && <script id="pl-snippet-loader" dangerouslySetInnerHTML={{ __html: DELAY_LOADER }} />}
+    </>
+  );
 }
 
 export function BodySnippets({ at }: { at: "body_start" | "body_end" }) {
-  const html = all.filter((s) => direct(s) && s.location === at).map(markup).join("\n");
+  const html = all.filter((s) => direct(s) && s.location === at).map((s) => delayAll(markup(s))).join("\n");
   return html ? <div style={{ display: "contents" }} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: html }} /> : null;
 }
 

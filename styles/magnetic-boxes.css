@@ -50,7 +50,7 @@
 .plmb .lightbox{background:transparent;overflow:visible;border:0;padding:0;max-width:92vw;max-height:90dvh}
 .plmb .lightbox::backdrop{background:#0d1c14d9}
 .plmb .lightbox>div{position:relative}
-.plmb .lightbox img{width:min(720px,88vw,86dvh);border-radius:12px}
+.plmb .lightbox img{width:min(720px,88vw,86dvh);height:auto;object-fit:contain;border-radius:12px}
 .plmb .hero-copy{padding-top:4px}
 .plmb .eyebrow{margin-bottom:9px;color:var(--green);font-size:.7rem;letter-spacing:.19em;font-weight:800;line-height:1.35}
 .plmb .rating{display:flex;align-items:center;gap:8px;margin:12px 0 17px;font-size:.86rem;font-weight:700}
@@ -596,9 +596,11 @@
 .plmb .review-slide{grid-area:1/1;margin:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s .35s}
 .plmb .review-slide.is-active{opacity:1;visibility:visible;transition:opacity .35s var(--ease)}
 .plmb .review-slide blockquote{flex:1}
-.plmb .review-dots{display:flex;justify-content:center;gap:6px;margin-top:9px}
-.plmb .review-dots button{width:7px;height:7px;padding:0;border:0;border-radius:4px;background:#c9d6c8;transition:width .3s var(--ease),background .3s var(--ease)}
-.plmb .review-dots button[aria-current=true]{width:18px;background:var(--green)}
+.plmb .review-dots{display:flex;justify-content:center;gap:0;margin-top:0}
+.plmb .review-dots button{display:grid;place-items:center;min-width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+/* 24px tap area (PageSpeed target size); the dot itself is drawn by ::before. */
+.plmb .review-dots button::before{content:"";width:7px;height:7px;border-radius:4px;background:#c9d6c8;transition:width .3s var(--ease),background .3s var(--ease)}
+.plmb .review-dots button[aria-current=true]::before{width:18px;background:var(--green)}
 @media (prefers-reduced-motion:reduce){.plmb .review-slide,.plmb .review-slide.is-active{transition:none}}
 /* Key takeaway link: text left, chevron right */
 .plmb .takeaway .text-link{justify-content:space-between;align-items:center}
@@ -657,8 +659,8 @@
 .plmb .quote-panel .quote-specs,.plmb .quote-panel .dimension-group,.plmb .quote-panel .notes{margin-top:13px}
 .plmb .quote-panel .quote-form :is(input:not([type=radio],[type=file],[type=checkbox]),select,textarea){min-height:clamp(32px,2.4vw,40px);padding:6px 11px;background:#fafbf6;border:1px solid #e0e3d8;border-radius:4px;font-size:clamp(.64rem,.68vw,.78rem)}
 .plmb .quote-panel .quote-form select{-webkit-appearance:none;appearance:none;background-image:none;cursor:pointer;padding-inline:14px}
-.plmb .quote-panel .quote-form :is(input,textarea)::placeholder{color:#9a9e96}
-.plmb .quote-panel .quote-form select[name=material]:has(option[value=""]:checked){color:#9a9e96}
+.plmb .quote-panel .quote-form :is(input,textarea)::placeholder{color:#6b7168}
+.plmb .quote-panel .quote-form select[name=material]:has(option[value=""]:checked){color:#6b7168}
 .plmb .quote-panel .notes textarea{min-height:clamp(52px,4.4vw,72px);resize:vertical}
 /* Button */
 .plmb .quote-panel .submit{margin-top:22px;min-height:clamp(36px,2.6vw,44px);background:#ff4343;border-radius:5px;box-shadow:none;font-weight:600;font-size:clamp(.72rem,.78vw,.88rem)}

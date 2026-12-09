@@ -3,10 +3,11 @@ import { withSeo } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import baseMarkup from "@/components/magnetic/markup";
+import { thumbGalleryMarkup } from "@/lib/thumbs";
 import { faqDetailsToCards } from "@/components/FaqCards";
 
 // Same FAQ card design as the other product pages.
-const markup = faqDetailsToCards(baseMarkup);
+const markup = thumbGalleryMarkup(faqDetailsToCards(baseMarkup));
 import MagneticBoxesScript from "@/components/magnetic/MagneticBoxesScript";
 import { dielineAttrs, dielineForProduct } from "@/lib/dielines";
 import { getProduct } from "@/components/product/ProductPage";

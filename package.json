@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "admin": "node scripts/admin.mjs",
+    "prebuild": "node scripts/thumbs.mjs",
     "build": "next build",
     "start": "next start"
   },
