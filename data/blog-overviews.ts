@@ -1,7 +1,7 @@
 // "Overview:" box in each article's hero (app/blog/[slug]/page.tsx), keyed by post slug (data/blog-posts.ts).
 // A short summary of what the article covers.
 export const blogOverviews: Record<string, string> = {
-    "standard-box-sizes": "Write the overview here.",
+    "standard-box-sizes": "This guide explains how to choose a shipping box that fits your item and leaves room for padding. Use the size chart to compare common boxes, learn when to measure inside or outside, and see how box size affects your costs.\n",
     "how-to-choose-the-perfect-perfume-box-for-your-fragrance": "Choosing the right perfume box requires balancing brand identity, product protection, customer expectations, and packaging costs. This guide explains how to select suitable box structures, materials, custom inserts, and premium finishes based on your fragrance type, target audience, and sales channel. It also covers sustainable materials, labeling considerations, prototyping, and supplier requirements to help fragrance brands create functional, visually appealing packaging that delivers a memorable unboxing experience.",
     "perfume-packaging-guide": "Covers the three layers of perfume packaging, bottle and box materials such as glass, plastic, aluminium, paperboard and rigid board, common perfume box styles, inserts, design ideas by fragrance type, FDA labelling basics, sustainable choices, and how to pack perfume for shipping.",
   "delta-8-packaging-guide": "Covers what Delta-8 packaging is, why product protection and stability matter, packaging needs for gummies, tinctures, and vape products, plus branding, dosage information, safety warnings, labeling, and regulatory considerations for hemp brands.",
