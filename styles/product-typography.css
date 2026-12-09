@@ -50,3 +50,10 @@
   .pl-product-page .takeaway { order: 3; }
   .pl-product-page .benefits { order: 4; }
 }
+
+/* Owner's request (2026-12-09): "Custom Magnetic Closure Boxes" stays on one line. It needs about 15.3 font-sizes of width,
+   so it is 27px where the column allows and shrinks only as much as needed (100cqi = width of .hero-copy). */
+.pl-magnetic-page .hero-copy { min-width: 0; }
+.pl-magnetic-page .hero-copy h1 { font-size: min(27px, calc(100cqi / 15.6)) !important; white-space: nowrap; min-width: 0; max-width: 100%; }
+/* Phones: .hero-copy spans the screen while the heading sits inside 16px side margins. */
+@media (max-width: 640px) { .pl-magnetic-page .hero-copy h1 { font-size: min(27px, calc((100cqi - 32px) / 15.6)) !important; } }
