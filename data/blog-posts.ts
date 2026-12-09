@@ -12,6 +12,7 @@ export const BLOG_AUTHOR = "Sarah Ashley";
 
 
 export const blogPosts: BlogPost[] = [
+    { slug: "standard-box-sizes", title: "Standard Box Sizes: Complete Size Charts & Dimensions", date: "2026-12-09", category: "Informative", image: "/images/feature-blog.webp", excerpt: "Write a short summary here." },
     { slug: "how-to-choose-the-perfect-perfume-box-for-your-fragrance", title: "How to Choose the Perfect Perfume Box for Your Fragrance", date: "2026-12-04", category: "Informative", image: "/uploads/Perfect-Perfume-Box.webp", excerpt: "Write a short summary here." },
     { slug: "perfume-packaging-guide", title: "Perfume Packaging Guide: Materials, Designs, Examples And Tips for Choosing the Right Packaging", date: "2026-12-03", category: "Informative", image: "/uploads/Perfume-Packaging-Guide-Materials--Designs.webp", excerpt: "Perfume packaging explained: bottle and box materials, box styles, inserts, design ideas, US labelling rules, sustainability, and how to ship perfume safely." },
   { slug: "retail-boxes-vs-corrugated-boxes", title: "Retail Boxes vs Corrugated Boxes: What’s the Difference and Which One Is Right for Your Product?", date: "2026-11-16", category: "Box Types", image: "/images/retail-boxes-vs-corrugated-boxes.webp", excerpt: "Retail boxes sell on the shelf; corrugated boxes protect in transit. Compare materials, strength and branding, and see why many brands use both." },
