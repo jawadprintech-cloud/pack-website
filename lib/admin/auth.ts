@@ -4,6 +4,8 @@ import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from "no
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { AdminError, ROOT } from "./store";
+import { checkCode, totpSecret } from "./totp";
+import { CODE_NEEDED, CODE_WRONG } from "./messages";
 
 const FILE = path.join(ROOT, ".admin-auth.json");
 export const COOKIE = "pl_admin_session";
@@ -78,7 +80,8 @@ function safeEqual(a: string, b: string) {
 async function openRemote(username: string, remember: boolean) {
   const { secret } = remoteCredentials();
   const seconds = remember ? LONG : SHORT;
-  const payload = Buffer.from(JSON.stringify({ username, expires: Date.now() + seconds * 1000 })).toString("base64url");
+  // mfa marks sessions opened with a code: once two-step login is on, sessions from before it no longer count.
+  const payload = Buffer.from(JSON.stringify({ username, expires: Date.now() + seconds * 1000, ...(totpSecret() ? { mfa: 1 } : {}) })).toString("base64url");
   return cookie(`${payload}.${remoteSignature(payload, secret)}`, seconds);
 }
 function remoteUser(req: Request) {
@@ -86,7 +89,8 @@ function remoteUser(req: Request) {
   const [payload, signature, ...rest] = tokenOf(req).split(".");
   if (!payload || !signature || rest.length || !safeEqual(signature, remoteSignature(payload, secret))) return null;
   try {
-    const value = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as { username: string; expires: number };
+    const value = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as { username: string; expires: number; mfa?: number };
+    if (totpSecret() && value.mfa !== 1) return null;
     return value.username && value.expires > Date.now() ? value.username : null;
   } catch { return null; }
 }
@@ -108,7 +112,7 @@ export async function currentUser(req: Request) {
   return a.sessions.some((s) => s.id === id && s.expires > Date.now()) ? a.username : null;
 }
 export async function status(req: Request) {
-  if (remote()) return { needsSetup: false, user: remoteUser(req), passwordManaged: true };
+  if (remote()) return { needsSetup: false, user: remoteUser(req), passwordManaged: true, twoStep: !!totpSecret() };
   return { needsSetup: !(await load()), user: await currentUser(req) };
 }
 export async function setup(username: unknown, password: unknown) {
@@ -121,7 +125,18 @@ export async function setup(username: unknown, password: unknown) {
   const a: Auth = { username: name, salt, hash: (await derive(password, salt)).toString("hex"), sessions: [] };
   return open(a, false);
 }
-export async function login(username: unknown, password: unknown, remember: boolean) {
+/** Second step, after a correct password: the 6-digit code from the authenticator app, when PL_ADMIN_TOTP_SECRET is set. */
+function secondStep(code: unknown) {
+  const key = totpSecret();
+  if (!key) return;
+  if (code === undefined || code === null || code === "") throw new AdminError(CODE_NEEDED, 401); // not a failed try: the password was right
+  if (!checkCode(key, code)) {
+    failed();
+    throw new AdminError(CODE_WRONG, 401);
+  }
+}
+
+export async function login(username: unknown, password: unknown, remember: boolean, code?: unknown) {
   checkLock();
   if (remote()) {
     const configured = remoteCredentials();
@@ -130,6 +145,7 @@ export async function login(username: unknown, password: unknown, remember: bool
       failed();
       throw new AdminError("The username or password is wrong", 401);
     }
+    secondStep(code);
     Object.assign(tries, { n: 0, until: 0 });
     return openRemote(configured.username, remember);
   }
@@ -140,6 +156,7 @@ export async function login(username: unknown, password: unknown, remember: bool
     failed();
     throw new AdminError("The username or password is wrong", 401);
   }
+  secondStep(code);
   Object.assign(tries, { n: 0, until: 0 });
   return open(a, remember);
 }

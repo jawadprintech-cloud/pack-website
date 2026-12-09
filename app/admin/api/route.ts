@@ -68,7 +68,7 @@ const READS = new Set(["overview", "pages", "content", "editor", "record", "redi
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function authAction(req: Request, b: any): Promise<string | null> {
   if (b.action === "setup") return auth.setup(b.username, b.password);
-  if (b.action === "login") return auth.login(b.username, b.password, b.remember === true);
+  if (b.action === "login") return auth.login(b.username, b.password, b.remember === true, b.code);
   if (b.action === "logout" || b.action === "changePassword") {
     if (!(await auth.currentUser(req))) throw new AdminError("Please log in", 401);
     return b.action === "logout" ? auth.logout(req, b.everywhere === true) : auth.changePassword(b.current, b.next);
