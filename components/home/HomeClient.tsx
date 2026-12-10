@@ -73,14 +73,14 @@ function Pills<T extends string>({
 
 /* ---------- Hero image slider ---------- */
 // Cards are square so the square photos show whole (logo top-left, code bottom-right).
-// `pos` shifts the crop of the wider 708×616 cosmetic photo left so its logo stays whole.
+// `pos` shifts the crop of the wider 708×616 photos left where the logo sits near the left edge.
 const heroSlides: { img: string; name: string; href: string; pos?: string }[] = [
-  { img: "/images/cat-mailer.webp", name: "Mailer Boxes", href: "/mailer-boxes/" },
-  { img: "/images/cat-magnetic.webp", name: "Magnetic Closure Boxes", href: "/product/magnetic-closure-boxes/" },
-  { img: "/images/cat-rigid.webp", name: "Rigid Boxes", href: "/rigid-boxes/" },
-  { img: "/images/cat-cosmetic.webp", name: "Cosmetic Boxes", href: "/cosmetic-boxes/", pos: "0% 50%" },
-  { img: "/images/cat-gift.webp", name: "Gift Boxes", href: "/gift-boxes/" },
-  { img: "/images/cat-food.webp", name: "Food Boxes", href: "/food-boxes/" },
+  { img: "/images/christmas-mailer-box-gift.webp", name: "Mailer Boxes", href: "/mailer-boxes/", pos: "0% 50%" },
+  { img: "/images/magnetic-closure-christmas-gift-box-gift.webp", name: "Magnetic Closure Boxes", href: "/product/magnetic-closure-boxes/" },
+  { img: "/images/christmas-rigid-gift-box-assortment-gift.webp", name: "Rigid Boxes", href: "/rigid-boxes/" },
+  { img: "/images/christmas-skincare-magnetic-gift-set-gift.webp", name: "Cosmetic Boxes", href: "/cosmetic-boxes/", pos: "0% 50%" },
+  { img: "/images/christmas-gift-box-collection-gift.webp", name: "Gift Boxes", href: "/gift-boxes/", pos: "0% 50%" },
+  { img: "/images/christmas-pizza-box-kraft-gift.webp", name: "Food Boxes", href: "/food-boxes/" },
 ];
 
 /* Hero photo strip: drifts slowly on its own (no controls) and pauses while hovered.

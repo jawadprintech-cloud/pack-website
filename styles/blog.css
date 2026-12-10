@@ -353,3 +353,6 @@
   .plip .bhs-pen { display: none; }
   .plip .bhs-published { opacity: 1; scale: 1; }
 }
+
+/* Blog post tables: header row pure black, white text (blog articles only; info pages keep --ip-ink). */
+.plip .ba .ip-table thead th { background: #000000; color: #ffffff; }
