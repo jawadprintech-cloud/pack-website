@@ -14,8 +14,9 @@ import "../styles/cta-banner.css";
 
 // Looping decorative animations (hero drift, review marquee, floating cards) wait until the visitor scrolls, taps or types,
 // or 3 s after the page has loaded, so a phone spends its first seconds drawing the page (PageSpeed: LCP render delay).
-// The elements' own CSS takes over again afterwards, so hover-to-pause still works. One-off entrance animations are untouched.
-const CALM_START = "(function(){if(!document.getAnimations)return;var held=[],done=0,ev=[\"pointerdown\",\"keydown\",\"touchstart\",\"scroll\",\"wheel\",\"mousemove\"];\ndocument.getAnimations().forEach(function(a){var e=a.effect,t=e&&e.getTiming(),el=e&&e.target;if(t&&t.iterations===Infinity&&el&&el.style&&!e.pseudoElement&&held.indexOf(el)<0){el.style.animationPlayState=\"paused\";held.push(el)}});\nfunction go(){if(done)return;done=1;ev.forEach(function(n){removeEventListener(n,go)});held.forEach(function(el){el.style.animationPlayState=\"\"})}\nev.forEach(function(n){addEventListener(n,go,{passive:true})});function later(){setTimeout(go,3000)}\nif(document.readyState===\"complete\")later();else addEventListener(\"load\",later)})();";
+// They are paused through the animation API (no change to the HTML, so React's hydration check stays clean). To resume, each
+// one is restarted from its CSS, so its own CSS (hover / focus pause) applies again. One-off entrance animations are untouched.
+const CALM_START = "(function(){if(!document.getAnimations)return;var held=[],done=0,ev=[\"pointerdown\",\"keydown\",\"touchstart\",\"scroll\",\"wheel\",\"mousemove\"];\ndocument.getAnimations().forEach(function(a){var t=a.effect&&a.effect.getTiming();if(t&&t.iterations===Infinity&&a.playState===\"running\"){a.pause();held.push(a)}});\nfunction go(){if(done)return;done=1;ev.forEach(function(n){removeEventListener(n,go)});held.forEach(function(a){var e=a.effect,el=e&&e.target;\nif(el&&el.style&&!e.pseudoElement){el.style.animationName=\"none\";getComputedStyle(el).animationName;el.style.animationName=\"\"}else a.play()})}\nev.forEach(function(n){addEventListener(n,go,{passive:true})});function later(){setTimeout(go,3000)}\nif(document.readyState===\"complete\")later();else addEventListener(\"load\",later)})();";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

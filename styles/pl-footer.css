@@ -338,7 +338,7 @@
   .pl-footer__ai-list { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 0; }
   .pl-footer__ai-list a { width: 44px; height: 44px; color: #fff; }
   .pl-footer__ai-list a:hover, .pl-footer__ai-list a:focus-visible { color: #fff; background: rgba(255, 255, 255, 0.14); }
-  .pl-footer__ai-list svg { width: 30px; height: 30px; }
+  .pl-footer__ai-list svg { width: 22px; height: 22px; } /* owner: smaller icons on phones; the 44px tap area stays */
 
   /* One column; the contact column's pieces join it so they can be ordered around the link sections. */
   .pl-footer__cols { display: flex; flex-direction: column; gap: 0; padding-top: 0; border-top: 0; text-align: left; }
@@ -348,14 +348,15 @@
   /* Contact rows */
   .pl-footer__contact { order: 1; margin: 0; }
   .pl-footer__contact li {
-    position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 16px;
+    position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px;
     margin: 0; padding: 18px 6px; border-bottom: 1px solid #cfd8c4; font-size: 17px; text-align: left;
   }
   .pl-footer__contact li > i, .pl-footer__d-ico { display: none; }
   .pl-footer__m-ico { display: block; color: #2e8b43; }
   .pl-footer__m-arrow { display: block; color: #2e8b43; }
   .pl-footer__contact a, .pl-footer__addr { color: #1f1f1f; font-size: 17px; font-weight: 500; }
-  .pl-footer__m-arrow { width: 22px; height: 22px; }
+  .pl-footer__m-ico { width: 18px; height: 18px; }
+  .pl-footer__m-arrow { width: 15px; height: 15px; }
   .pl-footer__contact a::after { content: ""; position: absolute; inset: 0; } /* whole row is the link */
   .pl-footer__addr { width: auto; line-height: 1.45; }
 
@@ -367,7 +368,7 @@
     font-size: 22px; font-weight: 800; color: #1a5a36; cursor: pointer; list-style: none;
   }
   .pl-footer__acc summary::-webkit-details-marker { display: none; }
-  .pl-footer__plus { color: #1a5a36; transition: transform 0.25s ease; }
+  .pl-footer__plus { width: 17px; height: 17px; color: #1a5a36; transition: transform 0.25s ease; }
   .pl-footer__acc details[open] .pl-footer__plus { transform: rotate(45deg); }
   .pl-footer__acc ul { padding: 0 6px 14px; }
   .pl-footer__acc li { margin: 0; }
@@ -377,10 +378,10 @@
   .pl-footer__follow { order: 3; flex-direction: column; align-items: stretch; gap: 20px; padding: 30px 6px 34px; }
   .pl-footer__follow-label { display: none; }
   .pl-footer__follow-m { display: block; font-size: 20px; font-weight: 700; text-align: left; }
-  .pl-footer__social { justify-content: center; gap: 22px; flex-wrap: nowrap; }
+  .pl-footer__social { justify-content: center; gap: 16px; flex-wrap: nowrap; }
   .pl-footer__social a {
-    display: grid; place-items: center; width: 54px; height: 54px; border: 1.5px solid #a9c4a6; border-radius: 50%;
-    color: #1a5a36; font-size: 24px !important;
+    display: grid; place-items: center; width: 40px; height: 40px; border: 1.5px solid #a9c4a6; border-radius: 50%;
+    color: #1a5a36; font-size: 16px !important;
   }
 
   /* Payments band + copyright */
