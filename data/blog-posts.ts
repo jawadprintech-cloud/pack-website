@@ -12,6 +12,7 @@ export const BLOG_AUTHOR = "Sarah Ashley";
 
 
 export const blogPosts: BlogPost[] = [
+    { slug: "christmas-packaging-ideas", title: "Top 9 Christmas Packaging Ideas For This Holiday Season", date: "2026-12-11", category: "Informative", image: "/images/feature-blog.webp", excerpt: "Write a short summary here." },
     { slug: "standard-box-sizes", title: "Standard Box Sizes: Complete Size Charts & Dimensions", date: "2026-12-09", category: "Informative", image: "/uploads/Standard-Box-Size.webp", excerpt: "This guide explains how to choose a shipping box that fits your item and leaves room for padding. Use the size chart to compare common boxes, learn when to measure inside or outside, and see how box size affects your costs.\n" },
     { slug: "how-to-choose-the-perfect-perfume-box-for-your-fragrance", title: "How to Choose the Perfect Perfume Box for Your Fragrance", date: "2026-12-04", category: "Informative", image: "/uploads/Perfect-Perfume-Box.webp", excerpt: "Write a short summary here." },
     { slug: "perfume-packaging-guide", title: "Perfume Packaging Guide: Materials, Designs, Examples And Tips for Choosing the Right Packaging", date: "2026-12-03", category: "Informative", image: "/uploads/Perfume-Packaging-Guide-Materials--Designs.webp", excerpt: "Perfume packaging explained: bottle and box materials, box styles, inserts, design ideas, US labelling rules, sustainability, and how to ship perfume safely." },
