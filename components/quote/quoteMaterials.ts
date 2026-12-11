@@ -18,13 +18,13 @@ export const materialsLine = (materials: string[]): [string, string] => {
 const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** Last choice in every quote form's "Material Options". */
-export const NOT_SURE = "Not Sure";
+export const HELP_ME_CHOOSE = "Help Me Choose";
 
-/** The quote form with these materials (then "Not Sure"), keeping its first "Material Options" choice. */
+/** The quote form with these materials (then "Help Me Choose"), keeping its first "Material Options" choice. */
 export const quotePanelFor = (materials: string[]) =>
   quotePanelMarkup.replace(
     /(<select name="material">\s*<option[^>]*>[^<]*<\/option>)[\s\S]*?(<\/select>)/,
-    (_, start: string, end: string) => start + [...materials.filter((m) => m !== NOT_SURE), NOT_SURE].map((m) => `<option>${escapeHtml(m)}</option>`).join("") + end
+    (_, start: string, end: string) => start + [...materials.filter((m) => m !== HELP_ME_CHOOSE), HELP_ME_CHOOSE].map((m) => `<option>${escapeHtml(m)}</option>`).join("") + end
   );
 
 /** Quote form wording that names the box, and what bag pages say instead. Each must match quotePanelMarkup.ts exactly. */
@@ -41,7 +41,8 @@ export const bagQuotePanel = (materials = BAG_MATERIALS) =>
 /** Category pages whose own quote form lists other materials, keyed by category name (data/categories.ts).
  *  Only the category page itself changes; its products keep their usual materials. */
 export const CATEGORY_PAGE_MATERIALS: Record<string, string[]> = {
-  "Custom boxes": ["Grey Chipboard", "Thick Cardstock", "Duplex Chipboard", "Corrugated Cardboard"], // /custom-boxes/
+  "Custom boxes": ["Grey Chipboard", "Thick Cardstock", "Duplex Chipboard", "Corrugated Cardboard", "Kraft Stock"], // /custom-boxes/
+  "Mailer Boxes": ["Grey Chipboard", "Thick Cardstock", "Duplex Chipboard", "Corrugated Cardboard", "Kraft Stock"], // /mailer-boxes/
   "Paper Bags": ["Kraft Paper", "Paperboard", "Cardboard"], // /custom-paper-bags/
   "Candle Boxes": ["Paperboard", "Cardboard", "Kraft", "Corrugated", "Grey Chipboard", "Thick Cardstock", "Duplex Chipboard"], // /candle-boxes/
 };

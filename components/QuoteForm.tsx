@@ -68,7 +68,7 @@ export default function QuoteForm() {
               <option>Grey Chipboard</option>
               <option>Thick Cardstock</option>
               <option>Duplex Chipboard</option>
-              <option>Not Sure</option>
+              <option>Help Me Choose</option>
             </select>
           </label>
         </div>
