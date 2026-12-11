@@ -356,3 +356,11 @@
 
 /* Blog post tables: header row brand green #0B8743, white text (blog articles only; info pages keep --ip-ink). */
 .plip .ba .ip-table thead th { background: #0B8743; color: #ffffff; }
+/* Blog post tables: every cell starts at the top-left, tighter padding and line spacing, long words wrap inside the cell,
+   every column at least 110px (120px for the first) so short values such as price ranges stay on one line. Colors, borders, radius and the horizontal scroll on small screens are unchanged. */
+.plip .ba .ip-table th, .plip .ba .ip-table td { padding: 10px 14px; vertical-align: top; text-align: left; line-height: 1.5; overflow-wrap: break-word; }
+.plip .ba .ip-table thead th { vertical-align: middle; line-height: 1.35; }
+.plip .ba .ip-table td > :first-child { margin-top: 0; }
+.plip .ba .ip-table td > :last-child { margin-bottom: 0; }
+.plip .ba .ip-table th, .plip .ba .ip-table td { min-width: 110px; }
+.plip .ba .ip-table tr > :first-child { min-width: 120px; }

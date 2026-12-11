@@ -204,6 +204,11 @@ function renderDescription(blocks: Block[]) {
 /** Products whose "Materials & Options" section leaves out the "Choose your material" step (owner's request). */
 const NO_MATERIAL_STEP = new Set(["mylar-bags-with-window"]);
 
+/** Extra quote form "Material Options" for these products, after their own materials (owner request; the spec table and material cards stay as they are). */
+const EXTRA_QUOTE_MATERIALS: Record<string, string[]> = Object.fromEntries(
+  ["white-mailer-boxes", "black-mailer-boxes", "colored-mailer-boxes", "corrugated-mailer-boxes"].map((slug) => [slug, ["Corrugated Cardboard", "Kraft Stock"]])
+);
+
 export default function ProductPage({ product: p }: { product: Product }) {
   const materials = materialsFor(p);
   const showMaterials = !NO_MATERIAL_STEP.has(p.slug);
@@ -339,7 +344,7 @@ export default function ProductPage({ product: p }: { product: Product }) {
                 <div><img src={"/images/shipping.webp"} alt="" width={39} height={39} /><div><strong>Free Shipping</strong><small>From our team<br />to your doorstep</small></div></div>
               </div>
             </div>
-            <div className="quote-rail" id="quote" tabIndex={-1} dangerouslySetInnerHTML={{ __html: isBagCategory(categoryOf(p)) ? bagQuotePanel() : quotePanelFor(materials) }} />
+            <div className="quote-rail" id="quote" tabIndex={-1} dangerouslySetInnerHTML={{ __html: isBagCategory(categoryOf(p)) ? bagQuotePanel() : quotePanelFor([...materials, ...(EXTRA_QUOTE_MATERIALS[p.slug] || []).filter((m) => !materials.includes(m))]) }} />
           </div>
         </div>
 
