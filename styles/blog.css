@@ -354,5 +354,5 @@
   .plip .bhs-published { opacity: 1; scale: 1; }
 }
 
-/* Blog post tables: header row pure black, white text (blog articles only; info pages keep --ip-ink). */
-.plip .ba .ip-table thead th { background: #000000; color: #ffffff; }
+/* Blog post tables: header row brand green #0B8743, white text (blog articles only; info pages keep --ip-ink). */
+.plip .ba .ip-table thead th { background: #0B8743; color: #ffffff; }
