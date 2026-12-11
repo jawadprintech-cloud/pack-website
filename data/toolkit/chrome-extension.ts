@@ -1,8 +1,8 @@
 // "Access Pack Legacy's Packaging Tools With Our Chrome Extension" banner, shown under the tool grid on /tools/ (owner's design and copy).
 // Styles: public/toolkit/toolkit.css (.chromeExt).
 
-/** Where "Add to Chrome" goes. Swap in the Chrome Web Store listing URL when it is published. */
-export const CHROME_STORE_URL = "/integrations/#chrome";
+/** Where "Add to Chrome" goes (owner-supplied link; opens in a new tab). */
+export const CHROME_STORE_URL = "https://packlegacy-toolkit.vercel.app/index.html?view=tab";
 /** Where "Learn More" goes. */
 const LEARN_MORE_URL = "/integrations/#chrome";
 
