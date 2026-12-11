@@ -574,6 +574,7 @@ export function QuoteBox({ anchorId = "quote", artwork = false }: { anchorId?: s
             <option>White Corrugated</option>
             <option>Folding Paperboard</option>
             <option>Rigid Board</option>
+            <option>Not Sure</option>
           </select>
         </label>
       </div>

@@ -17,11 +17,14 @@ export const materialsLine = (materials: string[]): [string, string] => {
 
 const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-/** The quote form with these materials, keeping its first "Material Options" choice. */
+/** Last choice in every quote form's "Material Options". */
+export const NOT_SURE = "Not Sure";
+
+/** The quote form with these materials (then "Not Sure"), keeping its first "Material Options" choice. */
 export const quotePanelFor = (materials: string[]) =>
   quotePanelMarkup.replace(
     /(<select name="material">\s*<option[^>]*>[^<]*<\/option>)[\s\S]*?(<\/select>)/,
-    (_, start: string, end: string) => start + materials.map((m) => `<option>${escapeHtml(m)}</option>`).join("") + end
+    (_, start: string, end: string) => start + [...materials.filter((m) => m !== NOT_SURE), NOT_SURE].map((m) => `<option>${escapeHtml(m)}</option>`).join("") + end
   );
 
 /** Quote form wording that names the box, and what bag pages say instead. Each must match quotePanelMarkup.ts exactly. */
@@ -38,6 +41,7 @@ export const bagQuotePanel = (materials = BAG_MATERIALS) =>
 /** Category pages whose own quote form lists other materials, keyed by category name (data/categories.ts).
  *  Only the category page itself changes; its products keep their usual materials. */
 export const CATEGORY_PAGE_MATERIALS: Record<string, string[]> = {
+  "Custom boxes": ["Grey Chipboard", "Thick Cardstock", "Duplex Chipboard", "Corrugated Cardboard"], // /custom-boxes/
   "Paper Bags": ["Kraft Paper", "Paperboard", "Cardboard"], // /custom-paper-bags/
   "Candle Boxes": ["Paperboard", "Cardboard", "Kraft", "Corrugated", "Grey Chipboard", "Thick Cardstock", "Duplex Chipboard"], // /candle-boxes/
 };
