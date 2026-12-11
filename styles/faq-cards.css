@@ -27,7 +27,10 @@
   margin: 0 !important; padding: 20px 22px 22px 26px;
   font-size: 0.95rem; line-height: 1.6; color: #1d1d1b !important; max-width: none !important;
 }
-.faqc-answer a { color: #0b8743; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+/* FAQ answer links: the site-wide internal link style (brand green #0B8743, semibold, underline 3px below; darker green and a thicker underline on hover).
+   a.cb-inline-link is listed so category-page links don’t keep their darker #15753f here. */
+.faqc-answer a, .faqc-answer a.cb-inline-link { color: #0b8743; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color 0.2s, text-decoration-thickness 0.2s; }
+.faqc-answer a:hover, .faqc-answer a:focus-visible, .faqc-answer a.cb-inline-link:hover, .faqc-answer a.cb-inline-link:focus-visible { color: #065a2c; text-decoration-thickness: 2px; }
 .faqc-head:focus-visible { outline: 3px solid #0b8743; outline-offset: -3px; }
 
 /* Smooth open/close where the browser supports animating <details> (Chrome, Edge); elsewhere it opens instantly. */
