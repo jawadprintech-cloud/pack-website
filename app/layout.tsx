@@ -20,6 +20,7 @@ const CALM_START = "(function(){if(!document.getAnimations)return;var held=[],do
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  verification: { google: "tuKRQ4eBw7WF3pw1tPDP094Mbe_vMMmwRW2iP5f9y38" },
   title: "Custom Magnetic Closure Boxes | Pack Legacy",
   description:
     "Custom magnetic closure boxes with rigid board, printed wraps, fitted inserts and premium finishes. No minimums, free design support and free shipping.",
