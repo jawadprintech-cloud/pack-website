@@ -362,7 +362,9 @@ function EditorPreview() {
           </div>
           <a
             className="h-editor-3d"
-            href="#quote"
+            href="https://editor.packlegacy.com/"
+            target="_blank"
+            rel="noopener"
             onMouseEnter={() => setHover3d(true)}
             onMouseLeave={() => setHover3d(false)}
             onFocus={() => setHover3d(true)}
