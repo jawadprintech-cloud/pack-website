@@ -16,7 +16,8 @@ import FaqCards, { type FaqItem } from "@/components/FaqCards";
 import InstaMarquee from "@/components/InstaMarquee";
 import "@/styles/magnetic-boxes.css";
 import "@/styles/custom-boxes.css";
-import { dielineAttrs, dielineForCategory } from "@/lib/dielines";
+import { categoryOffer, dielineAttrs } from "@/lib/dielines";
+import DielinePopup from "@/components/quote/DielinePopup";
 
 
 export type GridCard = { name: string; href: string; img: string; note?: string };
@@ -118,6 +119,7 @@ export function CategoryContent({ article }: { article: Article }) {
 
 export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid, why, content, specs, faqs, maxFaqs, faqTitle, moqLabel }: CategoryPageProps) {
   const isHub = crumb === "Custom boxes";
+  const dieline = categoryOffer(crumb, h1);
   const bag = isBagCategory(crumb); // Mylar Bags and Paper Bags: template wording says "bag" instead of "box"
   const hasGrid = grid.cards.length > 0;
   const allReasons = why.reorder ? [...reasons, { label: "Easy Reordering", icon: "/images/w-reorder.svg" }] : reasons;
@@ -166,7 +168,7 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
               )}
             </section>
 
-            <div className="plmb cb-quote" id="quote" tabIndex={-1} {...dielineAttrs(dielineForCategory(crumb), h1)} dangerouslySetInnerHTML={{ __html: categoryQuotePanel(crumb) }} suppressHydrationWarning />
+            <div className="plmb cb-quote" id="quote" tabIndex={-1} {...dielineAttrs(dieline)} dangerouslySetInnerHTML={{ __html: categoryQuotePanel(crumb) }} suppressHydrationWarning />
 
             {hasGrid && <section className="cb-categories" id="categories" aria-labelledby="cb-cat-title">
               <div className="cb-section-head">
@@ -328,6 +330,7 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
         </section>
       </main>
       <MagneticBoxesScript />
+      <DielinePopup offer={dieline} />
       <Footer />
     </>
   );

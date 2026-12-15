@@ -4,7 +4,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fromNative, toNative, type EBlock, type Format } from "@/lib/blocks";
 import { faqsToText, textToFaqs, type Faq } from "@/lib/faqText";
-import { Auto, ImageInput, Loading, SeoForm, Value, api, msg, nameOf, useApp, useLoad, type Page } from "../Dashboard";
+import { dielineForProduct, dielineOffer, isDielinePath } from "@/lib/dielines";
+import { Auto, ImageInput, Loading, SeoForm, Value, api, msg, nameOf, send, useApp, useLoad, type Page } from "../Dashboard";
 import DocEditor, { type DocHandle } from "./DocEditor";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -23,7 +24,7 @@ const TABS: Record<string, [Tab, string][]> = {
 };
 const POST_CATEGORIES = ["Informative", "Box Types", "Packaging Ideas", "Addons"];
 // Fields shown somewhere other than the main list.
-const ELSEWHERE = new Set(["faqs", "specs", "gallery", "related", "metaTitle", "metaDescription"]);
+const ELSEWHERE = new Set(["faqs", "specs", "gallery", "related", "metaTitle", "metaDescription", "dieline"]);
 // Fields the site no longer shows: kept, but out of the way.
 const UNUSED = new Set(["whyUs", "quickFaqs"]);
 const LABELS: Record<string, string> = {
@@ -187,6 +188,16 @@ function Studio({ kind, slug, page, pages, data, start, restart, onSaved }: {
             <h2>Product images</h2>
             <p className="ad-muted">The first image is the main one: it shows first on the page and on product cards. Use the arrows to change the order.</p>
             {Array.isArray(meta.gallery) && <Value k="gallery" v={meta.gallery} kind={kind} onChange={(v) => setMeta("gallery", v)} />}
+            <DielineField
+              value={typeof meta.dieline === "string" ? meta.dieline : ""}
+              builtIn={dielineOffer(page.path, dielineForProduct(slug, String(meta.category || "")), title)}
+              onChange={(v) => setMetaState((m) => {
+                const next = { ...m };
+                // Removing a PDF that was never published leaves the product as it was.
+                if (v || "dieline" in data.meta) next.dieline = v; else delete next.dieline;
+                return next;
+              })}
+            />
           </section>
           <section hidden={tab !== "related"} className="sd-panel">
             <Related value={Array.isArray(meta.related) ? meta.related : []} pages={pages} self={page.path} onChange={(v) => setMeta("related", v)} />
@@ -209,6 +220,43 @@ function Studio({ kind, slug, page, pages, data, start, restart, onSaved }: {
         <SeoForm page={page} onSaved={onSaved} part="schema" onDirty={setSchemaDirty} />
       </section>
     </div>
+  );
+}
+
+/** The product's dieline template: the PDF behind "Download Templates" in its quote form. Saved with Publish. */
+function DielineField({ value, builtIn, onChange }: { value: string; builtIn: { url: string; file: string } | null; onChange: (v: string) => void }) {
+  const { toast } = useApp();
+  const [busy, setBusy] = useState(false);
+  const upload = async (file?: File) => {
+    if (!file) return;
+    if (!/\.pdf$/i.test(file.name) || (file.type && file.type !== "application/pdf")) return toast("Choose a PDF file", true);
+    if (file.size > 25 * 1024 * 1024) return toast("The PDF can be up to 25 MB", true);
+    const form = new FormData();
+    form.set("file", file);
+    form.set("folder", "pages/dielines/custom");
+    setBusy(true);
+    try {
+      const url: string = await send(form);
+      if (!isDielinePath(url)) throw new Error("The PDF could not be saved");
+      onChange(url);
+      toast("PDF uploaded. Press Publish to use it on the page.");
+    } catch (e) { toast(msg(e), true); }
+    setBusy(false);
+  };
+  return (
+    <fieldset className="sd-group">
+      <legend>Dieline template (PDF)</legend>
+      <p className="ad-muted">The file customers view or download from <b>Download Templates</b> in this product’s quote form. Saved with <b>Publish</b>.</p>
+      {value
+        ? <p>Uploaded PDF: <a className="sd-a" href={value} target="_blank" rel="noreferrer">{decodeURIComponent(value.split("/").pop() || value)}</a></p>
+        : builtIn
+          ? <p>Using the built-in template: <a className="sd-a" href={builtIn.url} target="_blank" rel="noreferrer">{builtIn.url.split("/").pop()}</a>. Customers save it as <b>{builtIn.file}</b>.</p>
+          : <p>No template: the quote form links to the free dieline templates page.</p>}
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <label className="ad-btn">{busy ? "Uploading…" : value ? "Replace PDF" : "Upload PDF"}<input className="ad-sr" type="file" accept="application/pdf,.pdf" disabled={busy} onChange={(e) => { upload(e.target.files?.[0]); e.target.value = ""; }} /></label>
+        {value && <button type="button" className="ad-btn" disabled={busy} onClick={() => onChange("")}>Remove PDF{builtIn ? " (use the built-in template)" : ""}</button>}
+      </div>
+    </fieldset>
   );
 }
 

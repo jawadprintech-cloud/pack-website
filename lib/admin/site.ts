@@ -1,5 +1,6 @@
 // What the dashboard manages: pages, SEO, products, posts, media.
 import path from "node:path";
+import { isDielinePath } from "@/lib/dielines";
 import sharp from "sharp";
 import type { SeoOverride } from "@/lib/seo";
 import { schemaError } from "@/lib/schemaCheck";
@@ -220,6 +221,9 @@ function validate(kind: string, r: Rec) {
     for (const k of ["gallery", "intro", "description", "specs", "faqs", "related"]) if (!isList(r[k])) throw new AdminError(`${k} must be a list`);
     for (const k of ["metaTitle", "metaDescription", "category"]) if (typeof r[k] !== "string") throw new AdminError(`${k} must be text`);
     if (r.updated !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(String(r.updated))) throw new AdminError("Updated must be a date like 2026-11-25");
+    // The product's own dieline PDF (Media tab). Empty means "use the built-in template": the field is removed.
+    if (r.dieline === "" || r.dieline === null) delete r.dieline;
+    else if (r.dieline !== undefined && !isDielinePath(r.dieline)) throw new AdminError("The dieline template must be a PDF uploaded from the Media tab");
   } else if (!isList(r.blocks)) throw new AdminError("blocks must be a list");
 }
 export async function saveRecord(kind: string, slug: string, hash: string, record: Rec) {
@@ -397,6 +401,9 @@ export async function upload(file: File, folder: string, replace: string, toWebp
   if (!MEDIA.test(file.name)) throw new AdminError("This file type is not supported");
   let data: Buffer = Buffer.from(await file.arrayBuffer());
   let ext = path.extname(file.name).toLowerCase();
+  // A PDF must really be one, and the dieline folder takes nothing else.
+  if (ext === ".pdf" && !data.subarray(0, 1024).includes("%PDF-")) throw new AdminError("That file is not a valid PDF");
+  if (/^\/*pages\/dielines(\/|$)/.test(folder) && !replace && ext !== ".pdf") throw new AdminError("Dieline templates must be PDF files");
   const raster = /^\.(webp|png|jpe?g|avif)$/;
   // A large WebP is saved again at quality 85 when that makes it at least 30% smaller: many exported WebPs are
   // near-lossless and several times heavier than they look, which slows pages on phones (PageSpeed).

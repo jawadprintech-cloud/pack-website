@@ -99,6 +99,10 @@ const nextConfig = {
     return [
       { source: "/:path*", headers: [...SECURITY_HEADERS, ...noindex] },
       { source: `/:path((?!(?:${OWN_CSP.join("|")})(?:/|$)).*)`, headers: CSP_HEADERS },
+      // Dieline templates (lib/dielines.ts): shown in the browser by default, saved to the device when the link ends
+      // with ?download=1 (the popup's Download PDF button). The saved name is the file's own name, or the one the link gives.
+      { source: "/pages/dielines/:path*", headers: [{ key: "Content-Type", value: "application/pdf" }, { key: "Content-Disposition", value: "inline" }] },
+      { source: "/pages/dielines/:path*", has: [{ type: "query", key: "download" }], headers: [{ key: "Content-Disposition", value: "attachment" }] },
       // Font files never change under the same name (styles/fonts.css): cache them for a year.
       { source: "/fonts/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     ];

@@ -5,7 +5,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MagneticBoxesScript from "@/components/magnetic/MagneticBoxesScript";
 import ProductPage, { allProducts, categoryOf, getProduct } from "@/components/product/ProductPage";
-import { dielineAttrs, dielineForProduct } from "@/lib/dielines";
+import { dielineAttrs, dielineForProduct, dielineOffer } from "@/lib/dielines";
+import DielinePopup from "@/components/quote/DielinePopup";
 import { categoryPageFor } from "@/data/categories";
 import { JsonLd, breadcrumbSchema, faqSchema, productSchema } from "@/lib/schema";
 import "@/styles/magnetic-boxes.css";
@@ -44,15 +45,17 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     ]),
     faqSchema(p.faqs),
   ].filter(Boolean) as Record<string, unknown>[];
+  const dieline = dielineOffer(path, dielineForProduct(p.slug, p.category || category), p.title, p.dieline);
 
   return (
     <>
       <JsonLd data={schema} path={path} />
       <Header />
-      <div className="plmb pl-product-page" {...dielineAttrs(dielineForProduct(p.slug, p.category || category), p.title)}>
+      <div className="plmb pl-product-page" {...dielineAttrs(dieline)}>
         <ProductPage product={p} />
       </div>
       <MagneticBoxesScript />
+      <DielinePopup offer={dieline} />
       <Footer />
     </>
   );

@@ -5,6 +5,13 @@
 // so new products get one automatically. null = no matching template: the form links to /free-dieline-templates/.
 // The structure (which PDF) and the displayed name are separate: { use, name } lets several products share one
 // template while each shows its own name. The shared entries in DIELINES are never renamed per product.
+//
+// Product templates (2026-12-15): the pages listed in data/dieline-templates.json have their own PDF, drawn for that
+// product by scripts/dielines.mjs (npm run dielines) and saved as public/pages/dielines/templates/<name>-dieline-template.pdf.
+// They come first; every other page keeps the shared template described above. A product can also carry its own PDF,
+// uploaded in the dashboard (Product → Media → Dieline template), which wins over both.
+// The quote form's "Download Templates" option opens components/quote/DielinePopup.tsx with the page's offer.
+import templates from "@/data/dieline-templates.json";
 
 export type Dieline = { name: string; file: string; img: string; text: string };
 /** A template as one page offers it: the shared structure plus the name shown for that page. */
@@ -158,10 +165,47 @@ export function dielineForProduct(slug: string, category = ""): PageDieline | nu
  *  the shared PDF on the server keeps its name. */
 const dielineFileName = (name: string) => `${name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}-Dieline.pdf`;
 
-/** Attributes for the quote container, read by MagneticBoxesScript. pageName: the product title or category heading,
- *  used for the file name unless the product has its own dieline name in PRODUCT_DIELINE. */
-export function dielineAttrs(d: PageDieline | null, pageName = ""): Record<string, string> {
-  if (!d) return {};
-  const fileName = d.named ? d.name : pageName.trim() || d.dieline.name;
-  return { "data-dieline": dielineUrl(d.dieline), "data-dieline-name": d.name, "data-dieline-file": dielineFileName(fileName) };
+/** What a page's quote form offers: the PDF, the popup's title and the name the download is saved under. */
+export type DielineOffer = { url: string; title: string; file: string };
+
+/** "Shoulder & Neck Boxes" → shoulder-neck-boxes-dieline-template.pdf (the same rule as scripts/dielines.mjs). */
+export const templateFileName = (name: string) =>
+  `${name.toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}-dieline-template.pdf`;
+const TEMPLATE_DIR = "/pages/dielines/templates/";
+const PAGE_TEMPLATE = new Map(templates.map((t) => [t.page, t.name]));
+/** A dieline uploaded in the dashboard: a PDF inside /pages/dielines/. Anything else is ignored. */
+export const isDielinePath = (v: unknown): v is string => typeof v === "string" && /^\/pages\/dielines\/[\w\-./%]+\.pdf$/i.test(v) && !v.includes("..");
+
+/** The built-in template for a page, if it has one of its own. */
+export function productTemplate(path: string): DielineOffer | null {
+  const name = PAGE_TEMPLATE.get(path);
+  return name ? { url: TEMPLATE_DIR + templateFileName(name), title: `${name} Dieline Template`, file: templateFileName(name) } : null;
+}
+
+/**
+ * The dieline a page offers. path: the page's address. fallback: the shared template from the tables above.
+ * pageName: the product title or category heading. custom: a PDF uploaded for this product in the dashboard.
+ */
+export function dielineOffer(path: string, fallback: PageDieline | null, pageName = "", custom?: string): DielineOffer | null {
+  const own = productTemplate(path);
+  if (isDielinePath(custom)) {
+    const name = PAGE_TEMPLATE.get(path) || pageName.trim() || "Box";
+    return { url: custom, title: `${name} Dieline Template`, file: templateFileName(name) };
+  }
+  if (own) return own;
+  if (!fallback) return null;
+  // Shared templates keep their own name in the title and are saved under the page's name, as before.
+  const fileName = fallback.named ? fallback.name : pageName.trim() || fallback.dieline.name;
+  return { url: dielineUrl(fallback.dieline), title: `${fallback.name} Dieline Template`, file: dielineFileName(fileName) };
+}
+
+/** Category pages are found by their heading in the menu ("Rigid Boxes"), because they do not know their own address. */
+export function categoryOffer(crumb: string, pageName = ""): DielineOffer | null {
+  const own = templates.find((t) => !t.page.startsWith("/product/") && t.name === categoryKey(crumb));
+  return dielineOffer(own?.page || "", dielineForCategory(crumb), pageName);
+}
+
+/** Attributes for the quote container, read by MagneticBoxesScript (the hint under the design options). */
+export function dielineAttrs(offer: DielineOffer | null): Record<string, string> {
+  return offer ? { "data-dieline": offer.url, "data-dieline-name": offer.title, "data-dieline-file": offer.file } : {};
 }

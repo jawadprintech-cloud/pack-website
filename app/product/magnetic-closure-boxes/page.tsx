@@ -9,7 +9,8 @@ import { faqDetailsToCards } from "@/components/FaqCards";
 // Same FAQ card design as the other product pages.
 const markup = thumbGalleryMarkup(faqDetailsToCards(baseMarkup));
 import MagneticBoxesScript from "@/components/magnetic/MagneticBoxesScript";
-import { dielineAttrs, dielineForProduct } from "@/lib/dielines";
+import { dielineAttrs, dielineForProduct, dielineOffer } from "@/lib/dielines";
+import DielinePopup from "@/components/quote/DielinePopup";
 import { getProduct } from "@/components/product/ProductPage";
 import { JsonLd, breadcrumbSchema, faqSchema, productSchema } from "@/lib/schema";
 import "@/styles/magnetic-boxes.css";
@@ -37,14 +38,17 @@ const schema = [
   faqSchema(pageFaqs),
 ].filter(Boolean) as Record<string, unknown>[];
 
+const dieline = dielineOffer(PATH, dielineForProduct("magnetic-closure-boxes", "Rigid Boxes"), "Custom Magnetic Closure Boxes", getProduct("magnetic-closure-boxes")?.dieline);
+
 export default function ProductPage() {
   return (
     <>
       <JsonLd data={schema} path={PATH} />
       <Header />
       {/* Product page body from packlegacy-magnetic-boxes (its own header and footer are not used). */}
-      <div className="plmb pl-product-page pl-magnetic-page" {...dielineAttrs(dielineForProduct("magnetic-closure-boxes", "Rigid Boxes"), "Custom Magnetic Closure Boxes")} dangerouslySetInnerHTML={{ __html: markup }} suppressHydrationWarning />
+      <div className="plmb pl-product-page pl-magnetic-page" {...dielineAttrs(dieline)} dangerouslySetInnerHTML={{ __html: markup }} suppressHydrationWarning />
       <MagneticBoxesScript />
+      <DielinePopup offer={dieline} />
       <Footer />
     </>
   );

@@ -37,6 +37,8 @@ export type Product = {
   specStyle?: "table";
   faqs: { q: string; a: string }[];
   related: { name: string; href: string; img: string }[];
+  /** Optional dieline PDF uploaded in the dashboard (/pages/dielines/custom/…); replaces the built-in template (lib/dielines.ts). */
+  dieline?: string;
 };
 
 /** Default "Last updated" date for products without their own `updated` date. */

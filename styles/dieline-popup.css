@@ -1,0 +1,43 @@
+/* Dieline template popup (components/quote/DielinePopup.tsx): opened by the quote form's "Download Templates" option.
+   Sizes use !important because app/globals.css sets h2 and p sizes site-wide. */
+dialog.pl-dl{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;border:1px solid #dce3d9;border-radius:16px;background:#fff;color:#14201a;box-shadow:0 24px 60px rgba(20,32,26,.28),0 4px 14px rgba(20,32,26,.12);overflow:auto;font-family:inherit}
+dialog.pl-dl::backdrop{background:rgba(15,23,18,.55)}
+dialog.pl-dl[open]{animation:pl-dl-in .22s cubic-bezier(.22,.7,.25,1)}
+dialog.pl-dl[open]::backdrop{animation:pl-dl-fade .22s ease-out}
+dialog.pl-dl.is-closing{animation:pl-dl-out .16s ease-in forwards}
+dialog.pl-dl.is-closing::backdrop{animation:pl-dl-fade .16s ease-in reverse forwards}
+@keyframes pl-dl-in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes pl-dl-out{to{opacity:0;transform:translateY(6px) scale(.98)}}
+@keyframes pl-dl-fade{from{opacity:0}to{opacity:1}}
+html:has(dialog.pl-dl[open]){overflow:hidden}
+
+.pl-dl-card{position:relative;padding:30px 28px 24px;text-align:center}
+.pl-dl-close{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#3a443e;cursor:pointer;transition:background .15s,color .15s}
+.pl-dl-close:hover{background:#edf2e8;color:#14201a}
+.pl-dl :focus-visible{outline:3px solid #0B8743;outline-offset:2px}
+.pl-dl-icon{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 16px;border-radius:50%;background:#e9f4ee}
+.pl-dl .pl-dl-title{margin:0 0 6px;font-family:inherit;font-size:22px!important;line-height:1.3!important;font-weight:600;letter-spacing:0;color:#14201a;overflow-wrap:anywhere}
+.pl-dl .pl-dl-file{margin:0 0 14px;font-size:13px!important;line-height:1.5!important;color:#5b665f;overflow-wrap:anywhere}
+.pl-dl .pl-dl-text{margin:0 0 20px;font-size:15px!important;line-height:1.6!important;color:#3a443e}
+.pl-dl-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pl-dl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 14px;border:1.5px solid #0B8743;border-radius:10px;background:#fff;color:#0B8743;font-size:15px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .15s}
+.pl-dl-btn:hover{background:#e9f4ee}
+.pl-dl-btn:active{transform:translateY(1px)}
+.pl-dl-btn.pl-dl-primary{background:#0B8743;color:#fff}
+.pl-dl-btn.pl-dl-primary:hover{background:#096f37;border-color:#096f37}
+.pl-dl-btn[aria-disabled="true"]{opacity:.55;cursor:progress}
+.pl-dl .pl-dl-note{margin:14px 0 0;font-size:13px!important;line-height:1.5!important;color:#5b665f}
+.pl-dl-missing{padding:14px 16px;border:1px solid #f3c9cc;border-radius:10px;background:#fff6f6;text-align:left}
+.pl-dl .pl-dl-missing p{margin:0;font-size:14px!important;line-height:1.55!important;color:#3a443e}
+.pl-dl .pl-dl-missing p:first-child{margin-bottom:4px;font-weight:600;color:#14201a}
+.pl-dl-missing a{color:#0B8743;text-decoration:underline}
+
+@media(max-width:420px){
+  .pl-dl-card{padding:28px 18px 20px}
+  .pl-dl-actions{grid-template-columns:1fr}
+  .pl-dl .pl-dl-title{font-size:20px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  dialog.pl-dl[open],dialog.pl-dl[open]::backdrop,dialog.pl-dl.is-closing,dialog.pl-dl.is-closing::backdrop{animation:none}
+  .pl-dl-btn,.pl-dl-close{transition:none}
+}
