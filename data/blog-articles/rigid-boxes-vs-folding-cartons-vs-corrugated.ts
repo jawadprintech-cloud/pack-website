@@ -94,7 +94,7 @@ const article: Article = [
   { ol: [
     "**You need attractive, cost-effective packaging for retail shelves.**",
   ] },
-  { p: "If you need packaging that looks good, communicates your brand clearly, and stays budget-friendly, folding cartons are a great fit. Think of items like face creams, protein bars, tea boxes, or over-the-counter medicines. Folding cartons provide plenty of space for eye-catching designs and important information, and they are cost-effective, especially when you are producing in large quantities." },
+  { p: "If you need packaging that looks good, communicates your brand clearly, and stays budget-friendly, folding cartons are a great fit. Think of items like face creams, protein bars, tea boxes, or over-the-counter medicines. [Folding cartons](/folding-cartons/) provide plenty of space for eye-catching designs and important information, and they are cost-effective, especially when you are producing in large quantities." },
   { ol: [
     "**Your product is not extremely fragile or heavy.**",
   ] },
