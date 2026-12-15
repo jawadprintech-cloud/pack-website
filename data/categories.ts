@@ -78,7 +78,7 @@ export const categories: Record<string, CategoryData> = {
   // The Custom Boxes hub: its cards link to the other category pages instead of products, and it has no specifications table.
   "custom-boxes": {
     slug: "custom-boxes",
-    updated: "2026-12-11",
+    updated: "2026-12-15",
     name: "Custom Boxes",
     metaTitle: "Custom Boxes | Pack Legacy",
     metaDescription: "Custom printed boxes for every product type, with your logo and artwork. No minimums, free design support and free shipping.",
@@ -123,7 +123,7 @@ export const categories: Record<string, CategoryData> = {
       { p: "Here are the 3 main types of custom boxes:" },
       { p: "**[Folding Cartons](/folding-cartons/):** Display and package cosmetics, candles, gifts, and other retail products with folding carton paperboard boxes. These boxes are easy to assemble and can be printed to match your brand." },
       { p: "**[Custom Mailer Boxes](/mailer-boxes/):** Ship e-commerce orders in sturdy corrugated mailer boxes. Available in white or brown kraft, these boxes protect your products while giving you space to showcase your branding." },
-      { p: "**[Custom Rigid Boxes](/rigid-boxes/):** Pack luxury gifts, jewelry, cosmetics, and other premium products in sturdy custom rigid boxes. Choose from magnetic closure, two-piece, drawer, and shoulder-neck styles with custom printing and finishes to match your brand." },
+      { p: "**[Custom Rigid Boxes](/rigid-boxes/):** Pack luxury gifts, jewelry, cosmetics, and other premium products in sturdy custom rigid boxes. Choose from [magnetic closure](https://packlegacy.com/product/magnetic-closure-boxes/), [two-piece](https://packlegacy.com/product/two-piece-rigid-boxes/), [drawer](https://packlegacy.com/product/rigid-drawer-boxes/), and [shoulder-neck styles](https://packlegacy.com/product/shoulder-neck-rigid-boxes/) with custom printing and finishes to match your brand." },
       { h2: "Benefits of Using Custom Boxes", start: true },
       { p: "Custom boxes offer a variety of benefits beyond standard packaging. They are a perfect solution for your brand and offer opportunities for unique and memorable branding." },
       { p: "Here are some of the key benefits of using custom boxes." },
