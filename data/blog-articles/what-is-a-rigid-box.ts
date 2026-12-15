@@ -59,13 +59,7 @@ const article: Article = [
   { img: { src: "/images/types-of-rigid-boxes.webp", alt: "Types of Rigid Boxes", width: 780, height: 520 } },
   { p: "Another customization perspective worth noting about rigid boxes is the availability of unique, luxury styles." },
   { p: "Some popular options include:" },
-  { ul: [
-    "**[Two‑Piece Boxes](/product/two-piece-rigid-boxes/):** Classic lid-and-base design.",
-    "[Magnetic Closure Boxes](/product/magnetic-closure-boxes/): Sleek, modern, with hidden magnets.",
-    "**[Drawer Style Boxes](/product/rigid-drawer-boxes/):** Slide‑out design, often used for jewelry or electronics.",
-    "[Book Style Boxes](/product/book-boxes/): Open like a hardcover book, perfect for luxury sets.",
-    "[Collapsible Rigid Boxes](/product/collapsible-rigid-boxes/): Hybrid design that folds flat but still feels premium.",
-  ] },
+  { ul: ["[Two‑Piece Boxes](/product/two-piece-rigid-boxes/)**:** Classic lid-and-base design.", "[Magnetic Closure Boxes](/product/magnetic-closure-boxes/): Sleek, modern, with hidden magnets.", "[Shoulder neck rigid boxes](https://packlegacy.com/product/shoulder-neck-rigid-boxes/) have an inner neck that guides the lid into place. Part of the neck can stay visible when the box is closed.", "[Drawer Style Boxes](/product/rigid-drawer-boxes/)**:** Slide‑out design, often used for jewelry or electronics.", "[Book Style Boxes](/product/book-boxes/): Open like a hardcover book, perfect for luxury sets.", "[Collapsible Rigid Boxes](/product/collapsible-rigid-boxes/): Hybrid design that folds flat but still feels premium."] },
 
   { h2: "Advantages of Rigid Boxes" },
   { p: "Custom rigid boxes offer more than just strength. They deliver a complete brand experience." },
