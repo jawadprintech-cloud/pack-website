@@ -42,7 +42,7 @@ const article: Article = [
   { h3: "Candle Box Options" },
   { p: "Depending on your packaging purposes, there are several candle box options to choose from." },
   { p: "Folding Cartons" },
-  { p: "Made of durable paperboard, folding cartons are lightweight packaging and easy to customize. These cartons come in innovative styles, including:" },
+  { p: "Made of durable paperboard, [folding cartons](/folding-cartons/) are lightweight packaging and easy to customize. These cartons come in innovative styles, including:" },
   { ul: [
     "[Straight tuck end](/product/straight-tuck-end-boxes/)",
     "[Reverse tuck end](/product/reverse-tuck-end-boxes/)",
