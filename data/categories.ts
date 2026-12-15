@@ -160,7 +160,7 @@ export const categories: Record<string, CategoryData> = {
     blocks: [
       { h2: "Choose the Right Food Box for What You’re Packaging" },
       { p: "" },
-      { table: { head: ["Food Type", "Recommended Packaging", "Important Feature"], rows: [["Burgers & sandwiches", "Clamshell or tuck‑style box", "Grease resistance + ventilation"], ["Pizza", "Corrugated pizza box", "Heat retention + airflow"], ["Fries", "Open‑top fry carton", "Grease resistance"], ["Cakes & pastries", "Paperboard or corrugated bakery box", "Structural support"], ["Chocolates & truffles", "Folding or rigid box with inserts", "Product separation"], ["Frozen food", "Coated paperboard or corrugated", "Moisture resistance"], ["Takeout meals", "Secure takeout box", "Leak resistance"], ["Cereal & dry foods", "Folding carton", "Shelf presentation"]] }, start: true },
+      { table: { head: ["Food Type", "Recommended Packaging", "Important Feature"], rows: [["Burgers & sandwiches", "Clamshell or tuck‑style box", "Grease resistance + ventilation"], ["Pizza", "Corrugated pizza box", "Heat retention + airflow"], ["Fries", "Open‑top fry carton", "Grease resistance"], ["Cakes & pastries", "Paperboard or corrugated bakery box", "Structural support"], ["Chocolates & truffles", "Folding or rigid box with inserts", "Product separation"], ["Frozen food", "Coated paperboard or corrugated", "Moisture resistance"], ["Takeout meals", "Secure takeout box", "Leak resistance"], ["Cereal & dry foods", "[Folding carton](/folding-cartons/)", "Shelf presentation"]] }, start: true },
       { h3: "Get the Right Packaging for Hot, Cold, Frozen, Greasy & Dry Foods" },
       { p: "Different food conditions demand specialized solutions. For every demand, we have the ideal food packaging solution." },
       { ul: ["**Hot foods (burgers, pizza, fries, noodles):** Get food packaging with ventilation to prevent sogginess, grease‑resistant linings, and heat‑retention design.", "**Cold & refrigerated foods (desserts, chilled meals, bakery):** We provide custom food boxes with moisture‑resistant coatings and condensation protection to preserve texture.", "**Greasy foods (fried chicken, burgers, fries):** Benefit from oil‑resistant barriers and leak‑proof closures on our [burger boxes](/product/burger-boxes/) and [french fry boxes](/product/french-fry-boxes/).", "**Dry foods (tea, cereal, candy, cookies):** Get the right boxes with secure closures and moisture control to extend shelf life.", "**Frozen foods (meals, pizza, desserts):** Our frozen food packaging includes low‑temperature durability and moisture‑resistant boards to prevent freezer burn."] },
@@ -200,7 +200,7 @@ export const categories: Record<string, CategoryData> = {
       { p: "Simply get a free quote to start designing your custom food boxes today!" },
     ],
     slug: "food-boxes",
-    updated: "2026-12-02",
+    updated: "2026-12-15",
     name: "Food Boxes",
     metaTitle: "Custom Food Boxes Wholesale | No MOQ & Free Shipping | Pack Legacy",
     metaDescription: "Custom printed food boxes for takeout, delivery and retail. Grease-resistant, food-safe materials, no minimum order and free shipping.",
