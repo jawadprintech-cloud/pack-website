@@ -4,10 +4,10 @@ import type { Article } from "./types";
 // (broken in the doc) points to /rigid-boxes/, and typos are corrected ("actuarial" → "actual"). The four outside
 // source links are nofollow at the owner's request (2026-12-03).
 const article: Article = [
-  { p: "Perfumes are now a part of everyday life products rather than reserved for special occasions only. People use them in their daily routines, which increases demand. As the market grows, brands need unique packaging to present and distinguish their products from others." },
+  { p: "Perfumes are now a part of everyday life rather than reserved for special occasions only. People use them in their daily routines, which increases demand. As the market grows, brands need unique packaging to present and distinguish their products from others." },
   { p: "The growing popularity of fragrances demands high-quality, customized packaging. According to Fortune Business Insights, the US perfume packaging market is expected to reach $1.31 billion by 2032." },
   { p: "Famous brands like Chanel and Dior took it seriously and put a lot of thought into their packaging to make their perfumes recognizable even before customers read their names." },
-  { p: "If you are also a fragrance brand and wonder what you should do to make your fragrances stand out at first look, read this blog to find out." },
+  { p: "If you are also a fragrance brand and wonder what you should do to make your fragrances stand out at first glance, read this blog to find out." },
 
   { h2: "Different Layers of Perfume Packaging" },
   { p: "A perfume is generally packaged in three layers. Each one has a different role, from holding the fragrance to keeping it safe during delivery." },
@@ -21,14 +21,14 @@ const article: Article = [
   { img: { src: "/uploads/Glass.webp", alt: "glass", width: 780, height: 520 } },
   { p: "Glass is one of the most common materials for perfume bottles. It protects the perfume from outside contamination and keeps the fragrance formula the same." },
   { p: "Glass bottles come in different styles, including clear, tinted, frosted, and decorative options. Clear glass allows customers to see the perfume, while darker or coated glass reduces light exposure." },
-  { p: "Clear bottles look lovely, especially when you want to show off the colour of your perfume. But if your fragrance contains light-sensitive ingredients, a tinted or coated bottle offers better protection in this case." },
+  { p: "Clear bottles look lovely, especially when you want to show off the color of your perfume. But if your fragrance contains light-sensitive ingredients, a tinted or coated bottle offers better protection in this case." },
   { h3: "Plastic" },
   { img: { src: "/uploads/Plastic.webp", alt: "Plastic Perfume desgin", width: 780, height: 520 } },
   { p: "Plastic is lighter than glass and has fewer chances of breaking if dropped. It is mostly used for body mists, sample products, and travel-size fragrances." },
   { p: "PET is one option, but not every plastic is suitable for every perfume. Alcohol and fragrance oils can affect certain materials, so compatibility testing is necessary before choosing a bottle." },
   { h3: "Aluminium" },
   { img: { src: "/uploads/Aluminium.webp", alt: "Aluminium perfume design", width: 780, height: 520 } },
-  { p: "Aluminium is another option for travel sprays and refillable fragrance containers. It is lightweight and blocks light when the container is properly constructed." },
+  { p: "Aluminum is another option for travel sprays and refillable fragrance containers. It is lightweight and blocks light when the container is properly constructed." },
   { p: "But the inner coating and seals still need to be compatible with the perfume." },
   { h3: "Paperboard and Rigid Board" },
   { img: { src: "/uploads/Paperboard-and-Rigid-Board.webp", alt: "Paperborad and Rigid Board", width: 780, height: 520 } },
@@ -37,21 +37,15 @@ const article: Article = [
   { h2: "What Are the Different Types of Perfume Boxes?" },
   { p: "[Perfume boxes](/product/perfume-boxes/) come in different styles, and each one has a slightly different purpose. Some boxes are designed for everyday retail packaging, while others offer a more premium look for gift sets and special collections. The right choice depends on the perfume bottles, the level of protection they need, and how you want customers to experience the packaging." },
   { p: "Here are some common styles to consider:" },
-  { ul: [
-    "**[Straight tuck end boxes](/product/straight-tuck-end-boxes/):** A popular choice for standard cartons. The top and bottom flaps fold in the same direction to close the box.",
-    "**[Reverse tuck end boxes](/product/reverse-tuck-end-boxes/):** These boxes are similar to straight tuck end boxes, but their flaps close in the opposite direction. They are suitable for lightweight perfume cartons and everyday retail use.",
-    "**[Rigid boxes](/rigid-boxes/):** Made from thick, sturdy board, these boxes give perfumes a more premium presentation. They are mostly used for expensive fragrances and gift collections.",
-    "**[Magnetic closure boxes](/product/magnetic-closure-boxes/):** These boxes have a hinged lid that stays closed with concealed magnets. They are a good option for luxury perfumes and special editions.",
-    "**[Drawer-style rigid boxes](/product/rigid-drawer-boxes/):** These boxes have an inner tray that slides out of an outer sleeve. They work particularly well for gift sets that contain a perfume bottle, samples, or matching products.",
-  ] },
+  { ul: ["**[Straight tuck end boxes](/product/straight-tuck-end-boxes/):** A popular choice for standard cartons. The top and bottom flaps fold in the same direction to close the box.", "**[Reverse tuck end boxes](/product/reverse-tuck-end-boxes/):** These boxes are similar to straight tuck end boxes, but their flaps close in the opposite direction. They are suitable for lightweight perfume cartons and everyday retail use.", "**[Rigid boxes](/rigid-boxes/):** Made from thick, sturdy board, these boxes give perfumes a more premium presentation. They are mostly used for expensive fragrances and gift collections.", "**[Magnetic closure boxes](/product/magnetic-closure-boxes/):** These boxes have a hinged lid that stays closed with concealed magnets. They are a good option for luxury perfumes and special editions.", "**[Shoulder Neck Rigid Boxes](/product/shoulder-neck-rigid-boxes/)**: These boxes come with an extra base that shows a neck-type appearance when closed. They are a perfect option when you want to showcase your luxury perfumes.", "**[Drawer-style rigid boxes](/product/rigid-drawer-boxes/):** These boxes have an inner tray that slides out of an outer sleeve. They work particularly well for gift sets that contain a perfume bottle, samples, or matching products."] },
 
   { h2: "How do Perfume Brands Use Packaging to Build Their Identity?" },
-  { p: "Perfume packaging is closely linked to how you want your customers to identify your fragrance. The bottle shape, colour, cap, and outer box become familiar parts of a brand." },
+  { p: "Perfume packaging is closely linked to how you want your customers to identify your fragrance. The bottle shape, color, cap, and outer box become familiar parts of a brand." },
   { p: "Take Chanel No. 5 as an example. Its simple rectangular bottle, clean lines, and understated black-and-white presentation have remained recognizable across generations. This shows that a perfume does not always need an unusual bottle or heavily decorated box to create a strong identity. A simple design can also become a strong part of a brand’s identity." },
-  { p: "Fragrance businesses can use the same approach when designing their packaging. Choose a bottle shape, colour combination, and box design that reflect your brand. Try to keep these elements consistent across your product range so customers can recognize your perfumes easily." },
+  { p: "Fragrance businesses can use the same approach when designing their packaging. Choose a bottle shape, color combination, and box design that reflect your brand. Try to keep these elements consistent across your product range so customers can recognize your perfumes easily." },
 
   { h2: "How to Choose the Right Perfume Packaging? Step-by-Step Explanation" },
-  { p: "It will be easier for you to choose a perfume packaging when you start with an actual product instead of looking at box design first." },
+  { p: "It will be easier for you to choose perfume packaging when you start with an actual product instead of looking at box design first." },
   { p: "**Consider the fragrance formula.** The bottle, spray pump, seals, and other components that touch the liquid must be compatible with its ingredients. A pump that works with one fragrance may not perform well with another formula." },
   { p: "**Choose the bottle size carefully.** Common perfume sizes include 30 ml, 50 ml, and 100 ml. A larger bottle usually needs more space and support because of its weight." },
   { p: "**Think about the selling method.** A perfume sold in a retail store needs an outer box that displays well on shelves. If you sell online, the packaging should also protect the glass bottle during delivery." },
@@ -64,7 +58,7 @@ const article: Article = [
   { p: "Make sure the insert holds your bottle firmly without putting pressure on the glass or spray. This protects the perfume while keeping it neatly presented inside the box." },
 
   { h2: "What Makes Perfume Packaging Look Attractive?" },
-  { p: "A perfume’s scent is invisible, so its packaging gives customers the first visual impression. The colours, typography, and surface details should give some idea of the fragrance inside." },
+  { p: "A perfume’s scent is invisible, so its packaging gives customers the first visual impression. The colors, typography, and surface details should give some idea of the fragrance inside." },
   { p: "Here are some examples you can use as inspiration:" },
   { p: "**For floral fragrances:** You can use soft pink, cream, and pastel shades with floral illustrations to suggest light, fresh scents." },
   { p: "**For woody fragrances:** Deep green, brown, charcoal, and other earthy tones suit perfumes with cedarwood, sandalwood, or patchouli notes." },
@@ -72,8 +66,8 @@ const article: Article = [
   { p: "**For luxury fragrances:** Use foil stamping, embossed logos, textured paper, or a well-designed rigid box to add details without making perfume boxes look overcrowded." },
   { p: "You can also combine finishes. For example, a matte black box with a small gold foil logo looks more balanced than covering the entire surface with metallic printing." },
 
-  { h2: "Labelling Rules for Perfume Packaging" },
-  { p: "If you are selling perfume in the US, do not focus only on the artwork. You need to leave proper space for the information required under applicable cosmetic labelling rules." },
+  { h2: "Labeling Rules for Perfume Packaging" },
+  { p: "If you are selling perfume in the US, do not focus only on the artwork. You need to leave proper space for the information required under applicable cosmetic labeling rules." },
   { p: "According to FDA guidance, cosmetic labels should include:" },
   { ul: [
     "Product identity.",
