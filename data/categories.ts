@@ -37,8 +37,8 @@ export type CategoryData = {
   products: string[]; // product slugs, in display order
   /** Short text under a product card's name, by product slug. */
   productNotes?: Record<string, string>;
-  /** Style cards with no product page of their own (they link to the quote form). */
-  customCards?: { name: string; img: string }[];
+  /** Cards with no product page of their own. Without `href` they open the quote form; with it they link to another page. */
+  customCards?: { name: string; img: string; href?: string }[];
   whyTitle: string;
   whyIntro: string;
   /** Optional bold-lead bullets under the "Why choose" intro, above the icon grid. */
@@ -50,7 +50,8 @@ export type CategoryData = {
   sections: ContentSection[];
   /** Set once the content is edited in the dashboard's block editor; used instead of contentTitle, contentIntro and sections. */
   blocks?: Article;
-  specs: SpecRow[];
+  /** Rows of the Specifications table; a page without it shows no table. */
+  specs?: SpecRow[];
   faqs: { q: string; a: string }[];
   /** Replaces the "No Minimums" badge for categories that have a minimum order (e.g. paper bags). */
   moqLabel?: string;
@@ -74,6 +75,87 @@ const baseSpecs: SpecRow[] = [
 const withSpecs = (overrides: Record<string, string>): SpecRow[] => baseSpecs.map(([k, v]) => [k, overrides[k] ?? v]);
 
 export const categories: Record<string, CategoryData> = {
+  // The Custom Boxes hub: its cards link to the other category pages instead of products, and it has no specifications table.
+  "custom-boxes": {
+    slug: "custom-boxes",
+    updated: "2026-12-11",
+    name: "Custom Boxes",
+    metaTitle: "Custom Boxes | Pack Legacy",
+    metaDescription: "Custom printed boxes for every product type, with your logo and artwork. No minimums, free design support and free shipping.",
+    h1: "Custom Boxes",
+    intro: [
+      "Impress customers and enhance the unboxing experience with custom boxes for every product type. Design custom boxes to match your product’s unique needs, and print them with your brand logo and essential information.",
+    ],
+    strong: "Request a custom quote for your custom-printed boxes and bring your packaging ideas to life with designs tailored to your products and brand.",
+    gridTitle: "Explore All Custom Boxes",
+    gridIntro: "Explore our custom packaging box solutions designed to meet every industry's unique demands.",
+    products: [],
+    customCards: [
+      { name: "Custom Mailer Boxes", img: "/images/cat-mailer.webp", href: "/mailer-boxes/" },
+      { name: "Custom Folding Cartons", img: "/images/cat-folding.webp", href: "/folding-cartons/" },
+      { name: "Custom Rigid Boxes", img: "/images/cat-rigid.webp", href: "/rigid-boxes/" },
+      { name: "Custom Retail Boxes", img: "/images/retail-boxes-pic.webp", href: "/retail-boxes/" },
+      { name: "Custom Book Boxes", img: "/images/cat-book.webp", href: "/product/book-boxes/" },
+      { name: "Custom Gift Boxes", img: "/images/cat-gift.webp", href: "/gift-boxes/" },
+      { name: "Custom Jewelry Boxes", img: "/images/custom-jewelry-box.webp", href: "/jewelry-boxes/" },
+      { name: "Custom Cosmetics Boxes", img: "/images/cat-cosmetic.webp", href: "/cosmetic-boxes/" },
+      { name: "Custom Candle Boxes", img: "/images/candle-boxes-candle.webp", href: "/candle-boxes/" },
+      { name: "Custom Soap Boxes", img: "/images/custom-soap-boxes.webp", href: "/soap-boxes/" },
+      { name: "Custom CBD Boxes", img: "/images/cat-cbd.webp", href: "/cbd-boxes/" },
+      { name: "Custom Bakery Boxes", img: "/images/cat-bakery.webp", href: "/bakery-boxes/" },
+    ],
+    whyTitle: "Why Choose Pack Legacy For Custom Boxes?",
+    whyIntro: "Pack Legacy is a leading custom box manufacturer and a top choice for brands to order custom boxes at wholesale rates. Choosing us as your packaging partner gives you various benefits, such as:",
+    contentTitle: "Custom Boxes for Every Business Need",
+    contentIntro: "",
+    sections: [],
+    // Copy from "Custom Boxes.pdf" (November 2026).
+    blocks: [
+      { h2: "Custom Boxes for Every Business Need" },
+      { p: "Design custom boxes that showcase your brand while keeping your product safe and secure. You might have a great product, but if its packaging isn't visually strong, it may not represent your brand well." },
+      { p: "Custom printed boxes can help customers recognize your products, understand their value, and remember your brand. A well-designed box can also create a better unboxing experience and make your products more appealing on store shelves and in online product photos." },
+      { h2: "Custom Printed Boxes That Protect and Promote Your Products", start: true },
+      { p: "Custom boxes do more than protect your products. They help showcase your brand, attract customers, and create a better unboxing experience. Whether you sell products in retail stores or ship orders directly to customers, the right packaging makes a difference." },
+      { p: "We offer custom box printing with your choice of colors, artwork, and logo. You can also get a free digital proof to review your design before production." },
+      { p: "Whether you need a single box or bulk packaging, we offer custom printed boxes with no minimum order quantity." },
+      { h2: "3 Main Types of Custom Boxes", start: true },
+      { p: "When it comes to custom packaging boxes, three main types suit different business needs." },
+      { p: "Here are the 3 main types of custom boxes:" },
+      { p: "**[Folding Cartons](/folding-cartons/):** Display and package cosmetics, candles, gifts, and other retail products with folding carton paperboard boxes. These boxes are easy to assemble and can be printed to match your brand." },
+      { p: "**[Custom Mailer Boxes](/mailer-boxes/):** Ship e-commerce orders in sturdy corrugated mailer boxes. Available in white or brown kraft, these boxes protect your products while giving you space to showcase your branding." },
+      { p: "**[Custom Rigid Boxes](/rigid-boxes/):** Pack luxury gifts, jewelry, cosmetics, and other premium products in sturdy custom rigid boxes. Choose from magnetic closure, two-piece, drawer, and shoulder-neck styles with custom printing and finishes to match your brand." },
+      { h2: "Benefits of Using Custom Boxes", start: true },
+      { p: "Custom boxes offer a variety of benefits beyond standard packaging. They are a perfect solution for your brand and offer opportunities for unique and memorable branding." },
+      { p: "Here are some of the key benefits of using custom boxes." },
+      { ul: ["**Build Brand Recognition:** Custom boxes let you add your logo, brand colors, and message to your packaging. This helps customers recognize your brand.", "**Keep Products Safe:** Custom boxes are made to fit your products. They help prevent damage during storage, handling, and shipping.", "**Choose Sustainable Materials:** You can select recyclable, biodegradable, or responsibly sourced materials to reduce packaging waste and meet customer preferences.", "**Improve the Unboxing Experience:** Well-designed custom boxes with logos make products look more appealing and give customers a memorable unboxing experience."] },
+      { h2: "Industries That Use Custom Printed Boxes", start: true },
+      { p: "Many industries use custom printed boxes to protect products, promote brands, and improve presentation. Some common industries include:" },
+      { ul: ["**Retail:** Retail brands use custom packaging boxes to display their products, attract customers, and build brand recognition.", "**E-commerce:** Online businesses use custom boxes to protect products during shipping and create a better unboxing experience.", "**Food and Beverage:** Food businesses use custom packaging to keep products fresh, protect them from damage, and promote their brand.", "**Electronics:** Electronics brands use custom product boxes to keep delicate items secure, organize accessories, and display product details."] },
+      { p: "Businesses across these industries can customize their boxes with different sizes, shapes, materials, printing options, and designs to meet their packaging needs." },
+      { h2: "Steps to Design Custom Packaging Boxes", start: true },
+      { p: "We understand how important it is to design the perfect custom packaging boxes, which requires careful attention to many factors." },
+      { p: "Here are the essential steps that you must use when designing custom boxes:" },
+      { ul: ["**Know Your Product:** Consider your product's size, shape, and weight before designing custom boxes. This helps you choose packaging that fits well and keeps the product secure.", "**Select Suitable Materials:** Choose packaging materials based on your product's needs, shipping conditions, and budget. Common options include cardboard, kraft, corrugated, and rigid stock.", "**Add Your Brand Details:** Use your brand colors, logo, and message in the box design. Keep the artwork clear and consistent with your brand identity.", "**Consider Sustainable Packaging:** Choose recyclable, biodegradable, or responsibly sourced materials where suitable. You can also reduce packaging waste by using the right box size and avoiding excess materials."] },
+      { h2: "Order Wholesale Custom Boxes From Pack Legacy", start: true },
+      { p: "We provide wholesale custom boxes for businesses of all sizes. With us, you can get your customized boxes at competitive prices, making it affordable for both startups and enterprises." },
+      { p: "Here’s why brands choose us:" },
+      { ul: ["No Minimum Order Quantity", "Wholesale Prices", "Fast Turnaround", "3D Design Tool", "Free Design Support", "Free Shipping"] },
+      { p: "Ready to order? Get in touch today to start customizing your boxes at wholesale rates with free shipping." },
+    ],
+    faqs: [
+      { q: "What are custom boxes?", a: "Custom boxes are specialized containers that help to advertise, protect, and ship your products effectively. You can print them with your branded artwork and custom logo to strengthen your brand identity." },
+      { q: "How do I choose the right box size for my custom box?", a: "Measure your product, including any inserts, accessories, or protective wrapping. Share these measurements and your preferred box style with us. Our team will help confirm the usable internal box dimensions and suitable clearance before you approve a sample or production. For more details, read our [box measurement guide](/blog/measure-your-box-dimensions/)." },
+      { q: "What are the most popular types of custom boxes?", a: "The most popular types of custom boxes are folding cartons for retail products, mailer boxes for shipping ecommerce products, and rigid boxes for showcasing and protecting luxury or premium items." },
+      { q: "Which custom box is perfect for shipping ecommerce items?", a: "For shipping ecommerce items, custom corrugated boxes are the best choice. The most popular choice for shipping ecommerce products is a mailer box, as it is made from corrugated materials and can protect your product while leaving a lasting impression with each delivery." },
+      { q: "Can I order a sample of my custom box?", a: "Absolutely. You can order a sample of your custom box to check the material quality, printing, finishing, and size. If you are satisfied with the result, we will start manufacturing the rest of your order." },
+      { q: "How does ordering custom boxes benefit my small business?", a: "Ordering custom boxes from Pack Legacy can benefit your small business. We offer no minimum order, no setup fees, and no die-plate charges, making it cost-effective and easy for small businesses to order from us." },
+      { q: "Which sides are printable on my box?", a: "Your box sides are fully customizable. You can choose where you want your artwork printed, such as the inside, outside, or both sides. If you need a plain custom box, we can provide that too." },
+      { q: "Do you also offer custom box inserts?", a: "Yes. We do offer custom box inserts, such as EVA foam inserts, cardboard inserts, corrugated box dividers, and packaging card inserts. You can customize your box insert size as per your product size requirements." },
+      { q: "How much do custom boxes cost?", a: "Custom box pricing depends on several factors, including size, material, style, and design complexity. There is also no extra charge for additional color prints." },
+      { q: "Can you help me with designing my box artwork?", a: "Yes. We offer dedicated design support to help you with your custom box artwork. Also, if you require a dieline template for your box, please visit our [free dieline template](/free-dieline-templates/) page. Or you can also use our 3D packaging design tool to design your custom box in real time with a 3D preview." },
+    ],
+    shareImage: "/images/pack-legacy-share.jpg",
+  },
   "food-boxes": {
     blocks: [
       { h2: "Choose the Right Food Box for What You’re Packaging" },

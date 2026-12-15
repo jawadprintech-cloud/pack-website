@@ -18,7 +18,6 @@ const pages: [string, string][] = [
   ["All Products (Shop)", "/shop/"],
   ["Industries", "/industries/"],
   ["Box By Style", "/box-by-style/"],
-  ["Custom Boxes", "/custom-boxes/"],
   ["Materials", "/materials/"],
   ["Reviews", "/reviews/"],
   ["Blog", "/blog/"],

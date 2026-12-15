@@ -27,8 +27,10 @@ export default function IndustryPage({ slug }: { slug: string }) {
     if (!p || !p.gallery[0]) return [];
     return [{ name: p.title.replace(/^Custom\s+/, ""), href: `/product/${p.slug}/`, img: p.gallery[0], note: c.productNotes?.[p.slug] }];
   });
-  // Style cards without a product page (e.g. Candle Boxes) open the quote form.
-  for (const s of c.customCards ?? []) cards.push({ name: s.name, href: "#quote", img: s.img, note: undefined });
+  // Cards without a product page open the quote form (e.g. Candle Boxes styles) or link to the page they name (Custom Boxes).
+  for (const s of c.customCards ?? []) cards.push({ name: s.name, href: s.href || "#quote", img: s.img, note: undefined });
+  // The Custom Boxes hub keeps its own breadcrumb wording, extra "Easy Reordering" benefit and FAQ heading.
+  const hub = slug === "custom-boxes";
 
   const schema = [
     breadcrumbSchema([{ name: c.name, path: `/${c.slug}/` }]),
@@ -40,18 +42,19 @@ export default function IndustryPage({ slug }: { slug: string }) {
     <>
     <JsonLd data={schema} path={`/${c.slug}/`} />
     <CategoryPage
-      crumb={c.name}
+      crumb={hub ? "Custom boxes" : c.name}
       h1={c.h1}
       intro={c.intro}
       strong={c.strong}
       takeaway={c.takeaway}
       grid={{ title: c.gridTitle, intro: c.gridIntro, cards }}
-      why={{ title: c.whyTitle, intro: c.whyIntro, bullets: c.whyBullets }}
+      why={{ title: c.whyTitle, intro: c.whyIntro, bullets: c.whyBullets, reorder: hub, headings: hub }}
       content={{ title: c.contentTitle, intro: c.contentIntro, img: c.contentImg, blocks: c.sections, article: c.blocks }}
       specs={c.specs}
       faqs={c.faqs}
       maxFaqs={c.faqs.length}
       moqLabel={c.moqLabel}
+      faqTitle={hub ? <>Frequently <em>Asked</em> Question</> : undefined}
     />
     </>
   );
