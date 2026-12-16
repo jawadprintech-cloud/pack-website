@@ -6,6 +6,7 @@
  { "page": "/product/collapsible-rigid-boxes/", "name": "Collapsible Rigid Boxes", "structure": "collapsible", "size": [300, 220, 100] },
  { "page": "/product/rigid-drawer-boxes/", "name": "Rigid Drawer Boxes", "structure": "drawerRigid", "size": [200, 120, 60] },
  { "page": "/product/presentation-boxes/", "name": "Presentation Boxes", "structure": "twoPieceRigid", "size": [320, 240, 60] },
+ { "page": "/product/flip-top-boxes/", "name": "Flip Top Boxes", "structure": "magnetic", "size": [250, 180, 80] },
  { "page": "/product/book-boxes/", "name": "Book Boxes", "structure": "book", "size": [240, 170, 60] },
 
  { "page": "/mailer-boxes/", "name": "Mailer Boxes", "structure": "mailer", "size": [250, 180, 60] },

@@ -94,7 +94,7 @@ const PRODUCT_DIELINE: Record<string, Assignment> = {
   "magnetic-closure-boxes": "magneticClosure",
   "collapsible-rigid-boxes": "collapsible",
   "book-boxes": "book",
-  "flip-top-boxes": "flipTop",
+  // flip-top-boxes: drawn as a rigid box (the Rigid Boxes page's structure) in data/dieline-templates.json (owner, 2026-12-16)
   "watch-boxes": "magneticClosure",
   "two-piece-rigid-boxes": "twoPiece",
   // Folding cartons
