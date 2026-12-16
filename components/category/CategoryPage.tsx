@@ -52,6 +52,8 @@ export type CategoryPageProps = {
   faqTitle?: ReactNode;
   /** Replaces "No Minimums"/"No MOQ" where a category has a minimum order. */
   moqLabel?: string;
+  /** The page's address ("/cosmetic-boxes/"): category pages with a dieline template offer it in the quote form. */
+  path?: string;
 };
 
 const reasons = [
@@ -117,9 +119,9 @@ export function CategoryContent({ article }: { article: Article }) {
   );
 }
 
-export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid, why, content, specs, faqs, maxFaqs, faqTitle, moqLabel }: CategoryPageProps) {
+export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid, why, content, specs, faqs, maxFaqs, faqTitle, moqLabel, path }: CategoryPageProps) {
   const isHub = crumb === "Custom boxes";
-  const dieline = categoryOffer(crumb, h1);
+  const dieline = categoryOffer(crumb, h1, path);
   const bag = isBagCategory(crumb); // Mylar Bags and Paper Bags: template wording says "bag" instead of "box"
   const hasGrid = grid.cards.length > 0;
   const allReasons = why.reorder ? [...reasons, { label: "Easy Reordering", icon: "/images/w-reorder.svg" }] : reasons;

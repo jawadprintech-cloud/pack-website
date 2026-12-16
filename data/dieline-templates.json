@@ -20,7 +20,6 @@
  { "page": "/gift-boxes/", "name": "Gift Boxes", "structure": "twoPieceFolding", "size": [200, 150, 70] },
  { "page": "/candle-boxes/", "name": "Candle Boxes", "structure": "reverseTuck", "size": [80, 80, 100] },
  { "page": "/product/pr-boxes/", "name": "PR Boxes", "structure": "mailer", "size": [300, 250, 90] },
- { "page": "/product/custom-blind-boxes/", "name": "Blind Boxes", "structure": "blindBox", "size": [70, 50, 100] },
  { "page": "/product/holographic-boxes/", "name": "Holographic Boxes", "structure": "straightTuck", "size": [60, 40, 130] },
  { "page": "/product/foiling-boxes/", "name": "Foiling Boxes", "structure": "twoPieceFolding", "size": [180, 180, 60] },
  { "page": "/apparel-boxes/", "name": "Apparel Boxes", "structure": "mailer", "size": [350, 250, 60] },
@@ -29,10 +28,7 @@
  { "page": "/display-boxes/", "name": "Display Boxes", "structure": "counterDisplay", "size": [220, 160, 110] },
  { "page": "/product/shelf-ready-boxes/", "name": "Shelf-Ready Boxes", "structure": "shelfReady", "size": [380, 250, 180] },
  { "page": "/product/pop-up-display-boxes/", "name": "Pop-Up Display Boxes", "structure": "popUpDisplay", "size": [240, 160, 70] },
- { "page": "/product/cardboard-counter-top-displays/", "name": "Counter-Top Displays", "structure": "counterDisplay", "size": [280, 180, 130] },
- { "page": "/product/dispenser-boxes/", "name": "Dispenser Boxes", "structure": "dispenser", "size": [100, 70, 160] },
  { "page": "/product/front-cut-out-display-boxes/", "name": "Front Cut-Out Display Boxes", "structure": "frontCutOut", "size": [240, 160, 140] },
- { "page": "/product/perforated-boxes/", "name": "Perforated Boxes", "structure": "perforated", "size": [160, 100, 120] },
  { "page": "/product/pdq-boxes/", "name": "PDQ Display Boxes", "structure": "pdq", "size": [300, 200, 100] },
 
  { "page": "/food-boxes/", "name": "Food Boxes", "structure": "straightTuck", "size": [120, 50, 180] },

@@ -1,21 +1,20 @@
-// The dieline templates in public/pages/dielines/ and which page's quote form downloads which one.
-// Used by /free-dieline-templates/ (the download grid) and by the quote form's "Download Templates" option: product and
-// category pages put their dieline on the quote container (data-dieline), and components/magnetic/MagneticBoxesScript.tsx
-// downloads it when the option is picked. A product uses its category's dieline unless PRODUCT_DIELINE says otherwise,
-// so new products get one automatically. null = no matching template: the form links to /free-dieline-templates/.
-// The structure (which PDF) and the displayed name are separate: { use, name } lets several products share one
-// template while each shows its own name. The shared entries in DIELINES are never renamed per product.
+// The dieline templates and which one each product and category page offers in its quote form ("Download Templates").
+// Used by /free-dieline-templates/ (the download grid of the shared templates in public/pages/dielines/) and by product
+// and category pages: they put their offer on the quote container (data-dieline) and components/quote/DielinePopup.tsx
+// shows it (View PDF / Download PDF).
 //
-// Product templates (2026-12-15): the pages listed in data/dieline-templates.json have their own PDF, drawn for that
-// product by scripts/dielines.mjs (npm run dielines) and saved as public/pages/dielines/templates/<name>-dieline-template.pdf.
-// They come first; every other page keeps the shared template described above. A product can also carry its own PDF,
-// uploaded in the dashboard (Product → Media → Dieline template), which wins over both.
-// The quote form's "Download Templates" option opens components/quote/DielinePopup.tsx with the page's offer.
+// Every page's PDF carries that page's own name (the product title or the category heading from the dashboard): on the
+// sheet, in the PDF's title, in the popup and in the saved file name. app/pages/dielines builds it, one per page, at
+// /pages/dielines/<page path>/<name>-dieline-template.pdf. What it is built from:
+// - Pages listed in data/dieline-templates.json: drawn for that page's structure and sample size (lib/dieline-pdf/generator.mjs).
+// - Every other page: the shared template from the tables below, with the page's name put on it (lib/dieline-pdf/shared.ts).
+//   A product uses its category's template unless PRODUCT_DIELINE says otherwise, so a new product gets one automatically.
+//   null = no matching template: the form links to /free-dieline-templates/.
+// - A PDF uploaded for a product in the dashboard (Product → Media → Dieline template) is offered as it is, under the
+//   product's name.
 import templates from "@/data/dieline-templates.json";
 
 export type Dieline = { name: string; file: string; img: string; text: string };
-/** A template as one page offers it: the shared structure plus the name shown for that page. */
-export type PageDieline = { dieline: Dieline; name: string; named: boolean };
 
 export const DIELINES = {
   mailer: { name: "Mailer Boxes", file: "Mailer-Box-Dieline", img: "/images/mailer-box-dieline.webp", text: "Mailer boxes are perfect for e-commerce packaging, offering durability and a self-locking design. These customizable boxes protect products during shipping while enhancing your brand unboxing experience." },
@@ -41,13 +40,18 @@ const PAGE_TEMPLATES = {
   book: { name: "Book Box", file: "Book-Box-Dieline", img: "", text: "" },
   flipTop: { name: "Flip Top Box", file: "Flip-Top-Box-Dieline", img: "", text: "" },
   display: { name: "Display Box", file: "Display-Box-Dieline", img: "", text: "" },
+  // The owner's own PDFs (2026-12-16)
+  blindBox: { name: "Blind Box", file: "Blind-Box-Dieline", img: "", text: "" },
+  counterDisplay: { name: "Counter Display Box", file: "Counter-Display-Box-Dieline", img: "", text: "" },
+  dispenserDisplay: { name: "Dispenser Display Box", file: "Dispenser-Display-Box-Dieline", img: "", text: "" },
+  perforatedDisplay: { name: "Perforated Display Box", file: "Perforated-Display-Box-Dieline", img: "", text: "" },
 } satisfies Record<string, Dieline>;
 
 const ALL_TEMPLATES = { ...DIELINES, ...PAGE_TEMPLATES };
 type DielineKey = keyof typeof ALL_TEMPLATES;
 
-/** A template assignment: a key, null (none), or { use, name } to show a page's own name on a shared template. */
-type Assignment = DielineKey | null | { use: DielineKey | null; name: string };
+/** A template assignment: a key, or null (none). The name shown is always the page's own. */
+type Assignment = DielineKey | null;
 
 /** Category name → the template that fits most of its boxes. */
 const CATEGORY_DIELINE: Record<string, Assignment> = {
@@ -64,7 +68,7 @@ const CATEGORY_DIELINE: Record<string, Assignment> = {
   "Apparel Boxes": "mailer",
   "Display Boxes": "mailer", // roll-end tuck-front counter displays
   "Gift Boxes": "twoPiece",
-  "Rigid Boxes": { use: "magneticClosure", name: "Custom Rigid Boxes" }, // owner: the Rigid Boxes page uses the magnetic closure structure; two-piece is never a fallback
+  "Rigid Boxes": "magneticClosure", // owner: the Rigid Boxes page uses the magnetic closure structure; two-piece is never a fallback
   "Jewelry Boxes": "twoPiece",
   "Box By Styles": "autoLock",
   "Mylar Bags": null,
@@ -74,24 +78,24 @@ const CATEGORY_DIELINE: Record<string, Assignment> = {
 
 /** Products whose style differs from their category's usual one. */
 const PRODUCT_DIELINE: Record<string, Assignment> = {
-  // Mailer box structure, shown under each product's own name (owner, 2026-12-08)
-  "pr-boxes": { use: "mailer", name: "PR Boxes" },
-  "white-mailer-boxes": { use: "mailer", name: "White Mailer Boxes" },
-  "black-mailer-boxes": { use: "mailer", name: "Black Mailer Boxes" },
-  "colored-mailer-boxes": { use: "mailer", name: "Colored Mailer Boxes" },
-  "corrugated-mailer-boxes": { use: "mailer", name: "Corrugated Mailer Boxes" },
-  "literature-mailer-boxes": { use: "mailer", name: "Literature Mailer Boxes" },
-  // Owner's mapping (2026-12-08): each product's own structure, shown under its own name
-  "subscription-boxes": { use: "magneticClosure", name: "Subscription Boxes" }, // Rigid Boxes structure (same as the Rigid Boxes page)
-  "display-mailer-boxes": { use: "display", name: "Display Mailer Boxes" },
-  "shoulder-neck-rigid-boxes": { use: "shoulderNeck", name: "Shoulder Neck Rigid Boxes" },
-  "rigid-drawer-boxes": { use: "rigidDrawer", name: "Custom Rigid Drawer Boxes" },
-  "match-slide-boxes": { use: "matchSlide", name: "Match Slide Boxes" },
-  "magnetic-closure-boxes": { use: "magneticClosure", name: "Custom Magnetic Closure Boxes" },
-  "collapsible-rigid-boxes": { use: "collapsible", name: "Collapsible Rigid Boxes" },
-  "book-boxes": { use: "book", name: "Custom Book Boxes" },
-  "flip-top-boxes": { use: "flipTop", name: "Custom Flip Top Boxes" },
-  "watch-boxes": { use: "magneticClosure", name: "Custom Watch Boxes" },
+  // Mailer box structure (owner, 2026-12-08)
+  "pr-boxes": "mailer",
+  "white-mailer-boxes": "mailer",
+  "black-mailer-boxes": "mailer",
+  "colored-mailer-boxes": "mailer",
+  "corrugated-mailer-boxes": "mailer",
+  "literature-mailer-boxes": "mailer",
+  // Owner's mapping (2026-12-08): each product's own structure
+  "subscription-boxes": "magneticClosure", // Rigid Boxes structure (same as the Rigid Boxes page)
+  "display-mailer-boxes": "display",
+  "shoulder-neck-rigid-boxes": "shoulderNeck",
+  "rigid-drawer-boxes": "rigidDrawer",
+  "match-slide-boxes": "matchSlide",
+  "magnetic-closure-boxes": "magneticClosure",
+  "collapsible-rigid-boxes": "collapsible",
+  "book-boxes": "book",
+  "flip-top-boxes": "flipTop",
+  "watch-boxes": "magneticClosure",
   "two-piece-rigid-boxes": "twoPiece",
   // Folding cartons
   "123-bottom-boxes": "snapLock",
@@ -126,15 +130,16 @@ const PRODUCT_DIELINE: Record<string, Assignment> = {
   "cbd-medicine-boxes": "reverseTuck",
   // Gift
   "die-cut-boxes": "mailer",
-  "custom-blind-boxes": "reverseTuck",
+  "custom-blind-boxes": "blindBox", // owner's PDF (2026-12-16)
   // Apparel
   "dress-boxes": "twoPiece",
   "shirt-boxes": "twoPiece",
   "hat-boxes": "twoPiece",
   // Display
-  "dispenser-boxes": "reverseTuck",
+  "dispenser-boxes": "dispenserDisplay", // owner's PDF (2026-12-16)
+  "cardboard-counter-top-displays": "counterDisplay", // owner's PDF (2026-12-16)
   "double-wall-display-lid": "twoPiece",
-  "perforated-boxes": "shipping",
+  "perforated-boxes": "perforatedDisplay", // owner's PDF (2026-12-16)
   "shelf-ready-boxes": "shipping",
   "pdq-boxes": "shipping",
   // Candle
@@ -146,63 +151,56 @@ const categoryKey = (name = "") => name.replace(/\s+Custom$/i, "").trim();
 
 export const dielineUrl = (d: Dieline) => `/pages/dielines/${d.file}.pdf`;
 
-/** Without its own name, a page shows the template's name in the singular ("Mailer Box"), as before. */
-const pick = (a: Assignment | undefined): PageDieline | null => {
-  if (!a) return null;
-  if (typeof a === "string") return { dieline: ALL_TEMPLATES[a], name: ALL_TEMPLATES[a].name.replace(/es$/, ""), named: false };
-  return a.use ? { dieline: ALL_TEMPLATES[a.use], name: a.name, named: true } : null;
-};
+const pick = (a: Assignment | undefined): Dieline | null => (a ? ALL_TEMPLATES[a] : null);
 
-export function dielineForCategory(name: string): PageDieline | null {
+/** The shared template a category page uses, by its name ("Cosmetic Boxes"). */
+export function dielineForCategory(name: string): Dieline | null {
   return pick(CATEGORY_DIELINE[categoryKey(name)]);
 }
 
-export function dielineForProduct(slug: string, category = ""): PageDieline | null {
+/** The shared template a product uses: its own entry in PRODUCT_DIELINE, else its category's. */
+export function dielineForProduct(slug: string, category = ""): Dieline | null {
   return slug in PRODUCT_DIELINE ? pick(PRODUCT_DIELINE[slug]) : dielineForCategory(category);
 }
-
-/** The downloaded file is saved under the page's own name ("White Mailer Boxes" → White-Mailer-Boxes-Dieline.pdf);
- *  the shared PDF on the server keeps its name. */
-const dielineFileName = (name: string) => `${name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}-Dieline.pdf`;
 
 /** What a page's quote form offers: the PDF, the popup's title and the name the download is saved under. */
 export type DielineOffer = { url: string; title: string; file: string };
 
-/** "Shoulder & Neck Boxes" → shoulder-neck-boxes-dieline-template.pdf (the same rule as scripts/dielines.mjs). */
+/** "Custom Shoulder & Neck Boxes" → custom-shoulder-neck-boxes-dieline-template.pdf (the rule lib/dieline-pdf/generator.mjs prints). */
 export const templateFileName = (name: string) =>
   `${name.toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}-dieline-template.pdf`;
-const TEMPLATE_DIR = "/pages/dielines/templates/";
-const PAGE_TEMPLATE = new Map(templates.map((t) => [t.page, t.name]));
 /** A dieline uploaded in the dashboard: a PDF inside /pages/dielines/. Anything else is ignored. */
 export const isDielinePath = (v: unknown): v is string => typeof v === "string" && /^\/pages\/dielines\/[\w\-./%]+\.pdf$/i.test(v) && !v.includes("..");
 
-/** The built-in template for a page, if it has one of its own. */
-export function productTemplate(path: string): DielineOffer | null {
-  const name = PAGE_TEMPLATE.get(path);
-  return name ? { url: TEMPLATE_DIR + templateFileName(name), title: `${name} Dieline Template`, file: templateFileName(name) } : null;
+/** What a page's PDF is built from: drawn for the page (data/dieline-templates.json) or a shared template with its name put on. */
+export type DielineSource = { kind: "drawn"; structure: string; size: number[] } | { kind: "shared"; file: string };
+const DRAWN = new Map(templates.map((t) => [t.page, t]));
+
+/** path: the page's address ("/product/cream-boxes/"). fallback: its shared template (dielineForProduct / dielineForCategory). */
+export function dielineSource(path: string, fallback: Dieline | null): DielineSource | null {
+  const own = DRAWN.get(path);
+  if (own) return { kind: "drawn", structure: own.structure, size: own.size };
+  return fallback ? { kind: "shared", file: fallback.file } : null;
 }
+
+/** The address of a page's own PDF: /pages/dielines/product/cream-boxes/custom-cream-boxes-dieline-template.pdf. */
+export const pageDielineUrl = (path: string, name: string) => `/pages/dielines${path}${templateFileName(name)}`;
 
 /**
- * The dieline a page offers. path: the page's address. fallback: the shared template from the tables above.
- * pageName: the product title or category heading. custom: a PDF uploaded for this product in the dashboard.
+ * The dieline a page offers. path: the page's address. fallback: its shared template.
+ * pageName: the product title or category heading, as the dashboard has it. custom: a PDF uploaded for this product.
  */
-export function dielineOffer(path: string, fallback: PageDieline | null, pageName = "", custom?: string): DielineOffer | null {
-  const own = productTemplate(path);
-  if (isDielinePath(custom)) {
-    const name = PAGE_TEMPLATE.get(path) || pageName.trim() || "Box";
-    return { url: custom, title: `${name} Dieline Template`, file: templateFileName(name) };
-  }
-  if (own) return own;
-  if (!fallback) return null;
-  // Shared templates keep their own name in the title and are saved under the page's name, as before.
-  const fileName = fallback.named ? fallback.name : pageName.trim() || fallback.dieline.name;
-  return { url: dielineUrl(fallback.dieline), title: `${fallback.name} Dieline Template`, file: dielineFileName(fileName) };
+export function dielineOffer(path: string, fallback: Dieline | null, pageName: string, custom?: string): DielineOffer | null {
+  const name = pageName.trim();
+  if (!name) return null;
+  const named = { title: `${name} Dieline Template`, file: templateFileName(name) };
+  if (isDielinePath(custom)) return { url: custom, ...named };
+  return dielineSource(path, fallback) ? { url: pageDielineUrl(path, name), ...named } : null;
 }
 
-/** Category pages are found by their heading in the menu ("Rigid Boxes"), because they do not know their own address. */
-export function categoryOffer(crumb: string, pageName = ""): DielineOffer | null {
-  const own = templates.find((t) => !t.page.startsWith("/product/") && t.name === categoryKey(crumb));
-  return dielineOffer(own?.page || "", dielineForCategory(crumb), pageName);
+/** A category page's offer. crumb: its name in the menu ("Cosmetic Boxes"); path: its address ("/cosmetic-boxes/"). */
+export function categoryOffer(crumb: string, pageName: string, path?: string): DielineOffer | null {
+  return path ? dielineOffer(path, dielineForCategory(crumb), pageName) : null;
 }
 
 /** Attributes for the quote container, read by MagneticBoxesScript (the hint under the design options). */

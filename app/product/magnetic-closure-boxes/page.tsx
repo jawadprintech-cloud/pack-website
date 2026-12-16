@@ -38,7 +38,8 @@ const schema = [
   faqSchema(pageFaqs),
 ].filter(Boolean) as Record<string, unknown>[];
 
-const dieline = dielineOffer(PATH, dielineForProduct("magnetic-closure-boxes", "Rigid Boxes"), "Custom Magnetic Closure Boxes", getProduct("magnetic-closure-boxes")?.dieline);
+const product = getProduct("magnetic-closure-boxes");
+const dieline = dielineOffer(PATH, dielineForProduct("magnetic-closure-boxes", "Rigid Boxes"), product?.title || "Custom Magnetic Closure Boxes", product?.dieline);
 
 export default function ProductPage() {
   return (

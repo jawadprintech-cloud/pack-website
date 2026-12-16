@@ -54,6 +54,7 @@ export default function IndustryPage({ slug }: { slug: string }) {
       faqs={c.faqs}
       maxFaqs={c.faqs.length}
       moqLabel={c.moqLabel}
+      path={`/${c.slug}/`}
       faqTitle={hub ? <>Frequently <em>Asked</em> Question</> : undefined}
     />
     </>
