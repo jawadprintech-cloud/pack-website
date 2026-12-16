@@ -45,6 +45,9 @@ const PAGE_TEMPLATES = {
   counterDisplay: { name: "Counter Display Box", file: "Counter-Display-Box-Dieline", img: "", text: "" },
   dispenserDisplay: { name: "Dispenser Display Box", file: "Dispenser-Display-Box-Dieline", img: "", text: "" },
   perforatedDisplay: { name: "Perforated Display Box", file: "Perforated-Display-Box-Dieline", img: "", text: "" },
+  mylarBag: { name: "Mylar Bag", file: "Mylar-Bag-Dieline", img: "", text: "" },
+  mylarBagWindow: { name: "Mylar Bag With Window", file: "Mylar-Bag-Window-Dieline", img: "", text: "" },
+  coffeeBag: { name: "Coffee Packaging Bag", file: "Coffee-Bag-Dieline", img: "", text: "" },
 } satisfies Record<string, Dieline>;
 
 const ALL_TEMPLATES = { ...DIELINES, ...PAGE_TEMPLATES };
@@ -71,7 +74,7 @@ const CATEGORY_DIELINE: Record<string, Assignment> = {
   "Rigid Boxes": "magneticClosure", // owner: the Rigid Boxes page uses the magnetic closure structure; two-piece is never a fallback
   "Jewelry Boxes": "twoPiece",
   "Box By Styles": "autoLock",
-  "Mylar Bags": null,
+  "Mylar Bags": "mylarBag", // owner's PDF (2026-12-16): the category page and Die Cut Mylar Bags
   "Paper Bags": null,
   "Packaging Inserts": null,
 };
@@ -128,6 +131,9 @@ const PRODUCT_DIELINE: Record<string, Assignment> = {
   "cbd-pre-roll-display-boxes": "mailer",
   "custom-cigar-boxes": "twoPiece",
   "cbd-medicine-boxes": "reverseTuck",
+  // Mylar bags: owner's PDFs (2026-12-16)
+  "mylar-bags-with-window": "mylarBagWindow",
+  "coffee-packaging-bags": "coffeeBag",
   // Gift
   "die-cut-boxes": "mailer",
   "custom-blind-boxes": "blindBox", // owner's PDF (2026-12-16)

@@ -7,7 +7,7 @@
 // - "rigid": the sheets drawn from the box editor (Magnetic Closure, Book …). Their heading ("Magnetic Closure Box Dieline")
 //   is taken out of the page (so it is not found by search or copy either) and the page's name is written in its place,
 //   at the same position and size.
-// - "top": the owner's sheets with only the logo at the top (Blind, Counter Display, Dispenser, Perforated). The name goes
+// - "top": the owner's sheets with only the logo at the top (Blind, Counter Display, Dispenser, Perforated, the bags). The name goes
 //   in the empty top-left corner, above the drawing.
 // - "badge": the owner's Display Box sheet. Its red "Display Box" tab is redrawn with the page's name.
 // A shared file that is not listed here (a new one) keeps its drawing as it is and only gets the page's name as its title.
@@ -46,6 +46,9 @@ const LAYOUTS: Record<string, Layout> = {
   "Counter-Display-Box-Dieline": { kind: "top" },
   "Dispenser-Display-Box-Dieline": { kind: "top" },
   "Perforated-Display-Box-Dieline": { kind: "top" },
+  "Mylar-Bag-Dieline": { kind: "top" },
+  "Mylar-Bag-Window-Dieline": { kind: "top" },
+  "Coffee-Bag-Dieline": { kind: "top" },
 };
 
 const INK = rgb(0.0667, 0.0667, 0.0667); // the rigid sheets' heading colour
