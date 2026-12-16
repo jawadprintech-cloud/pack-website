@@ -1955,7 +1955,7 @@ export const categories: Record<string, CategoryData> = {
         after: ["Simply get your free quote now for custom folding cartons tailored to your product and brand!"],
       },
     ],
-    specs: withSpecs({ Material: "SBS paperboard, unbleached kraft, folding box board", Shipping: "Standard (Free Shipping) and Rush" }),
+    specs: withSpecs({ Material: "SBS, FBB, kraft paperboard", Shipping: "Standard (Free Shipping) and Rush" }),
     faqs: [
       { q: "What materials do you use to manufacture folding cartons?", a: "We manufacture folding cartons from high-quality materials, including SBS paperboard, unbleached kraft, and folding box board." },
       { q: "How to get a discount for custom folding cartons?", a: "You can get a lower per-unit price and a special discount by ordering custom folding cartons in bulk." },
