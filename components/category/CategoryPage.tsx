@@ -54,6 +54,8 @@ export type CategoryPageProps = {
   moqLabel?: string;
   /** The page's address ("/cosmetic-boxes/"): category pages with a dieline template offer it in the quote form. */
   path?: string;
+  /** The quote form in Poppins, as on the product pages (styles/custom-boxes.css). */
+  quotePoppins?: boolean;
 };
 
 const reasons = [
@@ -119,7 +121,7 @@ export function CategoryContent({ article }: { article: Article }) {
   );
 }
 
-export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid, why, content, specs, faqs, maxFaqs, faqTitle, moqLabel, path }: CategoryPageProps) {
+export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid, why, content, specs, faqs, maxFaqs, faqTitle, moqLabel, path, quotePoppins }: CategoryPageProps) {
   const isHub = crumb === "Custom boxes";
   const dieline = categoryOffer(crumb, h1, path);
   const bag = isBagCategory(crumb); // Mylar Bags and Paper Bags: template wording says "bag" instead of "box"
@@ -170,7 +172,7 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
               )}
             </section>
 
-            <div className="plmb cb-quote" id="quote" tabIndex={-1} {...dielineAttrs(dieline)} dangerouslySetInnerHTML={{ __html: categoryQuotePanel(crumb) }} suppressHydrationWarning />
+            <div className={quotePoppins ? "plmb cb-quote cb-quote-poppins" : "plmb cb-quote"} id="quote" tabIndex={-1} {...dielineAttrs(dieline)} dangerouslySetInnerHTML={{ __html: categoryQuotePanel(crumb) }} suppressHydrationWarning />
 
             {hasGrid && <section className="cb-categories" id="categories" aria-labelledby="cb-cat-title">
               <div className="cb-section-head">

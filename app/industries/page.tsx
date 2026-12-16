@@ -80,7 +80,7 @@ export default function IndustriesPage() {
               </div>
             </section>
 
-            <div className="plmb cb-quote" id="quote" tabIndex={-1} dangerouslySetInnerHTML={{ __html: quotePanelMarkup }} suppressHydrationWarning />
+            <div className="plmb cb-quote cb-quote-poppins" id="quote" tabIndex={-1} dangerouslySetInnerHTML={{ __html: quotePanelMarkup }} suppressHydrationWarning />
 
             <section className="cb-categories ind-grid" id="categories" aria-labelledby="ind-grid-title">
               <div className="ind-grid-head">

@@ -19,6 +19,9 @@ export function industryMetadata(slug: string): Metadata {
   });
 }
 
+/** Category pages whose quote form uses Poppins, like the product pages (owner, 2026-12-16). */
+const POPPINS_QUOTE = new Set(["food-boxes", "retail-boxes", "bakery-boxes", "cbd-boxes", "gift-boxes", "cosmetic-boxes", "apparel-boxes", "jewelry-boxes"]);
+
 export default function IndustryPage({ slug }: { slug: string }) {
   const c = categories[slug];
   // Products in the order listed for this industry; skip any not in the catalog.
@@ -55,6 +58,7 @@ export default function IndustryPage({ slug }: { slug: string }) {
       maxFaqs={c.faqs.length}
       moqLabel={c.moqLabel}
       path={`/${c.slug}/`}
+      quotePoppins={POPPINS_QUOTE.has(c.slug)}
       faqTitle={hub ? <>Frequently <em>Asked</em> Question</> : undefined}
     />
     </>

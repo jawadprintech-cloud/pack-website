@@ -66,6 +66,11 @@
 }
 .plcb .cb-hero { grid-area: hero; padding-top: 4px; }
 .plcb .cb-quote { grid-area: quote; align-self: stretch; background: transparent; outline: none; }
+/* Quote forms in Poppins, as on the product pages (styles/product-typography.css): the same rule, so every part of the
+   form (title, labels, fields, placeholders, options, buttons, messages) matches; sizes and weights are unchanged.
+   Pages opt in with .cb-quote-poppins (components/category/IndustryPage.tsx, app/industries/page.tsx). */
+.cb-quote-poppins,
+.cb-quote-poppins * { font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif !important; }
 .plcb .cb-categories { grid-area: cats; padding-block: var(--section-y) 0; }
 
 .plcb .cb-hero h1 { font-size: clamp(1.9rem, 2.5vw, 2.75rem); font-weight: 700; line-height: 1.1; margin-bottom: 14px; }
