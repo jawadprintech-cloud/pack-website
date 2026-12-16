@@ -1454,7 +1454,7 @@ export const categories: Record<string, CategoryData> = {
       }
     ],
     specs: withSpecs({
-      Material: "Paperboard, chipboard",
+      Material: "Greyboard, chipboard, rigid board",
       "Stock Thickness": "60pt to 80pt",
       Inserts: "Foam, EVA, cardboard",
       Shipping: "Standard (Free Shipping) and Rush",
