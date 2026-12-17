@@ -73,11 +73,6 @@ const Arrow = ({ size = 14 }: { size?: number }) => (
 const Html = ({ as: Tag = "p", html, className, align }: { as?: "p" | "h2" | "h3" | "h4" | "li" | "span"; html: string; className?: string; align?: Align }) => (
   <Tag className={className} style={align && { textAlign: align }} dangerouslySetInnerHTML={{ __html: html }} />
 );
-const ArrowDown = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide-arrow-down" aria-hidden="true">
-    <path d="M12 5v14" /><path d="m19 12-7 7-7-7" />
-  </svg>
-);
 /** Hero copy: tags stripped (entities kept), cut at a sentence end to about `max` characters. */
 function brief(html: string, max = 200, skip = 0) {
   const text = html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().slice(skip).trim();
@@ -305,7 +300,6 @@ export default function ProductPage({ product: p }: { product: Product }) {
                   <aside className="takeaway">
                     <div className="takeaway-title">Key Takeaway</div>
                     <p>{takeaway}</p>
-                    <a href="#materials" className="text-link">Explore your packaging options <ArrowDown /></a>
                   </aside>
                 </div>
                 <div className="hero-copy">
