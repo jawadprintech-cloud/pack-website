@@ -127,9 +127,21 @@ const MATERIAL_NOTES: [RegExp, string][] = [
   [/cardboard/i, "Versatile board that can be cut and folded into many box styles."],
 ];
 
-/** The product's materials, read from its "Material" spec so the cards always match the spec table. The quote form uses them too, except for bags (BAG_MATERIALS). */
+/** Material cards and quote form options for these rigid box pages, kept as they were when the owner changed only the
+ *  "At a glance" Material row to "Greyboard, Chipboard, Rigid Board" (2026-12-17, owner request). */
+const RIGID_CARD_MATERIALS = "Paperboard, Cardboard, Kraft, Corrugated, Rigid Stock";
+const CARD_MATERIALS: Record<string, string> = {
+  ...Object.fromEntries(
+    ["two-piece-rigid-boxes", "shoulder-neck-rigid-boxes", "rigid-drawer-boxes", "book-boxes", "match-slide-boxes", "watch-boxes"].map((slug) => [slug, RIGID_CARD_MATERIALS])
+  ),
+  "flip-top-boxes": "Cardboard, Kraft, Corrugated, Rigid Stock",
+  "collapsible-rigid-boxes": "Greyboard, chipboard, rigid board",
+};
+
+/** The product's materials for the cards and the quote form (not bags, which use BAG_MATERIALS): its CARD_MATERIALS entry
+ *  if it has one, otherwise its "Material" spec, so the cards match the spec table. */
 function materialsFor(p: Product) {
-  const names = (spec(p, /^materials?$/i) || "")
+  const names = (CARD_MATERIALS[p.slug] ?? spec(p, /^materials?$/i) ?? "")
     .split(/\s*(?:,|\.\s|\band\b)\s*/)
     .filter(Boolean)
     .map((n) => n[0].toUpperCase() + n.slice(1));
