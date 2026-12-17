@@ -105,6 +105,12 @@ const nextConfig = {
       { source: "/pages/dielines/:path*", has: [{ type: "query", key: "download" }], headers: [{ key: "Content-Disposition", value: "attachment" }] },
       // Font files never change under the same name (styles/fonts.css): cache them for a year.
       { source: "/fonts/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      // Images: cache for a day, so browsers and Googlebot stop re-checking them on every visit. Not longer, because the
+      // admin's "Replace file" keeps the same file name; a replaced image shows everywhere within 24 hours.
+      ...["/images/:path*", "/thumbs/:path*", "/uploads/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+      })),
     ];
   },
 };
