@@ -87,7 +87,6 @@ function StyleGrid({ items }: { items: [string, string][] }) {
             <span className="cb-card-body">
               <span className="cb-card-top">
                 <span className="cb-cat-name">{c.name}</span>
-                <span className="cb-badge">Instock</span>
               </span>
               <span className="cb-chips">
                 <span className="cb-chip"><span className="cb-chip-icon" aria-hidden="true" />No MOQ</span>

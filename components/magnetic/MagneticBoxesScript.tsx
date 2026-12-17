@@ -186,7 +186,7 @@ export default function MagneticBoxesScript() {
         // Only name, email and phone are required on quote forms; artwork is always optional.
         file.required = false;
         uploadText.firstChild!.nodeValue = attachment ? attachment.name : "Attach artwork";
-        uploadText.querySelector("small")!.textContent = "PDF, PNG or JPG, up to 4 MB · Optional";
+        uploadText.querySelector("small")!.textContent = attachment ? "Click to replace · PDF, PNG or JPG, up to 4 MB" : "PDF, PNG or JPG, up to 4 MB · Optional";
         hint.textContent = required ? "Attach your print artwork now, or send it later." : "Our team can help prepare the design for print.";
         if (design === "Download templates") {
           const link = document.createElement("a");
@@ -215,6 +215,29 @@ export default function MagneticBoxesScript() {
       const dieline = dielineEl ? { url: dielineEl.dataset.dieline!, name: dielineEl.dataset.dielineName || "dieline template" } : null;
 
       form.querySelectorAll('input[name="design"]').forEach((i) => i.addEventListener("change", updateArtwork, opts));
+
+      // "Upload PDF File" opens the file picker straight away, not just the upload box. The picker must open
+      // inside the click itself (browsers block it later), so the upload box is shown first and the input clicked here.
+      const uploadChoice = form.querySelector<HTMLInputElement>('input[name="design"][value="Upload my artwork"]');
+      const openPicker = () => {
+        uploadGroup.hidden = false;
+        file.click();
+      };
+      uploadChoice?.closest("label")?.addEventListener("click", (e) => {
+        // A click on the label also sends a click to its radio; open the picker once, for the label's click.
+        // Arrow keys that move through the choices click the radio only, so they don't open the picker.
+        if (e.target === uploadChoice) return;
+        openPicker();
+      }, opts);
+      uploadChoice?.addEventListener("keydown", (e) => {
+        if (e.key !== " " && e.key !== "Enter") return;
+        e.preventDefault();
+        if (!uploadChoice.checked) {
+          uploadChoice.checked = true;
+          uploadChoice.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        openPicker();
+      }, opts);
       root.querySelector('.options a[href="#quote"]')?.addEventListener("click", () => {
         const design = designField();
         if (design) design.value = "Design support";

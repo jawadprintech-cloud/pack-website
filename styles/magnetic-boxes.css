@@ -296,7 +296,6 @@
 .plmb .quote-info{display:inline-flex;color:var(--muted);cursor:help}
 .plmb .quote-heading-text p{margin:3px 0 0;font-size:clamp(.65rem,.69vw,.79rem);font-weight:700}
 .plmb .quote-heading-price{display:flex;align-items:flex-end;gap:10px;flex-shrink:0}
-.plmb .quote-stock{font-size:.9rem;font-weight:800;font-style:italic;color:var(--green);text-decoration:underline;text-underline-offset:2px;white-space:nowrap;margin-bottom:3px}
 .plmb .quote-panel .design-hint{display:none}
 .plmb .quote-panel .quote-form{border:0;box-shadow:none;padding:0}
 .plmb .quote-panel .quote-form :is(label,legend){font-size:clamp(.65rem,.69vw,.79rem)}
@@ -632,14 +631,14 @@
 .plmb .quote-panel .quote-heading .quote-heading-title{font-weight:700;letter-spacing:-.02em}
 .plmb .quote-panel .quote-heading-text p{margin-top:7px;font-weight:500}
 .plmb .quote-panel .quote-info{color:#555}
-.plmb .quote-panel .quote-stock{font-size:.8rem;font-weight:700;margin-bottom:2px}
 .plmb .quote-panel .starting-price>span{font-size:.5rem;font-style:italic;font-weight:700;text-align:left}
 .plmb .quote-panel .price-line{display:flex;align-items:baseline;gap:2px}
 .plmb .quote-panel .price-line strong{color:#ff4343;font-size:clamp(1.1rem,1.3vw,1.45rem);font-weight:800;letter-spacing:-.02em}
 .plmb .quote-panel .price-line small{font-size:.55rem;font-style:italic;font-weight:700}
 .plmb .quote-panel .price-line .quote-info{align-self:center;margin-left:1px}
 /* Price info button and its note (MagneticBoxesScript opens it on click or tap) */
-.plmb .quote-panel .starting-price{position:relative}
+.plmb .quote-panel .starting-price{position:relative;display:flex;align-items:baseline;gap:4px}
+.plmb .quote-panel .starting-price>span{white-space:nowrap}
 .plmb button.quote-info{display:inline-grid;place-items:center;width:18px;height:18px;margin:-4px -4px -4px -3px;padding:0;border:0;border-radius:50%;background:none;color:#555;cursor:pointer;font:inherit}
 .plmb button.quote-info:hover,.plmb button.quote-info[aria-expanded=true]{color:#0b8743}
 .plmb button.quote-info:focus-visible{outline:2px solid #0b8743;outline-offset:1px}

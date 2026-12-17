@@ -191,7 +191,6 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
                       <span className="cb-card-body">
                         <span className="cb-card-top">
                           <span className="cb-cat-name">{c.name}</span>
-                          <span className="cb-badge">Instock</span>
                         </span>
                         {c.note && <span className="cb-card-note">{c.note}</span>}
                         <span className="cb-chips">

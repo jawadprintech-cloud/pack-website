@@ -200,7 +200,6 @@
   transition: background-color 0.2s, color 0.2s;
 }
 .plh .h-chip-icon { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: var(--h-green); color: #fff; transition: transform 0.3s, background-color 0.2s, color 0.2s; }
-.plh .h-badge { margin-left: auto; padding: 2px 8px; border-radius: 3px; background: var(--h-green); color: #fff; font-size: 0.62rem; font-weight: 700; font-style: italic; }
 @keyframes h-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* Builder */
@@ -617,7 +616,7 @@
      (photo, name with a short green underline, No MOQ / Free Shipping chips). Tag, description, arrow and badge are hidden. */
   .plh .h-format-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
   .plh .h-format-card { border: 1px solid #e3e8e4; box-shadow: 0 2px 8px rgba(20, 32, 26, 0.08); }
-  .plh .h-format-tag, .plh .h-format-desc, .plh .h-format-title svg, .plh .h-format-chips .h-badge { display: none; }
+  .plh .h-format-tag, .plh .h-format-desc, .plh .h-format-title svg { display: none; }
   .plh .h-format-body { gap: 8px; padding: 10px 10px 12px; }
   .plh .h-format-title { position: relative; display: block; padding-bottom: 6px; font-size: 0.95rem; font-weight: 700; letter-spacing: 0; line-height: 1.25; }
   .plh .h-format-title::after { content: ""; position: absolute; left: 0; bottom: 0; width: 28px; height: 2px; border-radius: 2px; background: var(--h-green); }

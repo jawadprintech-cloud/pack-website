@@ -62,8 +62,6 @@
 @keyframes shop-in { from { opacity: 0; transform: translateY(8px); } }
 .plcb .shop-more { margin-top: 22px; text-align: center; }
 .plcb .shop-more a, .plcb .shop-empty a { color: #14743c; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-/* custom-boxes.css reuses .cb-badge for a corner ribbon; on the cards it sits beside the name. */
-.plcb .shop-tabs .cb-badge { position: static; padding: 3px 9px; border-radius: 4px; background: var(--cb-green); font-size: 0.72rem; font-weight: 700; font-style: italic; }
 
 /* Builder banner borrowed from the home page; closing banner */
 .shop-builder { padding-block: calc(var(--section-y) * 1.4) 0; background: transparent; }

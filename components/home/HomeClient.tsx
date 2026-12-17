@@ -170,7 +170,6 @@ export function FormatGrid() {
                 <span className="h-format-chips">
                   <span className="h-chip"><span className="h-chip-icon"><Layers /></span>{moqLabel(f.href)}</span>
                   <span className="h-chip"><span className="h-chip-icon"><Layers /></span>Free Shipping</span>
-                  <span className="h-badge">Instock</span>
                 </span>
               </span>
             </a>
