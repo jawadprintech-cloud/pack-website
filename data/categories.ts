@@ -1869,7 +1869,7 @@ export const categories: Record<string, CategoryData> = {
       "Folding cartons are lightweight, foldable packaging boxes designed for retail products, including cosmetics, pharmaceuticals, food, and household goods. These cartons are made from SBS paperboard and unbleached kraft, with paperboard thicknesses ranging from 250gsm to 600gsm. Popular styles include straight tuck end, reverse tuck end, auto-lock bottom, and 123 bottom boxes. At Pack Legacy, we offer custom folding cartons with no minimums, free shipping, and design support.",
     gridTitle: "Find The Right Folding Carton For Your Product",
     gridIntro: "Explore our wide range of folding cartons and choose the one that perfectly fits your product.",
-    products: ["straight-tuck-end-boxes", "reverse-tuck-end-boxes", "roll-end-tuck-top-boxes", "auto-lock-bottom-boxes", "123-bottom-boxes", "pillow-boxes", "gable-boxes", "packaging-sleeves"],
+    products: ["straight-tuck-end-boxes", "reverse-tuck-end-boxes", "roll-end-tuck-top-boxes", "auto-lock-bottom-boxes", "123-bottom-boxes", "pillow-boxes", "gable-boxes"],
     whyTitle: "Why Choose Pack Legacy For Folding Cartons?",
     whyIntro: "Quality folding cartons at wholesale prices, with no setup costs and every box quality-checked before it ships, plus:",
     contentTitle: "Folding Cartons: The Favorite Retail Packaging",
