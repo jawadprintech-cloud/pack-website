@@ -783,7 +783,8 @@ export const categories: Record<string, CategoryData> = {
       "die-cut-boxes": "Uniquely shaped and measured boxes with die-cutting techniques.",
       "custom-blind-boxes": "Customized boxes designed exclusively to reveal the surprises with excitement",
       "pr-boxes": "Send promotional and sample products in custom PR boxes to impress social media influencers.",
-      "invitation-boxes": "Elegant and stylish boxes designed to present and protect invitations for memorable events."
+      "invitation-boxes": "Elegant and stylish boxes designed to present and protect invitations for memorable events.",
+      "christmas-boxes": "Spread holiday cheer with custom Christmas boxes made to match your brand."
     },
   },
 
