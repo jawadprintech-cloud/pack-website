@@ -41,3 +41,7 @@ html:has(dialog.pl-dl[open]){overflow:hidden}
   dialog.pl-dl[open],dialog.pl-dl[open]::backdrop,dialog.pl-dl.is-closing,dialog.pl-dl.is-closing::backdrop{animation:none}
   .pl-dl-btn,.pl-dl-close{transition:none}
 }
+
+/* Artwork popup (components/magnetic/MagneticBoxesScript.tsx): opened by the quote form's "Upload PDF File" option. */
+.pl-up .pl-up-remove{padding:4px 2px;border:0;background:none;color:#a61927;font:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.pl-up .pl-dl-missing{margin:0 0 16px}

@@ -4,6 +4,7 @@
 // The newsletter part is left out because the site footer has its own signup.
 import { useEffect } from "react";
 import { submitQuote, thankYouUrl } from "@/lib/quote";
+import "@/styles/dieline-popup.css";
 
 export default function MagneticBoxesScript() {
   useEffect(() => {
@@ -147,26 +148,115 @@ export default function MagneticBoxesScript() {
     const form = root.querySelector<HTMLFormElement>("form.quote-form");
     if (form) {
       const field = <T,>(name: string) => form.elements.namedItem(name) as unknown as T;
+      // The form's own artwork input carries the file when the form is sent. Its inline upload box stays hidden:
+      // files are chosen in the artwork popup below and copied into this input.
       const file = field<HTMLInputElement>("artwork");
-      const fileLabel = file.closest(".file-label")!;
-      const uploadGroup = fileLabel.parentElement as HTMLElement;
-      const uploadText = fileLabel.querySelector("span")!;
+      const uploadGroup = file.closest(".file-label")!.parentElement as HTMLElement;
+      uploadGroup.hidden = true;
       const hint = form.querySelector<HTMLElement>(".design-hint")!;
       const submit = form.querySelector<HTMLButtonElement>(".submit")!;
       const normalButton = submit.innerHTML;
-
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.className = "remove-file";
-      remove.textContent = "Remove attachment";
-      uploadGroup.append(remove);
 
       const help = document.createElement("p");
       help.className = "form-error";
       help.setAttribute("role", "alert");
       help.hidden = true;
       form.insertBefore(help, submit);
-      created.push(remove, help);
+
+      // After a file is chosen, a line under the design options names it, with a link back into the popup.
+      const attached = document.createElement("p");
+      attached.className = "artwork-attached";
+      attached.hidden = true;
+      form.querySelector(".design-picker")?.after(attached);
+      created.push(help, attached);
+
+      /* Artwork popup: "Upload PDF File" opens it. Same look as the Download Templates popup (styles/dieline-popup.css). */
+      const icon = (d: string, size = 18) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+      const up = document.createElement("dialog");
+      up.className = "pl-dl pl-up";
+      up.setAttribute("aria-labelledby", "pl-up-title");
+      up.setAttribute("aria-describedby", "pl-up-text");
+      up.innerHTML = `<div class="pl-dl-card">
+        <button type="button" class="pl-dl-close" aria-label="Close" data-up="close">${icon('<path d="M6 6l12 12M18 6 6 18"/>', 20)}</button>
+        <div class="pl-dl-icon" aria-hidden="true"><span style="color:#0B8743">${icon('<path d="M12 15V3m0 0L7 8m5-5 5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>', 40)}</span></div>
+        <h2 id="pl-up-title" class="pl-dl-title">Upload your artwork</h2>
+        <p class="pl-dl-file" data-up="file"></p>
+        <p id="pl-up-text" class="pl-dl-text" data-up="text"></p>
+        <div class="pl-dl-missing" role="alert" data-up="error" hidden><p>That file can’t be attached.</p><p>Choose a PDF, PNG or JPG file up to 4 MB.</p></div>
+        <div class="pl-dl-actions">
+          <button type="button" class="pl-dl-btn" data-up="secondary"></button>
+          <button type="button" class="pl-dl-btn pl-dl-primary" data-up="primary"></button>
+        </div>
+        <p class="pl-dl-note" role="status" data-up="note"></p>
+        <input type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" hidden data-up="input">
+      </div>`;
+      document.body.append(up);
+      created.push(up);
+      const part = <T extends HTMLElement>(name: string) => up.querySelector<T>(`[data-up="${name}"]`)!;
+      const picker = part<HTMLInputElement>("input");
+      const [upFile, upText, upError, upSecondary, upPrimary, upNote] = ["file", "text", "error", "secondary", "primary", "note"].map((n) => part(n));
+      const sizeOf = (bytes: number) => (bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
+
+      const renderPopup = () => {
+        const attachment = file.files?.[0];
+        upFile.textContent = attachment ? `${attachment.name} · ${sizeOf(attachment.size)}` : "PDF, PNG or JPG · up to 4 MB";
+        upText.textContent = attachment
+          ? "Your file is attached. It will be sent with your quote request when you submit the form."
+          : "Choose your print-ready file. It goes to our team with your quote request.";
+        upSecondary.innerHTML = attachment ? `${icon('<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16m0 5v-5h5"/>')}Replace file` : "Cancel";
+        upPrimary.innerHTML = attachment ? `${icon('<path d="M20 6 9 17l-5-5"/>')}Done` : `${icon('<path d="M12 15V3m0 0L7 8m5-5 5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>')}Choose file`;
+        upNote.innerHTML = attachment
+          ? '<button type="button" class="pl-up-remove" data-up="remove">Remove file</button>'
+          : "Optional. You can also send your artwork after you submit.";
+      };
+      const openPopup = () => {
+        if (up.open) return;
+        upError.hidden = true;
+        renderPopup();
+        up.classList.remove("is-closing");
+        up.showModal();
+      };
+      const closePopup = () => {
+        if (!up.open || up.classList.contains("is-closing")) return;
+        if (reducedMotion) return up.close();
+        up.classList.add("is-closing");
+        const done = () => { up.classList.remove("is-closing"); if (up.open) up.close(); };
+        up.addEventListener("animationend", done, { once: true });
+        window.setTimeout(done, 260); // in case the animation never runs
+      };
+      up.addEventListener("cancel", (e) => { e.preventDefault(); closePopup(); }, opts);
+      up.addEventListener("click", (e) => {
+        const target = e.target as Element;
+        if (target === up || target.closest('[data-up="close"]')) return closePopup();
+        const has = !!file.files?.length;
+        if (target.closest('[data-up="remove"]')) {
+          file.value = "";
+          updateArtwork();
+          renderPopup();
+          upPrimary.focus();
+        } else if (target.closest('[data-up="primary"]')) {
+          if (has) closePopup(); else picker.click();
+        } else if (target.closest('[data-up="secondary"]')) {
+          if (has) picker.click(); else closePopup();
+        }
+      }, opts);
+      picker.addEventListener("change", () => {
+        const chosen = picker.files?.[0];
+        picker.value = "";
+        if (!chosen) return;
+        if (chosen.size > 4 * 1024 * 1024 || !/\.(pdf|png|jpe?g)$/i.test(chosen.name)) {
+          upError.hidden = false;
+          return;
+        }
+        upError.hidden = true;
+        const transfer = new DataTransfer();
+        transfer.items.add(chosen);
+        file.files = transfer.files;
+        showError("");
+        updateArtwork();
+        renderPopup();
+        upPrimary.focus();
+      }, opts);
 
       // Material & finish cards are display only: hover effects in CSS, nothing happens on click.
 
@@ -181,12 +271,19 @@ export default function MagneticBoxesScript() {
         const design = designField()?.value || "";
         const required = design === "Upload my artwork";
         const attachment = file.files?.[0];
-        uploadGroup.hidden = !required && !attachment;
-        remove.hidden = !attachment;
         // Only name, email and phone are required on quote forms; artwork is always optional.
         file.required = false;
-        uploadText.firstChild!.nodeValue = attachment ? attachment.name : "Attach artwork";
-        uploadText.querySelector("small")!.textContent = attachment ? "Click to replace · PDF, PNG or JPG, up to 4 MB" : "PDF, PNG or JPG, up to 4 MB · Optional";
+        attached.hidden = !attachment;
+        if (attachment) {
+          const change = document.createElement("button");
+          change.type = "button";
+          change.textContent = "Change";
+          change.addEventListener("click", openPopup);
+          attached.textContent = "Attached: ";
+          const name = document.createElement("strong");
+          name.textContent = attachment.name;
+          attached.append(name, " · ", change);
+        }
         hint.textContent = required ? "Attach your print artwork now, or send it later." : "Our team can help prepare the design for print.";
         if (design === "Download templates") {
           const link = document.createElement("a");
@@ -216,18 +313,13 @@ export default function MagneticBoxesScript() {
 
       form.querySelectorAll('input[name="design"]').forEach((i) => i.addEventListener("change", updateArtwork, opts));
 
-      // "Upload PDF File" opens the file picker straight away, not just the upload box. The picker must open
-      // inside the click itself (browsers block it later), so the upload box is shown first and the input clicked here.
+      // "Upload PDF File" opens the artwork popup.
       const uploadChoice = form.querySelector<HTMLInputElement>('input[name="design"][value="Upload my artwork"]');
-      const openPicker = () => {
-        uploadGroup.hidden = false;
-        file.click();
-      };
       uploadChoice?.closest("label")?.addEventListener("click", (e) => {
-        // A click on the label also sends a click to its radio; open the picker once, for the label's click.
-        // Arrow keys that move through the choices click the radio only, so they don't open the picker.
+        // A click on the label also sends a click to its radio; open the popup once, for the label's click.
+        // Arrow keys that move through the choices click the radio only, so they don't open it.
         if (e.target === uploadChoice) return;
-        openPicker();
+        openPopup();
       }, opts);
       uploadChoice?.addEventListener("keydown", (e) => {
         if (e.key !== " " && e.key !== "Enter") return;
@@ -236,24 +328,13 @@ export default function MagneticBoxesScript() {
           uploadChoice.checked = true;
           uploadChoice.dispatchEvent(new Event("change", { bubbles: true }));
         }
-        openPicker();
+        openPopup();
       }, opts);
       root.querySelector('.options a[href="#quote"]')?.addEventListener("click", () => {
         const design = designField();
         if (design) design.value = "Design support";
         updateArtwork();
       }, opts);
-      file.addEventListener("change", () => {
-        const attachment = file.files?.[0];
-        if (attachment && (attachment.size > 4 * 1024 * 1024 || !/\.(pdf|png|jpe?g)$/i.test(attachment.name))) {
-          file.value = "";
-          showError("Choose a PDF, PNG or JPG file up to 4 MB.");
-        } else {
-          showError("");
-        }
-        updateArtwork();
-      }, opts);
-      remove.addEventListener("click", () => { file.value = ""; updateArtwork(); }, opts);
       updateArtwork();
 
       let requestId = "";

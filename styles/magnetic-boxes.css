@@ -167,7 +167,9 @@
 .plmb .file-label small{display:block;font-weight:450;color:var(--muted)}
 .plmb .file-label input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
 .plmb .file-label:focus-within{outline:2px solid var(--green);outline-offset:2px}
-.plmb .remove-file{border:0;background:none;color:var(--green);padding:4px 0;font-size:.78rem;text-decoration:underline}
+.plmb .artwork-attached{margin:10px 0 0;font-size:.78rem;color:var(--muted);overflow-wrap:anywhere}
+.plmb .artwork-attached strong{color:var(--ink);font-weight:600}
+.plmb .artwork-attached button{padding:0;border:0;background:none;color:var(--green);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 .plmb .consent{display:flex;gap:8px;align-items:flex-start;margin-block:15px;font-weight:500!important}
 .plmb .consent input{accent-color:var(--green);margin-top:4px}
 .plmb .honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
