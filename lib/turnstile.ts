@@ -18,8 +18,9 @@ type Turnstile = {
 };
 type TurnstileWindow = Window & { turnstile?: Turnstile; plTurnstileReady?: () => void };
 
-const LOAD_TIMEOUT = 15_000;
-const CHECK_TIMEOUT = 30_000; // the automatic check
+// Generous waits, and one automatic retry (turnstileToken), so a slow or patchy connection still gets through.
+const LOAD_TIMEOUT = 30_000;
+const CHECK_TIMEOUT = 45_000; // the automatic check
 const VISITOR_TIMEOUT = 150_000; // when the visitor has to do something
 const UNAVAILABLE = "We couldn’t complete the security check. Please turn off any ad blocker and try again, or email sales@packlegacy.com.";
 const NOT_FINISHED = "Please complete the security check, then submit the form again.";
@@ -29,6 +30,8 @@ let loading: Promise<Turnstile> | undefined;
 function load(): Promise<Turnstile> {
   loading ??= new Promise<Turnstile>((resolve, reject) => {
     const w = window as TurnstileWindow;
+    // An earlier try's script may have arrived late, after that try gave up: use it instead of loading it again.
+    if (w.turnstile) return resolve(w.turnstile);
     const script = document.createElement("script");
     const fail = () => {
       clearTimeout(timer);
@@ -60,9 +63,24 @@ function addBox(form: HTMLFormElement) {
   return box;
 }
 
-/** Runs the check and returns a one-time token. Throws an Error with a message for the visitor if it can't. */
+/** Runs the check and returns a one-time token. Throws an Error with a message for the visitor if it can't.
+ *  If Cloudflare can't be reached or its check fails, it tries once more before giving up. */
 export async function turnstileToken(form: HTMLFormElement): Promise<string> {
-  const t = await load();
+  try {
+    return await attempt(form);
+  } catch (error) {
+    if (error instanceof Error && error.message === NOT_FINISHED) throw error; // the visitor has to act, not wait
+    return attempt(form);
+  }
+}
+
+async function attempt(form: HTMLFormElement): Promise<string> {
+  let t: Turnstile;
+  try {
+    t = await load();
+  } catch {
+    throw new Error(UNAVAILABLE);
+  }
   const box = addBox(form);
   let id: string | undefined;
   let timer: ReturnType<typeof setTimeout> | undefined;
