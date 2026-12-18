@@ -66,6 +66,13 @@ function addBox(form: HTMLFormElement) {
 /** Runs the check and returns a one-time token. Throws an Error with a message for the visitor if it can't.
  *  If Cloudflare can't be reached or its check fails, it tries once more before giving up. */
 export async function turnstileToken(form: HTMLFormElement): Promise<string> {
+  // Usually the check already ran while the visitor was filling in the form (see the bottom of this file).
+  const early = ready.get(form);
+  ready.delete(form);
+  if (early) {
+    const token = await early.token.catch(() => ""); // failed early: run the check again below
+    if (token && Date.now() - early.at < FRESH) return token;
+  }
   try {
     return await attempt(form);
   } catch (error) {
@@ -131,12 +138,20 @@ async function attempt(form: HTMLFormElement): Promise<string> {
   }
 }
 
-// Load Cloudflare's script once someone starts filling in a form, not on every page view.
+// Run the check as soon as someone starts filling in a form (not on every page view), so the token is ready when
+// they press Submit and the thank-you page opens straight away. A token lasts 5 minutes and works once; an older or
+// failed one is replaced when they submit.
+const FRESH = 4 * 60_000;
+const ready = new WeakMap<HTMLFormElement, { token: Promise<string>; at: number }>();
+
 if (typeof document !== "undefined" && TURNSTILE_SITE_KEY) {
-  const onFocus = (e: FocusEvent) => {
-    if (!(e.target instanceof Element) || !e.target.closest('form[action*="/api/quote"]')) return;
-    document.removeEventListener("focusin", onFocus);
-    load().catch(() => {}); // submitting tries again and shows the message
-  };
-  document.addEventListener("focusin", onFocus);
+  document.addEventListener("focusin", (e) => {
+    const form = e.target instanceof Element ? e.target.closest<HTMLFormElement>('form[action*="/api/quote"]') : null;
+    if (!form) return;
+    const early = ready.get(form);
+    if (early && Date.now() - early.at < FRESH) return;
+    const entry = { token: attempt(form), at: Date.now() };
+    entry.token.then(() => { entry.at = Date.now(); }, () => {}); // a failure is retried on submit
+    ready.set(form, entry);
+  });
 }

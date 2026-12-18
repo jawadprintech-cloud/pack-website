@@ -11,6 +11,7 @@
 //   QUOTE_FROM    optional, defaults to SMTP_USER
 // The security check has its own variables: see lib/turnstile.ts (and lib/recaptcha.ts, used until Turnstile is set up).
 import nodemailer from "nodemailer";
+import { after } from "next/server";
 import { enquiriesReady, saveEnquiry, setEmailed } from "@/lib/enquiries";
 import { thankYouUrl } from "@/lib/quote";
 import { CAPTCHA_FIELDS, passesCaptcha } from "@/lib/captchaServer";
@@ -150,23 +151,32 @@ async function handle(req: Request): Promise<Response> {
   const port = Number(process.env.SMTP_PORT || 465);
   const transport = nodemailer.createTransport({ host: SMTP_HOST, port, secure: port === 465, auth: { user: SMTP_USER, pass: SMTP_PASS } });
 
-  try {
-    await transport.sendMail({
-      from: { name: "Pack Legacy Website", address: process.env.QUOTE_FROM || SMTP_USER },
-      to: TO,
-      replyTo: email ? { name, address: email } : undefined,
-      subject: `Quote request ${reference}: ${name}${page ? ` (${page})` : ""}`,
-      text,
-      html,
-      attachments,
-    });
-  } catch (err) {
-    console.error("Quote email failed:", err);
-    await emailed(false);
-    if (saved) return done();
+  const send = async () => {
+    try {
+      await transport.sendMail({
+        from: { name: "Pack Legacy Website", address: process.env.QUOTE_FROM || SMTP_USER },
+        to: TO,
+        replyTo: email ? { name, address: email } : undefined,
+        subject: `Quote request ${reference}: ${name}${page ? ` (${page})` : ""}`,
+        text,
+        html,
+        attachments,
+      });
+      return true;
+    } catch (err) {
+      console.error("Quote email failed:", err);
+      return false;
+    }
+  };
+
+  // Saved in the database: reply now so the customer goes straight to the thank-you page, and send the email just
+  // after (the dashboard notes whether it went). Not saved: wait for the email, because it is then the only copy.
+  if (saved) {
+    after(async () => { await emailed(await send()); });
+    return done();
+  }
+  if (!(await send())) {
     return json({ message: "We couldn’t send your request right now. Please try again or email sales@packlegacy.com." }, 502);
   }
-
-  await emailed(true);
   return done();
 }
