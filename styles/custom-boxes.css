@@ -412,3 +412,9 @@
   .plcb .cb-specs th { border-bottom: 0; padding-bottom: 4px; }
   .plcb .cb-specs:not(.cb-table) tr > * + * { border-left: 0; }
 }
+
+/* Category pages (owner, 2026-12-21): H2 24px and H3 21px on every screen size, same as product pages; H1 stays as in app/globals.css.
+   .pl-category-page is on the <main> of components/category/CategoryPage.tsx (used by every category page) and app/box-by-style.
+   The shared green banner, FAQ cards and small "Why choose us" tiles keep their own sizes. */
+.pl-category-page h2:not(:where(.pl-cta *)) { font-size: 24px !important; }
+.pl-category-page h3:not(:where(.faqc-card *, .cb-why-grid *)) { font-size: 21px !important; }

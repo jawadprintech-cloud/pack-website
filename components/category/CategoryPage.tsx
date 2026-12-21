@@ -133,7 +133,7 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
   return (
     <>
       <Header />
-      <main className="plcb" id="main">
+      <main className="plcb pl-category-page" id="main">
         <div className="cb-wrap">
           <nav className="cb-breadcrumb" aria-label="Breadcrumb">
             <a href="/">Home</a>

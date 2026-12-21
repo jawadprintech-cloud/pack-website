@@ -105,7 +105,7 @@ export default function BoxByStylePage() {
     <>
       <JsonLd data={[breadcrumbSchema([{ name: "Box By Style", path: "/box-by-style/" }]), ratingSchema()]} path="/box-by-style/" />
       <Header />
-      <main className="plcb" id="main">
+      <main className="plcb pl-category-page" id="main">
         <div className="cb-wrap">
           <nav className="cb-breadcrumb" aria-label="Breadcrumb">
             <a href="/">Home</a>
