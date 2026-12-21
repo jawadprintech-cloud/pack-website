@@ -95,6 +95,8 @@ const materialNote = (name: string) => MATERIAL_NOTES.find(([re]) => re.test(nam
 const MATERIAL_IMAGES: [RegExp, string][] = [
   [/waterproof/i, "/images/waterproof-paper.webp"],
   [/foil-lined/i, "/images/foil-lined-paper.webp"],
+  [/gr[ea]yboard/i, "/images/grey-chipboard-blog.webp"],
+  [/^chipboard$/i, "/images/grey-chipboard-materials.webp"],
   [/grey chipboard|rigid/i, "/images/grey-chipboard.webp"],
   [/duplex/i, "/images/duplex-chipboard-layers-with-green-checkmark.webp"],
   [/corrugated/i, "/images/e-flute.webp"],
@@ -113,6 +115,8 @@ const MATERIAL_NOTES: [RegExp, string][] = [
   [/foil-lined/i, "Paper with a foil lining that helps keep food warm."],
   [/food-(grade|safe) paperboard/i, "Printable paperboard made for food packaging."],
   [/sbs/i, "Bleached white paperboard with a smooth surface for sharp, detailed printing."],
+  [/gr[ea]yboard/i, "Dense grey board made from recycled paper, used for sturdy rigid boxes."],
+  [/^chipboard$/i, "Recycled paperboard that adds firm support to box lids and bases."],
   [/grey chipboard/i, "Thick board made from recycled materials, well suited to rigid boxes."],
   [/duplex/i, "Two-layer board known for its strength and cost-effectiveness."],
   [/rigid/i, "Thick, dense board that holds its shape and gives boxes a premium feel."],
