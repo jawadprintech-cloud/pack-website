@@ -16,5 +16,14 @@
     "pages": [],
     "active": true,
     "code": "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-67JCM7XHM9\"></script>\n<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n  gtag('config', 'G-67JCM7XHM9');\n</script>"
+  },
+  {
+    "id": "s-mxwx1rm2uccd",
+    "name": "Google Search Console Code",
+    "type": "html",
+    "location": "head",
+    "pages": [],
+    "active": true,
+    "code": "<meta name=\"google-site-verification\" content=\"u6QTrIv_jmPEFHKWcl4f-hAQ3bG0Es2e0ORwbQ5X-Qs\" />"
   }
 ]
