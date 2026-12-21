@@ -18,8 +18,11 @@
 /* Lists match the 16px text. */
 .pl-product-page li:not(:where(form *, .quote-panel *, .quote-rail *, .quote-ticker *)) { font-size: 16px; }
 
-/* Two Piece Candle Boxes page only (owner, 2026-12-21): H3 not bold (FAQ questions included). */
+/* Two Piece Candle Boxes page only (owner, 2026-12-21): H3 not bold by default. */
 .pl-two-piece-candle-page h3 { font-weight: 400 !important; }
+/* Keep FAQ questions and related product names bold on this page. */
+.pl-two-piece-candle-page .faqc-head h3,
+.pl-two-piece-candle-page .related-card h3 { font-weight: 700 !important; }
 
 /* Quote form title ("Fill Out The Quote Form") on product pages. */
 .pl-product-page .quote-title { font-size: 24px !important; }
