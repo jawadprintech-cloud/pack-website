@@ -1,7 +1,7 @@
 /* /for-startups/ (app/for-startups/page.tsx). Adds to styles/ai-agents.css (.plai). Font: Inter, as in the design. */
 .plai.plst {
   --st-ink: #1c211e; --st-green: #2e6b3e; --st-dark: #234c31; --st-text: #4a524d; --st-line: #e2e7e1;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--st-ink);
+  font-family: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--st-ink);
 }
 .plst.plai :is(h1, h2, h3) { color: var(--st-ink); }
 .plst.plai h1 { max-width: 560px; font-size: clamp(2.3rem, 4.2vw, 3.9rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.05em; }

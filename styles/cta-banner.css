@@ -7,7 +7,7 @@
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center;
   padding: clamp(28px, 4vw, 52px); border-radius: 20px; color: #fff;
   background: radial-gradient(600px 300px at 100% 0%, rgba(95, 192, 100, 0.35), transparent 70%), linear-gradient(135deg, #0b8743, #065a2c);
-  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.65;
+  font-family: "Poppins", "Poppins Fallback", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.65;
   text-align: left;
 }
 .pl-cta.pl-cta *, .pl-cta.pl-cta *::before, .pl-cta.pl-cta *::after { box-sizing: border-box; }

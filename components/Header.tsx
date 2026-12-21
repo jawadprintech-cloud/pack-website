@@ -398,7 +398,7 @@ export default function Header() {
         <div className="plt-inner">
           <div className="plt-logo">
             <a href="/">
-              <img src="/images/pack-legacy-logo-christmas.svg" alt="Pack Legacy" width={1650} height={460} fetchPriority="high" />
+              <img src="/images/pack-legacy-logo-still.webp" data-live="/images/pack-legacy-logo-christmas.svg" alt="Pack Legacy" width={1650} height={460} />
             </a>
           </div>
           <div className="plt-search">
@@ -423,7 +423,7 @@ export default function Header() {
         <MobileSearch />
         <div className="plt-mobile-logo plt-mobile">
           <a href="/">
-            <img src="/images/pack-legacy-logo-christmas.svg" alt="Pack Legacy" width={1650} height={460} />
+            <img src="/images/pack-legacy-logo-still.webp" data-live="/images/pack-legacy-logo-christmas.svg" alt="Pack Legacy" width={1650} height={460} />
           </a>
         </div>
 
@@ -434,7 +434,7 @@ export default function Header() {
             <nav className="pl-header-nav" id="plMainNav" aria-label="Main navigation">
               <div className="pl-header-mobile-head" style={{ display: "none" }}>
                 <a href="/" className="pl-header-mobile-logo-link" aria-label="Pack Legacy Home">
-                  <img src="/images/pack-legacy-logo-christmas.svg" alt="Pack Legacy" className="pl-header-mobile-logo" width={150} height={40} decoding="async" />
+                  <img src="/images/pack-legacy-logo-still.webp" data-live="/images/pack-legacy-logo-christmas.svg" alt="Pack Legacy" className="pl-header-mobile-logo" width={150} height={40} decoding="async" />
                 </a>
                 <button type="button" className="pl-header-mobile-close" id="plMobileClose" aria-label="Close menu">
                   <svg className="pli pli-xmark" aria-hidden="true" focusable="false">

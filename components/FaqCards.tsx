@@ -19,14 +19,15 @@ export type FaqItem = { q: string; a?: ReactNode; html?: string };
  *  (category pages pass their full count, since their FAQs are written for the page). */
 export const MAX_FAQS = 8;
 
+// `level`: heading level announced to screen readers when the cards come straight after the h1 (2); looks the same.
 // All answers start open (as in the design); clicking a question closes or reopens it.
-export default function FaqCards({ items, max = MAX_FAQS }: { items: FaqItem[]; max?: number }) {
+export default function FaqCards({ items, max = MAX_FAQS, level }: { items: FaqItem[]; max?: number; level?: number }) {
   return (
     <div className="faqc-grid">
       {items.slice(0, max).map((f) => (
         <details className="faqc-card" key={f.q} open>
           <summary className="faqc-head">
-            <h3>{f.q}</h3>
+            <h3 aria-level={level}>{f.q}</h3>
             <span className="faqc-icon-wrap" dangerouslySetInnerHTML={{ __html: faqBoxIcon }} />
           </summary>
           {f.html !== undefined ? <p className="faqc-answer" dangerouslySetInnerHTML={{ __html: f.html }} /> : <p className="faqc-answer">{f.a}</p>}

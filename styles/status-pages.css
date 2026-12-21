@@ -10,7 +10,7 @@
   --st-line: #e3e5e1;
   --st-cream: #faf6ec;
   color: var(--st-text);
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 16px;
   line-height: 1.6;
   background: #fff;

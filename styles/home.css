@@ -14,7 +14,7 @@
   --h-star: #f5b301;
   --h-wrap: var(--site-wrap);
   color: var(--h-text);
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 16px;
   line-height: 1.6;
   background: #fff;
@@ -411,7 +411,7 @@
 /* Centered FAQ heading, matching the Magnetic Closure Boxes page. */
 .plh .h-help-center { max-width: 1090px; margin-inline: auto; text-align: center; }
 .plh .h-help-center h2 {
-  font-family: "Libre Franklin", sans-serif; font-weight: 500; font-size: clamp(1.6rem, 2.5vw, 36px);
+  font-family: "Libre Franklin", "Libre Franklin Fallback", sans-serif; font-weight: 500; font-size: clamp(1.6rem, 2.5vw, 36px);
   line-height: 1.2; letter-spacing: -1.4px; color: var(--h-ink);
 }
 .plh .h-help-center h2 em { color: var(--h-green); font-style: normal; }

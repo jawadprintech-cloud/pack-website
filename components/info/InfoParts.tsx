@@ -1,5 +1,6 @@
 // Pieces shared by the company, help and policy pages. Styles: styles/info-pages.css (scoped to .plip).
 import type { ReactNode } from "react";
+import { preload } from "react-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FaqCards from "@/components/FaqCards";
@@ -63,6 +64,8 @@ export const Stars = ({ n = 5, size, label = `${n} out of 5 stars` }: { n?: numb
 
 /** Page frame: site header, scoped main and footer. */
 export function InfoShell({ children }: { children: ReactNode }) {
+  // These pages are set in Inter: fetch it at once, or the headline is drawn again when it arrives (PageSpeed: LCP).
+  preload("/fonts/inter-var-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "" });
   return (
     <>
       <Header />
@@ -222,8 +225,8 @@ export function PolicyPage({ crumb, title, lead, updated, sections, path }: { cr
 /** FAQ list: renders the site-wide FAQ cards (components/FaqCards.tsx) so every page uses one FAQ design.
  *  Shows every question passed in. `openFirst` is kept for older callers; cards always start open. */
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function FaqList({ items, openFirst }: { items: { q: string; a: ReactNode }[]; openFirst?: boolean }) {
-  return <FaqCards items={items} max={items.length} />;
+export function FaqList({ items, openFirst, level }: { items: { q: string; a: ReactNode }[]; openFirst?: boolean; level?: number }) {
+  return <FaqCards items={items} max={items.length} level={level} />;
 }
 
 /** FAQPage structured data for search engines. */

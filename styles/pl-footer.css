@@ -404,7 +404,7 @@
   align-items: center;
   padding: 25px 0;
   background: #f8f7f3 url("/images/footer-bg.webp") center / cover no-repeat;
-  font-family: "Libre Franklin", sans-serif;
+  font-family: "Libre Franklin", "Libre Franklin Fallback", sans-serif;
   font-size: 16px;
   line-height: 1.5;
 }

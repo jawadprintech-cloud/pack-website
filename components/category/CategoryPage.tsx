@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import ExtraBlock, { inline } from "@/components/blocks/ExtraBlock";
 import type { Article, ArticleBlock } from "@/data/blog-articles/types";
 import { categorySections } from "@/lib/blocks";
+import { categorySkip } from "@/lib/skipHeight";
 import Footer from "@/components/Footer";
 import { categoryQuotePanel, isBagCategory } from "@/components/quote/quoteMaterials";
 import MagneticBoxesScript from "@/components/magnetic/MagneticBoxesScript";
@@ -209,11 +210,11 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
             </section>}
 
             {/* The long-form copy stays in the left column, beside the quote form. */}
-            <section className="cb-content" aria-labelledby="cb-content-title">
+            <section className="cb-content skip-long" aria-labelledby="cb-content-title" style={categorySkip([content.article ?? content, { rows: specs ?? [] }])}>
               {/* Specifications sit at the top, above the long-form copy. */}
               {specs && (
                 <div className="cb-content-block cb-content-specs">
-                  <h3>Specifications</h3>
+                  <h3 aria-level={hasGrid ? undefined : 2}>Specifications</h3>
                   <table className="cb-specs">
                     <tbody>
                       {specs.map(([k, v]) => (

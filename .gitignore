@@ -11,3 +11,6 @@ tsconfig.tsbuildinfo
 
 # Separate projects and notes that are not part of the website (also excluded in .vercelignore)
 /side-projects/
+
+# Phone-size blog photos, made again by every build (scripts/thumbs.mjs)
+/public/thumbs/phone/

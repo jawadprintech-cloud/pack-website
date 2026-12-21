@@ -10,6 +10,7 @@ import ArticleBody, { articleToc } from "@/components/info/ArticleBody";
 import { ArticleToc, AskAi, QuickQuote, ShareArticle } from "@/components/info/ArticleTools";
 import { JsonLd, articleSchema, breadcrumbSchema } from "@/lib/schema";
 import { absUrl } from "@/lib/site";
+import { phoneImage } from "@/lib/thumbs";
 import "@/styles/blog.css";
 
 // Article pages. The article text lives in data/blog-articles/<slug>.ts (listed in data/blog-articles/index.ts);
@@ -47,6 +48,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const article = articles[post.slug];
   const toc = article ? articleToc(article) : [];
   const overview = blogOverviews[post.slug];
+  const heroImage = await phoneImage(post.image, "(max-width: 860px) calc(100vw - 32px), 560px");
 
   const path = `/blog/${post.slug}/`;
   const url = absUrl(path);
@@ -74,7 +76,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               )}
             </div>
             <figure className="ba-hero-img">
-              <img src={post.image} alt={post.title} width={1200} height={750} fetchPriority="high" />
+              <img {...heroImage} src={post.image} alt={post.title} width={1200} height={750} fetchPriority="high" />
             </figure>
           </div>
         </header>

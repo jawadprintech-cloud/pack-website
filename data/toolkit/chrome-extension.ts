@@ -21,7 +21,7 @@ const chromeExtension =
   `<p>This extension makes packaging calculations more accessible and convenient for business owners, packaging designers, and shipping professionals.</p>` +
   `<div class="chromeExtActions">` +
   `<a class="chromeExtAdd" href="${CHROME_STORE_URL}"${isExternal ? ` target="_blank" rel="noopener"` : ""}>${chromeMark}Add to Chrome – It’s Free${chevron}</a>` +
-  `<a class="chromeExtMore" href="${LEARN_MORE_URL}">Learn More${chevron}</a>` +
+  `<a class="chromeExtMore" href="${LEARN_MORE_URL}">Learn More<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"> about the Chrome extension</span>${chevron}</a>` +
   `</div></div></section>`;
 
 export default chromeExtension;

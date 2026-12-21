@@ -1,0 +1,81 @@
+/* Phones and tablets: sections below the first screen are laid out and painted only when the visitor gets near them
+   (PageSpeed: Total Blocking Time). They stay in the page for search engines, find-in-page and screen readers.
+   --skip-h is the section's measured height (phone, then tablet), used until it is first drawn; the browser then
+   remembers the real one. Only sections whose height hardly changes between pages are listed: with a height that is too
+   small, the section would overlap the next one until it is drawn. FAQs are left out for that reason, and long texts (.skip-long)
+   get their own estimate from lib/skipHeight.ts.
+   A link to a place on the same page switches this off first (SHOW_ALL in app/layout.tsx), so the jump lands exactly.
+   Not on desktop, where hover shadows reach outside their section and would be cut off. */
+@media (max-width: 1024px) {
+  .site-footer-wrap,
+  .skip-long,
+  .plh > [aria-labelledby="h-format-title"],
+  .plh > [aria-labelledby="h-notes-title"],
+  .plh > [aria-label="Materials"],
+  .plh > [aria-label="Finishes"],
+  .plh > .h-brands,
+  .plh > .h-ruled,
+  .plh > .h-builder,
+  .plh > .h-process,
+  .plh > .h-cta-wrap,
+  .plh > .h-reviews,
+  .plh > .h-insta,
+  .plcb > .cb-options,
+  .plcb > .cb-insta,
+  .plcb > .cb-cta-wrap,
+  .plmb .product-sticky-region > #glance,
+  .plmb .product-sticky-region > #materials,
+  .plmb .product-sticky-region > .process,
+  .plmb .product-sticky-region > .partnership,
+  .plmb .product-sticky-region > #related,
+  .plip > .ip-cta {
+    content-visibility: var(--pl-skip, auto);
+    contain-intrinsic-size: auto none auto var(--skip-h);
+  }
+  .site-footer-wrap { --skip-h: 1030px; }
+  .skip-long { --skip-h: var(--skip-phone); }
+  .plh > .h-section { --skip-h: 930px; }
+  .plh > .h-brands { --skip-h: 702px; }
+  .plh > .h-ruled { --skip-h: 3206px; }
+  .plh > .h-builder { --skip-h: 1116px; }
+  .plh > .h-process { --skip-h: 1805px; }
+  .plh > .h-cta-wrap { --skip-h: 346px; }
+  .plh > .h-reviews { --skip-h: 610px; }
+  .plh > .h-insta { --skip-h: 389px; }
+  .plcb > .cb-options { --skip-h: 691px; }
+  .plcb > .cb-insta { --skip-h: 441px; }
+  .plcb > .cb-cta-wrap { --skip-h: 388px; }
+  .plmb .product-sticky-region > #glance { --skip-h: 1294px; }
+  .plmb .product-sticky-region > #materials { --skip-h: 1700px; }
+  .plmb .product-sticky-region > .process { --skip-h: 841px; }
+  .plmb .product-sticky-region > .partnership { --skip-h: 715px; }
+  .plmb .product-sticky-region > #related { --skip-h: 811px; }
+  .plip > .ip-cta { --skip-h: 379px; }
+
+  /* The closed menu is invisible, so its 240 elements are not laid out until it opens. */
+  #plHeader:not(.pl-header-menu-open) .pl-header-nav:not(:target) { content-visibility: hidden; }
+  #plHeader .pl-header-nav {
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, content-visibility 0.22s allow-discrete;
+  }
+}
+@media (min-width: 701px) and (max-width: 1024px) {
+  .site-footer-wrap { --skip-h: 924px; }
+  .skip-long { --skip-h: var(--skip-tablet); }
+  .plh > .h-section { --skip-h: 1166px; }
+  .plh > .h-brands { --skip-h: 871px; }
+  .plh > .h-ruled { --skip-h: 2043px; }
+  .plh > .h-builder { --skip-h: 946px; }
+  .plh > .h-process { --skip-h: 1291px; }
+  .plh > .h-cta-wrap { --skip-h: 223px; }
+  .plh > .h-reviews { --skip-h: 661px; }
+  .plh > .h-insta { --skip-h: 292px; }
+  .plcb > .cb-options { --skip-h: 968px; }
+  .plcb > .cb-insta { --skip-h: 315px; }
+  .plcb > .cb-cta-wrap { --skip-h: 251px; }
+  .plmb .product-sticky-region > #glance { --skip-h: 903px; }
+  .plmb .product-sticky-region > #materials { --skip-h: 1140px; }
+  .plmb .product-sticky-region > .process { --skip-h: 432px; }
+  .plmb .product-sticky-region > .partnership { --skip-h: 414px; }
+  .plmb .product-sticky-region > #related { --skip-h: 452px; }
+  .plip > .ip-cta { --skip-h: 269px; }
+}

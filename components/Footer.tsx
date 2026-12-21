@@ -118,7 +118,7 @@ export default function Footer() {
           <div className="pl-footer__top">
             <div className="pl-footer__logo">
               <a href="/">
-                <img src="/images/pack-legacy-logo-christmas.svg" alt="Pack Legacy" width={1650} height={460} loading="lazy" style={{ width: 210, height: "auto" }} />
+                <img src="/images/pack-legacy-logo-still.webp" data-live="/images/pack-legacy-logo-christmas.svg" alt="Pack Legacy" width={1650} height={460} loading="lazy" style={{ width: 210, height: "auto" }} />
               </a>
             </div>
 

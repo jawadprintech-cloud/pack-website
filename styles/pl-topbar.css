@@ -16,7 +16,7 @@
 
 .plt-carousel { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 300px; }
 .plt-slide {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Montserrat", "Montserrat Fallback", sans-serif;
   font-weight: 500;
   font-size: 15px;
   line-height: 1.2;
@@ -33,7 +33,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: "Libre Franklin", sans-serif;
+  font-family: "Libre Franklin", "Libre Franklin Fallback", sans-serif;
   font-weight: 600;
   font-size: 15px;
   color: #000;

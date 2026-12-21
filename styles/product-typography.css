@@ -7,7 +7,7 @@
 
 .pl-product-page,
 .pl-product-page * {
-  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-family: "Poppins", "Poppins Fallback", system-ui, -apple-system, "Segoe UI", sans-serif !important;
 }
 
 /* Product pages only (owner's sizes): H1 27px, H2 24px, H3 22px, H4 20px, all Poppins. Other pages use app/globals.css. */

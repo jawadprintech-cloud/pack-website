@@ -37,7 +37,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Poppins", "Poppins Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--white);
   font-size: 14px;

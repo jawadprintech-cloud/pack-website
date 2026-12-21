@@ -567,7 +567,7 @@
 
 /* Heading type spec. Overrides the per-section sizes above.
    The small "Key Takeaway" label and the quote panel title keep their own styles. */
-.plmb #product-title{font-family:"Libre Franklin",sans-serif;font-weight:700;font-style:normal;font-size:33px;line-height:38.61px;letter-spacing:-1.2px;vertical-align:middle}
+.plmb #product-title{font-family:"Libre Franklin", "Libre Franklin Fallback",sans-serif;font-weight:700;font-style:normal;font-size:33px;line-height:38.61px;letter-spacing:-1.2px;vertical-align:middle}
 /* Keep the title on one line: shrink to fit the column (--chars = title length, set inline), never below 22px; very long titles still wrap */
 .plmb .hero-copy{container-type:inline-size}
 /* "Last updated September 1, 2026" above the product title */
@@ -575,7 +575,7 @@
 .plmb .last-updated svg{flex:none;color:var(--green)}
 .plmb .last-updated time{font-weight:700;color:var(--ink)}
 .plmb #product-title{font-size:clamp(22px,calc(100cqi / (var(--chars,20) * .56)),33px);line-height:1.17}
-.plmb h2:not(#quote-title):not(.takeaway h2){font-family:"Libre Franklin",sans-serif;font-weight:500;font-style:normal;font-size:36px;line-height:43.2px;letter-spacing:-1.4px;vertical-align:middle}
+.plmb h2:not(#quote-title):not(.takeaway h2){font-family:"Libre Franklin", "Libre Franklin Fallback",sans-serif;font-weight:500;font-style:normal;font-size:36px;line-height:43.2px;letter-spacing:-1.4px;vertical-align:middle}
 
 /* Materials & Options section background */
 .plmb #materials.sage{background:linear-gradient(90deg,#eff2e9 0% 38%,#fff 100%)}
@@ -624,7 +624,7 @@
    Quote form: match the approved design (light labels, no dropdown arrows,
    unselected design cards, "$ 1.05 Est" price line)
    ========================================================================== */
-.plmb .quote-panel{font-family:"Libre Franklin",system-ui,sans-serif;padding:clamp(16px,1.6vw,28px) clamp(18px,1.9vw,32px)}
+.plmb .quote-panel{font-family:"Libre Franklin", "Libre Franklin Fallback",system-ui,sans-serif;padding:clamp(16px,1.6vw,28px) clamp(18px,1.9vw,32px)}
 .plmb .quote-panel .quote-title{font-weight:700!important}
 .plmb .quote-panel .quote-promises{padding:12px 10px;margin-bottom:16px;gap:6px 10px;font-weight:400;font-size:clamp(.62rem,.66vw,.74rem);border-radius:4px}
 .plmb .quote-panel .quote-heading{margin-bottom:14px}

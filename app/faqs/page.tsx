@@ -36,7 +36,7 @@ export default function FaqsPage() {
       />
       <section className="ip-section" aria-label="Questions and answers">
         <div className="ip-wrap ip-faq-layout">
-          <FaqList items={faqs} />
+          <FaqList items={faqs} level={2} />
           <aside className="ip-aside" aria-labelledby="aside-h">
             <h2 id="aside-h">Still have a question?</h2>
             <p>Our packaging specialists reply quickly and are happy to help with sizing, materials and artwork.</p>

@@ -12,6 +12,7 @@ import { reviewLinkProps } from "@/lib/reviewProfiles";
 import { photoAlt } from "@/lib/imageAlt";
 import { thumbFor } from "@/lib/thumbs";
 import { isBagHref } from "@/lib/moq";
+import { detailsSkip } from "@/lib/skipHeight";
 
 export type Block = { t: string; html?: string; items?: string[]; src?: string; alt?: string; head?: string[]; rows?: string[][]; caption?: string; align?: Align; extra?: Extra };
 export type Product = {
@@ -440,7 +441,7 @@ export default function ProductPage({ product: p }: { product: Product }) {
           </div>
         </section>
 
-        <section className="wide-wrap section" id="details">
+        <section className="wide-wrap section skip-long" id="details" style={detailsSkip([p.description, { items: p.whatYouGet ?? [] }])}>
           <div className="details-grid">
             <aside className="detail-aside">
               <div>

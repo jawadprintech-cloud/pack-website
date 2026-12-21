@@ -2,9 +2,9 @@
    DM Sans is loaded by the page itself. */
 .plai.plmcp {
   --mcp-ink: #1a2a22; --mcp-green: #1b7f47; --mcp-dark: #163b2d; --mcp-red: #d93840;
-  font-family: "DM Sans", "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; color: var(--mcp-ink);
+  font-family: "DM Sans", "Poppins", "Poppins Fallback", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; color: var(--mcp-ink);
 }
-.plmcp.plai h1 { font-family: "Poppins", system-ui, sans-serif; font-size: clamp(2.3rem, 4vw, 3.75rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.05em; color: var(--mcp-ink); }
+.plmcp.plai h1 { font-family: "Poppins", "Poppins Fallback", system-ui, sans-serif; font-size: clamp(2.3rem, 4vw, 3.75rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.05em; color: var(--mcp-ink); }
 .plmcp.plai h1 span { display: block; color: var(--mcp-green); }
 .plmcp.plai h2 { font-size: clamp(1.6rem, 2.3vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.04em; color: var(--mcp-ink); text-wrap: balance; }
 .plmcp.plai h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; color: var(--mcp-ink); }
@@ -141,10 +141,10 @@
 .plmcp .mcp-resources small { font-size: 0.8rem; color: #56635b; overflow-wrap: anywhere; }
 
 /* ---------- FAQs and the closing band ---------- */
-.plmcp.plai .afa-faqs h2 { font-family: "Libre Franklin", system-ui, sans-serif; font-weight: 500; color: #101613; }
+.plmcp.plai .afa-faqs h2 { font-family: "Libre Franklin", "Libre Franklin Fallback", system-ui, sans-serif; font-weight: 500; color: #101613; }
 .plmcp.plai .afa-faqs h2 em { font-weight: 500; color: var(--mcp-green); }
 .plmcp.plai .afa-faqs .afa-intro { max-width: 800px; }
-.plmcp.plai .faqc-grid { font-family: "Inter", system-ui, sans-serif; text-align: left; }
+.plmcp.plai .faqc-grid { font-family: "Inter", "Inter Fallback", system-ui, sans-serif; text-align: left; }
 .plmcp.plai .faqc-grid h3 { font-size: 0.95rem; font-weight: 600; letter-spacing: 0; }
 .plmcp.plai .ip-cta { padding-top: 0; }
 
