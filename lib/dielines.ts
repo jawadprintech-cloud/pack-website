@@ -150,6 +150,7 @@ const PRODUCT_DIELINE: Record<string, Assignment> = {
   "pdq-boxes": "shipping",
   // Candle
   "luxury-candle-boxes": "twoPiece",
+  "two-piece-candle-boxes": "twoPiece",
 };
 
 /** Admin categories sometimes carry a suffix ("Rigid Boxes Custom"). */
