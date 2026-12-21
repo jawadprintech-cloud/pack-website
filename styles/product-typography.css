@@ -18,6 +18,10 @@
 /* Lists match the 16px text. */
 .pl-product-page li:not(:where(form *, .quote-panel *, .quote-rail *, .quote-ticker *)) { font-size: 16px; }
 
+/* Two Piece Candle Boxes page only (owner, 2026-12-21): H2 21px, H3 not bold (FAQ questions included). */
+.pl-two-piece-candle-page h2 { font-size: 21px !important; }
+.pl-two-piece-candle-page h3 { font-weight: 400 !important; }
+
 /* Quote form title ("Fill Out The Quote Form") on product pages. */
 .pl-product-page .quote-title { font-size: 24px !important; }
 
