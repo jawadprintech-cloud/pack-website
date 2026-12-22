@@ -8,7 +8,7 @@ const article: Article = [
 
   { h2: "Holiday-Themed Mailer Boxes: Turn Deliveries Into Gifts" },
   { img: { src: "/images/holiday-themed-mailer-boxes-1024x683.png", alt: "Holiday Themed Mailer Boxes", width: 1024, height: 683 } },
-  { p: "A corrugated mailer box can become a festive gift package with the right seasonal touches. This idea works particularly well for Christmas gift sets, New Year promotions, client appreciation gifts, and employee reward programs." },
+  { p: "A corrugated mailer box can become a festive gift package with the right seasonal touches. This idea works particularly well for [Christmas gift boxes](https://packlegacy.com/product/christmas-boxes/), New Year promotions, client appreciation gifts, and employee reward programs." },
   { p: "**Design Tips**:" },
   { ul: [
     "Start with a kraft or white mailer box printed with holiday-themed patterns such as snowflakes, stars, ornaments, or festive greenery.",
