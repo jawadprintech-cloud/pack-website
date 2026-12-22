@@ -40,6 +40,9 @@ export const metadata: Metadata = {
   title: "Custom Magnetic Closure Boxes | Pack Legacy",
   description:
     "Custom magnetic closure boxes with rigid board, printed wraps, fitted inserts and premium finishes. No minimums, free design support and free shipping.",
+  verification: {
+    google: ["u6QTrIv_jmPEFHKWcl4f-hAQ3bG0Es2e0ORwbQ5X-Qs", "3oABeZJdQmGa0tMcW4yQwiN4Z0jS9qVXcIGxrJFY-tg"],
+  },
   // Search engines may index the site only when ALLOW_INDEXING=true (see lib/site.ts).
   robots: INDEXABLE
     ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }
