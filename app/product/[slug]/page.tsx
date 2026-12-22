@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MagneticBoxesScript from "@/components/magnetic/MagneticBoxesScript";
-import ProductPage, { allProducts, categoryOf, getProduct } from "@/components/product/ProductPage";
+import ProductPage, { allProducts, categoryOf, faqLimit, getProduct } from "@/components/product/ProductPage";
 import { dielineAttrs, dielineForProduct, dielineOffer } from "@/lib/dielines";
 import DielinePopup from "@/components/quote/DielinePopup";
 import { categoryPageFor } from "@/data/categories";
@@ -43,7 +43,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       categoryPath ? { name: category, path: categoryPath } : { name: "Custom Boxes", path: "/custom-boxes/" },
       { name: p.title, path },
     ]),
-    faqSchema(p.faqs),
+    faqSchema(p.faqs, faqLimit(p)),
   ].filter(Boolean) as Record<string, unknown>[];
   const dieline = dielineOffer(path, dielineForProduct(p.slug, p.category || category), p.title, p.dieline);
 

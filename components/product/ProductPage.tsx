@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import ExtraBlock from "@/components/blocks/ExtraBlock";
 import type { Align, Extra } from "@/lib/blocks";
 import { BAG_MATERIALS, bagQuotePanel, isBagCategory, materialsLine, quotePanelFor } from "@/components/quote/quoteMaterials";
-import FaqCards from "@/components/FaqCards";
+import FaqCards, { MAX_FAQS } from "@/components/FaqCards";
 import products from "@/data/products.json";
 import { categoryPageFor } from "@/data/categories";
 import { reviewLinkProps } from "@/lib/reviewProfiles";
@@ -52,6 +52,9 @@ export const allProducts = products as unknown as Product[];
 export const getProduct = (slug: string) => allProducts.find((p) => p.slug === slug);
 
 
+// Product pages show at most 8 FAQs (MAX_FAQS), except these, which show every FAQ (owner's choice, 2026-12-22).
+const SHOW_ALL_FAQS = new Set(["two-piece-candle-boxes"]);
+export const faqLimit = (p: Product) => (SHOW_ALL_FAQS.has(p.slug) ? p.faqs.length : MAX_FAQS);
 export const categoryOf = (p: Product) => p.category.replace(/\s+Custom$/, "").trim();
 
 const Chevron = ({ size = 14 }: { size?: number }) => (
@@ -518,7 +521,7 @@ export default function ProductPage({ product: p }: { product: Product }) {
           <section className="wrap section faq" id="faq">
             <h2>Frequently <em>Asked</em> Questions</h2>
             <p>Common questions about ordering {p.title.toLowerCase()}.</p>
-            <FaqCards items={p.faqs.map((f) => ({ q: f.q, html: f.a }))} />
+            <FaqCards items={p.faqs.map((f) => ({ q: f.q, html: f.a }))} max={faqLimit(p)} />
           </section>
         )}
 
