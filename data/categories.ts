@@ -672,8 +672,37 @@ export const categories: Record<string, CategoryData> = {
   },
 
   "gift-boxes": {
+    blocks: [
+      { h2: "Think Big: Stylish Gift Boxes That Look High-End" },
+      { p: "[Premium packaging boxes](/custom-boxes/) transform simple items into unforgettable experiences. Our stylish gift boxes combine luxury with exceptional durability to elevate your brand value. Every box features precise edges, sturdy structural integrity, and flawless alignment. We design them to captivate attention and maximize shelf appeal immediately. Deliver a high-end unboxing experience that customers will love to share online." },
+      { p: "We offer a wide variety of gift box styles to perfectly accommodate a wide range of premium products." },
+      { p: "Choose from:" },
+      { ul: ["**[Magnetic Closure Boxes](/product/magnetic-closure-boxes/):** Feature hidden magnets that “click.” They are ideal for heavy luxury items, high-end electronics, and premium influencer kits.", "**[Two-Piece Boxes](/product/two-piece-rigid-boxes/):** With a lid-and-base structure, this layout is perfect for gifting clothing in [apparel boxes](/apparel-boxes/), classic games in [playing card boxes](/product/playing-card-boxes/), and elegant jewelry presentations.", "**[Gable Boxes](/product/gable-boxes/):** With a “roof” top layout and built-in handles, these boxes are excellent for gourmet food assortments, bakery treats, and festive party favors.", "**[Shoulder Neck Boxes](/product/shoulder-neck-rigid-boxes/):** Featuring a base, a lid, and an inner “neck” (or shoulder) insert that is glued inside the base, this structure is the go-to choice for high-end [cosmetic boxes](/cosmetic-boxes/), [luxury perfume boxes](/product/perfume-boxes/), and exclusive watch packaging collections.", "**[Pillow Boxes](/product/pillow-boxes/):** A packaging design that folds into a soft, curved shape resembling a pillow; they are great for small, delicate jewelry, gift cards, and boutique cosmetics.", "**[Tray Sleeve Boxes](/product/tray-sleeve-boxes/):** Come with an open inner tray that holds the product and an outer sleeve that slides over; a perfect layout for premium artisanal [chocolate packaging](/product/chocolate-boxes/) and elegant [soap boxes](/soap-boxes/).", "**Window Boxes:** Designed with window cutouts (with or without PVC), a window packaging structure is ideal for beautiful [candle boxes](/candle-boxes/) and colorful confectionery displays."], start: true },
+      { h3: "Custom Gift Boxes for Every Special Moment" },
+      { p: "Celebrate milestones with packaging that matches the importance of the event. Our custom printed gift boxes adapt beautifully to any special moment or celebration. They help tell your brand’s story and create immediate emotional connections with customers. Turn ordinary presentations into memorable memories with themed visuals." },
+      { p: "Make seasonal gifting more memorable with our [custom Christmas boxes](https://packlegacy.com/product/christmas-boxes/) featuring personalized festive designs and branded printing." },
+      { p: "We tailor your gift packaging boxes in any size, shape, and printing for any occasion, such as:" },
+      { ul: ["Corporate gifting", "Wedding celebrations", "Holiday retail campaigns", "Product launch campaigns"] },
+      { h3: "Gift Packaging Boxes: Excellence Meets Sustainability" },
+      { p: "We aim to save the planet, and we believe your business is, too. Therefore, we craft our custom gift boxes using eco-friendly materials without compromising strength." },
+      { p: "Choose from our durable, environmentally friendly materials below:" },
+      { ul: ["Paperboard", "Cardboard", "Kraft", "Corrugated", "Rigid Stock"] },
+      { p: "And to ensure every gift packaging is excellent, we include innovative features." },
+      { ul: ["**Protective Exterior Laminations:** Our specialized laminations guard every box against surface scratches, moisture damage, and fingerprint smudges.", "**[Packaging Sleeves](/product/packaging-sleeves/):** Add an extra layer of structural security and easy sliding accessibility.", "**[Custom Inserts](/packaging-inserts/):** Cradle delicate items perfectly in custom-molded foam, cardboard, or velvet inserts.", "**Impact Absorber:** The structural integrity absorbs heavy transit vibrations to eliminate product movement and breakage."], start: true },
+      { h3: "Gift Boxes with Logo That Elevate Your Branding Game" },
+      { p: "Your packaging is a powerful 24/7 marketing asset; we make sure it counts." },
+      { p: "Every gift box will look professional and vibrant in our high-resolution printing." },
+      { ul: ["Digital & Offset Printing", "CMYK & Pantone Matching Colors", "Outside, Inside, and Both-Sided Printing"] },
+      { p: "Want to enhance your gift’s presentation and elevate your branding game? We have premium finishes for gift boxes with logo, including:" },
+      { ul: ["Matte/Gloss Laminations", "Spot UV", "Foil Stamping", "Embossing/Debossing"], start: true },
+      { h3: "Choose Our Custom Gift Boxes for Wholesale Solutions" },
+      { p: "Partnering with us offers your business tremendous benefits you can’t miss." },
+      { p: "By ordering our wholesale gift boxes, you’ll get:" },
+      { ul: ["High-quality boxes at affordable prices", "A lower per-unit price and a special discount for bulk orders", "Free design support from our packaging professionals", "No minimum order quantity requirement", "Fast turnaround time", "Reliable, hassle-free shipping"] },
+      { p: "Give us a call now to start designing custom gift boxes that make every gift more special!" },
+    ],
     slug: "gift-boxes",
-    updated: "2026-11-30",
+    updated: "2026-12-22",
     name: "Gift Boxes",
     metaTitle: "Custom Gift Boxes | Wholesale and No Minimums | Pack Legacy",
     metaDescription: "Custom printed gift boxes for corporate gifts, weddings, holidays and launches. Premium finishes, no minimum order and free shipping.",
@@ -690,81 +719,8 @@ export const categories: Record<string, CategoryData> = {
     whyTitle: "Why Choose Pack Legacy For Gift Boxes?",
     whyIntro: "Partnering with us for wholesale gift boxes gives you high-quality boxes at affordable prices, plus:",
     contentTitle: "Think Big: Stylish Gift Boxes That Look High-End",
-    contentIntro: [
-      "[Premium packaging boxes](/custom-boxes/) transform simple items into unforgettable experiences. Our stylish gift boxes combine luxury with exceptional durability to elevate your brand value. Every box features precise edges, sturdy structural integrity, and flawless alignment. We design them to captivate attention and maximize shelf appeal immediately. Deliver a high-end unboxing experience that customers will love to share online.",
-      "We offer a wide variety of gift box styles to perfectly accommodate a wide range of premium products.",
-      "Choose from:",
-    ],
-    sections: [
-      {
-        title: "", // continues the intro above
-        bullets: [
-          ["[Magnetic Closure Boxes](/product/magnetic-closure-boxes/):", "Feature hidden magnets that “click.” They are ideal for heavy luxury items, high-end electronics, and premium influencer kits."],
-          ["[Two-Piece Boxes](/product/two-piece-rigid-boxes/):", "With a lid-and-base structure, this layout is perfect for gifting clothing in [apparel boxes](/apparel-boxes/), classic games in [playing card boxes](/product/playing-card-boxes/), and elegant jewelry presentations."],
-          ["[Gable Boxes](/product/gable-boxes/):", "With a “roof” top layout and built-in handles, these boxes are excellent for gourmet food assortments, bakery treats, and festive party favors."],
-          ["[Shoulder Neck Boxes](/product/shoulder-neck-rigid-boxes/):", "Featuring a base, a lid, and an inner “neck” (or shoulder) insert that is glued inside the base, this structure is the go-to choice for high-end [cosmetic boxes](/cosmetic-boxes/), [luxury perfume boxes](/product/perfume-boxes/), and exclusive watch packaging collections."],
-          ["[Pillow Boxes](/product/pillow-boxes/):", "A packaging design that folds into a soft, curved shape resembling a pillow; they are great for small, delicate jewelry, gift cards, and boutique cosmetics."],
-          ["[Tray Sleeve Boxes](/product/tray-sleeve-boxes/):", "Come with an open inner tray that holds the product and an outer sleeve that slides over; a perfect layout for premium artisanal [chocolate packaging](/product/chocolate-boxes/) and elegant [soap boxes](/soap-boxes/)."],
-          ["Window Boxes:", "Designed with window cutouts (with or without PVC), a window packaging structure is ideal for beautiful [candle boxes](/candle-boxes/) and colorful confectionery displays."],
-        ],
-      },
-      {
-        title: "Custom Gift Boxes for Every Special Moment",
-        paragraphs: [
-          "Celebrate milestones with packaging that matches the importance of the event. Our custom printed gift boxes adapt beautifully to any special moment or celebration. They help tell your brand’s story and create immediate emotional connections with customers. Turn ordinary presentations into memorable memories with themed visuals.",
-          "We tailor your gift packaging boxes in any size, shape, and printing for any occasion, such as:",
-        ],
-        list: ["Corporate gifting", "Wedding celebrations", "Holiday retail campaigns", "Product launch campaigns"],
-        after: [],
-      },
-      {
-        title: "Gift Packaging Boxes: Excellence Meets Sustainability",
-        paragraphs: [
-          "We aim to save the planet, and we believe your business is, too. Therefore, we craft our custom gift boxes using eco-friendly materials without compromising strength.",
-          "Choose from our durable, environmentally friendly materials below:",
-        ],
-        list: ["Paperboard", "Cardboard", "Kraft", "Corrugated", "Rigid Stock"],
-        after: ["And to ensure every gift packaging is excellent, we include innovative features."],
-      },
-      {
-        title: "", // continues the sustainability section above
-        bullets: [
-          ["Protective Exterior Laminations:", "Our specialized laminations guard every box against surface scratches, moisture damage, and fingerprint smudges."],
-          ["[Packaging Sleeves](/product/packaging-sleeves/):", "Add an extra layer of structural security and easy sliding accessibility."],
-          ["[Custom Inserts](/packaging-inserts/):", "Cradle delicate items perfectly in custom-molded foam, cardboard, or velvet inserts."],
-          ["Impact Absorber:", "The structural integrity absorbs heavy transit vibrations to eliminate product movement and breakage."],
-        ],
-      },
-      {
-        title: "Gift Boxes with Logo That Elevate Your Branding Game",
-        paragraphs: [
-          "Your packaging is a powerful 24/7 marketing asset; we make sure it counts.",
-          "Every gift box will look professional and vibrant in our high-resolution printing.",
-        ],
-        list: ["Digital & Offset Printing", "CMYK & Pantone Matching Colors", "Outside, Inside, and Both-Sided Printing"],
-        after: ["Want to enhance your gift’s presentation and elevate your branding game? We have premium finishes for gift boxes with logo, including:"],
-      },
-      {
-        title: "", // continues the logo section above
-        list: ["Matte/Gloss Laminations", "Spot UV", "Foil Stamping", "Embossing/Debossing"],
-      },
-      {
-        title: "Choose Our Custom Gift Boxes for Wholesale Solutions",
-        paragraphs: [
-          "Partnering with us offers your business tremendous benefits you can’t miss.",
-          "By ordering our wholesale gift boxes, you’ll get:",
-        ],
-        list: [
-          "High-quality boxes at affordable prices",
-          "A lower per-unit price and a special discount for bulk orders",
-          "Free design support from our packaging professionals",
-          "No minimum order quantity requirement",
-          "Fast turnaround time",
-          "Reliable, hassle-free shipping",
-        ],
-        after: ["Give us a call now to start designing custom gift boxes that make every gift more special!"],
-      },
-    ],
+    contentIntro: "",
+    sections: [],
     specs: baseSpecs,
     faqs: [
       { q: "What is your gift box produced from?", a: "We produce gift packaging boxes from durable, eco-friendly materials, including paperboard, cardboard, kraft, corrugated, and rigid stock." },
