@@ -233,7 +233,7 @@ const mega = [
       ["Collapsible Rigid Boxes", "/product/collapsible-rigid-boxes/"],
       ["Rigid Drawer Boxes", "/product/rigid-drawer-boxes/"],
       ["Presentation Boxes", "/product/presentation-boxes/"],
-      ["Book boxes", "/product/book-boxes/"],
+      ["Book Boxes", "/product/book-boxes/"],
     ],
   },
   {
@@ -285,7 +285,7 @@ const mega = [
       ["Cookie Boxes", "/product/cookie-boxes/"],
       ["Donut Boxes", "/product/donut-boxes/"],
       ["Pizza Boxes", "/product/pizza-boxes/"],
-      ["Burger boxes", "/product/burger-boxes/"],
+      ["Burger Boxes", "/product/burger-boxes/"],
     ],
   },
 ];
