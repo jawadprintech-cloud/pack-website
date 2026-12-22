@@ -1037,10 +1037,6 @@ export const categories: Record<string, CategoryData> = {
     gridTitle: "Explore Our Range of Custom Candle Boxes",
     gridIntro: "Pack Legacy offers a wide range of custom candle boxes. Browse below and select the one that suits your needs the most:",
     products: ["luxury-candle-boxes", "candle-window-boxes", "candle-jar-boxes", "two-piece-candle-boxes", "kraft-candle-boxes"],
-    productNotes: {
-      "two-piece-candle-boxes": "Two piece candle boxes feature a sturdy base and lift-off lid for displaying jar candles.",
-      "kraft-candle-boxes": "Give your candles a natural, professional look with custom kraft candle boxes. Available in different styles and sizes with free shipping and no minimums."
-    },
     customCards: [
       { name: "Mailer Candle Boxes", img: "/images/mailer-candle-boxes.webp" },
       { name: "Taper Candle Boxes", img: "/images/taper-candle-boxes.webp" },
@@ -1132,6 +1128,7 @@ export const categories: Record<string, CategoryData> = {
       { q: "Which material is perfect for luxury scented candles?", a: "If you are looking to package luxury scented candles, you should use rigid stock for your candle boxes. This option gives your candle packaging a premium look and enhances your product’s overall appeal." },
       { q: "Can you provide design assistance if I don’t have one for my candle box?", a: "Yes. We offer free design support to help you design your candle box to your needs. Just let us know what you have in mind, and our expert will do the rest." },
       { q: "How soon can I receive my custom candle boxes?", a: "Our standard turnaround time is 8–10 business days, including both production and shipping." },
+      { q: "Can I get custom candle boxes with my logo?", a: "Yes. You can personalize your candle boxes with logos, brand colors, fragrance details, and custom artwork. Premium finishes like foil stamping, embossing, and spot UV are also available. We provide free design assistance." },
     ],
   },
 

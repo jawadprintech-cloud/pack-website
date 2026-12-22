@@ -124,6 +124,8 @@ const MATERIAL_NOTES: [RegExp, string][] = [
   [/duplex/i, "Two-layer board known for its strength and cost-effectiveness."],
   [/rigid/i, "Thick, dense board that holds its shape and gives boxes a premium feel."],
   [/corrugated/i, "Fluted board that provides structure and helps protect products during handling."],
+  [/kraft paperboard/i, "Firm, natural brown board with a printable surface for sturdy folding cartons."],
+  [/kraft cardstock/i, "Lighter kraft stock that folds neatly into simple, natural-looking boxes."],
   [/kraft/i, "Strong, recyclable paper material that suits natural-looking packaging."],
   [/cardstock/i, "Thick paper stock that folds neatly into lightweight boxes."],
   [/paperboard/i, "Lightweight, printable board for folding cartons and retail boxes."],
