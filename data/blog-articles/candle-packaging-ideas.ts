@@ -45,8 +45,7 @@ const article: Article = [
   { h2: "Christmas-Themed Candle Gift Boxes" },
   { img: { src: "/images/christmas-candle-gift-box.webp", alt: "Christmas Candle Gift Box", width: 780, height: 520 } },
   { p: "Candles are a popular gift during Christmas, especially fragrances like cinnamon, pine, vanilla, and gingerbread. So, why not give your packaging a festive touch too?" },
-  { p: "You can use red and green colours, snowflake illustrations, gold lettering, or a simple Christmas message. If you do not want to order a completely new set of boxes, printed holiday sleeves are another option." },
-  { p: "Just slide a Christmas-themed [packaging sleeve](/product/packaging-sleeves/) over your regular [candle box](/candle-boxes/), and you have packaging that feels right for the season without changing your usual box design." },
+  { p: "You can customize your [Christmas packaging boxes](https://packlegacy.com/product/christmas-boxes/) with red and green colours, snowflake illustrations, gold lettering, or a simple Christmas message. Just slide a Christmas-themed [packaging sleeve](/product/packaging-sleeves/) over your regular [candle box](/candle-boxes/), and you have packaging that feels right for the season without changing your usual box design." },
   { p: "**Best for:** Christmas gifts, festive candle collections, and holiday promotions." },
 
   { h2: "Luxury Candle Boxes With Elegant Details" },
