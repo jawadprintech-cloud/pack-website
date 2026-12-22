@@ -639,7 +639,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   { q: "How can I reach your customer service team?", a: <>You can reach our customer support team in four convenient ways: call us at <a href="tel:+14243216460">+1 (424) 321-6460</a>, email <a href="mailto:sales@packlegacy.com">sales@packlegacy.com</a>, click the chat button in the bottom-right corner of any page, or fill out the <a href="#quote">quote form</a>. Our team will respond promptly to your questions.</> },
   { q: "Can you print inside custom boxes?", a: "Absolutely. We offer outside, inside, and both-side printing options. If you have artwork you want printed inside your custom boxes, send it to us, and our team of experts will handle the rest." },
   { q: "Is there a minimum order quantity?", a: "No. There is no minimum order quantity for any of our boxes. You can order as many boxes as you require, or as low as one. However, ordering in bulk can result in a lower price." },
-  { q: "Will you provide me with a proof if I have low MOQs?", a: "Yes. we provide a digital proof for every order, regardless of your MOQ, ensuring your design looks perfect before production." },
+  { q: "Will you provide me with a proof if I have low MOQs?", a: "Yes. We provide a digital proof for every order, regardless of your MOQ, ensuring your design looks perfect before production." },
 ];
 
 /* Same layout as the product pages' FAQ: centered heading and FAQ cards. Shows all 14 questions. */
