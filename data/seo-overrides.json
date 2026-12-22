@@ -497,5 +497,9 @@
   "/product/kraft-boxes/": {
     "title": "Custom Kraft Boxes at Wholesale Prices",
     "description": "Get custom kraft boxes at wholesale prices with full printing and design options. Eco-friendly, durable, and perfect kraft boxes with no minimums."
+  },
+  "/custom-box-design/": {
+    "noindex": true,
+    "nofollow": true
   }
 }
