@@ -51,13 +51,13 @@ const article: Article = [
 
   { h2: "Premium Gift Packaging Using Rigid, Drawer, and Sleeve Styles" },
   { img: { src: "/images/premium-gift-packaging-using-rigid-drawer-and-sleeve-styles.webp", alt: "Premium Gift Packaging Using Rigid, Drawer, and Sleeve Styles", width: 780, height: 520 } },
-  { p: "When you want your pricing to rise without resistance, packaging is the lever. Customers accept higher prices faster when the packaging looks like a gift." },
-  { p: "For luxury assortments or festive collections, [custom rigid boxes](/rigid-boxes/) create a high-end unboxing experience and stronger protection for delicate items. If you want a “wow” opening style, [custom rigid drawer boxes](/product/rigid-drawer-boxes/) add a sliding reveal that feels premium and memorable. If you want a clean, modern upgrade to a standard box, [sleeve boxes](/product/tray-sleeve-boxes/) work like a branded jacket around your packaging and can instantly make a simple box feel designed." },
+  { p: "When you want to raise prices without resistance, packaging is the lever. Customers accept higher prices faster when the packaging looks like a gift." },
+  { p: "For luxury assortments or festive collections, [custom rigid boxes](/rigid-boxes/) create a high-end unboxing experience and better protect delicate items. For a “wow” opening experience, [custom rigid drawer boxes](/product/rigid-drawer-boxes/) add a sliding reveal that feels premium and memorable. If you want a clean, modern upgrade to a standard box, [sleeve boxes](/product/tray-sleeve-boxes/) work like a branded jacket around your packaging and can instantly make a simple box feel designed." },
   { p: "This is ideal for wedding favors, corporate gifting, holiday collections, and “thank you” boxes." },
 
   { h2: "Seasonal Sleeves and Limited-Edition Packaging That Creates Urgency" },
   { p: "You do not need to redesign everything for every season. The smart move is to keep your core box consistent, then add a sleeve, belly band, or sticker system that changes with campaigns. Seasonal packaging is repeatedly recommended because it creates urgency and boosts gifting appeal without requiring a full packaging overhaul." },
-  { p: "For example, a Thanksgiving sleeve, a Christmas sticker, or a Valentine’s limited edition wrap can turn a standard cookie box into a seasonal bestseller." },
+  { p: "For example, a Thanksgiving sleeve, [custom christmas packaging](https://packlegacy.com/product/christmas-boxes/), or a Valentine's limited-edition wrap can help create a seasonal cookie collection." },
 
   { h2: "Eco-Friendly Kraft Packaging That Looks Artisanal and Builds Trust" },
   { img: { src: "/images/eco-friendly-kraft-packaging-that-looks-artisanal-and-builds-trust.webp", alt: "Eco Friendly Kraft Packaging That Looks Artisanal and Builds Trust", width: 780, height: 520 } },
