@@ -1036,12 +1036,12 @@ export const categories: Record<string, CategoryData> = {
       "Candle boxes come in magnetic closure, drawer, two-piece, mailer, and window styles. Optional inserts secure glass jars, while specialty finishes and dust covers enhance presentation for individual candles and collections.",
     gridTitle: "Explore Our Range of Custom Candle Boxes",
     gridIntro: "Pack Legacy offers a wide range of custom candle boxes. Browse below and select the one that suits your needs the most:",
-    products: ["luxury-candle-boxes", "candle-window-boxes", "candle-jar-boxes", "two-piece-candle-boxes"],
+    products: ["luxury-candle-boxes", "candle-window-boxes", "candle-jar-boxes", "two-piece-candle-boxes", "kraft-candle-boxes"],
     productNotes: {
-      "two-piece-candle-boxes": "Two piece candle boxes feature a sturdy base and lift-off lid for displaying jar candles."
+      "two-piece-candle-boxes": "Two piece candle boxes feature a sturdy base and lift-off lid for displaying jar candles.",
+      "kraft-candle-boxes": "Give your candles a natural, professional look with custom kraft candle boxes. Available in different styles and sizes with free shipping and no minimums."
     },
     customCards: [
-      { name: "Kraft Candle Boxes", img: "/images/kraft-candle-boxes.webp" },
       { name: "Mailer Candle Boxes", img: "/images/mailer-candle-boxes.webp" },
       { name: "Taper Candle Boxes", img: "/images/taper-candle-boxes.webp" },
       { name: "Candle Dust Covers", img: "/images/candle-dust-covers.webp" },
