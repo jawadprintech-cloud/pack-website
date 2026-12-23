@@ -51,7 +51,6 @@ export const STATIC_PAGES: { path: string; title: string; priority: number; upda
   { path: "/how-to-order/", title: "How to Order", priority: 0.7 },
   { path: "/sample-kits/", title: "Sample Kits", priority: 0.7 },
   { path: "/free-dieline-templates/", title: "Free Dieline Templates", priority: 0.7 },
-  { path: "/custom-box-design/", title: "Custom Box Design", priority: 0.7, updated: "2026-12-22" },
   { path: "/artwork/", title: "Artwork Guidelines", priority: 0.6 },
   { path: "/reviews/", title: "Reviews", priority: 0.6 },
   { path: "/faqs/", title: "FAQs", priority: 0.6 },

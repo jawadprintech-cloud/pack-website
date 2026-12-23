@@ -28,6 +28,7 @@ export const metadata: Metadata = withSeo(PATH, {
   description:
     "Design your custom box online for free. Choose from 22 box and bag styles, add your logo and artwork, preview it in 3D, and request a quote from Pack Legacy.",
   openGraph: { images: [SHARE_IMAGE] },
+  robots: { index: false, follow: false },
 });
 
 const toc = [
