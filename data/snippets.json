@@ -25,5 +25,14 @@
     "pages": [],
     "active": true,
     "code": "<meta name=\"google-site-verification\" content=\"3oABeZJdQmGa0tMcW4yQwiN4Z0jS9qVXcIGxrJFY-tg\" />"
+  },
+  {
+    "id": "s-zohosalesiq",
+    "name": "Zoho SalesIQ chat",
+    "type": "js",
+    "location": "body_end",
+    "pages": [],
+    "active": true,
+    "code": "window.$zoho=window.$zoho||{};$zoho.salesiq=$zoho.salesiq||{ready:function(){}};\n(function(d){var s=d.createElement(\"script\");s.id=\"zsiqscript\";s.defer=true;s.src=\"https://salesiq.zohopublic.com/widget?wc=siq291038be5529a5bed3c94f2bb98f858936ff16a4bb55d589a09a3955d26d8b7c\";d.body.appendChild(s)})(document);"
   }
 ]

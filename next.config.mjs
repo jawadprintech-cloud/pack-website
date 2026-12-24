@@ -27,15 +27,15 @@ if (!turnstileKeyOk) console.error("Turnstile is off: the site key is too long a
 const CSP_ENFORCED = ["frame-ancestors 'self'", "object-src 'none'", "base-uri 'self'"].join("; ");
 const CSP_REPORT_ONLY = [
   "default-src 'self'",
-  // Turnstile, reCAPTCHA, Microsoft Clarity, Google Analytics 4 and Vercel's preview toolbar.
-  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.google.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com https://*.googletagmanager.com https://vercel.live",
-  "style-src 'self' 'unsafe-inline'",
-  "font-src 'self' data:",
+  // Turnstile, reCAPTCHA, Microsoft Clarity, Google Analytics 4, Zoho SalesIQ chat and Vercel's preview toolbar.
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.google.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com https://*.googletagmanager.com https://*.zohopublic.com https://*.zohocdn.com https://vercel.live",
+  "style-src 'self' 'unsafe-inline' https://*.zohopublic.com https://*.zohocdn.com",
+  "font-src 'self' data: https://*.zohopublic.com https://*.zohocdn.com",
   // Editors can use images and videos from any https address in the block editor.
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https:",
-  "connect-src 'self' https://challenges.cloudflare.com https://www.google.com https://*.clarity.ms https://c.bing.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://vercel.live",
-  "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://recaptcha.google.com https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://vercel.live",
+  "connect-src 'self' https://challenges.cloudflare.com https://www.google.com https://*.clarity.ms https://c.bing.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.zohopublic.com https://*.zohocdn.com wss://*.zohopublic.com https://vercel.live",
+  "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://recaptcha.google.com https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://*.zohopublic.com https://*.zohocdn.com https://vercel.live",
   "worker-src 'self' blob:",
   "form-action 'self'",
   "frame-ancestors 'self'",
