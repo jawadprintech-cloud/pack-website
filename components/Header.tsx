@@ -543,7 +543,6 @@ export default function Header() {
                     <ul>
                       <li><a href={`${SITE}/blog/`}>Blogs</a></li>
                       <li><a href={`${SITE}/tools/`}>Packaging Tools</a></li>
-                      <li><a href={`${SITE}/custom-box-design/`}>Custom Box Design</a></li>
                       <li><a href={`${SITE}/how-to-order/`}>How To Order</a></li>
                       <li><a href={`${SITE}/faqs/`}>FAQs</a></li>
                       <li><a href={`${SITE}/track-your-order/`}>Track Your Order</a></li>

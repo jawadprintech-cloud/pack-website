@@ -19,7 +19,6 @@ const cols = [
       ["Materials", "/materials/"],
       ["Sample Kits", "/sample-kits/"],
       ["Free Dieline Templates", "/free-dieline-templates/"],
-      ["Custom Box Design", "/custom-box-design/"],
     ],
   },
   {
