@@ -25,14 +25,5 @@
     "pages": [],
     "active": true,
     "code": "<meta name=\"google-site-verification\" content=\"3oABeZJdQmGa0tMcW4yQwiN4Z0jS9qVXcIGxrJFY-tg\" />"
-  },
-  {
-    "id": "s-my15rjp17l1z",
-    "name": "code",
-    "type": "html",
-    "location": "head",
-    "pages": [],
-    "active": true,
-    "code": "<script>window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}</script><script id=\"zsiqscript\" src=\"https://salesiq.zohopublic.com/widget?wc=siq291038be5529a5bed3c94f2bb98f858936ff16a4bb55d589a09a3955d26d8b7c%22 defer></script>"
   }
 ]
