@@ -32,9 +32,14 @@ export const setStatus = (id: unknown, status: unknown) => safely(async () => {
   if (!store.STATUSES.includes(status as store.Status)) throw new AdminError("Unknown status");
   if (!(await store.setStatus(idOf(id), status as store.Status))) throw new AdminError("This enquiry no longer exists", 404);
 });
-export const remove = (id: unknown) => safely(async () => {
-  if (!(await store.deleteEnquiry(idOf(id)))) throw new AdminError("This enquiry no longer exists", 404);
+export const setTrashed = (id: unknown, trashed: boolean) => safely(async () => {
+  if (!(await store.setTrashed(idOf(id), trashed))) throw new AdminError("This enquiry no longer exists", 404);
 });
+/** Erases an enquiry for good; it must be in the trash first. */
+export const remove = (id: unknown) => safely(async () => {
+  if (!(await store.deleteEnquiry(idOf(id)))) throw new AdminError("This enquiry is no longer in the trash", 404);
+});
+export const emptyTrash = () => safely(store.emptyTrash);
 
 /** Downloads an uploaded file. It is always saved, never opened on this site. */
 export const file = (id: unknown) => safely(async () => {

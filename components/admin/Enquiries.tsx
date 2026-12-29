@@ -5,7 +5,7 @@ import type { Enquiry, EnquiryRow, Status } from "@/lib/enquiries";
 import { allFields } from "@/lib/enquiryFields";
 import { Head, Loading, Modal, api, msg, useApp } from "./Dashboard";
 
-type List = { ready: false } | { ready: true; rows: EnquiryRow[]; total: number; forms: { form: string; n: number }[]; fresh: number; offset: number; page: number };
+type List = { ready: false } | { ready: true; rows: EnquiryRow[]; total: number; forms: { form: string; n: number }[]; fresh: number; trashed: number; offset: number; page: number };
 
 const STATUS: Record<Status, string> = { new: "New", read: "Read", replied: "Replied", closed: "Closed" };
 const FORMS: Record<string, string> = { quote: "Quote", contact: "Contact", dieline: "Dieline", "sample-kit": "Sample kit", review: "Review" };
@@ -15,16 +15,32 @@ const when = (s: string) => new Date(s).toLocaleString(undefined, { dateStyle: "
 const fileSize = (n: number) => (n > 1e6 ? (n / 1e6).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1e3)) + " KB");
 /** Tells the menu that the number of new enquiries may have changed. */
 const changed = () => dispatchEvent(new Event("pl-enquiries"));
+type Who = { id: string; name: string; email: string };
+const who = (e: Who) => e.name || e.email || "this customer";
+
+/** Moving to the trash, restoring and deleting forever, for the list and the enquiry window. Each returns true when it worked. */
+function useTrash() {
+  const { toast } = useApp();
+  const act = async (action: string, id: string, done: string) => {
+    try { await api(action, { id }); toast(done); return true; } catch (x) { toast(msg(x), true); return false; }
+  };
+  return {
+    trash: (e: Who) => act("trashEnquiry", e.id, "Moved to trash"),
+    restore: (e: Who) => act("restoreEnquiry", e.id, "Enquiry restored"),
+    erase: async (e: Who) => confirm(`Delete the enquiry from ${who(e)} forever? This cannot be undone.`) && act("deleteEnquiry", e.id, "Enquiry deleted forever"),
+  };
+}
 
 export default function Enquiries() {
   const { toast } = useApp();
   const [value, setValue] = useState<List | null>(null);
   const [error, setError] = useState("");
   const [text, setText] = useState("");
-  const [filter, setFilter] = useState({ q: "", form: "", status: "", offset: 0 });
+  const [filter, setFilter] = useState({ q: "", form: "", status: "", trash: false, offset: 0 });
   const [tick, setTick] = useState(0);
   const [open, setOpen] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const actions = useTrash();
 
   // Search once typing pauses.
   useEffect(() => {
@@ -46,6 +62,16 @@ export default function Enquiries() {
   }, [filter, tick]);
 
   const reload = () => { setTick((n) => n + 1); changed(); };
+  const show = (trash: boolean) => { setText(""); setFilter({ q: "", form: "", status: "", trash, offset: 0 }); };
+  const run = async (action: () => Promise<boolean>) => {
+    setBusy(true);
+    if (await action()) reload();
+    setBusy(false);
+  };
+  const emptyTrash = (n: number) => run(async () => {
+    if (!confirm(`Delete ${n === 1 ? "the enquiry" : `all ${n} enquiries`} in the trash forever? This cannot be undone.`)) return false;
+    try { await api("emptyEnquiryTrash"); toast("Trash emptied"); return true; } catch (e) { toast(msg(e), true); return false; }
+  });
   const download = async () => {
     setBusy(true);
     try {
@@ -53,7 +79,7 @@ export default function Enquiries() {
       const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
       const a = document.createElement("a");
       a.href = url;
-      a.download = `enquiries-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `enquiries-${filter.trash ? "trash-" : ""}${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
     } catch (e) { toast(msg(e), true); }
@@ -78,8 +104,14 @@ export default function Enquiries() {
     <>
       <Head title="Enquiries">
         <button className="ad-btn" onClick={reload}>Refresh</button>
-        <button className="ad-btn" disabled={busy || !value.total} onClick={download}>{busy ? "Preparing…" : "Download spreadsheet"}</button>
+        <button className="ad-btn" disabled={busy || !value.total} onClick={download}>Download spreadsheet</button>
+        {filter.trash && <button className="ad-btn danger" disabled={busy || !value.trashed} onClick={() => emptyTrash(value.trashed)}>Empty trash</button>}
       </Head>
+      <div className="ad-tabs">
+        <button aria-pressed={!filter.trash} onClick={() => show(false)}>Enquiries</button>
+        <button aria-pressed={filter.trash} onClick={() => show(true)}>Trash{value.trashed > 0 && ` (${value.trashed})`}</button>
+      </div>
+      {filter.trash && <p className="ad-muted">Enquiries stay here until you restore them or delete them forever.</p>}
       <div className="ad-bar">
         <input className="ad-search" type="search" placeholder="Search name, email, phone, message…" aria-label="Search enquiries" value={text} onChange={(e) => setText(e.target.value)} />
         <select aria-label="Form" value={filter.form} onChange={(e) => setFilter({ ...filter, form: e.target.value, offset: 0 })}>
@@ -93,7 +125,14 @@ export default function Enquiries() {
       </div>
       {error && <p className="ad-error" role="alert">{error}</p>}
       {value.rows.length ? (
-        <Table rows={value.rows} onOpen={setOpen} />
+        <Table rows={value.rows} onOpen={setOpen} actions={(r) => filter.trash ? (
+          <>
+            <button className="ad-btn" disabled={busy} onClick={() => run(() => actions.restore(r))} aria-label={`Restore the enquiry from ${who(r)}`}>Restore</button>
+            <button className="ad-btn danger" disabled={busy} onClick={() => run(() => actions.erase(r))} aria-label={`Delete the enquiry from ${who(r)} forever`}>Delete forever</button>
+          </>
+        ) : <button className="ad-btn" disabled={busy} onClick={() => run(() => actions.trash(r))} aria-label={`Move the enquiry from ${who(r)} to trash`}>Trash</button>} />
+      ) : filter.trash && !filtered ? (
+        <div className="ad-empty"><strong>The trash is empty</strong><p className="ad-muted">Enquiries you move to the trash will appear here.</p></div>
       ) : (
         <div className="ad-empty"><strong>{filtered ? "Nothing matches" : "No enquiries yet"}</strong><p className="ad-muted">{filtered ? "Try another search or filter." : "Forms sent from the site will appear here. Earlier ones are in your email inbox."}</p></div>
       )}
@@ -104,15 +143,15 @@ export default function Enquiries() {
           <button className="ad-btn" disabled={value.offset + value.rows.length >= value.total} onClick={() => setFilter({ ...filter, offset: value.offset + value.page })}>Older →</button>
         </div>
       )}
-      {open && <Modal title="Enquiry" onClose={() => setOpen(null)}><Detail id={open} onChanged={reload} onDeleted={() => { setOpen(null); reload(); }} /></Modal>}
+      {open && <Modal title="Enquiry" onClose={() => setOpen(null)}><Detail id={open} onChanged={reload} onGone={() => { setOpen(null); reload(); }} /></Modal>}
     </>
   );
 }
 
-function Table({ rows, onOpen }: { rows: EnquiryRow[]; onOpen: (id: string) => void }) {
+function Table({ rows, onOpen, actions }: { rows: EnquiryRow[]; onOpen: (id: string) => void; actions?: (r: EnquiryRow) => React.ReactNode }) {
   return (
     <table className="ad-table ad-enq">
-      <thead><tr><th>Received</th><th>Customer</th><th>Form</th><th>Page</th><th>Status</th></tr></thead>
+      <thead><tr><th>Received</th><th>Customer</th><th>Form</th><th>Page</th><th>Status</th>{actions && <th>Actions</th>}</tr></thead>
       <tbody>
         {rows.map((r) => (
           <tr key={r.id} className={r.status === "new" ? "new" : ""}>
@@ -121,6 +160,7 @@ function Table({ rows, onOpen }: { rows: EnquiryRow[]; onOpen: (id: string) => v
             <td>{formName(r.form)}{r.file && <span title={r.file}> 📎</span>}</td>
             <td className="ad-muted">{r.page}</td>
             <td><span className={"ad-tag st-" + r.status}>{STATUS[r.status]}</span>{r.emailed === false && <span className="ad-tag warn">Email not sent</span>}</td>
+            {actions && <td className="ad-enq-act">{actions(r)}</td>}
           </tr>
         ))}
       </tbody>
@@ -152,13 +192,15 @@ export function LatestEnquiries() {
         : !value.ready ? <p className="ad-muted">Customer enquiries are only shown in the <a className="ad-link" href="https://packlegacy.com/admin/" target="_blank" rel="noreferrer">live dashboard ↗</a></p>
         : value.rows.length ? <Table rows={value.rows} onOpen={setOpen} />
         : <p className="ad-muted">No enquiries yet. Forms sent from the site will appear here.</p>}
-      {open && <Modal title="Enquiry" onClose={() => setOpen(null)}><Detail id={open} onChanged={changed} onDeleted={() => { setOpen(null); changed(); }} /></Modal>}
+      {open && <Modal title="Enquiry" onClose={() => setOpen(null)}><Detail id={open} onChanged={changed} onGone={() => { setOpen(null); changed(); }} /></Modal>}
     </section>
   );
 }
 
-function Detail({ id, onChanged, onDeleted }: { id: string; onChanged: () => void; onDeleted: () => void }) {
+/** onGone runs when the enquiry leaves the list it was opened from (moved to the trash, restored or deleted). */
+function Detail({ id, onChanged, onGone }: { id: string; onChanged: () => void; onGone: () => void }) {
   const { toast } = useApp();
+  const actions = useTrash();
   const [e, setE] = useState<Enquiry | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -169,8 +211,8 @@ function Detail({ id, onChanged, onDeleted }: { id: string; onChanged: () => voi
       .then(async (v: Enquiry) => {
         if (!current) return;
         setE(v);
-        if (v.status !== "new") return;
-        // Opening a new enquiry marks it as read.
+        if (v.status !== "new" || v.trashed) return;
+        // Opening a new enquiry marks it as read, unless it is in the trash.
         await api("setEnquiry", { id, status: "read" });
         if (current) setE((x) => x && { ...x, status: "read" });
         onChanged();
@@ -187,10 +229,10 @@ function Detail({ id, onChanged, onDeleted }: { id: string; onChanged: () => voi
     try { await api("setEnquiry", { id, status }); setE({ ...e, status }); onChanged(); } catch (x) { toast(msg(x), true); }
     setBusy(false);
   };
-  const remove = async () => {
-    if (!confirm(`Delete the enquiry from ${e.name || e.email || "this customer"}? This cannot be undone.`)) return;
+  const leave = async (action: (e: Who) => Promise<boolean>) => {
     setBusy(true);
-    try { await api("deleteEnquiry", { id }); toast("Enquiry deleted"); onDeleted(); } catch (x) { toast(msg(x), true); setBusy(false); }
+    if (await action(e)) onGone();
+    else setBusy(false);
   };
   const show = (key: string, v: string) => {
     if (key === "artwork" && e.file) return e.file.saved ? <a href={`/admin/api/?file=${e.id}`} download>{e.file.name} ({fileSize(e.file.size)})</a> : <>{e.file.name} <span className="ad-muted">(only in your email inbox: file storage is full)</span></>;
@@ -203,6 +245,7 @@ function Detail({ id, onChanged, onDeleted }: { id: string; onChanged: () => voi
   const subject = encodeURIComponent(`Your Pack Legacy enquiry ${e.reference}`.trim());
   return (
     <div className="ad-enquiry">
+      {e.trashed && <p className="ad-note">This enquiry is in the trash.</p>}
       {e.emailed === false && <p className="ad-note">This enquiry could not be emailed to your inbox, so it is only shown here.</p>}
       {e.emailed === null && <p className="ad-note">It is not known whether this enquiry reached your inbox.</p>}
       <dl>
@@ -215,7 +258,12 @@ function Detail({ id, onChanged, onDeleted }: { id: string; onChanged: () => voi
       <div className="ad-bar">
         {e.email && <a className="ad-btn primary" href={`mailto:${encodeURIComponent(e.email)}?subject=${subject}`}>Reply by email</a>}
         <label>Status <select value={e.status} disabled={busy} onChange={(x) => set(x.target.value as Status)}>{Object.entries(STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
-        <button className="ad-btn danger" disabled={busy} onClick={remove}>Delete</button>
+        {e.trashed ? (
+          <>
+            <button className="ad-btn" disabled={busy} onClick={() => leave(actions.restore)}>Restore</button>
+            <button className="ad-btn danger" disabled={busy} onClick={() => leave(actions.erase)}>Delete forever</button>
+          </>
+        ) : <button className="ad-btn danger" disabled={busy} onClick={() => leave(actions.trash)}>Move to trash</button>}
       </div>
     </div>
   );

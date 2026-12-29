@@ -140,6 +140,7 @@ details.ad-card:hover { border-color: #b9cdbf; box-shadow: 0 4px 14px rgb(16 60 
 .ad-count { margin-left: auto; min-width: 22px; padding: 1px 7px; border-radius: 11px; background: #ff4343; color: #fff; font-size: 12px; font-weight: 600; text-align: center; }
 .ad-enq tr.new td { background: #f2faf5; } .ad-enq tr.new .ad-link { font-weight: 700; }
 .ad-tag.st-new { background: #d9f2e2; color: #0f5c30; } .ad-tag.st-replied { background: #e0ebfd; color: #1c4a94; }
+.ad-enq-act { white-space: nowrap; } .ad-enq-act .ad-btn + .ad-btn { margin-left: 8px; }
 .ad-pages { justify-content: center; margin-top: 16px; }
 .ad-enquiry dl { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 1px; margin: 0 0 16px; border: 1px solid var(--ln); border-radius: 12px; overflow: hidden; background: var(--ln); }
 .ad-enquiry .ad-pair { display: contents; } .ad-enquiry :is(dt, dd) { margin: 0; padding: 10px 14px; background: #fff; } .ad-enquiry dt { color: var(--mut); }

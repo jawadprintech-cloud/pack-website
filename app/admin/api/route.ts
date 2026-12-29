@@ -52,7 +52,10 @@ const actions: Record<string, (b: any) => Promise<unknown>> = {
   enquiryCount: () => enquiries.count(),
   exportEnquiries: (b) => enquiries.csv(b),
   setEnquiry: (b) => enquiries.setStatus(b.id, b.status),
+  trashEnquiry: (b) => enquiries.setTrashed(b.id, true),
+  restoreEnquiry: (b) => enquiries.setTrashed(b.id, false),
   deleteEnquiry: (b) => enquiries.remove(b.id),
+  emptyEnquiryTrash: () => enquiries.emptyTrash(),
   media: () => site.listMedia(),
   mediaInfo: (b) => site.mediaInfo(b.rel),
   deleteMedia: (b) => site.deleteMedia(b.rel),
@@ -62,7 +65,7 @@ const actions: Record<string, (b: any) => Promise<unknown>> = {
 };
 
 /** Actions that do not change the site's files; they run straight away instead of waiting behind saves. */
-const READS = new Set(["overview", "pages", "content", "editor", "record", "redirects", "snippets", "media", "mediaInfo", "history", "enquiries", "enquiry", "enquiryCount", "exportEnquiries", "setEnquiry", "deleteEnquiry", "publishStatus", "siteSchema"]);
+const READS = new Set(["overview", "pages", "content", "editor", "record", "redirects", "snippets", "media", "mediaInfo", "history", "enquiries", "enquiry", "enquiryCount", "exportEnquiries", "setEnquiry", "trashEnquiry", "restoreEnquiry", "deleteEnquiry", "emptyEnquiryTrash", "publishStatus", "siteSchema"]);
 
 /** Log-in actions; each returns the session cookie to set. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
