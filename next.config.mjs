@@ -93,6 +93,10 @@ const nextConfig = {
       { source: "/sitemap.xml", destination: "/sitemap_index.xml", statusCode: 301 },
     ];
   },
+  // The compact toolkit (the Chrome extension's pages, as plain files in public/toolkit) opens at /toolkit/.
+  async rewrites() {
+    return [{ source: "/toolkit/", destination: "/toolkit/index.html" }];
+  },
   // Until the live site sets ALLOW_INDEXING=true (see lib/site.ts), tell search engines not to index anything.
   async headers() {
     const noindex = process.env.ALLOW_INDEXING === "true" ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
