@@ -109,6 +109,10 @@ const nextConfig = {
       { source: "/pages/dielines/:path*", has: [{ type: "query", key: "download" }], headers: [{ key: "Content-Disposition", value: "attachment" }] },
       // Font files never change under the same name (styles/fonts.css): cache them for a year.
       { source: "/fonts/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      // Build files and fonts are not pages: keep them out of search results (Search Console listed them as "crawled, not
+      // indexed"). Google still loads them to render the pages, so do not block them in robots.txt. /favicon.ico is left
+      // out on purpose, so the site icon can still show in search results.
+      ...["/_next/static/:path*", "/fonts/:path*"].map((source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex" }] })),
       // Images: cache for a day, so browsers and Googlebot stop re-checking them on every visit. Not longer, because the
       // admin's "Replace file" keeps the same file name; a replaced image shows everywhere within 24 hours.
       ...["/images/:path*", "/thumbs/:path*", "/uploads/:path*"].map((source) => ({
