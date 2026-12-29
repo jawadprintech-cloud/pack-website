@@ -1,0 +1,48 @@
+# Opens every page in the sitemaps once after a production deployment. Each deployment empties Vercel's cache, and the
+# first visit to a page is slower until it is cached again, so this makes it likelier that visitors and Googlebot get the
+# fast version. It only fills the Vercel locations nearest to GitHub's servers (mostly in the US).
+# It can also be started by hand: GitHub > Actions > Warm cache > Run workflow.
+name: Warm cache
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+# A newer deployment empties the cache again, so stop warming for the older one.
+concurrency:
+  group: warm-cache-${{ github.event_name == 'workflow_dispatch' && 'live' || github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production' && 'live' || github.run_id }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  warm:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open every sitemap page
+        shell: bash
+        env:
+          SITE: https://packlegacy.com
+        run: |
+          set -euo pipefail
+          # Give Vercel a moment to point the domain at the new deployment.
+          [ "${GITHUB_EVENT_NAME:-}" = "deployment_status" ] && sleep 15
+          get() { curl -fsS --retry 3 --max-time 20 -A "PackLegacy-Cache-Warmer" "$1"; }
+          locs() { grep -oE '<loc>[^<]+' | sed 's/<loc>//'; }
+          get "$SITE/sitemap_index.xml" | locs > maps.txt
+          while read -r map; do get "$map" | locs; done < maps.txt | sort -u > urls.txt
+          echo "Pages: $(wc -l < urls.txt)"
+          # Prints: status, seconds to first byte, cache result, address.
+          open_page() {
+            curl -s --compressed --max-time 20 -A "PackLegacy-Cache-Warmer" -o /dev/null \
+              -w '%{http_code} %{time_starttransfer} %header{x-vercel-cache} %{url_effective}\n' "$1" || true
+          }
+          export -f open_page
+          xargs -P 6 -I{} bash -c 'open_page "$1"' _ {} < urls.txt > result.txt
+          awk '{n[$1" "$3]++; t[$1" "$3]+=$2} END {for (k in n) printf "%s: %d pages, average %d ms\n", k, n[k], 1000*t[k]/n[k]}' result.txt
+          bad=$(grep -vc '^200 ' result.txt || true)
+          if [ "$bad" -gt 0 ]; then echo "Pages that did not answer 200:"; grep -v '^200 ' result.txt | head -20; fi
+          # Fail only if the site is refusing most requests (for example, the firewall is blocking GitHub).
+          [ "$bad" -lt $(( $(wc -l < urls.txt) / 2 )) ]
