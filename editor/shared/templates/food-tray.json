@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "food-tray",
+  "name": "Food Tray",
+  "description": "Open serving tray with glued corners and folded-over front and back rims. For street food, snacks, bakery and takeaway.",
+  "dimensions": [
+    { "key": "L", "label": "Length", "min": 60, "max": 400, "default": 180 },
+    { "key": "W", "label": "Width", "min": 40, "max": 300, "default": 120 },
+    { "key": "H", "label": "Height", "min": 15, "max": 120, "default": 45, "help": "Wall height" }
+  ],
+  "constraints": [
+    { "expr": "H <= W * 0.8 && H <= L * 0.8", "message": "The walls are too tall for this tray footprint. Reduce the height or increase the length/width." }
+  ],
+  "vars": {
+    "tab": "min(15, H * 0.8, W * 0.3)",
+    "rim": "min(H - 3, 25)"
+  },
+  "pieces": [
+    { "id": "tray", "label": "Tray", "root": "bottom", "place": {"position": [0,0,0], "rotation": [90,0,0]} }
+  ],
+  "panels": [
+    { "id": "bottom", "label": "Bottom", "face": "bottom", "w": "L", "h": "W" },
+    { "id": "front", "label": "Front", "face": "front", "parent": "bottom", "edge": "top", "depth": "H" },
+    { "id": "back", "label": "Back", "face": "back", "parent": "bottom", "edge": "bottom", "depth": "H" },
+    { "id": "left", "label": "Left Side", "face": "left", "parent": "bottom", "edge": "left", "depth": "H" },
+    { "id": "right", "label": "Right Side", "face": "right", "parent": "bottom", "edge": "right", "depth": "H" },
+    { "id": "front-rim", "label": "Front Rim", "kind": "inner", "parent": "front", "edge": "top", "depth": "rim", "fold": 180, "layer": -1.5 },
+    { "id": "back-rim", "label": "Back Rim", "kind": "inner", "parent": "back", "edge": "bottom", "depth": "rim", "fold": 180, "layer": -1.5 },
+    { "id": "tab-fl", "label": "Corner Tab", "kind": "glue", "parent": "front", "edge": "left", "depth": "tab", "length": "H - 2", "align": "end", "shape": {"inset": [2, "tab * 0.4"]}, "layer": 1 },
+    { "id": "tab-fr", "label": "Corner Tab", "kind": "glue", "parent": "front", "edge": "right", "depth": "tab", "length": "H - 2", "align": "end", "shape": {"inset": [2, "tab * 0.4"]}, "layer": 1 },
+    { "id": "tab-bl", "label": "Corner Tab", "kind": "glue", "parent": "back", "edge": "left", "depth": "tab", "length": "H - 2", "shape": {"inset": ["tab * 0.4",2]}, "layer": 1 },
+    { "id": "tab-br", "label": "Corner Tab", "kind": "glue", "parent": "back", "edge": "right", "depth": "tab", "length": "H - 2", "shape": {"inset": ["tab * 0.4",2]}, "layer": 1 }
+  ],
+  "standardSizes": [
+    { "id": "tray-s", "label": "Snack – 140 × 90 × 40 mm", "dims": {"L": 140, "W": 90, "H": 40} },
+    { "id": "tray-m", "label": "Regular – 180 × 120 × 45 mm", "dims": {"L": 180, "W": 120, "H": 45} },
+    { "id": "tray-l", "label": "Large – 230 × 160 × 50 mm", "dims": {"L": 230, "W": 160, "H": 50} },
+    { "id": "tray-hotdog", "label": "Hot Dog – 200 × 70 × 45 mm", "dims": {"L": 200, "W": 70, "H": 45} }
+  ]
+}

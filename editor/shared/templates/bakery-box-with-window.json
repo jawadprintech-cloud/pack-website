@@ -1,0 +1,805 @@
+{
+  "schema": 1,
+  "id": "bakery-box-with-window",
+  "name": "Bakery Box with Window",
+  "description": "The one-piece bakery carton with a die-cut window in the lid, so cakes and pastries are on show while they stay protected.",
+  "dimensions": [
+    {
+      "key": "L",
+      "label": "Length",
+      "min": 80,
+      "max": 400,
+      "default": 152.4,
+      "help": "Front width"
+    },
+    {
+      "key": "W",
+      "label": "Width",
+      "min": 80,
+      "max": 400,
+      "default": 152.4,
+      "help": "Front-to-back depth"
+    },
+    {
+      "key": "H",
+      "label": "Height",
+      "min": 25,
+      "max": 150,
+      "default": 50.8
+    }
+  ],
+  "constraints": [
+    {
+      "expr": "H * 0.85 <= W - 6",
+      "message": "Height is too large for this width (the lid flaps would not fit)."
+    }
+  ],
+  "vars": {
+    "lidD": "W + 1",
+    "fk": "min(1, (L / 2 - 1) / (H * 0.66))",
+    "tuckD": "H * 0.85",
+    "cf": "H * 0.4093 * fk",
+    "cfLen": "H - 2.5",
+    "tabLen": "H * 0.4185",
+    "tabD": "H * 0.2508 * fk",
+    "slotY": "1 + cfLen / 2"
+  },
+  "pieces": [
+    {
+      "id": "carton",
+      "label": "Carton",
+      "root": "bottom",
+      "place": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          90,
+          0,
+          180
+        ]
+      }
+    }
+  ],
+  "panels": [
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "face": "bottom",
+      "w": "L",
+      "h": "W"
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "face": "back",
+      "parent": "bottom",
+      "edge": "top",
+      "depth": "H",
+      "holes": [
+        {
+          "shape": "rect",
+          "x": "cf + 0.8",
+          "y": "slotY",
+          "w": 1.2,
+          "h": "tabLen"
+        },
+        {
+          "shape": "rect",
+          "x": "len - cf - 0.8",
+          "y": "slotY",
+          "w": 1.2,
+          "h": "tabLen"
+        }
+      ]
+    },
+    {
+      "id": "top",
+      "label": "Lid (Top)",
+      "face": "top",
+      "parent": "back",
+      "edge": "top",
+      "depth": "lidD",
+      "openFold": -10,
+      "holes": [
+        {
+          "shape": "rect",
+          "x": "L / 2",
+          "y": "lidD / 2",
+          "w": "L * 0.68",
+          "h": "lidD * 0.66",
+          "r": "min(L * 0.68, lidD * 0.66) * 0.08"
+        }
+      ]
+    },
+    {
+      "id": "lid-tuck",
+      "label": "Lid Tuck",
+      "kind": "tuck",
+      "parent": "top",
+      "edge": "top",
+      "length": "L - 2",
+      "align": "center",
+      "depth": "tuckD",
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "len * 0.0447",
+            "depth * 0.7070"
+          ],
+          [
+            "len * 0.0527",
+            "depth * 0.7964"
+          ],
+          [
+            "len * 0.0645",
+            "depth * 0.8698"
+          ],
+          [
+            "len * 0.0801",
+            "depth * 0.9268"
+          ],
+          [
+            "len * 0.0994",
+            "depth * 0.9673"
+          ],
+          [
+            "len * 0.1225",
+            "depth * 0.9919"
+          ],
+          [
+            "len * 0.1493",
+            "depth"
+          ],
+          [
+            "len * 0.8507",
+            "depth"
+          ],
+          [
+            "len * 0.8775",
+            "depth * 0.9919"
+          ],
+          [
+            "len * 0.9006",
+            "depth * 0.9673"
+          ],
+          [
+            "len * 0.9199",
+            "depth * 0.9268"
+          ],
+          [
+            "len * 0.9355",
+            "depth * 0.8698"
+          ],
+          [
+            "len * 0.9473",
+            "depth * 0.7964"
+          ],
+          [
+            "len * 0.9553",
+            "depth * 0.7070"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "layer": 1.2
+    },
+    {
+      "id": "lid-side-l",
+      "label": "Lid Side Flap",
+      "kind": "dust",
+      "parent": "top",
+      "edge": "left",
+      "length": "lidD - 4",
+      "align": "center",
+      "depth": "tuckD",
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "len * 0.0863",
+            "depth * 0.5975"
+          ],
+          [
+            "len * 0.1078",
+            "depth * 0.7205"
+          ],
+          [
+            "len * 0.1331",
+            "depth * 0.8212"
+          ],
+          [
+            "len * 0.1625",
+            "depth * 0.8995"
+          ],
+          [
+            "len * 0.1959",
+            "depth * 0.9553"
+          ],
+          [
+            "len * 0.2332",
+            "depth * 0.9889"
+          ],
+          [
+            "len * 0.2746",
+            "depth"
+          ],
+          [
+            "len * 0.7254",
+            "depth"
+          ],
+          [
+            "len * 0.7668",
+            "depth * 0.9889"
+          ],
+          [
+            "len * 0.8041",
+            "depth * 0.9553"
+          ],
+          [
+            "len * 0.8375",
+            "depth * 0.8995"
+          ],
+          [
+            "len * 0.8669",
+            "depth * 0.8212"
+          ],
+          [
+            "len * 0.8922",
+            "depth * 0.7205"
+          ],
+          [
+            "len * 0.9137",
+            "depth * 0.5975"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "layer": 1.2
+    },
+    {
+      "id": "lid-side-r",
+      "label": "Lid Side Flap",
+      "kind": "dust",
+      "parent": "top",
+      "edge": "right",
+      "length": "lidD - 4",
+      "align": "center",
+      "depth": "tuckD",
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "len * 0.0863",
+            "depth * 0.5975"
+          ],
+          [
+            "len * 0.1078",
+            "depth * 0.7205"
+          ],
+          [
+            "len * 0.1331",
+            "depth * 0.8212"
+          ],
+          [
+            "len * 0.1625",
+            "depth * 0.8995"
+          ],
+          [
+            "len * 0.1959",
+            "depth * 0.9553"
+          ],
+          [
+            "len * 0.2332",
+            "depth * 0.9889"
+          ],
+          [
+            "len * 0.2746",
+            "depth"
+          ],
+          [
+            "len * 0.7254",
+            "depth"
+          ],
+          [
+            "len * 0.7668",
+            "depth * 0.9889"
+          ],
+          [
+            "len * 0.8041",
+            "depth * 0.9553"
+          ],
+          [
+            "len * 0.8375",
+            "depth * 0.8995"
+          ],
+          [
+            "len * 0.8669",
+            "depth * 0.8212"
+          ],
+          [
+            "len * 0.8922",
+            "depth * 0.7205"
+          ],
+          [
+            "len * 0.9137",
+            "depth * 0.5975"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "layer": 1.2
+    },
+    {
+      "id": "front",
+      "label": "Front",
+      "face": "front",
+      "parent": "bottom",
+      "edge": "bottom",
+      "depth": "H - 1",
+      "holes": [
+        {
+          "shape": "rect",
+          "x": "cf + 0.8",
+          "y": "slotY",
+          "w": 1.2,
+          "h": "tabLen"
+        },
+        {
+          "shape": "rect",
+          "x": "len - cf - 0.8",
+          "y": "slotY",
+          "w": 1.2,
+          "h": "tabLen"
+        }
+      ]
+    },
+    {
+      "id": "left",
+      "label": "Left Side",
+      "face": "left",
+      "parent": "bottom",
+      "edge": "left",
+      "depth": "H"
+    },
+    {
+      "id": "right",
+      "label": "Right Side",
+      "face": "right",
+      "parent": "bottom",
+      "edge": "right",
+      "depth": "H"
+    },
+    {
+      "id": "cf-lb",
+      "label": "Corner Lock Flap",
+      "kind": "flap",
+      "parent": "left",
+      "edge": "top",
+      "length": "cfLen",
+      "offset": 1.5,
+      "depth": "cf",
+      "shape": {
+        "points": [
+          [
+            "len",
+            0
+          ],
+          [
+            "len",
+            "depth"
+          ],
+          [
+            "len * 0.7201",
+            "depth"
+          ],
+          [
+            "len * 0.2799",
+            "depth"
+          ],
+          [
+            "len * 0.1936",
+            "depth"
+          ],
+          [
+            0,
+            "depth * 0.3502"
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fold": 90,
+      "openFold": 90,
+      "layer": 0.6
+    },
+    {
+      "id": "tab-lb",
+      "label": "Lock Tab",
+      "kind": "tuck",
+      "parent": "cf-lb",
+      "edge": "top",
+      "length": "tabLen",
+      "align": "center",
+      "depth": "tabD",
+      "shape": {
+        "points": [
+          [
+            "len",
+            0
+          ],
+          [
+            "len",
+            "depth * 0.4992"
+          ],
+          [
+            "len * 0.9097",
+            "depth * 0.8501"
+          ],
+          [
+            "len * 0.6999",
+            "depth"
+          ],
+          [
+            "len * 0.3001",
+            "depth"
+          ],
+          [
+            "len * 0.0903",
+            "depth * 0.8501"
+          ],
+          [
+            0,
+            "depth * 0.4992"
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fold": 0,
+      "layer": 0.6
+    },
+    {
+      "id": "cf-lf",
+      "label": "Corner Lock Flap",
+      "kind": "flap",
+      "parent": "left",
+      "edge": "bottom",
+      "length": "cfLen",
+      "offset": 1.5,
+      "depth": "cf",
+      "shape": {
+        "points": [
+          [
+            "len",
+            0
+          ],
+          [
+            "len",
+            "depth"
+          ],
+          [
+            "len * 0.7201",
+            "depth"
+          ],
+          [
+            "len * 0.2799",
+            "depth"
+          ],
+          [
+            "len * 0.1936",
+            "depth"
+          ],
+          [
+            0,
+            "depth * 0.3502"
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fold": 90,
+      "openFold": 90,
+      "layer": 0.6
+    },
+    {
+      "id": "tab-lf",
+      "label": "Lock Tab",
+      "kind": "tuck",
+      "parent": "cf-lf",
+      "edge": "bottom",
+      "length": "tabLen",
+      "align": "center",
+      "depth": "tabD",
+      "shape": {
+        "points": [
+          [
+            "len",
+            0
+          ],
+          [
+            "len",
+            "depth * 0.4992"
+          ],
+          [
+            "len * 0.9097",
+            "depth * 0.8501"
+          ],
+          [
+            "len * 0.6999",
+            "depth"
+          ],
+          [
+            "len * 0.3001",
+            "depth"
+          ],
+          [
+            "len * 0.0903",
+            "depth * 0.8501"
+          ],
+          [
+            0,
+            "depth * 0.4992"
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "fold": 0,
+      "layer": 0.6
+    },
+    {
+      "id": "cf-rb",
+      "label": "Corner Lock Flap",
+      "kind": "flap",
+      "parent": "right",
+      "edge": "top",
+      "length": "cfLen",
+      "offset": 1,
+      "depth": "cf",
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            "depth"
+          ],
+          [
+            "len * 0.2799",
+            "depth"
+          ],
+          [
+            "len * 0.7201",
+            "depth"
+          ],
+          [
+            "len * 0.8064",
+            "depth"
+          ],
+          [
+            "len",
+            "depth * 0.3502"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "fold": 90,
+      "openFold": 90,
+      "layer": 0.6
+    },
+    {
+      "id": "tab-rb",
+      "label": "Lock Tab",
+      "kind": "tuck",
+      "parent": "cf-rb",
+      "edge": "top",
+      "length": "tabLen",
+      "align": "center",
+      "depth": "tabD",
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            "depth * 0.4992"
+          ],
+          [
+            "len * 0.0903",
+            "depth * 0.8501"
+          ],
+          [
+            "len * 0.3001",
+            "depth"
+          ],
+          [
+            "len * 0.6999",
+            "depth"
+          ],
+          [
+            "len * 0.9097",
+            "depth * 0.8501"
+          ],
+          [
+            "len",
+            "depth * 0.4992"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "fold": 0,
+      "layer": 0.6
+    },
+    {
+      "id": "cf-rf",
+      "label": "Corner Lock Flap",
+      "kind": "flap",
+      "parent": "right",
+      "edge": "bottom",
+      "length": "cfLen",
+      "offset": 1,
+      "depth": "cf",
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            "depth"
+          ],
+          [
+            "len * 0.2799",
+            "depth"
+          ],
+          [
+            "len * 0.7201",
+            "depth"
+          ],
+          [
+            "len * 0.8064",
+            "depth"
+          ],
+          [
+            "len",
+            "depth * 0.3502"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "fold": 90,
+      "openFold": 90,
+      "layer": 0.6
+    },
+    {
+      "id": "tab-rf",
+      "label": "Lock Tab",
+      "kind": "tuck",
+      "parent": "cf-rf",
+      "edge": "bottom",
+      "length": "tabLen",
+      "align": "center",
+      "depth": "tabD",
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            "depth * 0.4992"
+          ],
+          [
+            "len * 0.0903",
+            "depth * 0.8501"
+          ],
+          [
+            "len * 0.3001",
+            "depth"
+          ],
+          [
+            "len * 0.6999",
+            "depth"
+          ],
+          [
+            "len * 0.9097",
+            "depth * 0.8501"
+          ],
+          [
+            "len",
+            "depth * 0.4992"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "fold": 0,
+      "layer": 0.6
+    }
+  ],
+  "standardSizes": [
+    {
+      "id": "bakery-box-with-window-pastry",
+      "label": "Pastry – 6 × 6 × 2 in",
+      "dims": {
+        "L": 152.4,
+        "W": 152.4,
+        "H": 50.8
+      }
+    },
+    {
+      "id": "bakery-box-with-window-cupcake",
+      "label": "Cupcake – 8 × 8 × 3 in",
+      "dims": {
+        "L": 203.2,
+        "W": 203.2,
+        "H": 76.2
+      }
+    },
+    {
+      "id": "bakery-box-with-window-cake-8",
+      "label": "8\" cake – 9 × 9 × 4 in",
+      "dims": {
+        "L": 228.6,
+        "W": 228.6,
+        "H": 101.6
+      }
+    },
+    {
+      "id": "bakery-box-with-window-cake-10",
+      "label": "10\" cake – 11 × 11 × 5 in",
+      "dims": {
+        "L": 279.4,
+        "W": 279.4,
+        "H": 127
+      }
+    }
+  ]
+}

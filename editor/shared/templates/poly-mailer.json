@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "poly-mailer",
+  "name": "Poly Mailer",
+  "description": "Flat printed mailing envelope with a peel-and-seal closure flap. Front and back are folded at the bottom.",
+  "dimensions": [
+    { "key": "L", "label": "Width", "min": 100, "max": 600, "default": 250 },
+    { "key": "H", "label": "Length", "min": 150, "max": 700, "default": 330, "help": "Usable length, without the flap" }
+  ],
+  "constraints": [
+    { "expr": "H >= L * 0.5", "message": "The mailer is too short for this width." }
+  ],
+  "vars": {
+    "flap": "clamp(H * 0.15, 40, 70)",
+    "t": "min(L, H) * 0.06"
+  },
+  "pieces": [
+    { "id": "mailer", "label": "Mailer", "root": "front" }
+  ],
+  "panels": [
+    { "id": "front", "label": "Front", "face": "front", "w": "L", "h": "H" },
+    { "id": "back", "label": "Back", "face": "back", "parent": "front", "edge": "bottom", "depth": "H", "fold": 180 },
+    { "id": "flap", "label": "Closure Flap", "parent": "back", "edge": "bottom", "depth": "flap", "shape": {"inset": 2, "radius": 6}, "fold": 180, "openFold": 60, "layer": -0.8 }
+  ],
+  "deform": {
+    "type": "pillow",
+    "length": "L",
+    "width": "H",
+    "thickness": "t"
+  },
+  "standardSizes": [
+    { "id": "poly-s", "label": "Small – 190 × 250 mm", "dims": {"L": 190, "H": 250} },
+    { "id": "poly-m", "label": "Medium – 250 × 330 mm", "dims": {"L": 250, "H": 330} },
+    { "id": "poly-l", "label": "Large – 320 × 430 mm", "dims": {"L": 320, "H": 430} },
+    { "id": "poly-xl", "label": "Extra Large – 400 × 500 mm", "dims": {"L": 400, "H": 500} }
+  ]
+}

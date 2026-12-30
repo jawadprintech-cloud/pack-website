@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "book-style-box",
+  "name": "Book Style Box",
+  "description": "Rigid box that opens like a book: a tray glued into a wrap cover with a spine on the left and a front cover that swings open. Two separate dielines (tray and cover).",
+  "dimensions": [
+    { "key": "L", "label": "Length", "min": 60, "max": 450, "default": 220 },
+    { "key": "W", "label": "Width", "min": 40, "max": 350, "default": 160 },
+    { "key": "H", "label": "Height", "min": 15, "max": 150, "default": 50, "help": "Thickness (spine width)" }
+  ],
+  "constraints": [
+    { "expr": "H <= W", "message": "Height cannot exceed the width for a book style box." }
+  ],
+  "vars": {
+    "c": 2,
+    "tab": "min(15, W * 0.3, H * 0.6)"
+  },
+  "pieces": [
+    { "id": "tray", "label": "Tray", "root": "tray-front" },
+    { "id": "cover", "label": "Cover Wrap", "root": "spine", "place": {"position": ["-c", "-H - c", "-W - c"], "rotation": [0,-90,90]} }
+  ],
+  "panels": [
+    { "id": "tray-front", "label": "Tray Front", "face": "front", "w": "L", "h": "H" },
+    { "id": "tray-bottom", "label": "Tray Bottom", "parent": "tray-front", "edge": "bottom", "depth": "W" },
+    { "id": "tray-back", "label": "Tray Back", "face": "back", "parent": "tray-bottom", "edge": "bottom", "depth": "H" },
+    { "id": "tray-left", "label": "Tray Left", "parent": "tray-bottom", "edge": "left", "depth": "H" },
+    { "id": "tray-right", "label": "Tray Right", "face": "right", "parent": "tray-bottom", "edge": "right", "depth": "H" },
+    { "id": "tab-fl", "label": "Corner Tab", "kind": "glue", "parent": "tray-front", "edge": "left", "depth": "tab", "shape": {"inset": [2, "tab * 0.4"]}, "layer": 1 },
+    { "id": "tab-fr", "label": "Corner Tab", "kind": "glue", "parent": "tray-front", "edge": "right", "depth": "tab", "shape": {"inset": [2, "tab * 0.4"]}, "layer": 1 },
+    { "id": "tab-bl", "label": "Corner Tab", "kind": "glue", "parent": "tray-back", "edge": "left", "depth": "tab", "shape": {"inset": ["tab * 0.4",2]}, "layer": 1 },
+    { "id": "tab-br", "label": "Corner Tab", "kind": "glue", "parent": "tray-back", "edge": "right", "depth": "tab", "shape": {"inset": ["tab * 0.4",2]}, "layer": 1 },
+    { "id": "spine", "label": "Spine", "face": "left", "w": "H + 2 * c", "h": "W + 2 * c" },
+    { "id": "front-cover", "label": "Front Cover", "face": "top", "parent": "spine", "edge": "right", "depth": "L + 2 * c", "openFold": -25 },
+    { "id": "back-cover", "label": "Back Cover", "face": "bottom", "parent": "spine", "edge": "left", "depth": "L + 2 * c" }
+  ],
+  "standardSizes": [
+    { "id": "book-s", "label": "Small – 150 × 110 × 40 mm", "dims": {"L": 150, "W": 110, "H": 40} },
+    { "id": "book-m", "label": "Medium – 220 × 160 × 50 mm", "dims": {"L": 220, "W": 160, "H": 50} },
+    { "id": "book-l", "label": "Large – 300 × 230 × 80 mm", "dims": {"L": 300, "W": 230, "H": 80} }
+  ]
+}

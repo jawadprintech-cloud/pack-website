@@ -1,0 +1,337 @@
+{
+  "schema": 1,
+  "id": "cardboard-bag",
+  "name": "Cardboard Bag",
+  "description": "One-piece gusseted carrier bag with folded-over top cuffs and punched eyelets for rope or ribbon handles. The gussets fold in at the centre and the bottom is folded and glued.",
+  "dimensions": [
+    {
+      "key": "L",
+      "label": "Width",
+      "min": 120,
+      "max": 600,
+      "default": 330.2,
+      "help": "Front width"
+    },
+    {
+      "key": "W",
+      "label": "Gusset",
+      "min": 50,
+      "max": 250,
+      "default": 127,
+      "help": "Side gusset (depth)"
+    },
+    {
+      "key": "H",
+      "label": "Height",
+      "min": 120,
+      "max": 600,
+      "default": 254
+    }
+  ],
+  "constraints": [
+    {
+      "expr": "W <= L",
+      "message": "The gusset cannot be wider than the bag."
+    },
+    {
+      "expr": "H >= W",
+      "message": "The bag is too short for this gusset."
+    }
+  ],
+  "vars": {
+    "turn": "H * 0.15",
+    "base": "W * 0.55",
+    "gb": "W / 2 - 1",
+    "glue": "W * 0.15",
+    "eye": "turn / 2",
+    "eyeD": 5.2
+  },
+  "pieces": [
+    {
+      "id": "bag",
+      "label": "Bag",
+      "root": "front"
+    }
+  ],
+  "panels": [
+    {
+      "id": "front",
+      "label": "Front",
+      "face": "front",
+      "w": "L",
+      "h": "H",
+      "holes": [
+        {
+          "shape": "circle",
+          "x": "L * 0.34",
+          "y": "eye",
+          "w": "eyeD"
+        },
+        {
+          "shape": "circle",
+          "x": "L * 0.66",
+          "y": "eye",
+          "w": "eyeD"
+        }
+      ]
+    },
+    {
+      "id": "turn-f",
+      "label": "Top Turn-Over",
+      "kind": "inner",
+      "parent": "front",
+      "edge": "top",
+      "depth": "turn",
+      "fold": 180,
+      "layer": -1,
+      "holes": [
+        {
+          "shape": "circle",
+          "x": "L * 0.34",
+          "y": "eye",
+          "w": "eyeD"
+        },
+        {
+          "shape": "circle",
+          "x": "L * 0.66",
+          "y": "eye",
+          "w": "eyeD"
+        }
+      ]
+    },
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "face": "bottom",
+      "parent": "front",
+      "edge": "bottom",
+      "depth": "base",
+      "layer": 1
+    },
+    {
+      "id": "right",
+      "label": "Right Gusset",
+      "face": "right",
+      "parent": "front",
+      "edge": "right",
+      "depth": "W / 2"
+    },
+    {
+      "id": "right-2",
+      "label": "Gusset Half",
+      "face": "right",
+      "parent": "right",
+      "edge": "right",
+      "depth": "W / 2",
+      "fold": 0
+    },
+    {
+      "id": "turn-r",
+      "label": "Gusset Turn-Over",
+      "kind": "inner",
+      "parent": "right",
+      "edge": "top",
+      "depth": "turn",
+      "fold": 180,
+      "layer": -1
+    },
+    {
+      "id": "turn-r2",
+      "label": "Gusset Turn-Over",
+      "kind": "inner",
+      "parent": "right-2",
+      "edge": "top",
+      "depth": "turn",
+      "fold": 180,
+      "layer": -1,
+      "joins": [
+        {
+          "panel": "turn-r"
+        }
+      ]
+    },
+    {
+      "id": "bottom-r",
+      "label": "Gusset Bottom Flap",
+      "kind": "dust",
+      "parent": "right",
+      "edge": "bottom",
+      "length": "W",
+      "depth": "gb",
+      "shape": {
+        "inset": "W * 0.3"
+      },
+      "layer": 1.8,
+      "joins": [
+        {
+          "panel": "right-2"
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "face": "back",
+      "parent": "right-2",
+      "edge": "right",
+      "depth": "L",
+      "holes": [
+        {
+          "shape": "circle",
+          "x": "eye",
+          "y": "L * 0.34",
+          "w": "eyeD"
+        },
+        {
+          "shape": "circle",
+          "x": "eye",
+          "y": "L * 0.66",
+          "w": "eyeD"
+        }
+      ]
+    },
+    {
+      "id": "turn-b",
+      "label": "Top Turn-Over",
+      "kind": "inner",
+      "parent": "back",
+      "edge": "top",
+      "depth": "turn",
+      "fold": 180,
+      "layer": -1,
+      "holes": [
+        {
+          "shape": "circle",
+          "x": "L * 0.34",
+          "y": "eye",
+          "w": "eyeD"
+        },
+        {
+          "shape": "circle",
+          "x": "L * 0.66",
+          "y": "eye",
+          "w": "eyeD"
+        }
+      ]
+    },
+    {
+      "id": "bottom-b",
+      "label": "Back Bottom Flap",
+      "kind": "glue",
+      "parent": "back",
+      "edge": "bottom",
+      "depth": "base",
+      "layer": 0.4
+    },
+    {
+      "id": "left",
+      "label": "Left Gusset",
+      "face": "left",
+      "parent": "back",
+      "edge": "right",
+      "depth": "W / 2"
+    },
+    {
+      "id": "left-2",
+      "label": "Gusset Half",
+      "face": "left",
+      "parent": "left",
+      "edge": "right",
+      "depth": "W / 2",
+      "fold": 0
+    },
+    {
+      "id": "turn-l",
+      "label": "Gusset Turn-Over",
+      "kind": "inner",
+      "parent": "left",
+      "edge": "top",
+      "depth": "turn",
+      "fold": 180,
+      "layer": -1
+    },
+    {
+      "id": "turn-l2",
+      "label": "Gusset Turn-Over",
+      "kind": "inner",
+      "parent": "left-2",
+      "edge": "top",
+      "depth": "turn",
+      "fold": 180,
+      "layer": -1,
+      "joins": [
+        {
+          "panel": "turn-l"
+        }
+      ]
+    },
+    {
+      "id": "bottom-l",
+      "label": "Gusset Bottom Flap",
+      "kind": "dust",
+      "parent": "left",
+      "edge": "bottom",
+      "length": "W",
+      "depth": "gb",
+      "shape": {
+        "inset": "W * 0.3"
+      },
+      "layer": 1.8,
+      "joins": [
+        {
+          "panel": "left-2"
+        }
+      ]
+    },
+    {
+      "id": "glue",
+      "label": "Glue Strip",
+      "kind": "glue",
+      "parent": "left-2",
+      "edge": "right",
+      "depth": "glue",
+      "shape": {
+        "inset": 2
+      },
+      "layer": 0.8
+    }
+  ],
+  "standardSizes": [
+    {
+      "id": "cardboard-bag-s",
+      "label": "Small – 8 × 4 × 10 in",
+      "dims": {
+        "L": 203.2,
+        "W": 101.6,
+        "H": 254
+      }
+    },
+    {
+      "id": "cardboard-bag-boutique",
+      "label": "Boutique – 10 × 4 × 12 in",
+      "dims": {
+        "L": 254,
+        "W": 101.6,
+        "H": 304.8
+      }
+    },
+    {
+      "id": "cardboard-bag-landscape",
+      "label": "Landscape – 13 × 5 × 10 in",
+      "dims": {
+        "L": 330.2,
+        "W": 127,
+        "H": 254
+      }
+    },
+    {
+      "id": "cardboard-bag-l",
+      "label": "Large – 16 × 6 × 12 in",
+      "dims": {
+        "L": 406.4,
+        "W": 152.4,
+        "H": 304.8
+      }
+    }
+  ]
+}

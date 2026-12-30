@@ -1,0 +1,306 @@
+{
+  "schema": 1,
+  "id": "flat-bottom-pouch",
+  "name": "Flat Bottom Pouch",
+  "description": "Box-bottom pouch with side gussets and a square base that stands like a carton. Five printable panels.",
+  "dimensions": [
+    {
+      "key": "L",
+      "label": "Width",
+      "min": 60,
+      "max": 300,
+      "default": 130.05
+    },
+    {
+      "key": "W",
+      "label": "Gusset",
+      "min": 40,
+      "max": 150,
+      "default": 68.07,
+      "help": "Side gusset and base depth"
+    },
+    {
+      "key": "H",
+      "label": "Height",
+      "min": 100,
+      "max": 450,
+      "default": 199.9
+    }
+  ],
+  "constraints": [
+    {
+      "expr": "W <= L",
+      "message": "The gusset cannot be wider than the front."
+    }
+  ],
+  "vars": {
+    "m": "W * 0.06",
+    "z1": "H * 0.08",
+    "z2": "H * 0.08 + 4"
+  },
+  "pieces": [
+    {
+      "id": "bag",
+      "label": "Bag",
+      "root": "front"
+    }
+  ],
+  "panels": [
+    {
+      "id": "front",
+      "label": "Front",
+      "face": "front",
+      "w": "L",
+      "h": "H",
+      "guides": [
+        {
+          "points": [
+            [
+              "m",
+              "m"
+            ],
+            [
+              "L - m",
+              "m"
+            ],
+            [
+              "L - m",
+              "H - m"
+            ],
+            [
+              "m",
+              "H - m"
+            ]
+          ],
+          "closed": true
+        },
+        {
+          "points": [
+            [
+              "m",
+              "z1"
+            ],
+            [
+              "L - m",
+              "z1"
+            ]
+          ]
+        },
+        {
+          "points": [
+            [
+              "m",
+              "z2"
+            ],
+            [
+              "L - m",
+              "z2"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gusset-l",
+      "label": "Left Gusset",
+      "face": "left",
+      "parent": "front",
+      "edge": "left",
+      "depth": "W",
+      "guides": [
+        {
+          "points": [
+            [
+              "m",
+              "m"
+            ],
+            [
+              "len - m",
+              "m"
+            ],
+            [
+              "len - m",
+              "depth - m"
+            ],
+            [
+              "m",
+              "depth - m"
+            ]
+          ],
+          "closed": true
+        }
+      ]
+    },
+    {
+      "id": "gusset-r",
+      "label": "Right Gusset",
+      "face": "right",
+      "parent": "front",
+      "edge": "right",
+      "depth": "W",
+      "guides": [
+        {
+          "points": [
+            [
+              "m",
+              "m"
+            ],
+            [
+              "len - m",
+              "m"
+            ],
+            [
+              "len - m",
+              "depth - m"
+            ],
+            [
+              "m",
+              "depth - m"
+            ]
+          ],
+          "closed": true
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "face": "back",
+      "parent": "gusset-r",
+      "edge": "right",
+      "depth": "L",
+      "guides": [
+        {
+          "points": [
+            [
+              "m",
+              "m"
+            ],
+            [
+              "len - m",
+              "m"
+            ],
+            [
+              "len - m",
+              "depth - m"
+            ],
+            [
+              "m",
+              "depth - m"
+            ]
+          ],
+          "closed": true
+        },
+        {
+          "points": [
+            [
+              "z1",
+              "m"
+            ],
+            [
+              "z1",
+              "depth - m"
+            ]
+          ]
+        },
+        {
+          "points": [
+            [
+              "z2",
+              "m"
+            ],
+            [
+              "z2",
+              "depth - m"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "face": "bottom",
+      "parent": "front",
+      "edge": "bottom",
+      "depth": "W",
+      "guides": [
+        {
+          "points": [
+            [
+              "m",
+              "m"
+            ],
+            [
+              "len - m",
+              "m"
+            ],
+            [
+              "len - m",
+              "depth - m"
+            ],
+            [
+              "m",
+              "depth - m"
+            ]
+          ],
+          "closed": true
+        }
+      ]
+    }
+  ],
+  "deform": {
+    "type": "block",
+    "length": "L",
+    "width": "H",
+    "thickness": "W",
+    "top": "H * 0.15"
+  },
+  "standardSizes": [
+    {
+      "id": "8oz",
+      "label": "8 oz · 250 g",
+      "dims": {
+        "L": 130.05,
+        "W": 70.1,
+        "H": 199.9
+      }
+    },
+    {
+      "id": "12oz",
+      "label": "12 oz · 340 g",
+      "dims": {
+        "L": 124.97,
+        "W": 80.01,
+        "H": 230.12
+      }
+    },
+    {
+      "id": "16oz",
+      "label": "16 oz · 500 g",
+      "dims": {
+        "L": 139.95,
+        "W": 80.01,
+        "H": 275.08
+      }
+    },
+    {
+      "id": "2lb",
+      "label": "2 lb · 1 kg",
+      "dims": {
+        "L": 150.11,
+        "W": 100.08,
+        "H": 299.97
+      }
+    },
+    {
+      "id": "5lb",
+      "label": "5 lb · 2.5 kg",
+      "dims": {
+        "L": 199.9,
+        "W": 119.89,
+        "H": 350.01
+      }
+    }
+  ]
+}

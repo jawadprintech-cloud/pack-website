@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "cigarette-box",
+  "name": "Cigarette Box",
+  "description": "Flip-top carton: the lid is hinged on the back and closes over the front and sides. Glued bottom.",
+  "dimensions": [
+    { "key": "L", "label": "Width", "min": 40, "max": 150, "default": 55 },
+    { "key": "W", "label": "Depth", "min": 15, "max": 80, "default": 22 },
+    { "key": "H", "label": "Height", "min": 50, "max": 200, "default": 88 }
+  ],
+  "constraints": [
+    { "expr": "W <= L", "message": "The depth should not exceed the width." }
+  ],
+  "vars": {
+    "glue": "clamp(W * 0.5, 8, 14)",
+    "lid": "H * 0.25",
+    "dust": "min(L * 0.45, W * 0.9)"
+  },
+  "pieces": [
+    { "id": "carton", "label": "Carton", "root": "front" }
+  ],
+  "panels": [
+    { "id": "front", "label": "Front", "face": "front", "w": "L", "h": "H - lid" },
+    { "id": "right", "label": "Right Side", "face": "right", "parent": "front", "edge": "right", "depth": "W" },
+    { "id": "back", "label": "Back", "face": "back", "parent": "right", "edge": "right", "depth": "L", "length": "H", "offset": "-lid" },
+    { "id": "left", "label": "Left Side", "face": "left", "parent": "back", "edge": "right", "depth": "W", "length": "H - lid", "align": "end" },
+    { "id": "glue", "label": "Glue Flap", "kind": "glue", "parent": "front", "edge": "left", "depth": "glue", "shape": {"inset": "glue * 0.35"}, "layer": 0.8 },
+    { "id": "top", "label": "Lid Top", "face": "top", "parent": "back", "edge": "top", "depth": "W", "openFold": -25 },
+    { "id": "lid-front", "label": "Lid Front", "parent": "top", "edge": "top", "depth": "lid" },
+    { "id": "lid-l", "label": "Lid Side", "parent": "lid-front", "edge": "left", "depth": "W" },
+    { "id": "lid-r", "label": "Lid Side", "parent": "lid-front", "edge": "right", "depth": "W" },
+    { "id": "bottom", "label": "Bottom", "face": "bottom", "parent": "front", "edge": "bottom", "depth": "W" },
+    { "id": "bottom-dust-r", "label": "Dust Flap", "kind": "dust", "parent": "right", "edge": "bottom", "depth": "dust", "shape": {"inset": ["dust * 0.25",2], "radius": 2}, "layer": 1.6 },
+    { "id": "bottom-dust-l", "label": "Dust Flap", "kind": "dust", "parent": "left", "edge": "bottom", "depth": "dust", "shape": {"inset": [2, "dust * 0.25"], "radius": 2}, "layer": 1.6 },
+    { "id": "bottom-glue", "label": "Bottom Glue Flap", "kind": "glue", "parent": "back", "edge": "bottom", "depth": "W * 0.7", "shape": {"inset": 2}, "layer": 0.8 }
+  ],
+  "standardSizes": [
+    { "id": "cig-king", "label": "King Size – 55 × 22 × 88 mm", "dims": {"L": 55, "W": 22, "H": 88} },
+    { "id": "cig-100s", "label": "100s – 55 × 22 × 98 mm", "dims": {"L": 55, "W": 22, "H": 98} },
+    { "id": "cig-slim", "label": "Slim – 55 × 16 × 98 mm", "dims": {"L": 55, "W": 16, "H": 98} }
+  ]
+}

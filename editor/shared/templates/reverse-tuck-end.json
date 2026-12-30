@@ -1,0 +1,673 @@
+{
+  "schema": 1,
+  "id": "reverse-tuck-end",
+  "name": "Reverse Tuck End Box",
+  "description": "Folding carton that tucks closed at the back on top and at the front on the bottom. A classic for cosmetics, supplements and retail products.",
+  "dimensions": [
+    {
+      "key": "L",
+      "label": "Length",
+      "min": 30,
+      "max": 400,
+      "default": 76.2,
+      "help": "Front panel width"
+    },
+    {
+      "key": "W",
+      "label": "Width",
+      "min": 20,
+      "max": 220,
+      "default": 38.1,
+      "help": "Side panel width (depth)"
+    },
+    {
+      "key": "H",
+      "label": "Height",
+      "min": 50,
+      "max": 600,
+      "default": 152.4
+    }
+  ],
+  "vars": {
+    "glue": "clamp(W * 0.6, 8, 16)",
+    "tuck": "min(W * 0.72, 30)",
+    "dust": "min(W * 0.8, L / 2 - 1)"
+  },
+  "pieces": [
+    {
+      "id": "carton",
+      "label": "Carton",
+      "root": "front"
+    }
+  ],
+  "panels": [
+    {
+      "id": "front",
+      "label": "Front",
+      "face": "front",
+      "w": "L",
+      "h": "H"
+    },
+    {
+      "id": "left",
+      "label": "Left Side",
+      "face": "left",
+      "parent": "front",
+      "edge": "left",
+      "depth": "W"
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "face": "back",
+      "parent": "left",
+      "edge": "left",
+      "depth": "L"
+    },
+    {
+      "id": "glue",
+      "label": "Glue Flap",
+      "kind": "glue",
+      "parent": "back",
+      "edge": "left",
+      "depth": "glue",
+      "shape": {
+        "points": [
+          [
+            "len",
+            0
+          ],
+          [
+            "len - min(5, depth * 0.35)",
+            "depth"
+          ],
+          [
+            "min(5, depth * 0.35)",
+            "depth"
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "layer": 0.8
+    },
+    {
+      "id": "right",
+      "label": "Right Side",
+      "face": "right",
+      "parent": "front",
+      "edge": "right",
+      "depth": "W"
+    },
+    {
+      "id": "top",
+      "label": "Top Closure",
+      "face": "top",
+      "parent": "back",
+      "edge": "top",
+      "depth": "W",
+      "openFold": 0
+    },
+    {
+      "id": "top-tuck",
+      "label": "Top Tuck",
+      "kind": "tuck",
+      "parent": "top",
+      "edge": "top",
+      "depth": "tuck",
+      "shape": {
+        "points": [
+          [
+            "clamp(L * 0.08, 3, 6)",
+            0
+          ],
+          [
+            0,
+            0.08
+          ],
+          [
+            0,
+            "depth * 0.5501"
+          ],
+          [
+            "depth * 0.0125",
+            "depth * 0.6876"
+          ],
+          [
+            "depth * 0.05",
+            "depth * 0.7999"
+          ],
+          [
+            "depth * 0.1128",
+            "depth * 0.8873"
+          ],
+          [
+            "depth * 0.2",
+            "depth * 0.9501"
+          ],
+          [
+            "depth * 0.3125",
+            "depth * 0.9876"
+          ],
+          [
+            "depth * 0.4498",
+            "depth"
+          ],
+          [
+            "len - depth * 0.4498",
+            "depth"
+          ],
+          [
+            "len - depth * 0.3125",
+            "depth * 0.9876"
+          ],
+          [
+            "len - depth * 0.2",
+            "depth * 0.9501"
+          ],
+          [
+            "len - depth * 0.1128",
+            "depth * 0.8873"
+          ],
+          [
+            "len - depth * 0.05",
+            "depth * 0.7999"
+          ],
+          [
+            "len - depth * 0.0125",
+            "depth * 0.6876"
+          ],
+          [
+            "len",
+            "depth * 0.5501"
+          ],
+          [
+            "len",
+            0.08
+          ],
+          [
+            "len - clamp(L * 0.08, 3, 6)",
+            0
+          ]
+        ]
+      },
+      "layer": 1,
+      "openFold": 0
+    },
+    {
+      "id": "top-dust-l",
+      "label": "Top Dust Flap",
+      "kind": "dust",
+      "parent": "left",
+      "edge": "top",
+      "depth": "dust",
+      "shape": {
+        "points": [
+          [
+            "len",
+            0
+          ],
+          [
+            "len",
+            "min(4.4988, depth * 0.1476)"
+          ],
+          [
+            "len - min(2.0003, depth * 0.0656)",
+            "min(6.5014, depth * 0.2133)"
+          ],
+          [
+            "len - depth * 0.124",
+            "depth * 0.8009"
+          ],
+          [
+            "len - depth * 0.1355",
+            "depth * 0.8619"
+          ],
+          [
+            "len - depth * 0.1571",
+            "depth * 0.9114"
+          ],
+          [
+            "len - depth * 0.1886",
+            "depth * 0.9501"
+          ],
+          [
+            "len - depth * 0.2304",
+            "depth * 0.9777"
+          ],
+          [
+            "len - depth * 0.2819",
+            "depth * 0.9944"
+          ],
+          [
+            "len - depth * 0.3435",
+            "depth"
+          ],
+          [
+            "depth * 0.33",
+            "depth"
+          ],
+          [
+            "depth * 0.268",
+            "depth * 0.9944"
+          ],
+          [
+            "depth * 0.2159",
+            "depth * 0.978"
+          ],
+          [
+            "depth * 0.1735",
+            "depth * 0.9505"
+          ],
+          [
+            "depth * 0.1408",
+            "depth * 0.9117"
+          ],
+          [
+            "depth * 0.1178",
+            "depth * 0.8622"
+          ],
+          [
+            "depth * 0.1044",
+            "depth * 0.8015"
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "layer": 1,
+      "openFold": 0
+    },
+    {
+      "id": "top-dust-r",
+      "label": "Top Dust Flap",
+      "kind": "dust",
+      "parent": "right",
+      "edge": "top",
+      "depth": "dust",
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            "min(4.4988, depth * 0.1476)"
+          ],
+          [
+            "min(2.0002, depth * 0.0656)",
+            "min(6.5014, depth * 0.2133)"
+          ],
+          [
+            "depth * 0.124",
+            "depth * 0.8009"
+          ],
+          [
+            "depth * 0.1355",
+            "depth * 0.8619"
+          ],
+          [
+            "depth * 0.1571",
+            "depth * 0.9114"
+          ],
+          [
+            "depth * 0.1886",
+            "depth * 0.9501"
+          ],
+          [
+            "depth * 0.2304",
+            "depth * 0.9777"
+          ],
+          [
+            "depth * 0.2819",
+            "depth * 0.9944"
+          ],
+          [
+            "depth * 0.3435",
+            "depth"
+          ],
+          [
+            "len - depth * 0.33",
+            "depth"
+          ],
+          [
+            "len - depth * 0.268",
+            "depth * 0.9944"
+          ],
+          [
+            "len - depth * 0.2159",
+            "depth * 0.978"
+          ],
+          [
+            "len - depth * 0.1735",
+            "depth * 0.9505"
+          ],
+          [
+            "len - depth * 0.1408",
+            "depth * 0.9117"
+          ],
+          [
+            "len - depth * 0.1177",
+            "depth * 0.8622"
+          ],
+          [
+            "len - depth * 0.1044",
+            "depth * 0.8015"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "layer": 1,
+      "openFold": 0
+    },
+    {
+      "id": "bottom",
+      "label": "Bottom Closure",
+      "face": "bottom",
+      "parent": "front",
+      "edge": "bottom",
+      "depth": "W"
+    },
+    {
+      "id": "bottom-tuck",
+      "label": "Bottom Tuck",
+      "kind": "tuck",
+      "parent": "bottom",
+      "edge": "bottom",
+      "depth": "tuck",
+      "shape": {
+        "points": [
+          [
+            "clamp(L * 0.08, 3, 6)",
+            0
+          ],
+          [
+            0,
+            0.08
+          ],
+          [
+            0,
+            "depth * 0.5501"
+          ],
+          [
+            "depth * 0.0125",
+            "depth * 0.6876"
+          ],
+          [
+            "depth * 0.05",
+            "depth * 0.8002"
+          ],
+          [
+            "depth * 0.1128",
+            "depth * 0.8877"
+          ],
+          [
+            "depth * 0.2",
+            "depth * 0.9501"
+          ],
+          [
+            "depth * 0.3125",
+            "depth * 0.9876"
+          ],
+          [
+            "depth * 0.4498",
+            "depth"
+          ],
+          [
+            "len - depth * 0.4498",
+            "depth"
+          ],
+          [
+            "len - depth * 0.3125",
+            "depth * 0.9876"
+          ],
+          [
+            "len - depth * 0.2",
+            "depth * 0.9501"
+          ],
+          [
+            "len - depth * 0.1128",
+            "depth * 0.8877"
+          ],
+          [
+            "len - depth * 0.05",
+            "depth * 0.8002"
+          ],
+          [
+            "len - depth * 0.0125",
+            "depth * 0.6876"
+          ],
+          [
+            "len",
+            "depth * 0.5501"
+          ],
+          [
+            "len",
+            0.08
+          ],
+          [
+            "len - clamp(L * 0.08, 3, 6)",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "bottom-dust-l",
+      "label": "Bottom Dust Flap",
+      "kind": "dust",
+      "parent": "left",
+      "edge": "bottom",
+      "depth": "dust",
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            "min(4.4988, depth * 0.1476)"
+          ],
+          [
+            "min(2.0002, depth * 0.0656)",
+            "min(6.5014, depth * 0.2133)"
+          ],
+          [
+            "depth * 0.124",
+            "depth * 0.8012"
+          ],
+          [
+            "depth * 0.1355",
+            "depth * 0.8619"
+          ],
+          [
+            "depth * 0.1571",
+            "depth * 0.9117"
+          ],
+          [
+            "depth * 0.1886",
+            "depth * 0.9505"
+          ],
+          [
+            "depth * 0.2304",
+            "depth * 0.978"
+          ],
+          [
+            "depth * 0.2819",
+            "depth * 0.9944"
+          ],
+          [
+            "depth * 0.3435",
+            "depth"
+          ],
+          [
+            "len - depth * 0.33",
+            "depth"
+          ],
+          [
+            "len - depth * 0.268",
+            "depth * 0.9944"
+          ],
+          [
+            "len - depth * 0.2159",
+            "depth * 0.978"
+          ],
+          [
+            "len - depth * 0.1735",
+            "depth * 0.9505"
+          ],
+          [
+            "len - depth * 0.1408",
+            "depth * 0.9121"
+          ],
+          [
+            "len - depth * 0.1177",
+            "depth * 0.8622"
+          ],
+          [
+            "len - depth * 0.1044",
+            "depth * 0.8018"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "bottom-dust-r",
+      "label": "Bottom Dust Flap",
+      "kind": "dust",
+      "parent": "right",
+      "edge": "bottom",
+      "depth": "dust",
+      "shape": {
+        "points": [
+          [
+            "len",
+            0
+          ],
+          [
+            "len",
+            "min(4.4988, depth * 0.1476)"
+          ],
+          [
+            "len - min(2.0003, depth * 0.0656)",
+            "min(6.5014, depth * 0.2133)"
+          ],
+          [
+            "len - depth * 0.124",
+            "depth * 0.8012"
+          ],
+          [
+            "len - depth * 0.1355",
+            "depth * 0.8619"
+          ],
+          [
+            "len - depth * 0.1571",
+            "depth * 0.9117"
+          ],
+          [
+            "len - depth * 0.1886",
+            "depth * 0.9505"
+          ],
+          [
+            "len - depth * 0.2304",
+            "depth * 0.978"
+          ],
+          [
+            "len - depth * 0.2819",
+            "depth * 0.9944"
+          ],
+          [
+            "len - depth * 0.3435",
+            "depth"
+          ],
+          [
+            "depth * 0.33",
+            "depth"
+          ],
+          [
+            "depth * 0.268",
+            "depth * 0.9944"
+          ],
+          [
+            "depth * 0.2159",
+            "depth * 0.978"
+          ],
+          [
+            "depth * 0.1735",
+            "depth * 0.9505"
+          ],
+          [
+            "depth * 0.1408",
+            "depth * 0.9121"
+          ],
+          [
+            "depth * 0.1178",
+            "depth * 0.8622"
+          ],
+          [
+            "depth * 0.1044",
+            "depth * 0.8018"
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    }
+  ],
+  "standardSizes": [
+    {
+      "id": "rte-cosmetic",
+      "label": "Cosmetic – 2 × 2 × 5 in",
+      "dims": {
+        "L": 50.8,
+        "W": 50.8,
+        "H": 127
+      }
+    },
+    {
+      "id": "rte-retail",
+      "label": "Retail – 3 × 1.5 × 6 in",
+      "dims": {
+        "L": 76.2,
+        "W": 38.1,
+        "H": 152.4
+      }
+    },
+    {
+      "id": "rte-supplement",
+      "label": "Supplement – 4 × 2 × 8 in",
+      "dims": {
+        "L": 101.6,
+        "W": 50.8,
+        "H": 203.2
+      }
+    },
+    {
+      "id": "rte-tall",
+      "label": "Tall – 5 × 2.5 × 10 in",
+      "dims": {
+        "L": 127,
+        "W": 63.5,
+        "H": 254
+      }
+    }
+  ]
+}

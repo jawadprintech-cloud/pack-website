@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "mylar-bag",
+  "name": "Mylar Bag",
+  "description": "Printed stand-up pouch: front and back panels joined at the bottom gusset, with a hang hole. For coffee, snacks, supplements and samples.",
+  "dimensions": [
+    { "key": "L", "label": "Width", "min": 60, "max": 400, "default": 140 },
+    { "key": "H", "label": "Height", "min": 80, "max": 500, "default": 200 },
+    { "key": "W", "label": "Gusset", "min": 20, "max": 150, "default": 70, "help": "Bottom gusset (filled depth)" }
+  ],
+  "constraints": [
+    { "expr": "W <= L * 0.8", "message": "The gusset should be at most 80% of the bag width." },
+    { "expr": "W <= H * 0.5", "message": "The gusset is too deep for this bag height." }
+  ],
+  "vars": {
+    "hy": "min(12, H * 0.08)",
+    "hd": "min(8, L * 0.08)"
+  },
+  "pieces": [
+    { "id": "bag", "label": "Bag", "root": "front" }
+  ],
+  "panels": [
+    { "id": "front", "label": "Front", "face": "front", "w": "L", "h": "H", "holes": [{"shape": "circle", "x": "L / 2", "y": "hy", "w": "hd"}] },
+    { "id": "back", "label": "Back", "face": "back", "parent": "front", "edge": "bottom", "depth": "H", "fold": 180, "holes": [{"shape": "circle", "x": "L / 2", "y": "H - hy", "w": "hd"}] }
+  ],
+  "deform": {
+    "type": "pillow",
+    "length": "L",
+    "width": "H",
+    "thickness": "W"
+  },
+  "standardSizes": [
+    { "id": "mylar-xs", "label": "Sample – 90 × 130 × 50 mm", "dims": {"L": 90, "H": 130, "W": 50} },
+    { "id": "mylar-s", "label": "Small – 120 × 180 × 60 mm", "dims": {"L": 120, "H": 180, "W": 60} },
+    { "id": "mylar-m", "label": "Medium – 140 × 200 × 70 mm", "dims": {"L": 140, "H": 200, "W": 70} },
+    { "id": "mylar-l", "label": "Large – 180 × 260 × 90 mm", "dims": {"L": 180, "H": 260, "W": 90} }
+  ]
+}

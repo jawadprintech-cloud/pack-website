@@ -6,3 +6,4 @@ tsconfig.tsbuildinfo
 /side-projects/
 /.admin-backups/
 /.admin-auth.json*
+/.editor-data/

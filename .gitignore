@@ -14,3 +14,7 @@ tsconfig.tsbuildinfo
 
 # Phone-size blog photos, made again by every build (scripts/thumbs.mjs)
 /public/thumbs/phone/
+
+# Design editor: built by scripts/editor.mjs, and its local test data
+/public/design-packaging-online/
+/.editor-data/

@@ -1,0 +1,569 @@
+{
+  "schema": 1,
+  "id": "french-fry-box",
+  "name": "French Fry Box",
+  "description": "Open-top scoop carton that flares toward the top, with a low curved front for easy grabbing and a taller rounded back. The sides carry glue flaps so it ships flat and pops up glued.",
+  "dimensions": [
+    {
+      "key": "L",
+      "label": "Length",
+      "min": 50,
+      "max": 220,
+      "default": 95.25,
+      "help": "Width across the top"
+    },
+    {
+      "key": "W",
+      "label": "Width",
+      "min": 25,
+      "max": 120,
+      "default": 50.8,
+      "help": "Front-to-back depth at the top"
+    },
+    {
+      "key": "H",
+      "label": "Height",
+      "min": 70,
+      "max": 300,
+      "default": 127,
+      "help": "Back height"
+    }
+  ],
+  "constraints": [
+    {
+      "expr": "Lb >= 20",
+      "message": "The base gets too narrow: increase the length or reduce the height."
+    },
+    {
+      "expr": "Wb >= 15",
+      "message": "The base gets too shallow: increase the width or reduce the height."
+    }
+  ],
+  "vars": {
+    "tf": 0.1763,
+    "Lb": "L - 2 * H * tan(10)",
+    "Wb": "W - H * 0.122",
+    "frontD": "H * 0.6188",
+    "backD": "H * 1.0381",
+    "sideD": "H * 1.0154"
+  },
+  "pieces": [
+    {
+      "id": "carton",
+      "label": "Carton",
+      "root": "bottom",
+      "place": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "panels": [
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "face": "bottom",
+      "w": "Lb",
+      "h": "Wb"
+    },
+    {
+      "id": "front",
+      "label": "Front",
+      "face": "front",
+      "parent": "bottom",
+      "edge": "top",
+      "depth": "frontD",
+      "fold": 86,
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "len / 2 + 0.9999 * (len / 2 + depth * 0 * tf)",
+            0
+          ],
+          [
+            "len / 2 + 0.9966 * (len / 2 + depth * 0.9776 * tf)",
+            "depth * 0.9776"
+          ],
+          [
+            "len / 2 + 0.9952 * (len / 2 + depth * 0.9875 * tf)",
+            "depth * 0.9875"
+          ],
+          [
+            "len / 2 + 0.9906 * (len / 2 + depth * 0.9947 * tf)",
+            "depth * 0.9947"
+          ],
+          [
+            "len / 2 + 0.9833 * (len / 2 + depth * 0.9987 * tf)",
+            "depth * 0.9987"
+          ],
+          [
+            "len / 2 + 0.9729 * (len / 2 + depth * 1 * tf)",
+            "depth * 1"
+          ],
+          [
+            "len / 2 + 0.9596 * (len / 2 + depth * 0.9983 * tf)",
+            "depth * 0.9983"
+          ],
+          [
+            "len / 2 + 0.9432 * (len / 2 + depth * 0.9938 * tf)",
+            "depth * 0.9938"
+          ],
+          [
+            "len / 2 + 0.8838 * (len / 2 + depth * 0.9739 * tf)",
+            "depth * 0.9739"
+          ],
+          [
+            "len / 2 + 0.7675 * (len / 2 + depth * 0.9377 * tf)",
+            "depth * 0.9377"
+          ],
+          [
+            "len / 2 + 0.6475 * (len / 2 + depth * 0.9041 * tf)",
+            "depth * 0.9041"
+          ],
+          [
+            "len / 2 + 0.5236 * (len / 2 + depth * 0.8747 * tf)",
+            "depth * 0.8747"
+          ],
+          [
+            "len / 2 + 0.3962 * (len / 2 + depth * 0.8506 * tf)",
+            "depth * 0.8506"
+          ],
+          [
+            "len / 2 + 0.2659 * (len / 2 + depth * 0.8327 * tf)",
+            "depth * 0.8327"
+          ],
+          [
+            "len / 2 + 0.1335 * (len / 2 + depth * 0.8216 * tf)",
+            "depth * 0.8216"
+          ],
+          [
+            "len / 2 + 0 * (len / 2 + depth * 0.8179 * tf)",
+            "depth * 0.8179"
+          ],
+          [
+            "len / 2 + -0.1336 * (len / 2 + depth * 0.8216 * tf)",
+            "depth * 0.8216"
+          ],
+          [
+            "len / 2 + -0.266 * (len / 2 + depth * 0.8327 * tf)",
+            "depth * 0.8327"
+          ],
+          [
+            "len / 2 + -0.3963 * (len / 2 + depth * 0.8506 * tf)",
+            "depth * 0.8506"
+          ],
+          [
+            "len / 2 + -0.5237 * (len / 2 + depth * 0.8747 * tf)",
+            "depth * 0.8747"
+          ],
+          [
+            "len / 2 + -0.6476 * (len / 2 + depth * 0.9041 * tf)",
+            "depth * 0.9041"
+          ],
+          [
+            "len / 2 + -0.7676 * (len / 2 + depth * 0.9377 * tf)",
+            "depth * 0.9377"
+          ],
+          [
+            "len / 2 + -0.8839 * (len / 2 + depth * 0.9739 * tf)",
+            "depth * 0.9739"
+          ],
+          [
+            "len / 2 + -0.9433 * (len / 2 + depth * 0.9938 * tf)",
+            "depth * 0.9938"
+          ],
+          [
+            "len / 2 + -0.9594 * (len / 2 + depth * 0.9983 * tf)",
+            "depth * 0.9983"
+          ],
+          [
+            "len / 2 + -0.9729 * (len / 2 + depth * 1 * tf)",
+            "depth * 1"
+          ],
+          [
+            "len / 2 + -0.9834 * (len / 2 + depth * 0.9987 * tf)",
+            "depth * 0.9987"
+          ],
+          [
+            "len / 2 + -0.9907 * (len / 2 + depth * 0.9947 * tf)",
+            "depth * 0.9947"
+          ],
+          [
+            "len / 2 + -0.995 * (len / 2 + depth * 0.9875 * tf)",
+            "depth * 0.9875"
+          ],
+          [
+            "len / 2 + -0.9967 * (len / 2 + depth * 0.9776 * tf)",
+            "depth * 0.9776"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "face": "back",
+      "parent": "bottom",
+      "edge": "bottom",
+      "depth": "backD",
+      "fold": 89,
+      "shape": {
+        "points": [
+          [
+            "len / 2 + 0.9999 * (len / 2 + depth * 0 * tf)",
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            "len / 2 + -0.9998 * (len / 2 + depth * 0.9424 * tf)",
+            "depth * 0.9424"
+          ],
+          [
+            "len / 2 + -0.9981 * (len / 2 + depth * 0.949 * tf)",
+            "depth * 0.949"
+          ],
+          [
+            "len / 2 + -0.993 * (len / 2 + depth * 0.9547 * tf)",
+            "depth * 0.9547"
+          ],
+          [
+            "len / 2 + -0.9844 * (len / 2 + depth * 0.9593 * tf)",
+            "depth * 0.9593"
+          ],
+          [
+            "len / 2 + -0.9726 * (len / 2 + depth * 0.963 * tf)",
+            "depth * 0.963"
+          ],
+          [
+            "len / 2 + -0.9573 * (len / 2 + depth * 0.9656 * tf)",
+            "depth * 0.9656"
+          ],
+          [
+            "len / 2 + -0.9387 * (len / 2 + depth * 0.9672 * tf)",
+            "depth * 0.9672"
+          ],
+          [
+            "len / 2 + -0.8718 * (len / 2 + depth * 0.9709 * tf)",
+            "depth * 0.9709"
+          ],
+          [
+            "len / 2 + -0.7448 * (len / 2 + depth * 0.9777 * tf)",
+            "depth * 0.9777"
+          ],
+          [
+            "len / 2 + -0.6187 * (len / 2 + depth * 0.9839 * tf)",
+            "depth * 0.9839"
+          ],
+          [
+            "len / 2 + -0.4937 * (len / 2 + depth * 0.9894 * tf)",
+            "depth * 0.9894"
+          ],
+          [
+            "len / 2 + -0.3695 * (len / 2 + depth * 0.9939 * tf)",
+            "depth * 0.9939"
+          ],
+          [
+            "len / 2 + -0.246 * (len / 2 + depth * 0.9972 * tf)",
+            "depth * 0.9972"
+          ],
+          [
+            "len / 2 + -0.1228 * (len / 2 + depth * 0.9992 * tf)",
+            "depth * 0.9992"
+          ],
+          [
+            "len / 2 + 0 * (len / 2 + depth * 1 * tf)",
+            "depth * 1"
+          ],
+          [
+            "len / 2 + 0.1227 * (len / 2 + depth * 0.9992 * tf)",
+            "depth * 0.9992"
+          ],
+          [
+            "len / 2 + 0.246 * (len / 2 + depth * 0.9972 * tf)",
+            "depth * 0.9972"
+          ],
+          [
+            "len / 2 + 0.3695 * (len / 2 + depth * 0.9939 * tf)",
+            "depth * 0.9939"
+          ],
+          [
+            "len / 2 + 0.4936 * (len / 2 + depth * 0.9894 * tf)",
+            "depth * 0.9894"
+          ],
+          [
+            "len / 2 + 0.6188 * (len / 2 + depth * 0.9839 * tf)",
+            "depth * 0.9839"
+          ],
+          [
+            "len / 2 + 0.7448 * (len / 2 + depth * 0.9777 * tf)",
+            "depth * 0.9777"
+          ],
+          [
+            "len / 2 + 0.8717 * (len / 2 + depth * 0.9709 * tf)",
+            "depth * 0.9709"
+          ],
+          [
+            "len / 2 + 0.9386 * (len / 2 + depth * 0.9672 * tf)",
+            "depth * 0.9672"
+          ],
+          [
+            "len / 2 + 0.9572 * (len / 2 + depth * 0.9656 * tf)",
+            "depth * 0.9656"
+          ],
+          [
+            "len / 2 + 0.9725 * (len / 2 + depth * 0.963 * tf)",
+            "depth * 0.963"
+          ],
+          [
+            "len / 2 + 0.9843 * (len / 2 + depth * 0.9593 * tf)",
+            "depth * 0.9593"
+          ],
+          [
+            "len / 2 + 0.9929 * (len / 2 + depth * 0.9547 * tf)",
+            "depth * 0.9547"
+          ],
+          [
+            "len / 2 + 0.998 * (len / 2 + depth * 0.949 * tf)",
+            "depth * 0.949"
+          ],
+          [
+            "len / 2 + 0.9998 * (len / 2 + depth * 0.9424 * tf)",
+            "depth * 0.9424"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "left",
+      "label": "Left Side",
+      "face": "left",
+      "parent": "bottom",
+      "edge": "left",
+      "depth": "sideD",
+      "fold": 80,
+      "layer": 0.3,
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "-H * 0.0872",
+            "H * 0.6296"
+          ],
+          [
+            "len + H * 0.0349",
+            "depth"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "right",
+      "label": "Right Side",
+      "face": "right",
+      "parent": "bottom",
+      "edge": "right",
+      "depth": "sideD",
+      "fold": 80,
+      "layer": 0.3,
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "-H * 0.0872",
+            "H * 0.6296"
+          ],
+          [
+            "len + H * 0.0349",
+            "depth"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "glue-lf",
+      "label": "Glue Flap",
+      "kind": "glue",
+      "parent": "left",
+      "edge": "top",
+      "length": 1,
+      "offset": "sideD - 0.5",
+      "depth": "sideD * 0.1511",
+      "shape": {
+        "points": [
+          [
+            "0.5 + sideD * -0.0116",
+            "sideD * 0.0016"
+          ],
+          [
+            "0.5 + sideD * -0.0786",
+            "sideD * 0.082"
+          ],
+          [
+            "0.5 + sideD * -0.5779",
+            "sideD * 0.1511"
+          ],
+          [
+            "0.5 + sideD * -0.6085",
+            "sideD * 0.0842"
+          ]
+        ]
+      },
+      "fold": 90,
+      "layer": 0.6
+    },
+    {
+      "id": "glue-lb",
+      "label": "Glue Flap",
+      "kind": "glue",
+      "parent": "left",
+      "edge": "bottom",
+      "length": 1,
+      "offset": "sideD - 0.5",
+      "depth": "sideD * 0.1511",
+      "shape": {
+        "points": [
+          [
+            "0.5 + sideD * -0.0116",
+            "sideD * 0.0004"
+          ],
+          [
+            "0.5 + sideD * -0.0866",
+            "sideD * 0.0734"
+          ],
+          [
+            "0.5 + sideD * -0.9649",
+            "sideD * 0.1036"
+          ],
+          [
+            "0.5 + sideD * -0.9884",
+            "sideD * 0.034"
+          ]
+        ]
+      },
+      "fold": 90,
+      "layer": 0.6
+    },
+    {
+      "id": "glue-rf",
+      "label": "Glue Flap",
+      "kind": "glue",
+      "parent": "right",
+      "edge": "top",
+      "length": 1,
+      "offset": -0.5,
+      "depth": "sideD * 0.1511",
+      "shape": {
+        "points": [
+          [
+            "0.5 + sideD * 0.0116",
+            "sideD * 0.0016"
+          ],
+          [
+            "0.5 + sideD * 0.0786",
+            "sideD * 0.082"
+          ],
+          [
+            "0.5 + sideD * 0.5779",
+            "sideD * 0.1511"
+          ],
+          [
+            "0.5 + sideD * 0.6085",
+            "sideD * 0.0842"
+          ]
+        ]
+      },
+      "fold": 90,
+      "layer": 1
+    },
+    {
+      "id": "glue-rb",
+      "label": "Glue Flap",
+      "kind": "glue",
+      "parent": "right",
+      "edge": "bottom",
+      "length": 1,
+      "offset": -0.5,
+      "depth": "sideD * 0.1511",
+      "shape": {
+        "points": [
+          [
+            "0.5 + sideD * 0.0116",
+            "sideD * 0.0004"
+          ],
+          [
+            "0.5 + sideD * 0.0866",
+            "sideD * 0.0734"
+          ],
+          [
+            "0.5 + sideD * 0.9649",
+            "sideD * 0.1036"
+          ],
+          [
+            "0.5 + sideD * 0.9884",
+            "sideD * 0.034"
+          ]
+        ]
+      },
+      "fold": 90,
+      "layer": 1
+    }
+  ],
+  "standardSizes": [
+    {
+      "id": "fry-s",
+      "label": "Small – 3 × 1.5 × 4 in",
+      "dims": {
+        "L": 76.2,
+        "W": 38.1,
+        "H": 101.6
+      }
+    },
+    {
+      "id": "fry-m",
+      "label": "Medium – 3.75 × 2 × 5 in",
+      "dims": {
+        "L": 95.25,
+        "W": 50.8,
+        "H": 127
+      }
+    },
+    {
+      "id": "fry-l",
+      "label": "Large – 4.5 × 2.25 × 6 in",
+      "dims": {
+        "L": 114.3,
+        "W": 57.15,
+        "H": 152.4
+      }
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "schema": 1,
+  "id": "shoulder-neck-box",
+  "name": "Shoulder Neck Box",
+  "description": "Rigid box with a separate neck collar glued inside the base; the lid slides down over the neck and rests on it, leaving a visible shoulder band. Supplied as three dielines (base, lid and neck).",
+  "dimensions": [
+    {
+      "key": "L",
+      "label": "Length",
+      "min": 60,
+      "max": 500,
+      "default": 152.4
+    },
+    {
+      "key": "W",
+      "label": "Width",
+      "min": 60,
+      "max": 400,
+      "default": 152.4
+    },
+    {
+      "key": "H",
+      "label": "Height",
+      "min": 45,
+      "max": 250,
+      "default": 101.6
+    }
+  ],
+  "vars": {
+    "tab": 18,
+    "baseH": "H * 0.54",
+    "lidD": "H * 0.32",
+    "neckH": "H * 0.878",
+    "ni": 2.25
+  },
+  "pieces": [
+    {
+      "id": "base",
+      "label": "Base",
+      "root": "base-front"
+    },
+    {
+      "id": "lid",
+      "label": "Lid",
+      "root": "lid-front",
+      "place": {
+        "position": [
+          0,
+          "H - baseH",
+          0
+        ]
+      },
+      "openPlace": {
+        "position": [
+          0,
+          "H - baseH + H * 0.9",
+          "-W * 0.15"
+        ],
+        "rotation": [
+          -10,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "neck",
+      "label": "Neck",
+      "root": "neck-front",
+      "place": {
+        "position": [
+          "ni",
+          "H - baseH - 1 - neckH",
+          "-ni"
+        ],
+        "rotation": [
+          0,
+          0,
+          90
+        ]
+      }
+    }
+  ],
+  "panels": [
+    {
+      "id": "base-front",
+      "label": "Base Front",
+      "face": "front",
+      "w": "L",
+      "h": "baseH"
+    },
+    {
+      "id": "base-bottom",
+      "label": "Base Bottom",
+      "face": "bottom",
+      "parent": "base-front",
+      "edge": "bottom",
+      "depth": "W"
+    },
+    {
+      "id": "base-back",
+      "label": "Base Back",
+      "face": "back",
+      "parent": "base-bottom",
+      "edge": "bottom",
+      "depth": "baseH"
+    },
+    {
+      "id": "base-left",
+      "label": "Base Left Side",
+      "face": "left",
+      "parent": "base-bottom",
+      "edge": "left",
+      "depth": "baseH"
+    },
+    {
+      "id": "base-right",
+      "label": "Base Right Side",
+      "face": "right",
+      "parent": "base-bottom",
+      "edge": "right",
+      "depth": "baseH"
+    },
+    {
+      "id": "btab-fl",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "base-front",
+      "edge": "left",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            "1.5 + min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 3",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "btab-fr",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "base-front",
+      "edge": "right",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            "1.5 + min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 3",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "btab-bl",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "base-back",
+      "edge": "left",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            3,
+            "tab"
+          ],
+          [
+            "len - 1.5 - min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "btab-br",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "base-back",
+      "edge": "right",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            3,
+            "tab"
+          ],
+          [
+            "len - 1.5 - min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "lid-front",
+      "label": "Lid Front",
+      "face": "front",
+      "w": "L",
+      "h": "lidD"
+    },
+    {
+      "id": "lid-top",
+      "label": "Lid Top",
+      "face": "top",
+      "parent": "lid-front",
+      "edge": "top",
+      "depth": "W"
+    },
+    {
+      "id": "lid-back",
+      "label": "Lid Back",
+      "face": "back",
+      "parent": "lid-top",
+      "edge": "top",
+      "depth": "lidD"
+    },
+    {
+      "id": "lid-left",
+      "label": "Lid Left Side",
+      "face": "left",
+      "parent": "lid-top",
+      "edge": "left",
+      "depth": "lidD"
+    },
+    {
+      "id": "lid-right",
+      "label": "Lid Right Side",
+      "face": "right",
+      "parent": "lid-top",
+      "edge": "right",
+      "depth": "lidD"
+    },
+    {
+      "id": "ltab-fl",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "lid-front",
+      "edge": "left",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            3,
+            "tab"
+          ],
+          [
+            "len - 1.5 - min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "ltab-fr",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "lid-front",
+      "edge": "right",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            3,
+            "tab"
+          ],
+          [
+            "len - 1.5 - min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "ltab-bl",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "lid-back",
+      "edge": "left",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            "1.5 + min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 3",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "ltab-br",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "lid-back",
+      "edge": "right",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            "1.5 + min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 3",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "neck-front",
+      "label": "Neck Front",
+      "face": "front",
+      "w": "neckH",
+      "h": "L - 2 * ni"
+    },
+    {
+      "id": "neck-left",
+      "label": "Neck Left",
+      "face": "left",
+      "parent": "neck-front",
+      "edge": "top",
+      "depth": "W - 2 * ni"
+    },
+    {
+      "id": "neck-back",
+      "label": "Neck Back",
+      "face": "back",
+      "parent": "neck-left",
+      "edge": "top",
+      "depth": "L - 2 * ni"
+    },
+    {
+      "id": "neck-right",
+      "label": "Neck Right",
+      "face": "right",
+      "parent": "neck-front",
+      "edge": "bottom",
+      "depth": "W - 2 * ni"
+    },
+    {
+      "id": "neck-glue",
+      "label": "Glue Flap",
+      "kind": "glue",
+      "parent": "neck-back",
+      "edge": "top",
+      "depth": 14,
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            "depth"
+          ],
+          [
+            "len - 2",
+            "depth"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    }
+  ],
+  "standardSizes": [
+    {
+      "id": "shoulder-neck-box-jewellery",
+      "label": "Jewellery – 4 × 4 × 3 in",
+      "dims": {
+        "L": 101.6,
+        "W": 101.6,
+        "H": 76.2
+      }
+    },
+    {
+      "id": "shoulder-neck-box-candle",
+      "label": "Candle – 4 × 4 × 5 in",
+      "dims": {
+        "L": 101.6,
+        "W": 101.6,
+        "H": 127
+      }
+    },
+    {
+      "id": "shoulder-neck-box-gift",
+      "label": "Gift – 6 × 6 × 4 in",
+      "dims": {
+        "L": 152.4,
+        "W": 152.4,
+        "H": 101.6
+      }
+    },
+    {
+      "id": "shoulder-neck-box-perfume",
+      "label": "Perfume – 4 × 3 × 7 in",
+      "dims": {
+        "L": 101.6,
+        "W": 76.2,
+        "H": 177.8
+      }
+    },
+    {
+      "id": "shoulder-neck-box-large",
+      "label": "Large – 10 × 8 × 5 in",
+      "dims": {
+        "L": 254,
+        "W": 203.2,
+        "H": 127
+      }
+    }
+  ]
+}

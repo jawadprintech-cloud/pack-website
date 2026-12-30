@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "hang-tab",
+  "name": "Hang Tab",
+  "description": "Fold-over header card with a euro hang slot through both layers. Staples over a bag or pack to hang it on a retail peg.",
+  "dimensions": [
+    { "key": "L", "label": "Width", "min": 40, "max": 300, "default": 100 },
+    { "key": "H", "label": "Height", "min": 20, "max": 150, "default": 50, "help": "Folded height" }
+  ],
+  "vars": {
+    "hy": "max(10, min(14, H * 0.3))",
+    "ew": "min(30, L * 0.5)",
+    "eh": "min(8, ew * 0.4)"
+  },
+  "pieces": [
+    { "id": "tab", "label": "Header Card", "root": "front" }
+  ],
+  "panels": [
+    { "id": "front", "label": "Front", "face": "front", "w": "L", "h": "H", "holes": [{"shape": "euro", "x": "L / 2", "y": "hy", "w": "ew", "h": "eh"}] },
+    { "id": "back", "label": "Back", "face": "back", "parent": "front", "edge": "top", "depth": "H", "fold": 180, "layer": -0.4, "holes": [{"shape": "euro", "x": "L / 2", "y": "hy", "w": "ew", "h": "eh"}] }
+  ],
+  "standardSizes": [
+    { "id": "tab-s", "label": "Small – 75 × 40 mm", "dims": {"L": 75, "H": 40} },
+    { "id": "tab-m", "label": "Medium – 100 × 50 mm", "dims": {"L": 100, "H": 50} },
+    { "id": "tab-l", "label": "Large – 150 × 60 mm", "dims": {"L": 150, "H": 60} }
+  ]
+}

@@ -1,0 +1,565 @@
+{
+  "schema": 1,
+  "id": "burger-box",
+  "name": "Burger Box",
+  "description": "One-piece clamshell for burgers and sandwiches: a flared base and lid hinged at the back, with glued corner tabs and a front lock tab that tucks into the base.",
+  "dimensions": [
+    {
+      "key": "L",
+      "label": "Length",
+      "min": 70,
+      "max": 300,
+      "default": 127,
+      "help": "Base length (front width)"
+    },
+    {
+      "key": "W",
+      "label": "Width",
+      "min": 70,
+      "max": 300,
+      "default": 127,
+      "help": "Base depth, front to back"
+    },
+    {
+      "key": "H",
+      "label": "Height",
+      "min": 30,
+      "max": 160,
+      "default": 76.2,
+      "help": "Closed height (base + lid)"
+    }
+  ],
+  "vars": {
+    "a": 12,
+    "hb": "H * 0.56",
+    "hl": "H - hb",
+    "sb": "hb / cos(a)",
+    "sl": "hl / cos(a)",
+    "fB": "sb * sin(a)",
+    "fL": "sl * sin(a)",
+    "Lt": "L + 2 * fB - 2 * fL",
+    "Wt": "W + 2 * fB - 2 * fL",
+    "ctB": "sb * 0.4524",
+    "ctL": "sl * 0.4548",
+    "lock": "(L + 2 * fB) * 0.36",
+    "lockD": "H * 0.28"
+  },
+  "pieces": [
+    {
+      "id": "clamshell",
+      "label": "Clamshell",
+      "root": "bottom",
+      "place": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "panels": [
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "face": "bottom",
+      "w": "L",
+      "h": "W"
+    },
+    {
+      "id": "front",
+      "label": "Front",
+      "face": "front",
+      "parent": "bottom",
+      "edge": "top",
+      "depth": "sb",
+      "shape": {
+        "inset": "-fB"
+      },
+      "fold": "90 - a"
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "face": "back",
+      "parent": "bottom",
+      "edge": "bottom",
+      "depth": "sb",
+      "shape": {
+        "inset": "-fB"
+      },
+      "fold": "90 - a"
+    },
+    {
+      "id": "left",
+      "label": "Left Side",
+      "face": "left",
+      "parent": "bottom",
+      "edge": "left",
+      "depth": "sb",
+      "shape": {
+        "inset": "-fB"
+      },
+      "fold": "90 - a",
+      "layer": 0.8
+    },
+    {
+      "id": "right",
+      "label": "Right Side",
+      "face": "right",
+      "parent": "bottom",
+      "edge": "right",
+      "depth": "sb",
+      "shape": {
+        "inset": "-fB"
+      },
+      "fold": "90 - a",
+      "layer": 0.8
+    },
+    {
+      "id": "tab-fl",
+      "label": "Corner Tab",
+      "kind": "glue",
+      "parent": "front",
+      "edge": "left",
+      "length": 1,
+      "offset": "sb - 0.5",
+      "depth": "ctB",
+      "shape": {
+        "points": [
+          [
+            "0.5 + sb * -0.0337",
+            "ctB * 0.0157"
+          ],
+          [
+            "0.5 + sb * -0.273",
+            "ctB * 0.7438"
+          ],
+          [
+            "0.5 + sb * -0.8303",
+            "ctB * 1.0002"
+          ],
+          [
+            "0.5 + sb * -0.9664",
+            "ctB * 0.4444"
+          ]
+        ]
+      },
+      "fold": 90,
+      "layer": 0.4
+    },
+    {
+      "id": "tab-fr",
+      "label": "Corner Tab",
+      "kind": "glue",
+      "parent": "front",
+      "edge": "right",
+      "length": 1,
+      "offset": "sb - 0.5",
+      "depth": "ctB",
+      "shape": {
+        "points": [
+          [
+            "0.5 + sb * -0.0337",
+            "ctB * 0.0152"
+          ],
+          [
+            "0.5 + sb * -0.273",
+            "ctB * 0.7433"
+          ],
+          [
+            "0.5 + sb * -0.8303",
+            "ctB * 0.9997"
+          ],
+          [
+            "0.5 + sb * -0.9664",
+            "ctB * 0.4439"
+          ]
+        ]
+      },
+      "fold": 90,
+      "layer": 0.4
+    },
+    {
+      "id": "tab-bl",
+      "label": "Corner Tab",
+      "kind": "glue",
+      "parent": "back",
+      "edge": "left",
+      "length": 1,
+      "offset": -0.5,
+      "depth": "ctB",
+      "shape": {
+        "points": [
+          [
+            "0.5 + sb * 0.0335",
+            "ctB * 0.0157"
+          ],
+          [
+            "0.5 + sb * 0.2728",
+            "ctB * 0.7438"
+          ],
+          [
+            "0.5 + sb * 0.83",
+            "ctB * 1.0002"
+          ],
+          [
+            "0.5 + sb * 0.9662",
+            "ctB * 0.4444"
+          ]
+        ]
+      },
+      "fold": 90,
+      "layer": 0.4
+    },
+    {
+      "id": "tab-br",
+      "label": "Corner Tab",
+      "kind": "glue",
+      "parent": "back",
+      "edge": "right",
+      "length": 1,
+      "offset": -0.5,
+      "depth": "ctB",
+      "shape": {
+        "points": [
+          [
+            "0.5 + sb * 0.0335",
+            "ctB * 0.0152"
+          ],
+          [
+            "0.5 + sb * 0.2728",
+            "ctB * 0.7433"
+          ],
+          [
+            "0.5 + sb * 0.83",
+            "ctB * 0.9997"
+          ],
+          [
+            "0.5 + sb * 0.9662",
+            "ctB * 0.4439"
+          ]
+        ]
+      },
+      "fold": 90,
+      "layer": 0.4
+    },
+    {
+      "id": "lid-back",
+      "label": "Lid Back",
+      "parent": "back",
+      "edge": "bottom",
+      "length": "Lt",
+      "align": "center",
+      "depth": "sl",
+      "shape": {
+        "points": [
+          [
+            "-fL",
+            0
+          ],
+          [
+            "len + fL",
+            0
+          ],
+          [
+            "len",
+            "depth"
+          ],
+          [
+            0,
+            "depth"
+          ]
+        ]
+      },
+      "fold": "2 * a",
+      "openFold": "2 * a - 105"
+    },
+    {
+      "id": "tab-lbl",
+      "label": "Corner Tab",
+      "kind": "glue",
+      "parent": "lid-back",
+      "edge": "left",
+      "length": 1,
+      "offset": "sl - 0.5",
+      "depth": "ctL",
+      "shape": {
+        "points": [
+          [
+            "0.5 + sl * -0.0429",
+            "ctL * 0.0199"
+          ],
+          [
+            "0.5 + sl * -0.2865",
+            "ctL * 0.7576"
+          ],
+          [
+            "0.5 + sl * -0.8186",
+            "ctL * 1.0007"
+          ],
+          [
+            "0.5 + sl * -0.9572",
+            "ctL * 0.4381"
+          ]
+        ]
+      },
+      "fold": 90,
+      "layer": -0.4
+    },
+    {
+      "id": "tab-lbr",
+      "label": "Corner Tab",
+      "kind": "glue",
+      "parent": "lid-back",
+      "edge": "right",
+      "length": 1,
+      "offset": "sl - 0.5",
+      "depth": "ctL",
+      "shape": {
+        "points": [
+          [
+            "0.5 + sl * -0.0429",
+            "ctL * 0.0192"
+          ],
+          [
+            "0.5 + sl * -0.2865",
+            "ctL * 0.7569"
+          ],
+          [
+            "0.5 + sl * -0.8186",
+            "ctL * 1.0001"
+          ],
+          [
+            "0.5 + sl * -0.9572",
+            "ctL * 0.4375"
+          ]
+        ]
+      },
+      "fold": 90,
+      "layer": -0.4
+    },
+    {
+      "id": "top",
+      "label": "Lid (Top)",
+      "face": "top",
+      "parent": "lid-back",
+      "edge": "bottom",
+      "depth": "Wt",
+      "fold": "90 - a"
+    },
+    {
+      "id": "lid-front",
+      "label": "Lid Front",
+      "parent": "top",
+      "edge": "bottom",
+      "depth": "sl",
+      "shape": {
+        "inset": "-fL"
+      },
+      "fold": "90 - a"
+    },
+    {
+      "id": "tab-lfl",
+      "label": "Corner Tab",
+      "kind": "glue",
+      "parent": "lid-front",
+      "edge": "left",
+      "length": 1,
+      "offset": -0.5,
+      "depth": "ctL",
+      "shape": {
+        "points": [
+          [
+            "0.5 + sl * 0.0426",
+            "ctL * 0.0199"
+          ],
+          [
+            "0.5 + sl * 0.2862",
+            "ctL * 0.7576"
+          ],
+          [
+            "0.5 + sl * 0.8183",
+            "ctL * 1.0007"
+          ],
+          [
+            "0.5 + sl * 0.9569",
+            "ctL * 0.4381"
+          ]
+        ]
+      },
+      "fold": 90,
+      "layer": -0.4
+    },
+    {
+      "id": "tab-lfr",
+      "label": "Corner Tab",
+      "kind": "glue",
+      "parent": "lid-front",
+      "edge": "right",
+      "length": 1,
+      "offset": -0.5,
+      "depth": "ctL",
+      "shape": {
+        "points": [
+          [
+            "0.5 + sl * 0.0426",
+            "ctL * 0.0192"
+          ],
+          [
+            "0.5 + sl * 0.2862",
+            "ctL * 0.7569"
+          ],
+          [
+            "0.5 + sl * 0.8183",
+            "ctL * 1.0001"
+          ],
+          [
+            "0.5 + sl * 0.9569",
+            "ctL * 0.4375"
+          ]
+        ]
+      },
+      "fold": 90,
+      "layer": -0.4
+    },
+    {
+      "id": "lid-left",
+      "label": "Lid Left Side",
+      "parent": "top",
+      "edge": "left",
+      "depth": "sl",
+      "shape": {
+        "inset": "-fL"
+      },
+      "fold": "90 - a",
+      "layer": -0.8
+    },
+    {
+      "id": "lid-right",
+      "label": "Lid Right Side",
+      "parent": "top",
+      "edge": "right",
+      "depth": "sl",
+      "shape": {
+        "inset": "-fL"
+      },
+      "fold": "90 - a",
+      "layer": -0.8
+    },
+    {
+      "id": "lock",
+      "label": "Front Lock Tab",
+      "kind": "tuck",
+      "parent": "lid-front",
+      "edge": "bottom",
+      "length": "lock",
+      "align": "center",
+      "depth": "lockD",
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "len * 0.0755",
+            "depth * 0.6165"
+          ],
+          [
+            "len * 0.0943",
+            "depth * 0.7337"
+          ],
+          [
+            "len * 0.1197",
+            "depth * 0.8293"
+          ],
+          [
+            "len * 0.1515",
+            "depth * 0.9038"
+          ],
+          [
+            "len * 0.1898",
+            "depth * 0.9572"
+          ],
+          [
+            "len * 0.2345",
+            "depth * 0.9891"
+          ],
+          [
+            "len * 0.2858",
+            "depth"
+          ],
+          [
+            "len * 0.7142",
+            "depth"
+          ],
+          [
+            "len * 0.7653",
+            "depth * 0.9891"
+          ],
+          [
+            "len * 0.8100",
+            "depth * 0.9572"
+          ],
+          [
+            "len * 0.8483",
+            "depth * 0.9038"
+          ],
+          [
+            "len * 0.8801",
+            "depth * 0.8293"
+          ],
+          [
+            "len * 0.9055",
+            "depth * 0.7337"
+          ],
+          [
+            "len * 0.9243",
+            "depth * 0.6165"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "fold": "2 * a",
+      "layer": -1.2
+    }
+  ],
+  "standardSizes": [
+    {
+      "id": "burger-slider",
+      "label": "Slider – 4 × 4 × 3 in",
+      "dims": {
+        "L": 101.6,
+        "W": 101.6,
+        "H": 76.2
+      }
+    },
+    {
+      "id": "burger-classic",
+      "label": "Classic – 5 × 5 × 3 in",
+      "dims": {
+        "L": 127,
+        "W": 127,
+        "H": 76.2
+      }
+    },
+    {
+      "id": "burger-large",
+      "label": "Large – 6 × 6 × 3.5 in",
+      "dims": {
+        "L": 152.4,
+        "W": 152.4,
+        "H": 88.9
+      }
+    }
+  ]
+}

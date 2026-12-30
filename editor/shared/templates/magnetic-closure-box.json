@@ -1,0 +1,288 @@
+{
+  "schema": 1,
+  "id": "magnetic-closure-box",
+  "name": "Magnetic Closure Box",
+  "description": "Rigid presentation box: a glued tray set into a one-piece wrap cover whose lid and front flap close over the front. Supplied as two dielines (tray and cover).",
+  "dimensions": [
+    {
+      "key": "L",
+      "label": "Length",
+      "min": 80,
+      "max": 600,
+      "default": 228.6
+    },
+    {
+      "key": "W",
+      "label": "Width",
+      "min": 60,
+      "max": 450,
+      "default": 177.8
+    },
+    {
+      "key": "H",
+      "label": "Height",
+      "min": 20,
+      "max": 180,
+      "default": 76.2
+    }
+  ],
+  "vars": {
+    "c": 2.5,
+    "tab": 18,
+    "flap": "H * 0.85"
+  },
+  "pieces": [
+    {
+      "id": "tray",
+      "label": "Tray",
+      "root": "tray-front"
+    },
+    {
+      "id": "cover",
+      "label": "Cover Wrap",
+      "root": "cover-spine",
+      "place": {
+        "position": [
+          "L + c",
+          "c",
+          "-W - c"
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ]
+      }
+    }
+  ],
+  "panels": [
+    {
+      "id": "tray-front",
+      "label": "Tray Front",
+      "w": "L",
+      "h": "H"
+    },
+    {
+      "id": "tray-bottom",
+      "label": "Tray Bottom",
+      "face": "bottom",
+      "parent": "tray-front",
+      "edge": "bottom",
+      "depth": "W"
+    },
+    {
+      "id": "tray-back",
+      "label": "Tray Back",
+      "face": "back",
+      "parent": "tray-bottom",
+      "edge": "bottom",
+      "depth": "H"
+    },
+    {
+      "id": "tray-left",
+      "label": "Tray Left Side",
+      "face": "left",
+      "parent": "tray-bottom",
+      "edge": "left",
+      "depth": "H"
+    },
+    {
+      "id": "tray-right",
+      "label": "Tray Right Side",
+      "face": "right",
+      "parent": "tray-bottom",
+      "edge": "right",
+      "depth": "H"
+    },
+    {
+      "id": "tab-fl",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "tray-front",
+      "edge": "left",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            "1.5 + min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 3",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "tab-fr",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "tray-front",
+      "edge": "right",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            "1.5 + min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 3",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "tab-bl",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "tray-back",
+      "edge": "left",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            3,
+            "tab"
+          ],
+          [
+            "len - 1.5 - min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "tab-br",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "tray-back",
+      "edge": "right",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            3,
+            "tab"
+          ],
+          [
+            "len - 1.5 - min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "cover-spine",
+      "label": "Back (Spine)",
+      "face": "back",
+      "w": "L + 2 * c",
+      "h": "H + 2 * c"
+    },
+    {
+      "id": "cover-lid",
+      "label": "Lid (Top)",
+      "face": "top",
+      "parent": "cover-spine",
+      "edge": "top",
+      "depth": "W + 2 * c",
+      "openFold": 0
+    },
+    {
+      "id": "cover-flap",
+      "label": "Front Flap",
+      "face": "front",
+      "parent": "cover-lid",
+      "edge": "top",
+      "depth": "flap",
+      "openFold": 0,
+      "shape": {
+        "radius": 10
+      }
+    },
+    {
+      "id": "cover-base",
+      "label": "Cover Bottom",
+      "face": "bottom",
+      "parent": "cover-spine",
+      "edge": "bottom",
+      "depth": "W + 2 * c"
+    }
+  ],
+  "standardSizes": [
+    {
+      "id": "mag-gift",
+      "label": "Gift – 6 × 6 × 2.5 in",
+      "dims": {
+        "L": 152.4,
+        "W": 152.4,
+        "H": 63.5
+      }
+    },
+    {
+      "id": "mag-apparel",
+      "label": "Apparel – 9 × 7 × 3 in",
+      "dims": {
+        "L": 228.6,
+        "W": 177.8,
+        "H": 76.2
+      }
+    },
+    {
+      "id": "mag-premium",
+      "label": "Premium – 12 × 9 × 4 in",
+      "dims": {
+        "L": 304.8,
+        "W": 228.6,
+        "H": 101.6
+      }
+    },
+    {
+      "id": "mag-large",
+      "label": "Large – 14 × 11 × 4 in",
+      "dims": {
+        "L": 355.6,
+        "W": 279.4,
+        "H": 101.6
+      }
+    }
+  ]
+}

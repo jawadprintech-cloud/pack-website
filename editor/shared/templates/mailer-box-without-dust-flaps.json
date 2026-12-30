@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "mailer-box-without-dust-flaps",
+  "name": "Mailer Box Without Dust Flaps",
+  "description": "Roll-end front-tuck mailer with double side walls and a hinged lid, without the inner dust flaps on the back panel. Cleaner inside and uses less board.",
+  "dimensions": [
+    { "key": "L", "label": "Length", "min": 60, "max": 600, "default": 250, "help": "Front width" },
+    { "key": "W", "label": "Width", "min": 40, "max": 450, "default": 180, "help": "Front-to-back depth" },
+    { "key": "H", "label": "Height", "min": 15, "max": 200, "default": 60 }
+  ],
+  "constraints": [
+    { "expr": "H <= W", "message": "Height cannot exceed the width for a mailer box." },
+    { "expr": "H <= L / 1.5", "message": "Height is too large for this length." }
+  ],
+  "vars": {
+    "inner": "H - 2",
+    "tuck": "H - 3"
+  },
+  "pieces": [
+    { "id": "mailer", "label": "Mailer", "root": "front" }
+  ],
+  "panels": [
+    { "id": "front", "label": "Front", "face": "front", "w": "L", "h": "H" },
+    { "id": "front-inner", "label": "Front Inner", "kind": "inner", "parent": "front", "edge": "top", "depth": "inner", "fold": 180, "layer": -1.5 },
+    { "id": "bottom", "label": "Bottom", "face": "bottom", "parent": "front", "edge": "bottom", "depth": "W" },
+    { "id": "left", "label": "Left Side", "face": "left", "parent": "bottom", "edge": "left", "depth": "H" },
+    { "id": "left-inner", "label": "Left Inner", "kind": "inner", "parent": "left", "edge": "left", "depth": "inner", "fold": 180, "layer": -1.5 },
+    { "id": "right", "label": "Right Side", "face": "right", "parent": "bottom", "edge": "right", "depth": "H" },
+    { "id": "right-inner", "label": "Right Inner", "kind": "inner", "parent": "right", "edge": "right", "depth": "inner", "fold": 180, "layer": -1.5 },
+    { "id": "back", "label": "Back", "face": "back", "parent": "bottom", "edge": "bottom", "depth": "H" },
+    { "id": "lid", "label": "Lid (Top)", "face": "top", "parent": "back", "edge": "bottom", "depth": "W", "openFold": -20 },
+    { "id": "lid-tuck", "label": "Lid Tuck", "kind": "tuck", "parent": "lid", "edge": "bottom", "depth": "tuck", "shape": {"inset": 3, "radius": "min(12, tuck * 0.5)"}, "layer": 3 },
+    { "id": "ear-l", "label": "Lid Ear", "kind": "dust", "parent": "lid", "edge": "left", "depth": "tuck", "length": "W - 8", "align": "end", "offset": 4, "shape": {"inset": [4, "tuck * 0.35"], "radius": 4}, "layer": 3 },
+    { "id": "ear-r", "label": "Lid Ear", "kind": "dust", "parent": "lid", "edge": "right", "depth": "tuck", "length": "W - 8", "align": "end", "offset": 4, "shape": {"inset": [4, "tuck * 0.35"], "radius": 4}, "layer": 3 }
+  ],
+  "standardSizes": [
+    { "id": "mailer-nd-xs", "label": "Extra Small – 150 × 100 × 40 mm", "dims": {"L": 150, "W": 100, "H": 40} },
+    { "id": "mailer-nd-s", "label": "Small – 200 × 150 × 50 mm", "dims": {"L": 200, "W": 150, "H": 50} },
+    { "id": "mailer-nd-m", "label": "Medium – 250 × 180 × 60 mm", "dims": {"L": 250, "W": 180, "H": 60} },
+    { "id": "mailer-nd-l", "label": "Large – 300 × 230 × 80 mm", "dims": {"L": 300, "W": 230, "H": 80} },
+    { "id": "mailer-nd-xl", "label": "Extra Large – 400 × 300 × 100 mm", "dims": {"L": 400, "W": 300, "H": 100} }
+  ]
+}

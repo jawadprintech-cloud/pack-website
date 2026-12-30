@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "id": "pillow-box",
+  "name": "Pillow Box",
+  "description": "Curved-score pillow pack whose ends fold in along the arcs, with no glue on the ends. Popular for gifts, jewellery and favours.",
+  "dimensions": [
+    {
+      "key": "L",
+      "label": "Length",
+      "min": 60,
+      "max": 450,
+      "default": 152.4
+    },
+    {
+      "key": "W",
+      "label": "Width",
+      "min": 40,
+      "max": 260,
+      "default": 88.9
+    },
+    {
+      "key": "H",
+      "label": "Height",
+      "min": 15,
+      "max": 120,
+      "default": 38.1,
+      "help": "Thickness at the centre"
+    }
+  ],
+  "constraints": [
+    {
+      "expr": "H <= W * 0.6",
+      "message": "Height should be at most 60% of the width."
+    },
+    {
+      "expr": "H <= L * 0.35",
+      "message": "Height is too large for this length."
+    }
+  ],
+  "vars": {
+    "R": "(W * W / 4 + H * H / 4) / H",
+    "arc": "2 * R * atan2(W / 2, R - H / 2) * pi() / 180",
+    "score": "H * 0.55",
+    "glue": "clamp(W * 0.14, 8, 20)"
+  },
+  "pieces": [
+    {
+      "id": "pillow",
+      "label": "Pillow",
+      "root": "front"
+    }
+  ],
+  "panels": [
+    {
+      "id": "front",
+      "label": "Front",
+      "face": "front",
+      "w": "L",
+      "h": "arc"
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "face": "back",
+      "parent": "front",
+      "edge": "top",
+      "depth": "arc",
+      "fold": 180
+    },
+    {
+      "id": "glue",
+      "label": "Glue Seam",
+      "kind": "glue",
+      "parent": "front",
+      "edge": "bottom",
+      "depth": "glue",
+      "length": "L - H * 0.22",
+      "align": "center",
+      "shape": {
+        "inset": "glue * 0.6"
+      },
+      "fold": 180,
+      "layer": 0.8
+    },
+    {
+      "id": "end-fl",
+      "label": "End Flap",
+      "kind": "tuck",
+      "parent": "front",
+      "edge": "left",
+      "depth": 0.01,
+      "shape": {
+        "hingeSag": "score",
+        "farSag": "score"
+      },
+      "fold": 180,
+      "layer": -0.6
+    },
+    {
+      "id": "end-fr",
+      "label": "End Flap",
+      "kind": "tuck",
+      "parent": "front",
+      "edge": "right",
+      "depth": 0.01,
+      "shape": {
+        "hingeSag": "score",
+        "farSag": "score"
+      },
+      "fold": 180,
+      "layer": -0.6
+    },
+    {
+      "id": "end-bl",
+      "label": "End Flap",
+      "kind": "tuck",
+      "parent": "back",
+      "edge": "left",
+      "depth": 0.01,
+      "shape": {
+        "hingeSag": "score",
+        "farSag": "score"
+      },
+      "fold": 180,
+      "layer": -0.6
+    },
+    {
+      "id": "end-br",
+      "label": "End Flap",
+      "kind": "tuck",
+      "parent": "back",
+      "edge": "right",
+      "depth": 0.01,
+      "shape": {
+        "hingeSag": "score",
+        "farSag": "score"
+      },
+      "fold": 180,
+      "layer": -0.6
+    }
+  ],
+  "deform": {
+    "type": "pillow",
+    "length": "L",
+    "width": "arc",
+    "thickness": "H"
+  },
+  "standardSizes": [
+    {
+      "id": "pillow-favor",
+      "label": "Favor – 4 × 2.5 × 1 in",
+      "dims": {
+        "L": 101.6,
+        "W": 63.5,
+        "H": 25.4
+      }
+    },
+    {
+      "id": "pillow-gift",
+      "label": "Gift – 6 × 3.5 × 1.5 in",
+      "dims": {
+        "L": 152.4,
+        "W": 88.9,
+        "H": 38.1
+      }
+    },
+    {
+      "id": "pillow-large",
+      "label": "Large – 8 × 5 × 2 in",
+      "dims": {
+        "L": 203.2,
+        "W": 127,
+        "H": 50.8
+      }
+    }
+  ]
+}

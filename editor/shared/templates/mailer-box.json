@@ -1,0 +1,1069 @@
+{
+  "schema": 1,
+  "id": "mailer-box",
+  "name": "Mailer Box",
+  "description": "Roll-end front-tuck mailer with double side walls and a hinged lid. The go-to box for e-commerce and subscription boxes.",
+  "dimensions": [
+    {
+      "key": "L",
+      "label": "Length",
+      "min": 60,
+      "max": 600,
+      "default": 228.6,
+      "help": "Front width"
+    },
+    {
+      "key": "W",
+      "label": "Width",
+      "min": 40,
+      "max": 450,
+      "default": 152.4,
+      "help": "Front-to-back depth"
+    },
+    {
+      "key": "H",
+      "label": "Height",
+      "min": 15,
+      "max": 200,
+      "default": 76.2
+    }
+  ],
+  "constraints": [
+    {
+      "expr": "H <= W",
+      "message": "Height cannot exceed the width for a mailer box."
+    },
+    {
+      "expr": "H <= L / 1.5",
+      "message": "Height is too large for this length."
+    }
+  ],
+  "vars": {
+    "rim": "clamp(H * 0.065, 3, 6)",
+    "lidD": "W + 1.5",
+    "flap": "H - 6.2",
+    "ear": "H - 7.6",
+    "side": "H - 6.1",
+    "dust": "H - 3",
+    "inner": "H + 3"
+  },
+  "pieces": [
+    {
+      "id": "mailer",
+      "label": "Mailer",
+      "root": "bottom",
+      "place": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          90,
+          0,
+          180
+        ]
+      }
+    }
+  ],
+  "panels": [
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "face": "bottom",
+      "w": "L",
+      "h": "W",
+      "holes": [
+        {
+          "shape": "rect",
+          "x": 2.5,
+          "y": "W * 0.3",
+          "w": 3.5,
+          "h": "W * 0.2"
+        },
+        {
+          "shape": "rect",
+          "x": 2.5,
+          "y": "W * 0.7",
+          "w": 3.5,
+          "h": "W * 0.2"
+        },
+        {
+          "shape": "rect",
+          "x": "L - 2.5",
+          "y": "W * 0.3",
+          "w": 3.5,
+          "h": "W * 0.2"
+        },
+        {
+          "shape": "rect",
+          "x": "L - 2.5",
+          "y": "W * 0.7",
+          "w": 3.5,
+          "h": "W * 0.2"
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "face": "back",
+      "parent": "bottom",
+      "edge": "top",
+      "depth": "H"
+    },
+    {
+      "id": "lid",
+      "label": "Lid (Top)",
+      "face": "top",
+      "parent": "back",
+      "edge": "top",
+      "depth": "lidD",
+      "openFold": -10
+    },
+    {
+      "id": "lid-tuck",
+      "label": "Front Flap",
+      "kind": "tuck",
+      "parent": "lid",
+      "edge": "top",
+      "depth": "flap",
+      "layer": 3,
+      "openFold": 0
+    },
+    {
+      "id": "ear-l",
+      "label": "Tuck Ear",
+      "kind": "dust",
+      "parent": "lid-tuck",
+      "edge": "left",
+      "depth": "ear",
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "len * 0.0143",
+            0
+          ],
+          [
+            "len * 0.0164",
+            "depth * 0.0872"
+          ],
+          [
+            "len * 0.0227",
+            "depth * 0.1737"
+          ],
+          [
+            "len * 0.0333",
+            "depth * 0.2588"
+          ],
+          [
+            "len * 0.0480",
+            "depth * 0.3421"
+          ],
+          [
+            "len * 0.0667",
+            "depth * 0.4226"
+          ],
+          [
+            "len * 0.1154",
+            "depth * 0.5736"
+          ],
+          [
+            "len * 0.1451",
+            "depth * 0.6428"
+          ],
+          [
+            "len * 0.1781",
+            "depth * 0.7071"
+          ],
+          [
+            "len * 0.2140",
+            "depth * 0.7661"
+          ],
+          [
+            "len * 0.2527",
+            "depth * 0.8192"
+          ],
+          [
+            "len * 0.2940",
+            "depth * 0.8660"
+          ],
+          [
+            "len * 0.3371",
+            "depth * 0.9062"
+          ],
+          [
+            "len * 0.3823",
+            "depth * 0.9396"
+          ],
+          [
+            "len * 0.4289",
+            "depth * 0.9659"
+          ],
+          [
+            "len * 0.4764",
+            "depth * 0.9848"
+          ],
+          [
+            "len * 0.5249",
+            "depth * 0.9962"
+          ],
+          [
+            "len * 0.5736",
+            "depth"
+          ],
+          [
+            "len * 0.7664",
+            "depth"
+          ],
+          [
+            "len * 0.8079",
+            "depth * 0.9958"
+          ],
+          [
+            "len * 0.8843",
+            "depth * 0.9635"
+          ],
+          [
+            "len * 0.9164",
+            "depth * 0.9366"
+          ],
+          [
+            "len * 0.9429",
+            "depth * 0.9038"
+          ],
+          [
+            "len * 0.9624",
+            "depth * 0.8663"
+          ],
+          [
+            "len * 0.9744",
+            "depth * 0.8258"
+          ],
+          [
+            "len * 0.9786",
+            "depth * 0.7835"
+          ],
+          [
+            "len * 0.9786",
+            0
+          ]
+        ]
+      },
+      "layer": "1 + (rim - 1) * 0.4",
+      "openFold": 0
+    },
+    {
+      "id": "ear-r",
+      "label": "Tuck Ear",
+      "kind": "dust",
+      "parent": "lid-tuck",
+      "edge": "right",
+      "depth": "ear",
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "len * 0.0143",
+            0
+          ],
+          [
+            "len * 0.0164",
+            "depth * 0.0872"
+          ],
+          [
+            "len * 0.0227",
+            "depth * 0.1737"
+          ],
+          [
+            "len * 0.0333",
+            "depth * 0.2588"
+          ],
+          [
+            "len * 0.0480",
+            "depth * 0.3421"
+          ],
+          [
+            "len * 0.0667",
+            "depth * 0.4226"
+          ],
+          [
+            "len * 0.1154",
+            "depth * 0.5736"
+          ],
+          [
+            "len * 0.1451",
+            "depth * 0.6428"
+          ],
+          [
+            "len * 0.1781",
+            "depth * 0.7071"
+          ],
+          [
+            "len * 0.2140",
+            "depth * 0.7661"
+          ],
+          [
+            "len * 0.2527",
+            "depth * 0.8192"
+          ],
+          [
+            "len * 0.2940",
+            "depth * 0.8660"
+          ],
+          [
+            "len * 0.3371",
+            "depth * 0.9062"
+          ],
+          [
+            "len * 0.3823",
+            "depth * 0.9396"
+          ],
+          [
+            "len * 0.4289",
+            "depth * 0.9659"
+          ],
+          [
+            "len * 0.4764",
+            "depth * 0.9848"
+          ],
+          [
+            "len * 0.5249",
+            "depth * 0.9962"
+          ],
+          [
+            "len * 0.5736",
+            "depth"
+          ],
+          [
+            "len * 0.7664",
+            "depth"
+          ],
+          [
+            "len * 0.8079",
+            "depth * 0.9958"
+          ],
+          [
+            "len * 0.8843",
+            "depth * 0.9635"
+          ],
+          [
+            "len * 0.9164",
+            "depth * 0.9366"
+          ],
+          [
+            "len * 0.9429",
+            "depth * 0.9038"
+          ],
+          [
+            "len * 0.9624",
+            "depth * 0.8663"
+          ],
+          [
+            "len * 0.9744",
+            "depth * 0.8258"
+          ],
+          [
+            "len * 0.9786",
+            "depth * 0.7835"
+          ],
+          [
+            "len * 0.9786",
+            0
+          ]
+        ]
+      },
+      "layer": "1 + (rim - 1) * 0.4",
+      "openFold": 0
+    },
+    {
+      "id": "lid-side-l",
+      "label": "Lid Side Flap",
+      "kind": "dust",
+      "parent": "lid",
+      "edge": "left",
+      "depth": "side",
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "len * 0.1342",
+            "depth * 0.7757"
+          ],
+          [
+            "len * 0.1492",
+            "depth * 0.8442"
+          ],
+          [
+            "len * 0.1680",
+            "depth * 0.9003"
+          ],
+          [
+            "len * 0.1907",
+            "depth * 0.9439"
+          ],
+          [
+            "len * 0.2173",
+            "depth * 0.9752"
+          ],
+          [
+            "len * 0.2480",
+            "depth * 0.9939"
+          ],
+          [
+            "len * 0.2824",
+            "depth"
+          ],
+          [
+            "len * 0.7176",
+            "depth"
+          ],
+          [
+            "len * 0.7520",
+            "depth * 0.9939"
+          ],
+          [
+            "len * 0.7827",
+            "depth * 0.9752"
+          ],
+          [
+            "len * 0.8093",
+            "depth * 0.9439"
+          ],
+          [
+            "len * 0.8320",
+            "depth * 0.9003"
+          ],
+          [
+            "len * 0.8508",
+            "depth * 0.8442"
+          ],
+          [
+            "len * 0.8658",
+            "depth * 0.7757"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "layer": "1 + (rim - 1) * 0.75",
+      "openFold": 0
+    },
+    {
+      "id": "lid-side-r",
+      "label": "Lid Side Flap",
+      "kind": "dust",
+      "parent": "lid",
+      "edge": "right",
+      "depth": "side",
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "len * 0.1342",
+            "depth * 0.7757"
+          ],
+          [
+            "len * 0.1492",
+            "depth * 0.8442"
+          ],
+          [
+            "len * 0.1680",
+            "depth * 0.9003"
+          ],
+          [
+            "len * 0.1907",
+            "depth * 0.9439"
+          ],
+          [
+            "len * 0.2173",
+            "depth * 0.9752"
+          ],
+          [
+            "len * 0.2480",
+            "depth * 0.9939"
+          ],
+          [
+            "len * 0.2824",
+            "depth"
+          ],
+          [
+            "len * 0.7176",
+            "depth"
+          ],
+          [
+            "len * 0.7520",
+            "depth * 0.9939"
+          ],
+          [
+            "len * 0.7827",
+            "depth * 0.9752"
+          ],
+          [
+            "len * 0.8093",
+            "depth * 0.9439"
+          ],
+          [
+            "len * 0.8320",
+            "depth * 0.9003"
+          ],
+          [
+            "len * 0.8508",
+            "depth * 0.8442"
+          ],
+          [
+            "len * 0.8658",
+            "depth * 0.7757"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "layer": "1 + (rim - 1) * 0.75",
+      "openFold": 0
+    },
+    {
+      "id": "dust-l",
+      "label": "Back Dust Flap",
+      "kind": "dust",
+      "parent": "back",
+      "edge": "left",
+      "depth": "dust",
+      "shape": {
+        "points": [
+          [
+            "len * 0.0197",
+            0
+          ],
+          [
+            "len * 0.0387",
+            "depth * 0.9658"
+          ],
+          [
+            "len * 0.0398",
+            "depth * 0.9762"
+          ],
+          [
+            "len * 0.0428",
+            "depth * 0.9848"
+          ],
+          [
+            "len * 0.0474",
+            "depth * 0.9915"
+          ],
+          [
+            "len * 0.0539",
+            "depth * 0.9962"
+          ],
+          [
+            "len * 0.0621",
+            "depth * 0.9990"
+          ],
+          [
+            "len * 0.0722",
+            "depth"
+          ],
+          [
+            "len * 0.9541",
+            "depth"
+          ],
+          [
+            "len * 0.9640",
+            "depth * 0.9990"
+          ],
+          [
+            "len * 0.9723",
+            "depth * 0.9962"
+          ],
+          [
+            "len * 0.9786",
+            "depth * 0.9915"
+          ],
+          [
+            "len * 0.9832",
+            "depth * 0.9848"
+          ],
+          [
+            "len * 0.9860",
+            "depth * 0.9762"
+          ],
+          [
+            "len * 0.9869",
+            "depth * 0.9658"
+          ],
+          [
+            "len * 0.9869",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "dust-r",
+      "label": "Back Dust Flap",
+      "kind": "dust",
+      "parent": "back",
+      "edge": "right",
+      "depth": "dust",
+      "shape": {
+        "points": [
+          [
+            "len * 0.0197",
+            0
+          ],
+          [
+            "len * 0.0387",
+            "depth * 0.9658"
+          ],
+          [
+            "len * 0.0398",
+            "depth * 0.9762"
+          ],
+          [
+            "len * 0.0428",
+            "depth * 0.9848"
+          ],
+          [
+            "len * 0.0474",
+            "depth * 0.9915"
+          ],
+          [
+            "len * 0.0539",
+            "depth * 0.9962"
+          ],
+          [
+            "len * 0.0621",
+            "depth * 0.9990"
+          ],
+          [
+            "len * 0.0722",
+            "depth"
+          ],
+          [
+            "len * 0.9541",
+            "depth"
+          ],
+          [
+            "len * 0.9640",
+            "depth * 0.9990"
+          ],
+          [
+            "len * 0.9723",
+            "depth * 0.9962"
+          ],
+          [
+            "len * 0.9786",
+            "depth * 0.9914"
+          ],
+          [
+            "len * 0.9832",
+            "depth * 0.9848"
+          ],
+          [
+            "len * 0.9860",
+            "depth * 0.9762"
+          ],
+          [
+            "len * 0.9869",
+            "depth * 0.9658"
+          ],
+          [
+            "len * 0.9869",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "left",
+      "label": "Left Side",
+      "face": "left",
+      "parent": "bottom",
+      "edge": "left",
+      "depth": "H"
+    },
+    {
+      "id": "left-rim",
+      "label": "Left Rim",
+      "kind": "inner",
+      "parent": "left",
+      "edge": "left",
+      "depth": "rim",
+      "layer": 0.8
+    },
+    {
+      "id": "left-inner",
+      "label": "Left Inner Wall",
+      "kind": "inner",
+      "parent": "left-rim",
+      "edge": "left",
+      "depth": "inner",
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "len",
+            0
+          ],
+          [
+            "len",
+            "depth * 0.9495"
+          ],
+          [
+            "len * 0.8000",
+            "depth * 0.9495"
+          ],
+          [
+            "len * 0.7934",
+            "depth"
+          ],
+          [
+            "len * 0.6066",
+            "depth"
+          ],
+          [
+            "len * 0.6000",
+            "depth * 0.9495"
+          ],
+          [
+            "len * 0.4000",
+            "depth * 0.9495"
+          ],
+          [
+            "len * 0.3934",
+            "depth"
+          ],
+          [
+            "len * 0.2066",
+            "depth"
+          ],
+          [
+            "len * 0.2000",
+            "depth * 0.9495"
+          ],
+          [
+            0,
+            "depth * 0.9495"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "right",
+      "label": "Right Side",
+      "face": "right",
+      "parent": "bottom",
+      "edge": "right",
+      "depth": "H"
+    },
+    {
+      "id": "right-rim",
+      "label": "Right Rim",
+      "kind": "inner",
+      "parent": "right",
+      "edge": "right",
+      "depth": "rim",
+      "layer": 0.8
+    },
+    {
+      "id": "right-inner",
+      "label": "Right Inner Wall",
+      "kind": "inner",
+      "parent": "right-rim",
+      "edge": "right",
+      "depth": "inner",
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "len",
+            0
+          ],
+          [
+            "len",
+            "depth * 0.9495"
+          ],
+          [
+            "len * 0.8000",
+            "depth * 0.9495"
+          ],
+          [
+            "len * 0.7934",
+            "depth"
+          ],
+          [
+            "len * 0.6066",
+            "depth"
+          ],
+          [
+            "len * 0.6000",
+            "depth * 0.9495"
+          ],
+          [
+            "len * 0.4000",
+            "depth * 0.9495"
+          ],
+          [
+            "len * 0.3934",
+            "depth"
+          ],
+          [
+            "len * 0.2066",
+            "depth"
+          ],
+          [
+            "len * 0.2000",
+            "depth * 0.9495"
+          ],
+          [
+            0,
+            "depth * 0.9495"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "front",
+      "label": "Front Wall",
+      "face": "front",
+      "parent": "bottom",
+      "edge": "bottom",
+      "depth": "H - 1.5"
+    },
+    {
+      "id": "front-dust-l",
+      "label": "Front Dust Flap",
+      "kind": "dust",
+      "parent": "front",
+      "edge": "left",
+      "depth": "dust",
+      "shape": {
+        "points": [
+          [
+            "len * 0.0134",
+            0
+          ],
+          [
+            "len * 0.0134",
+            "depth * 0.9658"
+          ],
+          [
+            "len * 0.0143",
+            "depth * 0.9762"
+          ],
+          [
+            "len * 0.0171",
+            "depth * 0.9848"
+          ],
+          [
+            "len * 0.0217",
+            "depth * 0.9915"
+          ],
+          [
+            "len * 0.0282",
+            "depth * 0.9962"
+          ],
+          [
+            "len * 0.0367",
+            "depth * 0.9990"
+          ],
+          [
+            "len * 0.0469",
+            "depth"
+          ],
+          [
+            "len * 0.9665",
+            "depth"
+          ],
+          [
+            "len * 0.9767",
+            "depth * 0.9990"
+          ],
+          [
+            "len * 0.9851",
+            "depth * 0.9962"
+          ],
+          [
+            "len * 0.9916",
+            "depth * 0.9915"
+          ],
+          [
+            "len * 0.9963",
+            "depth * 0.9848"
+          ],
+          [
+            "len * 0.9991",
+            "depth * 0.9762"
+          ],
+          [
+            "len",
+            "depth * 0.9658"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "front-dust-r",
+      "label": "Front Dust Flap",
+      "kind": "dust",
+      "parent": "front",
+      "edge": "right",
+      "depth": "dust",
+      "shape": {
+        "points": [
+          [
+            "len * 0.0134",
+            0
+          ],
+          [
+            "len * 0.0134",
+            "depth * 0.9658"
+          ],
+          [
+            "len * 0.0143",
+            "depth * 0.9762"
+          ],
+          [
+            "len * 0.0171",
+            "depth * 0.9848"
+          ],
+          [
+            "len * 0.0217",
+            "depth * 0.9914"
+          ],
+          [
+            "len * 0.0282",
+            "depth * 0.9962"
+          ],
+          [
+            "len * 0.0367",
+            "depth * 0.9990"
+          ],
+          [
+            "len * 0.0469",
+            "depth"
+          ],
+          [
+            "len * 0.9665",
+            "depth"
+          ],
+          [
+            "len * 0.9767",
+            "depth * 0.9990"
+          ],
+          [
+            "len * 0.9851",
+            "depth * 0.9962"
+          ],
+          [
+            "len * 0.9916",
+            "depth * 0.9914"
+          ],
+          [
+            "len * 0.9963",
+            "depth * 0.9848"
+          ],
+          [
+            "len * 0.9991",
+            "depth * 0.9762"
+          ],
+          [
+            "len",
+            "depth * 0.9658"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    }
+  ],
+  "standardSizes": [
+    {
+      "id": "mailer-s",
+      "label": "Small – 6 × 4 × 2 in",
+      "dims": {
+        "L": 152.4,
+        "W": 101.6,
+        "H": 50.8
+      }
+    },
+    {
+      "id": "mailer-acc",
+      "label": "Accessories – 8 × 6 × 2 in",
+      "dims": {
+        "L": 203.2,
+        "W": 152.4,
+        "H": 50.8
+      }
+    },
+    {
+      "id": "mailer-m",
+      "label": "Everyday – 9 × 6 × 3 in",
+      "dims": {
+        "L": 228.6,
+        "W": 152.4,
+        "H": 76.2
+      }
+    },
+    {
+      "id": "mailer-sub",
+      "label": "Subscription – 10 × 8 × 4 in",
+      "dims": {
+        "L": 254,
+        "W": 203.2,
+        "H": 101.6
+      }
+    },
+    {
+      "id": "mailer-app",
+      "label": "Apparel – 12 × 9 × 3 in",
+      "dims": {
+        "L": 304.8,
+        "W": 228.6,
+        "H": 76.2
+      }
+    },
+    {
+      "id": "mailer-l",
+      "label": "Large – 14 × 10 × 4 in",
+      "dims": {
+        "L": 355.6,
+        "W": 254,
+        "H": 101.6
+      }
+    }
+  ]
+}

@@ -28,14 +28,16 @@ const CSP_ENFORCED = ["frame-ancestors 'self'", "object-src 'none'", "base-uri '
 const CSP_REPORT_ONLY = [
   "default-src 'self'",
   // Turnstile, reCAPTCHA, Microsoft Clarity, Google Analytics 4, Zoho SalesIQ chat and Vercel's preview toolbar.
+  // The design editor (/design-packaging-online/) uses Google Fonts, Vercel Blob uploads (vercel.com, blob.vercel-storage.com)
+  // and, once per visitor, a page on its old address that hands over saved designs (editor/src/lib/handoff.ts).
   "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.google.com https://www.gstatic.com https://*.clarity.ms https://c.bing.com https://*.googletagmanager.com https://*.zohopublic.com https://*.zohocdn.com https://vercel.live",
-  "style-src 'self' 'unsafe-inline' https://*.zohopublic.com https://*.zohocdn.com",
-  "font-src 'self' data: https://*.zohopublic.com https://*.zohocdn.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.zohopublic.com https://*.zohocdn.com",
+  "font-src 'self' data: https://fonts.gstatic.com https://*.zohopublic.com https://*.zohocdn.com",
   // Editors can use images and videos from any https address in the block editor.
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https:",
-  "connect-src 'self' https://challenges.cloudflare.com https://www.google.com https://*.clarity.ms https://c.bing.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.zohopublic.com https://*.zohocdn.com wss://*.zohopublic.com https://vercel.live",
-  "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://recaptcha.google.com https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://*.zohopublic.com https://*.zohocdn.com https://vercel.live",
+  "connect-src 'self' blob: data: https://challenges.cloudflare.com https://www.google.com https://*.clarity.ms https://c.bing.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.zohopublic.com https://*.zohocdn.com wss://*.zohopublic.com https://vercel.live https://vercel.com https://*.blob.vercel-storage.com https://fonts.googleapis.com https://fonts.gstatic.com",
+  "frame-src 'self' https://editor.packlegacy.com https://challenges.cloudflare.com https://www.google.com https://recaptcha.google.com https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://*.zohopublic.com https://*.zohocdn.com https://vercel.live",
   "worker-src 'self' blob:",
   "form-action 'self'",
   "frame-ancestors 'self'",
@@ -50,8 +52,8 @@ const CSP_HEADERS = [
   { key: "Reporting-Endpoints", value: 'csp="/api/csp-report/"' },
 ];
 // These answer with their own, stricter Content-Security-Policy (lib/packlegacy-mcp/web-routes.ts and the dashboard's
-// file downloads in lib/admin/enquiries.ts). A header set here would replace it, so CSP_HEADERS skip them.
-const OWN_CSP = ["admin/api", "tools/box-and-insert-planner", "tools/box-size-planner", "tools/packaging-artwork-checker"];
+// file downloads in lib/admin/enquiries.ts, and the design editor's API). A header set here would replace it, so CSP_HEADERS skip them.
+const OWN_CSP = ["admin/api", "design-packaging-online/api", "tools/box-and-insert-planner", "tools/box-size-planner", "tools/packaging-artwork-checker"];
 const SECURITY_HEADERS = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -95,7 +97,16 @@ const nextConfig = {
   },
   // The compact toolkit (the Chrome extension's pages, as plain files in public/toolkit) opens at /toolkit/.
   async rewrites() {
-    return [{ source: "/toolkit/", destination: "/toolkit/index.html" }];
+    return {
+      afterFiles: [
+        { source: "/toolkit/", destination: "/toolkit/index.html" },
+        // The packaging design editor: plain files built from editor/ by scripts/editor.mjs. Its API is a normal route.
+        { source: "/design-packaging-online/", destination: "/design-packaging-online/index.html" },
+        { source: "/design-packaging-online/admin/", destination: "/design-packaging-online/admin.html" },
+      ],
+      // Any other address below it opens the editor too, as it did on editor.packlegacy.com. Missing files still give a 404.
+      fallback: [{ source: "/design-packaging-online/:path([^.]+)", destination: "/design-packaging-online/index.html" }],
+    };
   },
   // Until the live site sets ALLOW_INDEXING=true (see lib/site.ts), tell search engines not to index anything.
   async headers() {
@@ -113,6 +124,9 @@ const nextConfig = {
       // indexed"). Google still loads them to render the pages, so do not block them in robots.txt. /favicon.ico is left
       // out on purpose, so the site icon can still show in search results.
       ...["/_next/static/:path*", "/fonts/:path*"].map((source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex" }] })),
+      // The design editor's build files have a new name whenever they change. Its admin and API stay out of search results.
+      { source: "/design-packaging-online/assets/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }, { key: "X-Robots-Tag", value: "noindex" }] },
+      ...["/design-packaging-online/admin/", "/design-packaging-online/admin.html", "/design-packaging-online/api/:path*"].map((source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] })),
       // Images: cache for a day, so browsers and Googlebot stop re-checking them on every visit. Not longer, because the
       // admin's "Replace file" keeps the same file name; a replaced image shows everywhere within 24 hours.
       ...["/images/:path*", "/thumbs/:path*", "/uploads/:path*"].map((source) => ({

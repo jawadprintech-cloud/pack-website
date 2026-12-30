@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "gift-box",
+  "name": "Gift Box",
+  "description": "One-piece gift box: a glued base with a hinged telescope lid whose walls close down over the front and sides.",
+  "dimensions": [
+    { "key": "L", "label": "Length", "min": 50, "max": 450, "default": 200 },
+    { "key": "W", "label": "Width", "min": 40, "max": 350, "default": 150 },
+    { "key": "H", "label": "Height", "min": 20, "max": 200, "default": 80 },
+    { "key": "D", "label": "Lid Depth", "min": 10, "max": 100, "default": 25, "help": "Height of the lid walls" }
+  ],
+  "constraints": [
+    { "expr": "D <= H", "message": "Lid depth cannot exceed the box height." }
+  ],
+  "vars": {
+    "c": 2,
+    "tab": "min(15, W * 0.3, H * 0.8)",
+    "ltab": "min(12, W * 0.3, D * 0.8)"
+  },
+  "pieces": [
+    { "id": "box", "label": "Gift Box", "root": "front" }
+  ],
+  "panels": [
+    { "id": "front", "label": "Front", "face": "front", "w": "L", "h": "H" },
+    { "id": "bottom", "label": "Bottom", "face": "bottom", "parent": "front", "edge": "bottom", "depth": "W" },
+    { "id": "back", "label": "Back", "face": "back", "parent": "bottom", "edge": "bottom", "depth": "H" },
+    { "id": "left", "label": "Left Side", "face": "left", "parent": "bottom", "edge": "left", "depth": "H" },
+    { "id": "right", "label": "Right Side", "face": "right", "parent": "bottom", "edge": "right", "depth": "H" },
+    { "id": "tab-fl", "label": "Corner Tab", "kind": "glue", "parent": "front", "edge": "left", "depth": "tab", "shape": {"inset": [2, "tab * 0.4"]}, "layer": 1 },
+    { "id": "tab-fr", "label": "Corner Tab", "kind": "glue", "parent": "front", "edge": "right", "depth": "tab", "shape": {"inset": [2, "tab * 0.4"]}, "layer": 1 },
+    { "id": "tab-bl", "label": "Corner Tab", "kind": "glue", "parent": "back", "edge": "left", "depth": "tab", "shape": {"inset": ["tab * 0.4",2]}, "layer": 1 },
+    { "id": "tab-br", "label": "Corner Tab", "kind": "glue", "parent": "back", "edge": "right", "depth": "tab", "shape": {"inset": ["tab * 0.4",2]}, "layer": 1 },
+    { "id": "lid", "label": "Lid", "face": "top", "parent": "back", "edge": "bottom", "depth": "W + c", "length": "L + 2 * c", "align": "center", "openFold": -20 },
+    { "id": "lid-front", "label": "Lid Front", "parent": "lid", "edge": "bottom", "depth": "D" },
+    { "id": "lid-left", "label": "Lid Side", "parent": "lid", "edge": "left", "depth": "D" },
+    { "id": "lid-right", "label": "Lid Side", "parent": "lid", "edge": "right", "depth": "D" },
+    { "id": "ltab-l", "label": "Corner Tab", "kind": "glue", "parent": "lid-front", "edge": "left", "depth": "ltab", "shape": {"inset": ["ltab * 0.4",2]}, "layer": 1 },
+    { "id": "ltab-r", "label": "Corner Tab", "kind": "glue", "parent": "lid-front", "edge": "right", "depth": "ltab", "shape": {"inset": ["ltab * 0.4",2]}, "layer": 1 }
+  ],
+  "standardSizes": [
+    { "id": "gift-s", "label": "Small – 120 × 120 × 50 mm", "dims": {"L": 120, "W": 120, "H": 50, "D": 20} },
+    { "id": "gift-m", "label": "Medium – 200 × 150 × 80 mm", "dims": {"L": 200, "W": 150, "H": 80, "D": 25} },
+    { "id": "gift-l", "label": "Large – 300 × 220 × 100 mm", "dims": {"L": 300, "W": 220, "H": 100, "D": 30} }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "id": "flat-pouch",
+  "name": "Flat Pouch",
+  "description": "Three-side-seal lay-flat pouch (sachet) for samples, snacks, coffee pods and single servings.",
+  "dimensions": [
+    {
+      "key": "L",
+      "label": "Width",
+      "min": 50,
+      "max": 400,
+      "default": 177.8
+    },
+    {
+      "key": "W",
+      "label": "Fill thickness",
+      "min": 5,
+      "max": 80,
+      "default": 25.4,
+      "help": "How thick the pouch is when filled"
+    },
+    {
+      "key": "H",
+      "label": "Height",
+      "min": 60,
+      "max": 500,
+      "default": 304.8
+    }
+  ],
+  "constraints": [
+    {
+      "expr": "W <= L * 0.4",
+      "message": "The fill thickness is too large for this width."
+    }
+  ],
+  "vars": {
+    "seal": "clamp(min(L, H) * 0.035, 4, 10)"
+  },
+  "pieceGap": 4,
+  "pieces": [
+    {
+      "id": "front",
+      "label": "Front",
+      "root": "front"
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "root": "back",
+      "place": {
+        "position": [
+          "L",
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ]
+      }
+    }
+  ],
+  "panels": [
+    {
+      "id": "front",
+      "label": "Front",
+      "face": "front",
+      "w": "L",
+      "h": "H",
+      "guides": [
+        {
+          "points": [
+            [
+              "seal",
+              "seal"
+            ],
+            [
+              "L - seal",
+              "seal"
+            ],
+            [
+              "L - seal",
+              "H - seal"
+            ],
+            [
+              "seal",
+              "H - seal"
+            ]
+          ],
+          "closed": true
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "face": "back",
+      "w": "L",
+      "h": "H",
+      "guides": [
+        {
+          "points": [
+            [
+              "seal",
+              "seal"
+            ],
+            [
+              "L - seal",
+              "seal"
+            ],
+            [
+              "L - seal",
+              "H - seal"
+            ],
+            [
+              "seal",
+              "H - seal"
+            ]
+          ],
+          "closed": true
+        }
+      ]
+    }
+  ],
+  "deform": {
+    "type": "pouch",
+    "length": "L",
+    "width": "H",
+    "thickness": "W",
+    "seal": "seal",
+    "top": "seal"
+  },
+  "standardSizes": [
+    {
+      "id": "sachet",
+      "label": "Sachet",
+      "dims": {
+        "L": 76.2,
+        "W": 10.16,
+        "H": 101.6
+      }
+    },
+    {
+      "id": "q-oz",
+      "label": "1/4 oz",
+      "dims": {
+        "L": 101.6,
+        "W": 12.7,
+        "H": 152.4
+      }
+    },
+    {
+      "id": "1oz",
+      "label": "1 oz",
+      "dims": {
+        "L": 127,
+        "W": 15.24,
+        "H": 203.2
+      }
+    },
+    {
+      "id": "2oz",
+      "label": "2 oz",
+      "dims": {
+        "L": 152.4,
+        "W": 20.32,
+        "H": 228.6
+      }
+    },
+    {
+      "id": "4oz",
+      "label": "4 oz",
+      "dims": {
+        "L": 177.8,
+        "W": 25.4,
+        "H": 304.8
+      }
+    }
+  ]
+}

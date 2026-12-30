@@ -213,7 +213,7 @@ export function Builder() {
             </li>
           ))}
         </ul>
-        <a className="h-builder-cta" href="https://editor.packlegacy.com/" target="_blank" rel="noopener">
+        <a className="h-builder-cta" href="/design-packaging-online/" target="_blank" rel="noopener">
           Start Customizing
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
         </a>
@@ -295,7 +295,7 @@ function EditorPreview() {
       >
         <div className="h-editor-bar" aria-hidden="true">
           <i style={{ background: "#0f8a3c" }} /><i style={{ background: "#c9a77a" }} /><i style={{ background: "#dfe5e0" }} />
-          <span className="h-editor-url">editor.packlegacy.com</span>
+          <span className="h-editor-url">packlegacy.com/design-packaging-online</span>
           <span className="h-editor-progress" />
         </div>
         <div className="h-editor-body">
@@ -361,7 +361,7 @@ function EditorPreview() {
           </div>
           <a
             className="h-editor-3d"
-            href="https://editor.packlegacy.com/"
+            href="/design-packaging-online/"
             target="_blank"
             rel="noopener"
             onMouseEnter={() => setHover3d(true)}

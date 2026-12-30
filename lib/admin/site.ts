@@ -239,7 +239,7 @@ export async function saveRecord(kind: string, slug: string, hash: string, recor
 async function freeSlug(kind: string, slug: string) {
   const route = kind === "product" ? `/product/${slug}/` : kind === "post" ? `/blog/${slug}/` : `/${slug}/`;
   const taken = (await listPages()).some((p) => p.path === route) || (kind === "product" && (await readJson<Rec[]>(DATA_FILES.products)).data.some((r) => r.slug === slug));
-  if (taken || (kind === "custom" && (/^(admin|api|mcp|tools|health|product)$/.test(slug) || (await exists(path.join(ROOT, "public", slug)))))) throw new AdminError("That URL is already used");
+  if (taken || (kind === "custom" && (/^(admin|api|mcp|tools|health|product|design-packaging-online)$/.test(slug) || (await exists(path.join(ROOT, "public", slug)))))) throw new AdminError("That URL is already used");
 }
 /**
  * The specification table most products use, for a new product to start with (it can be changed afterwards).

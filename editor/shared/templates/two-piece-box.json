@@ -1,0 +1,415 @@
+{
+  "schema": 1,
+  "id": "two-piece-box",
+  "name": "Two-Piece Box",
+  "description": "Classic lift-off lid box: a glued base tray and a slightly larger shallow lid, each with corner glue tabs. Supplied as two dielines (base and lid).",
+  "dimensions": [
+    {
+      "key": "L",
+      "label": "Length",
+      "min": 60,
+      "max": 600,
+      "default": 254
+    },
+    {
+      "key": "W",
+      "label": "Width",
+      "min": 50,
+      "max": 450,
+      "default": 203.2
+    },
+    {
+      "key": "H",
+      "label": "Height",
+      "min": 20,
+      "max": 180,
+      "default": 76.2
+    }
+  ],
+  "vars": {
+    "c": 2,
+    "tab": 18,
+    "lidD": "H * 0.4"
+  },
+  "pieces": [
+    {
+      "id": "base",
+      "label": "Base",
+      "root": "base-front"
+    },
+    {
+      "id": "lid",
+      "label": "Lid",
+      "root": "lid-front",
+      "place": {
+        "position": [
+          "-c",
+          "c",
+          "c"
+        ]
+      },
+      "openPlace": {
+        "position": [
+          "-c",
+          "c + lidD + H * 0.6",
+          "c - W * 0.15"
+        ],
+        "rotation": [
+          -10,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "panels": [
+    {
+      "id": "base-front",
+      "label": "Base Front",
+      "face": "front",
+      "w": "L",
+      "h": "H"
+    },
+    {
+      "id": "base-bottom",
+      "label": "Base Bottom",
+      "face": "bottom",
+      "parent": "base-front",
+      "edge": "bottom",
+      "depth": "W"
+    },
+    {
+      "id": "base-back",
+      "label": "Base Back",
+      "face": "back",
+      "parent": "base-bottom",
+      "edge": "bottom",
+      "depth": "H"
+    },
+    {
+      "id": "base-left",
+      "label": "Base Left Side",
+      "face": "left",
+      "parent": "base-bottom",
+      "edge": "left",
+      "depth": "H"
+    },
+    {
+      "id": "base-right",
+      "label": "Base Right Side",
+      "face": "right",
+      "parent": "base-bottom",
+      "edge": "right",
+      "depth": "H"
+    },
+    {
+      "id": "btab-fl",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "base-front",
+      "edge": "left",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            "1.5 + min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 3",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "btab-fr",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "base-front",
+      "edge": "right",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            "1.5 + min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 3",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "btab-bl",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "base-back",
+      "edge": "left",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            3,
+            "tab"
+          ],
+          [
+            "len - 1.5 - min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "btab-br",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "base-back",
+      "edge": "right",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            3,
+            "tab"
+          ],
+          [
+            "len - 1.5 - min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "lid-front",
+      "label": "Lid Front",
+      "face": "front",
+      "w": "L + 2 * c",
+      "h": "lidD"
+    },
+    {
+      "id": "lid-top",
+      "label": "Lid Top",
+      "face": "top",
+      "parent": "lid-front",
+      "edge": "top",
+      "depth": "W + 2 * c"
+    },
+    {
+      "id": "lid-back",
+      "label": "Lid Back",
+      "face": "back",
+      "parent": "lid-top",
+      "edge": "top",
+      "depth": "lidD"
+    },
+    {
+      "id": "lid-left",
+      "label": "Lid Left Side",
+      "face": "left",
+      "parent": "lid-top",
+      "edge": "left",
+      "depth": "lidD"
+    },
+    {
+      "id": "lid-right",
+      "label": "Lid Right Side",
+      "face": "right",
+      "parent": "lid-top",
+      "edge": "right",
+      "depth": "lidD"
+    },
+    {
+      "id": "ltab-fl",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "lid-front",
+      "edge": "left",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            3,
+            "tab"
+          ],
+          [
+            "len - 1.5 - min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "ltab-fr",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "lid-front",
+      "edge": "right",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            3,
+            "tab"
+          ],
+          [
+            "len - 1.5 - min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "ltab-bl",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "lid-back",
+      "edge": "left",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            "1.5 + min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 3",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "ltab-br",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "lid-back",
+      "edge": "right",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            "1.5 + min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 3",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    }
+  ],
+  "standardSizes": [
+    {
+      "id": "tp-small",
+      "label": "Small – 6 × 6 × 2 in",
+      "dims": {
+        "L": 152.4,
+        "W": 152.4,
+        "H": 50.8
+      }
+    },
+    {
+      "id": "tp-gift",
+      "label": "Gift – 8 × 8 × 3 in",
+      "dims": {
+        "L": 203.2,
+        "W": 203.2,
+        "H": 76.2
+      }
+    },
+    {
+      "id": "tp-apparel",
+      "label": "Apparel – 10 × 8 × 3 in",
+      "dims": {
+        "L": 254,
+        "W": 203.2,
+        "H": 76.2
+      }
+    },
+    {
+      "id": "tp-large",
+      "label": "Large – 12 × 10 × 4 in",
+      "dims": {
+        "L": 304.8,
+        "W": 254,
+        "H": 101.6
+      }
+    }
+  ]
+}

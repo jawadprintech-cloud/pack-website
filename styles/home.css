@@ -251,7 +251,7 @@
 .plh .h-editor-bar { position: relative; display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #eef1ee; }
 .plh .h-editor-bar i { width: 9px; height: 9px; border-radius: 50%; transition: transform 0.2s; }
 .plh .h-editor:hover .h-editor-bar i { transform: scale(1.15); }
-.plh .h-editor-url { margin-left: 14px; padding: 3px 14px; border-radius: 6px; background: #f3f4f1; font-size: 0.7rem; color: #555; }
+.plh .h-editor-url { margin-left: 14px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 3px 14px; border-radius: 6px; background: #f3f4f1; font-size: 0.7rem; color: #555; }
 .plh .h-editor-progress { position: absolute; left: 0; bottom: -1px; width: 28%; height: 2px; border-radius: 2px; background: var(--box); animation: h-progress 2.8s ease-in-out infinite; transition: background 0.3s; }
 @keyframes h-progress { 0% { translate: -100% 0; } 100% { translate: 360% 0; } }
 

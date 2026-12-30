@@ -1,0 +1,313 @@
+{
+  "schema": 1,
+  "id": "coffee-bag",
+  "name": "Coffee Bag",
+  "description": "Side-gusset coffee bag with a flat base and a one-way degassing valve on the front.",
+  "dimensions": [
+    {
+      "key": "L",
+      "label": "Width",
+      "min": 60,
+      "max": 300,
+      "default": 139.7
+    },
+    {
+      "key": "W",
+      "label": "Gusset",
+      "min": 40,
+      "max": 150,
+      "default": 88.9,
+      "help": "Side gusset and base depth"
+    },
+    {
+      "key": "H",
+      "label": "Height",
+      "min": 100,
+      "max": 450,
+      "default": 203.2
+    }
+  ],
+  "constraints": [
+    {
+      "expr": "W <= L",
+      "message": "The gusset cannot be wider than the front."
+    }
+  ],
+  "vars": {
+    "m": "W * 0.06",
+    "z1": "H * 0.08",
+    "z2": "H * 0.08 + 4",
+    "valve": "clamp(L * 0.17, 14, 30)"
+  },
+  "pieces": [
+    {
+      "id": "bag",
+      "label": "Bag",
+      "root": "front"
+    }
+  ],
+  "panels": [
+    {
+      "id": "front",
+      "label": "Front",
+      "face": "front",
+      "w": "L",
+      "h": "H",
+      "guides": [
+        {
+          "points": [
+            [
+              "m",
+              "m"
+            ],
+            [
+              "L - m",
+              "m"
+            ],
+            [
+              "L - m",
+              "H - m"
+            ],
+            [
+              "m",
+              "H - m"
+            ]
+          ],
+          "closed": true
+        },
+        {
+          "points": [
+            [
+              "m",
+              "z1"
+            ],
+            [
+              "L - m",
+              "z1"
+            ]
+          ]
+        },
+        {
+          "points": [
+            [
+              "m",
+              "z2"
+            ],
+            [
+              "L - m",
+              "z2"
+            ]
+          ]
+        },
+        {
+          "shape": "circle",
+          "x": "L / 2",
+          "y": "H * 0.3",
+          "w": "valve"
+        }
+      ]
+    },
+    {
+      "id": "gusset-l",
+      "label": "Left Gusset",
+      "face": "left",
+      "parent": "front",
+      "edge": "left",
+      "depth": "W",
+      "guides": [
+        {
+          "points": [
+            [
+              "m",
+              "m"
+            ],
+            [
+              "len - m",
+              "m"
+            ],
+            [
+              "len - m",
+              "depth - m"
+            ],
+            [
+              "m",
+              "depth - m"
+            ]
+          ],
+          "closed": true
+        }
+      ]
+    },
+    {
+      "id": "gusset-r",
+      "label": "Right Gusset",
+      "face": "right",
+      "parent": "front",
+      "edge": "right",
+      "depth": "W",
+      "guides": [
+        {
+          "points": [
+            [
+              "m",
+              "m"
+            ],
+            [
+              "len - m",
+              "m"
+            ],
+            [
+              "len - m",
+              "depth - m"
+            ],
+            [
+              "m",
+              "depth - m"
+            ]
+          ],
+          "closed": true
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "face": "back",
+      "parent": "gusset-r",
+      "edge": "right",
+      "depth": "L",
+      "guides": [
+        {
+          "points": [
+            [
+              "m",
+              "m"
+            ],
+            [
+              "len - m",
+              "m"
+            ],
+            [
+              "len - m",
+              "depth - m"
+            ],
+            [
+              "m",
+              "depth - m"
+            ]
+          ],
+          "closed": true
+        },
+        {
+          "points": [
+            [
+              "z1",
+              "m"
+            ],
+            [
+              "z1",
+              "depth - m"
+            ]
+          ]
+        },
+        {
+          "points": [
+            [
+              "z2",
+              "m"
+            ],
+            [
+              "z2",
+              "depth - m"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "face": "bottom",
+      "parent": "front",
+      "edge": "bottom",
+      "depth": "W",
+      "guides": [
+        {
+          "points": [
+            [
+              "m",
+              "m"
+            ],
+            [
+              "len - m",
+              "m"
+            ],
+            [
+              "len - m",
+              "depth - m"
+            ],
+            [
+              "m",
+              "depth - m"
+            ]
+          ],
+          "closed": true
+        }
+      ]
+    }
+  ],
+  "deform": {
+    "type": "block",
+    "length": "L",
+    "width": "H",
+    "thickness": "W",
+    "top": "H * 0.15"
+  },
+  "fittings": [
+    {
+      "type": "valve",
+      "panel": "front",
+      "x": "L / 2",
+      "y": "H * 0.3",
+      "size": "valve"
+    }
+  ],
+  "standardSizes": [
+    {
+      "id": "8oz",
+      "label": "8 oz · 250 g",
+      "dims": {
+        "L": 120.65,
+        "W": 76.2,
+        "H": 190.5
+      }
+    },
+    {
+      "id": "12oz",
+      "label": "12 oz · 340 g",
+      "dims": {
+        "L": 139.7,
+        "W": 88.9,
+        "H": 203.2
+      }
+    },
+    {
+      "id": "16oz",
+      "label": "16 oz · 500 g",
+      "dims": {
+        "L": 152.4,
+        "W": 95.25,
+        "H": 241.3
+      }
+    },
+    {
+      "id": "2lb",
+      "label": "2 lb · 1 kg",
+      "dims": {
+        "L": 177.8,
+        "W": 107.95,
+        "H": 304.8
+      }
+    }
+  ]
+}

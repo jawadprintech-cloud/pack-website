@@ -1,0 +1,472 @@
+{
+  "schema": 1,
+  "id": "stand-up-pouch",
+  "name": "Stand-Up Pouch",
+  "description": "Doypack-style film pouch with a bottom gusset that opens so it stands on the shelf. Front and back are printed separately.",
+  "dimensions": [
+    {
+      "key": "L",
+      "label": "Width",
+      "min": 60,
+      "max": 350,
+      "default": 139.7
+    },
+    {
+      "key": "W",
+      "label": "Gusset",
+      "min": 20,
+      "max": 150,
+      "default": 76.2,
+      "help": "Bottom gusset depth (opened)"
+    },
+    {
+      "key": "H",
+      "label": "Height",
+      "min": 80,
+      "max": 500,
+      "default": 215.9
+    }
+  ],
+  "constraints": [
+    {
+      "expr": "W * 0.45 <= H * 0.4",
+      "message": "The gusset is too deep for this height."
+    },
+    {
+      "expr": "W <= L",
+      "message": "The gusset cannot be deeper than the pouch is wide."
+    }
+  ],
+  "vars": {
+    "seal": 8,
+    "gTop": "H - W * 0.45",
+    "gLow": "H - 8",
+    "zip1": "H * 0.1",
+    "zip2": "H * 0.14",
+    "zip3": "H * 0.175",
+    "zip4": "H * 0.205"
+  },
+  "pieceGap": 6,
+  "pieces": [
+    {
+      "id": "front",
+      "label": "Front",
+      "root": "front"
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "root": "back",
+      "place": {
+        "position": [
+          "L",
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ]
+      }
+    }
+  ],
+  "panels": [
+    {
+      "id": "front",
+      "label": "Front",
+      "face": "front",
+      "w": "L",
+      "h": "H",
+      "guides": [
+        {
+          "points": [
+            [
+              "seal",
+              0
+            ],
+            [
+              "seal",
+              "H"
+            ]
+          ]
+        },
+        {
+          "points": [
+            [
+              "L - seal",
+              0
+            ],
+            [
+              "L - seal",
+              "H"
+            ]
+          ]
+        },
+        {
+          "points": [
+            [
+              "seal",
+              "zip1"
+            ],
+            [
+              "L - seal",
+              "zip1"
+            ]
+          ]
+        },
+        {
+          "points": [
+            [
+              "seal",
+              "zip2"
+            ],
+            [
+              "L - seal",
+              "zip2"
+            ]
+          ]
+        },
+        {
+          "points": [
+            [
+              "seal",
+              "zip3"
+            ],
+            [
+              "L - seal",
+              "zip3"
+            ]
+          ]
+        },
+        {
+          "points": [
+            [
+              "seal",
+              "zip4"
+            ],
+            [
+              "L - seal",
+              "zip4"
+            ]
+          ]
+        },
+        {
+          "points": [
+            [
+              0,
+              "gTop"
+            ],
+            [
+              "seal + 0 * (L - 2 * seal)",
+              "gTop + 0 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.0625 * (L - 2 * seal)",
+              "gTop + 0.375 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.125 * (L - 2 * seal)",
+              "gTop + 0.5618 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.1875 * (L - 2 * seal)",
+              "gTop + 0.7029 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.25 * (L - 2 * seal)",
+              "gTop + 0.8121 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.3125 * (L - 2 * seal)",
+              "gTop + 0.895 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.375 * (L - 2 * seal)",
+              "gTop + 0.9536 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.4375 * (L - 2 * seal)",
+              "gTop + 0.9886 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.5 * (L - 2 * seal)",
+              "gTop + 1 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.5625 * (L - 2 * seal)",
+              "gTop + 0.9886 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.625 * (L - 2 * seal)",
+              "gTop + 0.9536 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.6875 * (L - 2 * seal)",
+              "gTop + 0.895 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.75 * (L - 2 * seal)",
+              "gTop + 0.8121 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.8125 * (L - 2 * seal)",
+              "gTop + 0.7029 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.875 * (L - 2 * seal)",
+              "gTop + 0.5618 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.9375 * (L - 2 * seal)",
+              "gTop + 0.375 * (gLow - gTop)"
+            ],
+            [
+              "seal + 1 * (L - 2 * seal)",
+              "gTop + 0 * (gLow - gTop)"
+            ],
+            [
+              "L",
+              "gTop"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "face": "back",
+      "w": "L",
+      "h": "H",
+      "guides": [
+        {
+          "points": [
+            [
+              "seal",
+              0
+            ],
+            [
+              "seal",
+              "H"
+            ]
+          ]
+        },
+        {
+          "points": [
+            [
+              "L - seal",
+              0
+            ],
+            [
+              "L - seal",
+              "H"
+            ]
+          ]
+        },
+        {
+          "points": [
+            [
+              "seal",
+              "zip1"
+            ],
+            [
+              "L - seal",
+              "zip1"
+            ]
+          ]
+        },
+        {
+          "points": [
+            [
+              "seal",
+              "zip2"
+            ],
+            [
+              "L - seal",
+              "zip2"
+            ]
+          ]
+        },
+        {
+          "points": [
+            [
+              "seal",
+              "zip3"
+            ],
+            [
+              "L - seal",
+              "zip3"
+            ]
+          ]
+        },
+        {
+          "points": [
+            [
+              "seal",
+              "zip4"
+            ],
+            [
+              "L - seal",
+              "zip4"
+            ]
+          ]
+        },
+        {
+          "points": [
+            [
+              0,
+              "gTop"
+            ],
+            [
+              "seal + 0 * (L - 2 * seal)",
+              "gTop + 0 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.0625 * (L - 2 * seal)",
+              "gTop + 0.375 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.125 * (L - 2 * seal)",
+              "gTop + 0.5618 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.1875 * (L - 2 * seal)",
+              "gTop + 0.7029 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.25 * (L - 2 * seal)",
+              "gTop + 0.8121 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.3125 * (L - 2 * seal)",
+              "gTop + 0.895 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.375 * (L - 2 * seal)",
+              "gTop + 0.9536 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.4375 * (L - 2 * seal)",
+              "gTop + 0.9886 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.5 * (L - 2 * seal)",
+              "gTop + 1 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.5625 * (L - 2 * seal)",
+              "gTop + 0.9886 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.625 * (L - 2 * seal)",
+              "gTop + 0.9536 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.6875 * (L - 2 * seal)",
+              "gTop + 0.895 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.75 * (L - 2 * seal)",
+              "gTop + 0.8121 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.8125 * (L - 2 * seal)",
+              "gTop + 0.7029 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.875 * (L - 2 * seal)",
+              "gTop + 0.5618 * (gLow - gTop)"
+            ],
+            [
+              "seal + 0.9375 * (L - 2 * seal)",
+              "gTop + 0.375 * (gLow - gTop)"
+            ],
+            [
+              "seal + 1 * (L - 2 * seal)",
+              "gTop + 0 * (gLow - gTop)"
+            ],
+            [
+              "L",
+              "gTop"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "deform": {
+    "type": "pouch",
+    "length": "L",
+    "width": "H",
+    "thickness": "W * 0.72",
+    "seal": "seal",
+    "top": "H * 0.1",
+    "gusset": "W"
+  },
+  "standardSizes": [
+    {
+      "id": "1oz",
+      "label": "1 oz",
+      "dims": {
+        "L": 101.6,
+        "W": 60.33,
+        "H": 152.4
+      }
+    },
+    {
+      "id": "2oz",
+      "label": "2 oz",
+      "dims": {
+        "L": 127,
+        "W": 76.2,
+        "H": 203.2
+      }
+    },
+    {
+      "id": "4oz",
+      "label": "4 oz",
+      "dims": {
+        "L": 139.7,
+        "W": 82.55,
+        "H": 215.9
+      }
+    },
+    {
+      "id": "8oz",
+      "label": "8 oz",
+      "dims": {
+        "L": 152.4,
+        "W": 88.9,
+        "H": 228.6
+      }
+    },
+    {
+      "id": "16oz",
+      "label": "16 oz · 1 lb",
+      "dims": {
+        "L": 177.8,
+        "W": 101.6,
+        "H": 292.1
+      }
+    },
+    {
+      "id": "32oz",
+      "label": "32 oz · 2 lb",
+      "dims": {
+        "L": 228.6,
+        "W": 120.65,
+        "H": 342.9
+      }
+    },
+    {
+      "id": "5lb",
+      "label": "5 lb",
+      "dims": {
+        "L": 304.8,
+        "W": 139.7,
+        "H": 457.2
+      }
+    }
+  ]
+}

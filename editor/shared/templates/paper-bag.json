@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "paper-bag",
+  "name": "Paper Bag",
+  "description": "Shopping bag with side gussets, a reinforced folded top and die-cut handles. Glued side seam and folded bottom.",
+  "dimensions": [
+    { "key": "L", "label": "Width", "min": 100, "max": 500, "default": 250, "help": "Front width" },
+    { "key": "W", "label": "Gusset", "min": 50, "max": 250, "default": 110, "help": "Side gusset (depth)" },
+    { "key": "H", "label": "Height", "min": 120, "max": 600, "default": 310 }
+  ],
+  "constraints": [
+    { "expr": "W <= L", "message": "The gusset cannot be wider than the bag." },
+    { "expr": "H >= W * 1.2", "message": "The bag is too short for this gusset." }
+  ],
+  "vars": {
+    "glue": "clamp(W * 0.2, 15, 25)",
+    "hem": "clamp(H * 0.15, 40, 60)",
+    "dust": "min(W / 2, L * 0.45)",
+    "hw": "min(L * 0.35, 90)",
+    "hh": 22,
+    "hy": 25
+  },
+  "pieces": [
+    { "id": "bag", "label": "Bag", "root": "front" }
+  ],
+  "panels": [
+    { "id": "front", "label": "Front", "face": "front", "w": "L", "h": "H", "holes": [{"shape": "slot", "w": "hw", "h": "hh", "x": "L / 2", "y": "hy"}] },
+    { "id": "right", "label": "Right Gusset", "face": "right", "parent": "front", "edge": "right", "depth": "W" },
+    { "id": "back", "label": "Back", "face": "back", "parent": "right", "edge": "right", "depth": "L", "holes": [{"shape": "slot", "w": "hw", "h": "hh", "x": "hy", "y": "L / 2", "rotate": 90}] },
+    { "id": "left", "label": "Left Gusset", "face": "left", "parent": "back", "edge": "right", "depth": "W" },
+    { "id": "glue", "label": "Glue Flap", "kind": "glue", "parent": "front", "edge": "left", "depth": "glue", "shape": {"inset": "glue * 0.35"}, "layer": 0.8 },
+    { "id": "hem-f", "label": "Top Fold", "kind": "inner", "parent": "front", "edge": "top", "depth": "hem", "fold": 180, "layer": -1, "holes": [{"shape": "slot", "w": "hw", "h": "hh", "x": "L / 2", "y": "hy"}] },
+    { "id": "hem-r", "label": "Top Fold", "kind": "inner", "parent": "right", "edge": "top", "depth": "hem", "fold": 180, "layer": -1 },
+    { "id": "hem-b", "label": "Top Fold", "kind": "inner", "parent": "back", "edge": "top", "depth": "hem", "fold": 180, "layer": -1, "holes": [{"shape": "slot", "w": "hw", "h": "hh", "x": "L / 2", "y": "hy"}] },
+    { "id": "hem-l", "label": "Top Fold", "kind": "inner", "parent": "left", "edge": "top", "depth": "hem", "fold": 180, "layer": -1 },
+    { "id": "bottom", "label": "Bottom", "face": "bottom", "parent": "front", "edge": "bottom", "depth": "W" },
+    { "id": "bottom-r", "label": "Bottom Flap", "kind": "dust", "parent": "right", "edge": "bottom", "depth": "dust", "shape": {"inset": [2,2]}, "layer": 1.6 },
+    { "id": "bottom-l", "label": "Bottom Flap", "kind": "dust", "parent": "left", "edge": "bottom", "depth": "dust", "shape": {"inset": [2,2]}, "layer": 1.6 },
+    { "id": "bottom-b", "label": "Bottom Glue Flap", "kind": "glue", "parent": "back", "edge": "bottom", "depth": "W * 0.6", "shape": {"inset": 2}, "layer": 0.8 }
+  ],
+  "standardSizes": [
+    { "id": "bag-s", "label": "Small – 180 × 80 × 220 mm", "dims": {"L": 180, "W": 80, "H": 220} },
+    { "id": "bag-m", "label": "Medium – 250 × 110 × 310 mm", "dims": {"L": 250, "W": 110, "H": 310} },
+    { "id": "bag-l", "label": "Large – 320 × 120 × 410 mm", "dims": {"L": 320, "W": 120, "H": 410} },
+    { "id": "bag-wine", "label": "Wine – 120 × 90 × 380 mm", "dims": {"L": 120, "W": 90, "H": 380} }
+  ]
+}

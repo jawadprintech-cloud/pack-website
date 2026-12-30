@@ -30,7 +30,7 @@ export const DIELINES = {
 } satisfies Record<string, Dieline>;
 
 /** Templates offered only through product and category quote forms (not listed on /free-dieline-templates/).
- *  Built 2026-12-08 at true size from the box editor's templates (editor.packlegacy.com); Display Box is the owner's own PDF. */
+ *  Built 2026-12-08 at true size from the box editor's templates (editor/); Display Box is the owner's own PDF. */
 const PAGE_TEMPLATES = {
   magneticClosure: { name: "Magnetic Closure Box", file: "Magnetic-Closure-Box-Dieline", img: "", text: "" },
   shoulderNeck: { name: "Shoulder Neck Rigid Box", file: "Shoulder-Neck-Rigid-Box-Dieline", img: "", text: "" },

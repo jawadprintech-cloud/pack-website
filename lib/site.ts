@@ -43,6 +43,7 @@ export function absUrl(path = "/") {
 export const STATIC_PAGES: { path: string; title: string; priority: number; updated?: string }[] = [
   { path: "/", title: "Home", priority: 1 },
   { path: "/get-a-quote/", title: "Get a Quote", priority: 0.9 },
+  { path: "/design-packaging-online/", title: "Design Packaging Online", priority: 0.8, updated: "2026-12-30" },
   { path: "/shop/", title: "Shop", priority: 0.8 },
   { path: "/box-by-style/", title: "Box by Style", priority: 0.8 },
   { path: "/industries/", title: "Industries", priority: 0.8 },

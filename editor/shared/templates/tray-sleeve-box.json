@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "tray-sleeve-box",
+  "name": "Tray & Sleeve Box",
+  "description": "Double-wall tray that slides out of the front of a printed sleeve. Two separate dielines (tray and sleeve).",
+  "dimensions": [
+    { "key": "L", "label": "Length", "min": 50, "max": 450, "default": 200, "help": "Front width" },
+    { "key": "W", "label": "Width", "min": 40, "max": 350, "default": 150, "help": "Front-to-back depth (slide direction)" },
+    { "key": "H", "label": "Height", "min": 15, "max": 150, "default": 50 }
+  ],
+  "constraints": [
+    { "expr": "H <= W && H <= L", "message": "Height cannot exceed the length or width for a tray and sleeve." }
+  ],
+  "vars": {
+    "c": 1.5,
+    "tab": "min(15, W * 0.3, H * 0.8)",
+    "inner": "H - 2",
+    "sg": "clamp(H * 0.4, 10, 18)"
+  },
+  "pieces": [
+    { "id": "tray", "label": "Tray", "root": "tray-front", "openPlace": {"position": [0,0, "W * 0.6"]} },
+    { "id": "sleeve", "label": "Sleeve", "root": "sleeve-top", "place": {"position": ["-c", "c", "-W"], "rotation": [-90,0,0]} }
+  ],
+  "panels": [
+    { "id": "tray-front", "label": "Tray Front", "face": "front", "w": "L", "h": "H" },
+    { "id": "tray-front-inner", "label": "Front Inner", "kind": "inner", "parent": "tray-front", "edge": "top", "depth": "inner", "fold": 180, "layer": -1.5 },
+    { "id": "tray-bottom", "label": "Tray Bottom", "parent": "tray-front", "edge": "bottom", "depth": "W" },
+    { "id": "tray-back", "label": "Tray Back", "face": "back", "parent": "tray-bottom", "edge": "bottom", "depth": "H" },
+    { "id": "tray-back-inner", "label": "Back Inner", "kind": "inner", "parent": "tray-back", "edge": "bottom", "depth": "inner", "fold": 180, "layer": -1.5 },
+    { "id": "tray-left", "label": "Tray Left", "parent": "tray-bottom", "edge": "left", "depth": "H" },
+    { "id": "tray-right", "label": "Tray Right", "parent": "tray-bottom", "edge": "right", "depth": "H" },
+    { "id": "tab-fl", "label": "Corner Tab", "kind": "glue", "parent": "tray-front", "edge": "left", "depth": "tab", "shape": {"inset": [2, "tab * 0.4"]}, "layer": 1 },
+    { "id": "tab-fr", "label": "Corner Tab", "kind": "glue", "parent": "tray-front", "edge": "right", "depth": "tab", "shape": {"inset": [2, "tab * 0.4"]}, "layer": 1 },
+    { "id": "tab-bl", "label": "Corner Tab", "kind": "glue", "parent": "tray-back", "edge": "left", "depth": "tab", "shape": {"inset": ["tab * 0.4",2]}, "layer": 1 },
+    { "id": "tab-br", "label": "Corner Tab", "kind": "glue", "parent": "tray-back", "edge": "right", "depth": "tab", "shape": {"inset": ["tab * 0.4",2]}, "layer": 1 },
+    { "id": "sleeve-top", "label": "Sleeve Top", "face": "top", "w": "L + 2 * c", "h": "W" },
+    { "id": "sleeve-right", "label": "Sleeve Right", "face": "right", "parent": "sleeve-top", "edge": "right", "depth": "H + 2 * c" },
+    { "id": "sleeve-bottom", "label": "Sleeve Bottom", "face": "bottom", "parent": "sleeve-right", "edge": "right", "depth": "L + 2 * c" },
+    { "id": "sleeve-left", "label": "Sleeve Left", "face": "left", "parent": "sleeve-bottom", "edge": "right", "depth": "H + 2 * c" },
+    { "id": "sleeve-glue", "label": "Glue Flap", "kind": "glue", "parent": "sleeve-left", "edge": "right", "depth": "sg", "shape": {"inset": 3}, "layer": 0.8 }
+  ],
+  "standardSizes": [
+    { "id": "ts-s", "label": "Small – 150 × 100 × 40 mm", "dims": {"L": 150, "W": 100, "H": 40} },
+    { "id": "ts-m", "label": "Medium – 200 × 150 × 50 mm", "dims": {"L": 200, "W": 150, "H": 50} },
+    { "id": "ts-l", "label": "Large – 300 × 220 × 80 mm", "dims": {"L": 300, "W": 220, "H": 80} }
+  ]
+}

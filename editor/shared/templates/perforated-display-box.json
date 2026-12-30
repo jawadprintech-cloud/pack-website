@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "perforated-display-box",
+  "name": "Perforated Display Box",
+  "description": "Shipping carton with a perforated tear-away top: ship it closed, tear along the perforation and it becomes an open-front counter display.",
+  "dimensions": [
+    { "key": "L", "label": "Length", "min": 80, "max": 600, "default": 300, "help": "Front width" },
+    { "key": "W", "label": "Width", "min": 50, "max": 400, "default": 200, "help": "Depth" },
+    { "key": "H", "label": "Height", "min": 60, "max": 500, "default": 200 }
+  ],
+  "constraints": [
+    { "expr": "W <= L", "message": "The depth cannot exceed the length for a display box." }
+  ],
+  "vars": {
+    "hf": "H * 0.4",
+    "up": "H - hf",
+    "glue": "clamp(W * 0.15, 15, 30)"
+  },
+  "pieces": [
+    { "id": "carton", "label": "Carton", "root": "front" }
+  ],
+  "panels": [
+    { "id": "front", "label": "Display Front", "face": "front", "w": "L", "h": "hf" },
+    { "id": "right", "label": "Right Side", "face": "right", "parent": "front", "edge": "right", "depth": "W" },
+    { "id": "back", "label": "Back", "face": "back", "parent": "right", "edge": "right", "depth": "L", "length": "H", "offset": "-up" },
+    { "id": "left", "label": "Left Side", "face": "left", "parent": "back", "edge": "right", "depth": "W", "length": "hf", "align": "end" },
+    { "id": "glue", "label": "Glue Flap", "kind": "glue", "parent": "left", "edge": "right", "depth": "glue", "shape": {"inset": [0, "glue * 0.35"]}, "layer": 0.8 },
+    { "id": "front-tear", "label": "Tear-Away Front", "parent": "front", "edge": "top", "depth": "up", "fold": 0, "join": "perf", "openFold": -110 },
+    { "id": "right-tear", "label": "Tear-Away Side", "parent": "right", "edge": "top", "depth": "up", "fold": 0, "join": "perf", "openFold": -90, "joins": [{"panel": "front-tear"},{"panel": "back"}] },
+    { "id": "left-tear", "label": "Tear-Away Side", "parent": "left", "edge": "top", "depth": "up", "fold": 0, "join": "perf", "openFold": -90, "joins": [{"panel": "back"}] },
+    { "id": "glue-tear", "label": "Glue Flap", "kind": "glue", "parent": "left-tear", "edge": "right", "depth": "glue", "shape": {"inset": ["glue * 0.35",0]}, "layer": 0.8, "joins": [{"panel": "glue", "type": "perf"}] },
+    { "id": "top-f", "label": "Top Flap", "kind": "flap", "parent": "front-tear", "edge": "top", "depth": "W / 2", "shape": {"inset": 1.5}, "layer": 0, "openFold": 0 },
+    { "id": "top-r", "label": "Top Flap", "kind": "dust", "parent": "right-tear", "edge": "top", "depth": "W / 2", "shape": {"inset": 1.5}, "layer": 0.8, "openFold": 0 },
+    { "id": "top-b", "label": "Top Flap", "kind": "flap", "parent": "back", "edge": "top", "depth": "W / 2", "shape": {"inset": 1.5}, "layer": 0, "openFold": 0 },
+    { "id": "top-l", "label": "Top Flap", "kind": "dust", "parent": "left-tear", "edge": "top", "depth": "W / 2", "shape": {"inset": 1.5}, "layer": 0.8, "openFold": 0 },
+    { "id": "bottom-f", "label": "Bottom Flap", "kind": "flap", "parent": "front", "edge": "bottom", "depth": "W / 2", "shape": {"inset": 1.5}, "layer": 0 },
+    { "id": "bottom-r", "label": "Bottom Flap", "kind": "dust", "parent": "right", "edge": "bottom", "depth": "W / 2", "shape": {"inset": 1.5}, "layer": 0.8 },
+    { "id": "bottom-b", "label": "Bottom Flap", "kind": "flap", "parent": "back", "edge": "bottom", "depth": "W / 2", "shape": {"inset": 1.5}, "layer": 0 },
+    { "id": "bottom-l", "label": "Bottom Flap", "kind": "dust", "parent": "left", "edge": "bottom", "depth": "W / 2", "shape": {"inset": 1.5}, "layer": 0.8 }
+  ],
+  "standardSizes": [
+    { "id": "pdq-s", "label": "Small – 200 × 120 × 150 mm", "dims": {"L": 200, "W": 120, "H": 150} },
+    { "id": "pdq-m", "label": "Medium – 300 × 200 × 200 mm", "dims": {"L": 300, "W": 200, "H": 200} },
+    { "id": "pdq-l", "label": "Large – 400 × 300 × 250 mm", "dims": {"L": 400, "W": 300, "H": 250} }
+  ]
+}

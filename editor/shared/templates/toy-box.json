@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "toy-box",
+  "name": "Toy Box",
+  "description": "Retail toy carton with a die-cut display window, a double-layer hang header with a euro slot, and tuck ends on the front panel.",
+  "dimensions": [
+    { "key": "L", "label": "Length", "min": 60, "max": 400, "default": 150, "help": "Front width" },
+    { "key": "W", "label": "Width", "min": 20, "max": 200, "default": 60, "help": "Depth" },
+    { "key": "H", "label": "Height", "min": 80, "max": 500, "default": 200, "help": "Box height, without the hang header" }
+  ],
+  "constraints": [
+    { "expr": "W <= L * 2", "message": "The depth should not be more than 2 × the front width." }
+  ],
+  "vars": {
+    "glue": "clamp(W * 0.3, 12, 20)",
+    "tuck": "clamp(W * 0.35, 12, 30)",
+    "dust": "min(L * 0.45, max(W * 0.6, 12))",
+    "hh": "clamp(H * 0.2, 35, 60)",
+    "ew": "min(30, L * 0.45)",
+    "eh": "min(8, ew * 0.4)"
+  },
+  "pieces": [
+    { "id": "carton", "label": "Carton", "root": "front" }
+  ],
+  "panels": [
+    { "id": "front", "label": "Front", "face": "front", "w": "L", "h": "H", "holes": [{"shape": "rect", "x": "L / 2", "y": "H * 0.42", "w": "L * 0.7", "h": "H * 0.5", "r": "min(10, L * 0.06)"}] },
+    { "id": "right", "label": "Right Side", "face": "right", "parent": "front", "edge": "right", "depth": "W" },
+    { "id": "back", "label": "Back", "face": "back", "parent": "right", "edge": "right", "depth": "L" },
+    { "id": "left", "label": "Left Side", "face": "left", "parent": "back", "edge": "right", "depth": "W" },
+    { "id": "glue", "label": "Glue Flap", "kind": "glue", "parent": "front", "edge": "left", "depth": "glue", "shape": {"inset": "glue * 0.35"}, "layer": 0.8 },
+    { "id": "top", "label": "Top", "face": "top", "parent": "front", "edge": "top", "depth": "W", "openFold": -15 },
+    { "id": "top-tuck", "label": "Top Tuck Flap", "kind": "tuck", "parent": "top", "edge": "top", "depth": "tuck", "shape": {"inset": 2, "radius": "min(tuck * 0.7, L * 0.25)"}, "layer": 1, "openFold": 40 },
+    { "id": "top-dust-r", "label": "Dust Flap", "kind": "dust", "parent": "right", "edge": "top", "depth": "dust", "shape": {"inset": ["dust * 0.25",2], "radius": 3}, "layer": 1, "openFold": 0 },
+    { "id": "top-dust-l", "label": "Dust Flap", "kind": "dust", "parent": "left", "edge": "top", "depth": "dust", "shape": {"inset": [2, "dust * 0.25"], "radius": 3}, "layer": 1, "openFold": 0 },
+    { "id": "bottom", "label": "Bottom", "face": "bottom", "parent": "front", "edge": "bottom", "depth": "W" },
+    { "id": "bottom-tuck", "label": "Bottom Tuck Flap", "kind": "tuck", "parent": "bottom", "edge": "bottom", "depth": "tuck", "shape": {"inset": 2, "radius": "min(tuck * 0.7, L * 0.25)"}, "layer": 1 },
+    { "id": "bottom-dust-r", "label": "Dust Flap", "kind": "dust", "parent": "right", "edge": "bottom", "depth": "dust", "shape": {"inset": ["dust * 0.25",2], "radius": 3}, "layer": 1 },
+    { "id": "bottom-dust-l", "label": "Dust Flap", "kind": "dust", "parent": "left", "edge": "bottom", "depth": "dust", "shape": {"inset": [2, "dust * 0.25"], "radius": 3}, "layer": 1 },
+    { "id": "header", "label": "Hang Header", "parent": "back", "edge": "top", "depth": "hh", "fold": 0, "holes": [{"shape": "euro", "x": "L / 2", "y": "hh * 0.55", "w": "ew", "h": "eh", "rotate": 180}] },
+    { "id": "header-back", "label": "Header Back", "kind": "inner", "parent": "header", "edge": "top", "depth": "hh", "fold": 180, "layer": -0.5, "holes": [{"shape": "euro", "x": "L / 2", "y": "hh * 0.45", "w": "ew", "h": "eh"}] }
+  ],
+  "standardSizes": [
+    { "id": "toy-s", "label": "Small – 100 × 40 × 150 mm", "dims": {"L": 100, "W": 40, "H": 150} },
+    { "id": "toy-m", "label": "Medium – 150 × 60 × 200 mm", "dims": {"L": 150, "W": 60, "H": 200} },
+    { "id": "toy-l", "label": "Large – 220 × 80 × 300 mm", "dims": {"L": 220, "W": 80, "H": 300} }
+  ]
+}

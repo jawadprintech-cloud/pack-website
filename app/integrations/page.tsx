@@ -28,7 +28,7 @@ export const metadata: Metadata = withSeo("/integrations/", {
 const PATH = "/integrations/";
 const MCP_URL = "https://packlegacy.com/mcp/";
 const CARD_URL = "https://packlegacy.com/.well-known/mcp.json";
-const EDITOR_URL = "https://editor.packlegacy.com/";
+const EDITOR_URL = "/design-packaging-online/";
 
 const toc = [
   { id: "overview", title: "Key takeaways" },

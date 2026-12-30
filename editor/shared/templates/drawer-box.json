@@ -1,0 +1,341 @@
+{
+  "schema": 1,
+  "id": "drawer-box",
+  "name": "Drawer Box",
+  "description": "Slide-out drawer box: a glued tray with a ribbon pull slot that slides out of an open-ended sleeve. Supplied as two dielines (tray and sleeve).",
+  "dimensions": [
+    {
+      "key": "L",
+      "label": "Length",
+      "min": 50,
+      "max": 500,
+      "default": 241.3,
+      "help": "Front width"
+    },
+    {
+      "key": "W",
+      "label": "Width",
+      "min": 50,
+      "max": 400,
+      "default": 165.1,
+      "help": "Front-to-back depth (pull-out direction)"
+    },
+    {
+      "key": "H",
+      "label": "Height",
+      "min": 20,
+      "max": 200,
+      "default": 76.2
+    }
+  ],
+  "vars": {
+    "tab": 18,
+    "tL": "L - 4",
+    "tW": "W - 3",
+    "tH": "H - 4.5"
+  },
+  "pieces": [
+    {
+      "id": "tray",
+      "label": "Drawer Tray",
+      "root": "tray-front",
+      "openPlace": {
+        "position": [
+          0,
+          0,
+          "W * 0.55"
+        ]
+      }
+    },
+    {
+      "id": "sleeve",
+      "label": "Sleeve",
+      "root": "sleeve-top",
+      "place": {
+        "position": [
+          -2,
+          4,
+          "1.5 - W"
+        ],
+        "rotation": [
+          -90,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "panels": [
+    {
+      "id": "tray-front",
+      "label": "Tray Front",
+      "face": "front",
+      "w": "tL",
+      "h": "tH",
+      "holes": [
+        {
+          "shape": "rect",
+          "x": "tL / 2",
+          "y": "tH * 0.42",
+          "w": 16,
+          "h": 1.8
+        }
+      ]
+    },
+    {
+      "id": "tray-bottom",
+      "label": "Tray Bottom",
+      "face": "bottom",
+      "parent": "tray-front",
+      "edge": "bottom",
+      "depth": "tW"
+    },
+    {
+      "id": "tray-back",
+      "label": "Tray Back",
+      "face": "back",
+      "parent": "tray-bottom",
+      "edge": "bottom",
+      "depth": "tH"
+    },
+    {
+      "id": "tray-left",
+      "label": "Tray Left Side",
+      "face": "left",
+      "parent": "tray-bottom",
+      "edge": "left",
+      "depth": "tH"
+    },
+    {
+      "id": "tray-right",
+      "label": "Tray Right Side",
+      "face": "right",
+      "parent": "tray-bottom",
+      "edge": "right",
+      "depth": "tH"
+    },
+    {
+      "id": "tab-fl",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "tray-front",
+      "edge": "left",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            "1.5 + min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 3",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "tab-fr",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "tray-front",
+      "edge": "right",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            "1.5 + min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 3",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "tab-bl",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "tray-back",
+      "edge": "left",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            3,
+            "tab"
+          ],
+          [
+            "len - 1.5 - min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "tab-br",
+      "label": "Glue Tab",
+      "kind": "glue",
+      "parent": "tray-back",
+      "edge": "right",
+      "depth": "tab",
+      "shape": {
+        "points": [
+          [
+            1.5,
+            0
+          ],
+          [
+            3,
+            "tab"
+          ],
+          [
+            "len - 1.5 - min(tab * 0.45, (len - 4.5) / 2)",
+            "tab"
+          ],
+          [
+            "len - 1.5",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "sleeve-top",
+      "label": "Sleeve Top",
+      "face": "top",
+      "w": "L",
+      "h": "W"
+    },
+    {
+      "id": "sleeve-left",
+      "label": "Sleeve Left Side",
+      "face": "left",
+      "parent": "sleeve-top",
+      "edge": "left",
+      "depth": "H"
+    },
+    {
+      "id": "sleeve-right",
+      "label": "Sleeve Right Side",
+      "face": "right",
+      "parent": "sleeve-top",
+      "edge": "right",
+      "depth": "H"
+    },
+    {
+      "id": "sleeve-bottom",
+      "label": "Sleeve Bottom",
+      "face": "bottom",
+      "parent": "sleeve-right",
+      "edge": "right",
+      "depth": "L"
+    },
+    {
+      "id": "sleeve-glue",
+      "label": "Glue Flap",
+      "kind": "glue",
+      "parent": "sleeve-bottom",
+      "edge": "right",
+      "depth": 15,
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            "depth"
+          ],
+          [
+            "len - 2",
+            "depth"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "layer": 1
+    }
+  ],
+  "standardSizes": [
+    {
+      "id": "drawer-soap",
+      "label": "Soap – 4 × 3 × 1.5 in",
+      "dims": {
+        "L": 101.6,
+        "W": 76.2,
+        "H": 38.1
+      }
+    },
+    {
+      "id": "drawer-jewellery",
+      "label": "Jewellery – 4 × 4 × 2 in",
+      "dims": {
+        "L": 101.6,
+        "W": 101.6,
+        "H": 50.8
+      }
+    },
+    {
+      "id": "drawer-chocolate",
+      "label": "Chocolate – 8 × 5 × 1.5 in",
+      "dims": {
+        "L": 203.2,
+        "W": 127,
+        "H": 38.1
+      }
+    },
+    {
+      "id": "drawer-gift",
+      "label": "Gift – 9.5 × 6.5 × 3 in",
+      "dims": {
+        "L": 241.3,
+        "W": 165.1,
+        "H": 76.2
+      }
+    },
+    {
+      "id": "drawer-apparel",
+      "label": "Apparel – 12 × 9 × 3 in",
+      "dims": {
+        "L": 304.8,
+        "W": 228.6,
+        "H": 76.2
+      }
+    }
+  ]
+}

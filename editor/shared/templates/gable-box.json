@@ -1,0 +1,1185 @@
+{
+  "schema": 1,
+  "id": "gable-box",
+  "name": "Gable Box",
+  "description": "Carry box with a flat top that rises into a double-layer handle with a die-cut grip, and a crash-lock base that pops into place. For bakery, gifts and party favours.",
+  "dimensions": [
+    {
+      "key": "L",
+      "label": "Length",
+      "min": 80,
+      "max": 400,
+      "default": 152.4,
+      "help": "Front width"
+    },
+    {
+      "key": "W",
+      "label": "Width",
+      "min": 50,
+      "max": 250,
+      "default": 101.6,
+      "help": "Front-to-back depth"
+    },
+    {
+      "key": "H",
+      "label": "Height",
+      "min": 50,
+      "max": 400,
+      "default": 127,
+      "help": "Body height, without the handle"
+    }
+  ],
+  "constraints": [
+    {
+      "expr": "W < L",
+      "message": "The width must be smaller than the length for the crash-lock base."
+    }
+  ],
+  "vars": {
+    "top": "W / 2",
+    "rise": 0,
+    "hdl": "W * 0.33",
+    "side": "W * 0.4",
+    "bd": "W * 0.83",
+    "tp": "bd * 0.0475",
+    "glue": 16
+  },
+  "pieces": [
+    {
+      "id": "carton",
+      "label": "Carton",
+      "root": "front"
+    }
+  ],
+  "panels": [
+    {
+      "id": "front",
+      "label": "Front",
+      "face": "front",
+      "w": "L",
+      "h": "H"
+    },
+    {
+      "id": "right",
+      "label": "Right Side",
+      "face": "right",
+      "parent": "front",
+      "edge": "right",
+      "depth": "W"
+    },
+    {
+      "id": "left",
+      "label": "Left Side",
+      "face": "left",
+      "parent": "front",
+      "edge": "left",
+      "depth": "W"
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "face": "back",
+      "parent": "left",
+      "edge": "left",
+      "depth": "L"
+    },
+    {
+      "id": "glue",
+      "label": "Glue Flap",
+      "kind": "glue",
+      "parent": "back",
+      "edge": "left",
+      "depth": "glue",
+      "shape": {
+        "inset": 5
+      },
+      "layer": 0.8
+    },
+    {
+      "id": "roof-f",
+      "label": "Front Top",
+      "face": "top",
+      "parent": "front",
+      "edge": "top",
+      "depth": "top",
+      "openFold": 8
+    },
+    {
+      "id": "roof-b",
+      "label": "Back Top",
+      "parent": "back",
+      "edge": "top",
+      "depth": "top",
+      "openFold": 8
+    },
+    {
+      "id": "handle-f",
+      "label": "Front Handle",
+      "parent": "roof-f",
+      "edge": "top",
+      "depth": "hdl",
+      "fold": -90,
+      "openFold": -8,
+      "layer": -0.4,
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            "depth * 0.7999"
+          ],
+          [
+            "len * 0.0012",
+            "depth * 0.8610"
+          ],
+          [
+            "len * 0.0049",
+            "depth * 0.9111"
+          ],
+          [
+            "len * 0.0110",
+            "depth * 0.9499"
+          ],
+          [
+            "len * 0.0196",
+            "depth * 0.9776"
+          ],
+          [
+            "len * 0.0306",
+            "depth * 0.9943"
+          ],
+          [
+            "len * 0.0440",
+            "depth"
+          ],
+          [
+            "len * 0.0639",
+            "depth"
+          ],
+          [
+            "len * 0.0727",
+            "depth * 0.9964"
+          ],
+          [
+            "len * 0.0801",
+            "depth * 0.9857"
+          ],
+          [
+            "len * 0.0861",
+            "depth * 0.9678"
+          ],
+          [
+            "len * 0.0906",
+            "depth * 0.9427"
+          ],
+          [
+            "len * 0.0938",
+            "depth * 0.9108"
+          ],
+          [
+            "len * 0.0955",
+            "depth * 0.8715"
+          ],
+          [
+            "len * 0.0982",
+            "depth * 0.7596"
+          ],
+          [
+            "len * 0.0986",
+            "depth * 0.7513"
+          ],
+          [
+            "len * 0.0991",
+            "depth * 0.7456"
+          ],
+          [
+            "len * 0.0999",
+            "depth * 0.7426"
+          ],
+          [
+            "len * 0.1009",
+            "depth * 0.7429"
+          ],
+          [
+            "len * 0.1021",
+            "depth * 0.7456"
+          ],
+          [
+            "len * 0.1035",
+            "depth * 0.7513"
+          ],
+          [
+            "len * 0.1525",
+            "depth * 0.9788"
+          ],
+          [
+            "len * 0.1541",
+            "depth * 0.9851"
+          ],
+          [
+            "len * 0.1558",
+            "depth * 0.9905"
+          ],
+          [
+            "len * 0.1575",
+            "depth * 0.9946"
+          ],
+          [
+            "len * 0.1595",
+            "depth * 0.9976"
+          ],
+          [
+            "len * 0.1615",
+            "depth * 0.9994"
+          ],
+          [
+            "len * 0.1636",
+            "depth"
+          ],
+          [
+            "len * 0.8364",
+            "depth"
+          ],
+          [
+            "len * 0.8385",
+            "depth * 0.9994"
+          ],
+          [
+            "len * 0.8405",
+            "depth * 0.9976"
+          ],
+          [
+            "len * 0.8425",
+            "depth * 0.9946"
+          ],
+          [
+            "len * 0.8442",
+            "depth * 0.9905"
+          ],
+          [
+            "len * 0.8459",
+            "depth * 0.9851"
+          ],
+          [
+            "len * 0.8475",
+            "depth * 0.9788"
+          ],
+          [
+            "len * 0.8965",
+            "depth * 0.7513"
+          ],
+          [
+            "len * 0.8979",
+            "depth * 0.7456"
+          ],
+          [
+            "len * 0.8991",
+            "depth * 0.7429"
+          ],
+          [
+            "len * 0.9001",
+            "depth * 0.7426"
+          ],
+          [
+            "len * 0.9009",
+            "depth * 0.7456"
+          ],
+          [
+            "len * 0.9014",
+            "depth * 0.7513"
+          ],
+          [
+            "len * 0.9018",
+            "depth * 0.7596"
+          ],
+          [
+            "len * 0.9045",
+            "depth * 0.8715"
+          ],
+          [
+            "len * 0.9062",
+            "depth * 0.9108"
+          ],
+          [
+            "len * 0.9094",
+            "depth * 0.9427"
+          ],
+          [
+            "len * 0.9139",
+            "depth * 0.9678"
+          ],
+          [
+            "len * 0.9199",
+            "depth * 0.9857"
+          ],
+          [
+            "len * 0.9273",
+            "depth * 0.9964"
+          ],
+          [
+            "len * 0.9361",
+            "depth"
+          ],
+          [
+            "len * 0.9560",
+            "depth"
+          ],
+          [
+            "len * 0.9694",
+            "depth * 0.9943"
+          ],
+          [
+            "len * 0.9804",
+            "depth * 0.9776"
+          ],
+          [
+            "len * 0.9890",
+            "depth * 0.9499"
+          ],
+          [
+            "len * 0.9951",
+            "depth * 0.9111"
+          ],
+          [
+            "len * 0.9988",
+            "depth * 0.8610"
+          ],
+          [
+            "len",
+            "depth * 0.7999"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "holes": [
+        {
+          "shape": "rect",
+          "x": "len / 2",
+          "y": "depth * 0.2849",
+          "w": "len * 0.6",
+          "h": "depth * 0.4802",
+          "r": 3
+        }
+      ]
+    },
+    {
+      "id": "handle-b",
+      "label": "Back Handle",
+      "parent": "roof-b",
+      "edge": "top",
+      "depth": "hdl",
+      "fold": -90,
+      "openFold": -8,
+      "layer": -0.4,
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            "depth * 0.7999"
+          ],
+          [
+            "len * 0.0012",
+            "depth * 0.8610"
+          ],
+          [
+            "len * 0.0049",
+            "depth * 0.9111"
+          ],
+          [
+            "len * 0.0110",
+            "depth * 0.9499"
+          ],
+          [
+            "len * 0.0196",
+            "depth * 0.9776"
+          ],
+          [
+            "len * 0.0306",
+            "depth * 0.9943"
+          ],
+          [
+            "len * 0.0440",
+            "depth"
+          ],
+          [
+            "len * 0.0639",
+            "depth"
+          ],
+          [
+            "len * 0.0727",
+            "depth * 0.9964"
+          ],
+          [
+            "len * 0.0801",
+            "depth * 0.9857"
+          ],
+          [
+            "len * 0.0861",
+            "depth * 0.9678"
+          ],
+          [
+            "len * 0.0906",
+            "depth * 0.9427"
+          ],
+          [
+            "len * 0.0938",
+            "depth * 0.9108"
+          ],
+          [
+            "len * 0.0955",
+            "depth * 0.8715"
+          ],
+          [
+            "len * 0.0982",
+            "depth * 0.7596"
+          ],
+          [
+            "len * 0.0986",
+            "depth * 0.7513"
+          ],
+          [
+            "len * 0.0991",
+            "depth * 0.7456"
+          ],
+          [
+            "len * 0.0999",
+            "depth * 0.7426"
+          ],
+          [
+            "len * 0.1009",
+            "depth * 0.7429"
+          ],
+          [
+            "len * 0.1021",
+            "depth * 0.7456"
+          ],
+          [
+            "len * 0.1035",
+            "depth * 0.7513"
+          ],
+          [
+            "len * 0.1525",
+            "depth * 0.9788"
+          ],
+          [
+            "len * 0.1541",
+            "depth * 0.9851"
+          ],
+          [
+            "len * 0.1558",
+            "depth * 0.9905"
+          ],
+          [
+            "len * 0.1575",
+            "depth * 0.9946"
+          ],
+          [
+            "len * 0.1595",
+            "depth * 0.9976"
+          ],
+          [
+            "len * 0.1615",
+            "depth * 0.9994"
+          ],
+          [
+            "len * 0.1636",
+            "depth"
+          ],
+          [
+            "len * 0.8364",
+            "depth"
+          ],
+          [
+            "len * 0.8385",
+            "depth * 0.9994"
+          ],
+          [
+            "len * 0.8405",
+            "depth * 0.9976"
+          ],
+          [
+            "len * 0.8425",
+            "depth * 0.9946"
+          ],
+          [
+            "len * 0.8442",
+            "depth * 0.9905"
+          ],
+          [
+            "len * 0.8459",
+            "depth * 0.9851"
+          ],
+          [
+            "len * 0.8475",
+            "depth * 0.9788"
+          ],
+          [
+            "len * 0.8965",
+            "depth * 0.7513"
+          ],
+          [
+            "len * 0.8979",
+            "depth * 0.7456"
+          ],
+          [
+            "len * 0.8991",
+            "depth * 0.7429"
+          ],
+          [
+            "len * 0.9001",
+            "depth * 0.7426"
+          ],
+          [
+            "len * 0.9009",
+            "depth * 0.7456"
+          ],
+          [
+            "len * 0.9014",
+            "depth * 0.7513"
+          ],
+          [
+            "len * 0.9018",
+            "depth * 0.7596"
+          ],
+          [
+            "len * 0.9045",
+            "depth * 0.8715"
+          ],
+          [
+            "len * 0.9062",
+            "depth * 0.9108"
+          ],
+          [
+            "len * 0.9094",
+            "depth * 0.9427"
+          ],
+          [
+            "len * 0.9139",
+            "depth * 0.9678"
+          ],
+          [
+            "len * 0.9199",
+            "depth * 0.9857"
+          ],
+          [
+            "len * 0.9273",
+            "depth * 0.9964"
+          ],
+          [
+            "len * 0.9361",
+            "depth"
+          ],
+          [
+            "len * 0.9560",
+            "depth"
+          ],
+          [
+            "len * 0.9694",
+            "depth * 0.9943"
+          ],
+          [
+            "len * 0.9804",
+            "depth * 0.9776"
+          ],
+          [
+            "len * 0.9890",
+            "depth * 0.9499"
+          ],
+          [
+            "len * 0.9951",
+            "depth * 0.9111"
+          ],
+          [
+            "len * 0.9988",
+            "depth * 0.8610"
+          ],
+          [
+            "len",
+            "depth * 0.7999"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "holes": [
+        {
+          "shape": "rect",
+          "x": "len / 2",
+          "y": "depth * 0.2849",
+          "w": "len * 0.6",
+          "h": "depth * 0.4802",
+          "r": 3
+        }
+      ]
+    },
+    {
+      "id": "gable-l",
+      "label": "Top Side Flap",
+      "kind": "dust",
+      "parent": "left",
+      "edge": "top",
+      "depth": "side",
+      "layer": 1,
+      "openFold": 40,
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "len * 0.1814",
+            "depth * 0.8248"
+          ],
+          [
+            "len * 0.1955",
+            "depth * 0.8784"
+          ],
+          [
+            "len * 0.2117",
+            "depth * 0.9222"
+          ],
+          [
+            "len * 0.2303",
+            "depth * 0.9562"
+          ],
+          [
+            "len * 0.2513",
+            "depth * 0.9806"
+          ],
+          [
+            "len * 0.2745",
+            "depth * 0.9951"
+          ],
+          [
+            "len * 0.3000",
+            "depth"
+          ],
+          [
+            "len * 0.7000",
+            "depth"
+          ],
+          [
+            "len * 0.7255",
+            "depth * 0.9951"
+          ],
+          [
+            "len * 0.7487",
+            "depth * 0.9806"
+          ],
+          [
+            "len * 0.7697",
+            "depth * 0.9562"
+          ],
+          [
+            "len * 0.7883",
+            "depth * 0.9222"
+          ],
+          [
+            "len * 0.8045",
+            "depth * 0.8784"
+          ],
+          [
+            "len * 0.8186",
+            "depth * 0.8248"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "holes": [
+        {
+          "shape": "rect",
+          "x": "len / 2",
+          "y": "depth * 0.5126",
+          "w": 0.8,
+          "h": "depth * 0.5748"
+        }
+      ]
+    },
+    {
+      "id": "gable-r",
+      "label": "Top Side Flap",
+      "kind": "dust",
+      "parent": "right",
+      "edge": "top",
+      "depth": "side",
+      "layer": 1,
+      "openFold": 40,
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "len * 0.1814",
+            "depth * 0.8248"
+          ],
+          [
+            "len * 0.1955",
+            "depth * 0.8784"
+          ],
+          [
+            "len * 0.2117",
+            "depth * 0.9222"
+          ],
+          [
+            "len * 0.2303",
+            "depth * 0.9562"
+          ],
+          [
+            "len * 0.2513",
+            "depth * 0.9806"
+          ],
+          [
+            "len * 0.2745",
+            "depth * 0.9951"
+          ],
+          [
+            "len * 0.3000",
+            "depth"
+          ],
+          [
+            "len * 0.7000",
+            "depth"
+          ],
+          [
+            "len * 0.7255",
+            "depth * 0.9951"
+          ],
+          [
+            "len * 0.7487",
+            "depth * 0.9806"
+          ],
+          [
+            "len * 0.7697",
+            "depth * 0.9562"
+          ],
+          [
+            "len * 0.7883",
+            "depth * 0.9222"
+          ],
+          [
+            "len * 0.8045",
+            "depth * 0.8784"
+          ],
+          [
+            "len * 0.8186",
+            "depth * 0.8248"
+          ],
+          [
+            "len",
+            0
+          ]
+        ]
+      },
+      "holes": [
+        {
+          "shape": "rect",
+          "x": "len / 2",
+          "y": "depth * 0.5126",
+          "w": 0.8,
+          "h": "depth * 0.5748"
+        }
+      ]
+    },
+    {
+      "id": "bottom-dust-l",
+      "label": "Left Base Flap",
+      "kind": "flap",
+      "parent": "left",
+      "edge": "bottom",
+      "depth": "top",
+      "layer": 0.4,
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "len",
+            0
+          ],
+          [
+            "len * 0.5000",
+            "depth"
+          ],
+          [
+            "len * 0.1847",
+            "depth"
+          ],
+          [
+            "len * 0.1801",
+            "depth * 0.9992"
+          ],
+          [
+            "len * 0.1761",
+            "depth * 0.9969"
+          ],
+          [
+            "len * 0.1725",
+            "depth * 0.9929"
+          ],
+          [
+            "len * 0.1695",
+            "depth * 0.9876"
+          ],
+          [
+            "len * 0.1671",
+            "depth * 0.9805"
+          ],
+          [
+            "len * 0.1653",
+            "depth * 0.9720"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bottom-dust-r",
+      "label": "Right Base Flap",
+      "kind": "flap",
+      "parent": "right",
+      "edge": "bottom",
+      "depth": "top",
+      "layer": 0.4,
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "len",
+            0
+          ],
+          [
+            "len * 0.5000",
+            "depth"
+          ],
+          [
+            "len * 0.1847",
+            "depth"
+          ],
+          [
+            "len * 0.1801",
+            "depth * 0.9992"
+          ],
+          [
+            "len * 0.1761",
+            "depth * 0.9969"
+          ],
+          [
+            "len * 0.1725",
+            "depth * 0.9929"
+          ],
+          [
+            "len * 0.1695",
+            "depth * 0.9876"
+          ],
+          [
+            "len * 0.1671",
+            "depth * 0.9805"
+          ],
+          [
+            "len * 0.1653",
+            "depth * 0.9720"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bottom",
+      "label": "Front Base Flap",
+      "face": "bottom",
+      "kind": "flap",
+      "parent": "front",
+      "edge": "bottom",
+      "depth": "bd",
+      "layer": 1.6,
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "len",
+            0
+          ],
+          [
+            "len - W / 2",
+            "W / 2"
+          ],
+          [
+            "len / 2",
+            "W / 2"
+          ],
+          [
+            "len / 2 - (bd - W / 2)",
+            "bd"
+          ],
+          [
+            "tp + 2.09",
+            "bd"
+          ],
+          [
+            "tp + 1.48",
+            "bd - 0.06"
+          ],
+          [
+            "tp + 0.97",
+            "bd - 0.23"
+          ],
+          [
+            "tp + 0.57",
+            "bd - 0.5"
+          ],
+          [
+            "tp + 0.27",
+            "bd - 0.89"
+          ],
+          [
+            "tp + 0.08",
+            "bd - 1.39"
+          ],
+          [
+            "tp",
+            "bd - 2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bottom-b",
+      "label": "Back Base Flap",
+      "kind": "flap",
+      "parent": "back",
+      "edge": "bottom",
+      "depth": "bd",
+      "layer": 2.2,
+      "shape": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "len",
+            0
+          ],
+          [
+            "len - W / 2",
+            "W / 2"
+          ],
+          [
+            "len / 2",
+            "W / 2"
+          ],
+          [
+            "len / 2 - (bd - W / 2)",
+            "bd"
+          ],
+          [
+            "tp + 2.09",
+            "bd"
+          ],
+          [
+            "tp + 1.48",
+            "bd - 0.06"
+          ],
+          [
+            "tp + 0.97",
+            "bd - 0.23"
+          ],
+          [
+            "tp + 0.57",
+            "bd - 0.5"
+          ],
+          [
+            "tp + 0.27",
+            "bd - 0.89"
+          ],
+          [
+            "tp + 0.08",
+            "bd - 1.39"
+          ],
+          [
+            "tp",
+            "bd - 2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "wing-f",
+      "label": "Glue Wing",
+      "kind": "glue",
+      "parent": "front",
+      "edge": "bottom",
+      "depth": "bd",
+      "layer": 1,
+      "shape": {
+        "points": [
+          [
+            "len",
+            0
+          ],
+          [
+            "len - W / 2",
+            "W / 2"
+          ],
+          [
+            "len - W + bd",
+            "bd"
+          ],
+          [
+            "len - 4",
+            "bd"
+          ],
+          [
+            "len - 3.08",
+            "bd - 0.09"
+          ],
+          [
+            "len - 2.33",
+            "bd - 0.34"
+          ],
+          [
+            "len - 1.74",
+            "bd - 0.75"
+          ],
+          [
+            "len - 1.32",
+            "bd - 1.34"
+          ],
+          [
+            "len - 1.06",
+            "bd - 2.09"
+          ],
+          [
+            "len - 0.96",
+            "bd - 3"
+          ]
+        ]
+      },
+      "joins": [
+        {
+          "panel": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "wing-b",
+      "label": "Glue Wing",
+      "kind": "glue",
+      "parent": "back",
+      "edge": "bottom",
+      "depth": "bd",
+      "layer": 1,
+      "shape": {
+        "points": [
+          [
+            "len",
+            0
+          ],
+          [
+            "len - W / 2",
+            "W / 2"
+          ],
+          [
+            "len - W + bd",
+            "bd"
+          ],
+          [
+            "len - 4",
+            "bd"
+          ],
+          [
+            "len - 3.08",
+            "bd - 0.09"
+          ],
+          [
+            "len - 2.33",
+            "bd - 0.34"
+          ],
+          [
+            "len - 1.74",
+            "bd - 0.75"
+          ],
+          [
+            "len - 1.32",
+            "bd - 1.34"
+          ],
+          [
+            "len - 1.06",
+            "bd - 2.09"
+          ],
+          [
+            "len - 0.96",
+            "bd - 3"
+          ]
+        ]
+      },
+      "joins": [
+        {
+          "panel": "bottom-b"
+        }
+      ]
+    }
+  ],
+  "standardSizes": [
+    {
+      "id": "gable-s",
+      "label": "Small – 5 × 3 × 4 in",
+      "dims": {
+        "L": 127,
+        "W": 76.2,
+        "H": 101.6
+      }
+    },
+    {
+      "id": "gable-bakery",
+      "label": "Bakery – 6 × 4 × 5 in",
+      "dims": {
+        "L": 152.4,
+        "W": 101.6,
+        "H": 127
+      }
+    },
+    {
+      "id": "gable-gift",
+      "label": "Gift – 8 × 4 × 6 in",
+      "dims": {
+        "L": 203.2,
+        "W": 101.6,
+        "H": 152.4
+      }
+    },
+    {
+      "id": "gable-l",
+      "label": "Large – 10 × 5 × 8 in",
+      "dims": {
+        "L": 254,
+        "W": 127,
+        "H": 203.2
+      }
+    }
+  ]
+}
