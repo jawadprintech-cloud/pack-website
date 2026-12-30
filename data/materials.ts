@@ -41,9 +41,9 @@ export const materialGroups: MaterialGroup[] = [
     title: "Flute Grades",
     intro: "Flutes are the wavy layers inside corrugated board. Thicker flutes cushion more; thinner flutes print better.",
     items: [
-      m("A-Flute", "/images/a-flute.webp", "1/4 inch thick, best for stacking, greatest cushioning for fragile products.", '1/4"'),
+      m("A-Flute", "/images/a-flute.webp", "3/16 inch thick, best for stacking, greatest cushioning for fragile products.", '3/16"'),
       m("B Flute", "/images/bflute.webp", "1/8 inch thick, flat surface for higher-quality printing and die cutting.", '1/8"'),
-      m("C Flute", "/images/c-flute.webp", "3/16 inch thick, perfect for shipping, excellent for die-cutting & high printing.", '3/16"'),
+      m("C Flute", "/images/c-flute.webp", "5/32 inch thick, perfect for shipping, excellent for die-cutting & high printing.", '5/32"'),
       m("E Flute", "/images/e-flute.webp", "1/16 inch thick, a strong alternative for paperboard folding cartons.", '1/16"'),
       m("F Flutes", "/images/f-flutes.webp", "1/32 thick, ideal for specialty packaging & point-of-purchase displays.", '1/32"'),
       m("Single Face", "/images/single-face.webp", "One piece of fiberboard glued to one flat sheet of liner board."),

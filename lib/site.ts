@@ -47,7 +47,7 @@ export const STATIC_PAGES: { path: string; title: string; priority: number; upda
   { path: "/shop/", title: "Shop", priority: 0.8 },
   { path: "/box-by-style/", title: "Box by Style", priority: 0.8 },
   { path: "/industries/", title: "Industries", priority: 0.8 },
-  { path: "/materials/", title: "Materials", priority: 0.7 },
+  { path: "/materials/", title: "Materials", priority: 0.7, updated: "2026-12-30" },
   { path: "/about-us/", title: "About Us", priority: 0.7 },
   { path: "/how-to-order/", title: "How to Order", priority: 0.7 },
   { path: "/sample-kits/", title: "Sample Kits", priority: 0.7 },

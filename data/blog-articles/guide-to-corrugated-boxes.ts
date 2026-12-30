@@ -30,9 +30,9 @@ const article: Article = [
   { p: "Flutes in a corrugated box will appear as the wavy lines sandwiched between two flat layers of linerboard. These flutes are the ones that differentiate corrugated boxes from cardboard, as they make the boxes sturdier to fight against crushing or damage during transit. There are five different flutes, each with its unique characteristics and features." },
   { p: "Let’s break it down!" },
   { ul: [
-    "**A-Flute** (33 flutes per linear foot) is the thickest corrugated flute at ¼ inch thick. Its thickness offers lots of protection and makes it a good option for fragile items.",
+    "**A-Flute** (33 flutes per linear foot) is the thickest corrugated flute at 3/16 inch thick. Its thickness offers lots of protection and makes it a good option for fragile items.",
     "**B-Flute** (47 flutes per linear foot) is ⅛ inch thick. It’s deceptively strong and widespread for die-cut corrugated box designs.",
-    "**C-Flute** (39 flutes per linear foot) is 3/16 inch thick. This is the one you’re probably the most familiar with, since it’s the best option for shipping boxes.",
+    "**C-Flute** (39 flutes per linear foot) is 5/32 inch thick. This is the one you’re probably the most familiar with, since it’s the best option for shipping boxes.",
     "**E-Flute** (90 flutes per linear foot) is only 1/16” thick. It’s sometimes used as an alternative to paperboard for folding carton boxes.",
     "**F-Flute** (125 flutes per linear foot) is 1/32” thick and is among the thinnest of the flute grades, which also offer a smooth surface for printing.",
   ] },
