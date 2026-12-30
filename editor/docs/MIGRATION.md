@@ -31,9 +31,14 @@ Designs that exist only in a visitor's browser are handed over on the first visi
 - [x] Screenshots at desktop, laptop, tablet and phone size: 0.000% of pixels differ
 - [x] Accessibility check gives the same result as before
 
+## Live since 2026-12-30
+
+- [x] Database and Blob store connected to the website's Vercel project
+- [x] On packlegacy.com: catalog, upload, save, private link, tablet and phone sizes, 235 sitemap pages
+- [x] 301 redirects from editor.packlegacy.com, and hand-over of a design saved in the browser
+
 ## Still to do
 
-- [ ] Set the three `EDITOR_…` variables on the website's Vercel project (Production)
-- [ ] Go live, then check catalog, an existing design, an upload and the admin on packlegacy.com
-- [ ] Turn on the 301 redirects on editor.packlegacy.com (`scripts/build-vercel-redirect.mjs` in the old project)
+- [ ] Set `EDITOR_ADMIN_PASSWORD` on the website's Vercel project (Production), redeploy and sign in at `/design-packaging-online/admin/`
+- [ ] Then set `ADMIN_MOVED` to true in the old project's `scripts/build-vercel-redirect.mjs` and deploy it, so its `/admin` redirects too
 - [ ] Keep the old project: it still answers `/storage-handoff.html`, `/api` and `/assets`
