@@ -53,7 +53,7 @@ const CSP_HEADERS = [
 ];
 // These answer with their own, stricter Content-Security-Policy (lib/packlegacy-mcp/web-routes.ts and the dashboard's
 // file downloads in lib/admin/enquiries.ts, and the design editor's API). A header set here would replace it, so CSP_HEADERS skip them.
-const OWN_CSP = ["admin/api", "design-packaging-online/api", "tools/box-and-insert-planner", "tools/box-size-planner", "tools/packaging-artwork-checker"];
+const OWN_CSP = ["storage-handoff\\.html", "admin/api", "design-packaging-online/api", "tools/box-and-insert-planner", "tools/box-size-planner", "tools/packaging-artwork-checker"];
 const SECURITY_HEADERS = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -63,6 +63,15 @@ const SECURITY_HEADERS = [
   // (browsers remember it, so it is hard to undo).
   { key: "Strict-Transport-Security", value: "max-age=63072000" },
 ];
+
+// The design editor's old address, editor.packlegacy.com, is a second domain of this site. Everything on it redirects (301)
+// to /design-packaging-online/ except /storage-handoff.html, which hands over designs saved in visitors' browsers there
+// (editor/src/lib/handoff.ts) and may therefore be framed by packlegacy.com.
+const OLD_EDITOR = [{ type: "host", value: "editor.packlegacy.com" }];
+const oldEditorRedirects = [
+  { source: "/", destination: "/design-packaging-online/" },
+  { source: "/:path((?!storage-handoff\\.html$).+)", destination: "/design-packaging-online/:path" },
+].map((r) => ({ source: r.source, has: OLD_EDITOR, destination: `https://packlegacy.com${r.destination}`, statusCode: 301 }));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -88,6 +97,7 @@ const nextConfig = {
   // not here: a host redirect here loops forever if Vercel's domain settings redirect the other way.
   async redirects() {
     return [
+      ...oldEditorRedirects,
       ...saved,
       // Packaging Inserts is a category page now; its packlegacy.com address was under /product/.
       { source: "/product/packaging-inserts/", destination: "/packaging-inserts/", permanent: true },
@@ -114,6 +124,7 @@ const nextConfig = {
     return [
       { source: "/:path*", headers: [...SECURITY_HEADERS, ...noindex] },
       { source: `/:path((?!(?:${OWN_CSP.join("|")})(?:/|$)).*)`, headers: CSP_HEADERS },
+      { source: "/storage-handoff.html", headers: [{ key: "Content-Security-Policy", value: "default-src 'none'; script-src 'unsafe-inline'; frame-ancestors https://packlegacy.com" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       // Dieline templates (lib/dielines.ts): shown in the browser by default, saved to the device when the link ends
       // with ?download=1 (the popup's Download PDF button). The saved name is the file's own name, or the one the link gives.
       { source: "/pages/dielines/:path*", headers: [{ key: "Content-Type", value: "application/pdf" }, { key: "Content-Disposition", value: "inline" }] },

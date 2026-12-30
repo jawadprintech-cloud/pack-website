@@ -37,8 +37,10 @@ Designs that exist only in a visitor's browser are handed over on the first visi
 - [x] On packlegacy.com: catalog, upload, save, private link, tablet and phone sizes, 235 sitemap pages
 - [x] 301 redirects from editor.packlegacy.com, and hand-over of a design saved in the browser
 
-## Still to do
+- [x] Admin sign-in at `/design-packaging-online/admin/`
 
-- [ ] Set `EDITOR_ADMIN_PASSWORD` on the website's Vercel project (Production), redeploy and sign in at `/design-packaging-online/admin/`
-- [ ] Then set `ADMIN_MOVED` to true in the old project's `scripts/build-vercel-redirect.mjs` and deploy it, so its `/admin` redirects too
-- [ ] Keep the old project: it still answers `/storage-handoff.html`, `/api` and `/assets`
+## The old address
+
+The separate Vercel project was removed on 2026-12-30. editor.packlegacy.com is now a second domain of the website's project:
+`next.config.mjs` redirects it (301), including `/admin` and file links, and `public/storage-handoff.html` hands over designs saved in
+visitors' browsers. Keep the domain connected, and keep the Neon database and the Blob store.

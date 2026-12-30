@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8" /><meta name="robots" content="noindex, nofollow" /><title>Pack Legacy</title></head>
+<body>
+<script>
+  // Opened in a hidden frame by https://packlegacy.com/design-packaging-online/ (editor/src/lib/handoff.ts in the website):
+  // sends the designs saved in this browser at the editor's old address. Only that site can receive them.
+  (function () {
+    if (parent === window) return location.replace("https://packlegacy.com/design-packaging-online/");
+    var items = {};
+    try {
+      ["bb-draft-v1", "bb-layout", "bb-right-width", "bb-3d-photos", "bb-3d-bg", "bb-quote-contact"].forEach(function (k) {
+        var v = localStorage.getItem(k);
+        if (v !== null) items[k] = v;
+      });
+    } catch (e) {}
+    parent.postMessage({ type: "bb-handoff", items: items }, "https://packlegacy.com");
+  })();
+</script>
+</body>
+</html>
