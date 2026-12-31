@@ -135,6 +135,7 @@ const PRODUCT_DIELINE: Record<string, Assignment> = {
   "mylar-bags-with-window": "mylarBagWindow",
   "coffee-packaging-bags": "coffeeBag",
   // Gift
+  "pyramid-boxes": null, // no pyramid template yet
   "die-cut-boxes": "mailer",
   "custom-blind-boxes": "blindBox", // owner's PDF (2026-12-16)
   // Apparel

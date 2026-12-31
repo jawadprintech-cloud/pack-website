@@ -80,7 +80,7 @@ export const shopCategories: ShopCategory[] = [
     id: "gift", tab: "Gift", title: "Gift Boxes", page: "/gift-boxes/",
     cards: [
       ["Ornament Boxes", "ornament-boxes"], ["Holographic Boxes", "holographic-boxes"], ["Foiling Boxes", "foiling-boxes"], ["Die Cut Boxes", "die-cut-boxes"],
-      ["Blind Boxes", "custom-blind-boxes"], ["PR Boxes", "pr-boxes"], ["Invitation Boxes", "invitation-boxes"],
+      ["Blind Boxes", "custom-blind-boxes"], ["PR Boxes", "pr-boxes"], ["Invitation Boxes", "invitation-boxes"], ["Pyramid Boxes", "pyramid-boxes"],
     ],
   },
   {

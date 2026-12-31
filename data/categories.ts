@@ -702,7 +702,7 @@ export const categories: Record<string, CategoryData> = {
       { p: "Give us a call now to start designing custom gift boxes that make every gift more special!" },
     ],
     slug: "gift-boxes",
-    updated: "2026-12-22",
+    updated: "2026-12-31",
     name: "Gift Boxes",
     metaTitle: "Custom Gift Boxes | Wholesale and No Minimums | Pack Legacy",
     metaDescription: "Custom printed gift boxes for corporate gifts, weddings, holidays and launches. Premium finishes, no minimum order and free shipping.",
@@ -715,7 +715,7 @@ export const categories: Record<string, CategoryData> = {
       "Gift boxes are designed to package presents, promotional items, and luxury gifts while providing an attractive presentation. These boxes are made from quality materials, including rigid board, cardstock, Kraft paper, and corrugated cardboard, and come in various styles, such as magnetic closure, two-piece, and drawer boxes. At Pack Legacy, we offer custom gift boxes with no minimums, plus free shipping and design support.",
     gridTitle: "Discover Our Unique Gift Packaging Styles",
     gridIntro: "Browse our unique gift packaging choices curated by our experts and choose the perfect design to make every gift special!",
-    products: ["ornament-boxes", "holographic-boxes", "foiling-boxes", "die-cut-boxes", "custom-blind-boxes", "pr-boxes", "invitation-boxes", "christmas-boxes"],
+    products: ["ornament-boxes", "holographic-boxes", "foiling-boxes", "die-cut-boxes", "custom-blind-boxes", "pr-boxes", "invitation-boxes", "christmas-boxes", "pyramid-boxes"],
     whyTitle: "Why Choose Pack Legacy For Gift Boxes?",
     whyIntro: "Partnering with us for wholesale gift boxes gives you high-quality boxes at affordable prices, plus:",
     contentTitle: "Think Big: Stylish Gift Boxes That Look High-End",
@@ -740,7 +740,8 @@ export const categories: Record<string, CategoryData> = {
       "custom-blind-boxes": "Customized boxes designed exclusively to reveal the surprises with excitement",
       "pr-boxes": "Send promotional and sample products in custom PR boxes to impress social media influencers.",
       "invitation-boxes": "Elegant and stylish boxes designed to present and protect invitations for memorable events.",
-      "christmas-boxes": "Spread holiday cheer with custom Christmas boxes made to match your brand."
+      "christmas-boxes": "Spread holiday cheer with custom Christmas boxes made to match your brand.",
+      "pyramid-boxes": "Pointed tops and sloping sides give chocolates, party favors, and small gifts a distinctive look."
     },
   },
 
