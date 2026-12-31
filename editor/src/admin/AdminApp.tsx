@@ -119,10 +119,44 @@ function Login({ onDone }: { onDone: () => void }) {
 }
 
 // ------------------------------------------------------------------ quotes
+type QuoteRef = { id: string; reference: string; customer: { name: string } };
+/** Moving to the trash, restoring and deleting forever, for the list and the quote page. Each returns true when it worked. */
+function useQuoteTrash(onError: (e: unknown) => void) {
+  const [busy, setBusy] = useState(false);
+  const run = async (action: () => Promise<unknown>) => {
+    setBusy(true);
+    try {
+      await action();
+      return true;
+    } catch (e) {
+      onError(e);
+      alert((e as Error).message);
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  };
+  return {
+    busy,
+    trash: (q: QuoteRef) => run(() => adminApi.updateQuote(q.id, { trashed: true })),
+    restore: (q: QuoteRef) => run(() => adminApi.updateQuote(q.id, { trashed: false })),
+    erase: async (q: QuoteRef) =>
+      confirm(`Delete quote ${q.reference} from ${q.customer.name} forever? This cannot be undone.`) && run(() => adminApi.deleteQuote(q.id)),
+    empty: async (n: number) =>
+      confirm(`Delete ${n === 1 ? "the quote" : `all ${n} quotes`} in the trash forever? This cannot be undone.`) && run(() => adminApi.emptyQuoteTrash()),
+  };
+}
+
 function QuoteList({ onError }: { onError: (e: unknown) => void }) {
   const [quotes, setQuotes] = useState<AdminQuoteSummary[] | null>(null);
   const [filter, setFilter] = useState("active");
   const [q, setQ] = useState("");
+  const [inTrash, setInTrash] = useState(false);
+  const [version, setVersion] = useState(0);
+  const actions = useQuoteTrash(onError);
+  const act = async (action: Promise<boolean>) => {
+    if (await action) setVersion((v) => v + 1); // reads the list again
+  };
   useEffect(() => {
     let open = true;
     let busy = false;
@@ -141,11 +175,13 @@ function QuoteList({ onError }: { onError: (e: unknown) => void }) {
       clearInterval(timer);
       document.removeEventListener("visibilitychange", check);
     };
-  }, [onError]);
+  }, [onError, version]);
   if (!quotes) return <span className="spinner" />;
+  const trashed = quotes.filter((x) => x.trashed).length;
   const shown = quotes.filter(
     (x) =>
-      (filter === "all" || (filter === "active" ? !["archived", "lost"].includes(x.status) : x.status === filter)) &&
+      x.trashed === inTrash &&
+      (inTrash || filter === "all" || (filter === "active" ? !["archived", "lost"].includes(x.status) : x.status === filter)) &&
       `${x.reference} ${x.customer.name} ${x.customer.email} ${x.customer.company} ${x.styleName}`.toLowerCase().includes(q.toLowerCase()),
   );
   return (
@@ -154,6 +190,9 @@ function QuoteList({ onError }: { onError: (e: unknown) => void }) {
         <h1>Quote requests</h1>
         <div className="row">
           <input className="input" placeholder="Search…" value={q} onChange={(e) => setQ(e.target.value)} />
+          {inTrash ? (
+            <button className="btn danger" disabled={actions.busy || !trashed} onClick={() => act(actions.empty(trashed))}>Empty trash</button>
+          ) : (
           <select className="input" value={filter} onChange={(e) => setFilter(e.target.value)}>
             <option value="active">Active</option>
             <option value="all">All</option>
@@ -163,11 +202,18 @@ function QuoteList({ onError }: { onError: (e: unknown) => void }) {
               </option>
             ))}
           </select>
+          )}
         </div>
       </div>
+      <div className="quote-tabs">
+        <button className="btn" aria-pressed={!inTrash} onClick={() => (setInTrash(false), setQ(""))}>Quotes</button>
+        <button className="btn" aria-pressed={inTrash} onClick={() => (setInTrash(true), setQ(""))}>Trash{trashed > 0 && ` (${trashed})`}</button>
+      </div>
+      {inTrash && <p className="muted">Quotes stay here until you restore them or delete them forever.</p>}
       {!shown.length ? (
-        <p className="muted">No quote requests yet.</p>
+        <p className="muted">{q ? "No quotes match your search." : inTrash ? "The trash is empty." : "No quote requests yet."}</p>
       ) : (
+        <div className="table-scroll">
         <table className="table">
           <thead>
             <tr>
@@ -178,6 +224,7 @@ function QuoteList({ onError }: { onError: (e: unknown) => void }) {
               <th>Qty</th>
               <th>Received</th>
               <th>Status</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -196,10 +243,23 @@ function QuoteList({ onError }: { onError: (e: unknown) => void }) {
                 <td>{x.quantity.toLocaleString()}</td>
                 <td>{new Date(x.createdAt).toLocaleString()}</td>
                 <td><span className={`status s-${x.status}`}>{x.status}</span></td>
+                <td onClick={(e) => e.stopPropagation()}>
+                  <div className="row">
+                    {x.trashed ? (
+                      <>
+                        <button className="btn small" disabled={actions.busy} onClick={() => act(actions.restore(x))} aria-label={`Restore quote ${x.reference}`}>Restore</button>
+                        <button className="btn small danger" disabled={actions.busy} onClick={() => act(actions.erase(x))} aria-label={`Delete quote ${x.reference} forever`}>Delete forever</button>
+                      </>
+                    ) : (
+                      <button className="btn small" disabled={actions.busy} onClick={() => act(actions.trash(x))} aria-label={`Move quote ${x.reference} to trash`}>Trash</button>
+                    )}
+                  </div>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </div>
   );
@@ -209,6 +269,11 @@ function QuoteDetail({ id, onError }: { id: string; onError: (e: unknown) => voi
   const [q, setQ] = useState<AdminQuote | null>(null);
   const [notes, setNotes] = useState("");
   const [saved, setSaved] = useState(false);
+  const actions = useQuoteTrash(onError);
+  const back = () => (history.replaceState(null, "", location.pathname), dispatchEvent(new HashChangeEvent("hashchange")));
+  const leave = async (action: Promise<boolean>) => {
+    if (await action) back();
+  };
   useEffect(() => {
     adminApi
       .quote(id)
@@ -236,7 +301,7 @@ function QuoteDetail({ id, onError }: { id: string; onError: (e: unknown) => voi
   );
   return (
     <div>
-      <a className="btn link" href="#" onClick={(e) => (e.preventDefault(), history.replaceState(null, "", location.pathname), dispatchEvent(new HashChangeEvent("hashchange")))}>
+      <a className="btn link" href="#" onClick={(e) => (e.preventDefault(), back())}>
         ← All quotes
       </a>
       <div className="admin-title">
@@ -252,8 +317,17 @@ function QuoteDetail({ id, onError }: { id: string; onError: (e: unknown) => voi
             ))}
           </select>
           <a className="btn" href={`${import.meta.env.BASE_URL}?quote=${q.id}`} target="_blank" rel="noreferrer">Open in builder ↗</a>
+          {q.trashedAt ? (
+            <>
+              <button className="btn" disabled={actions.busy} onClick={() => leave(actions.restore(q))}>Restore</button>
+              <button className="btn danger" disabled={actions.busy} onClick={() => leave(actions.erase(q))}>Delete forever</button>
+            </>
+          ) : (
+            <button className="btn danger" disabled={actions.busy} onClick={() => leave(actions.trash(q))}>Move to trash</button>
+          )}
         </div>
       </div>
+      {q.trashedAt && <p className="error-note">This quote is in the trash.</p>}
       <div className="mockups">
         {q.files.mockups.map((m) => (
           <a key={m} href={assetUrl(m)} target="_blank" rel="noreferrer">

@@ -51,6 +51,8 @@ export interface QuoteRecord {
   updatedAt: string;
   status: (typeof QUOTE_STATUSES)[number];
   internalNotes: string;
+  /** Set while the quote is in the admin's trash. */
+  trashedAt?: string;
   projectId?: string;
   customer: QuoteInput["customer"];
   requirements: QuoteInput["requirements"];
@@ -524,6 +526,7 @@ export async function createApp(opts: AppOptions) {
         styleName: q.summary.styleName,
         dims: q.summary.dims,
         mockup: q.files.mockups[0],
+        trashed: !!q.trashedAt,
       });
     }
     out.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -541,15 +544,41 @@ export async function createApp(opts: AppOptions) {
     requireAdmin(req);
     const q = await store.readJson<QuoteRecord>(`quotes/${id}.json`);
     if (!q) throw new HttpError(404, "Quote not found.");
-    const body = (await readJsonBody(req, 100_000)) as { status?: string; internalNotes?: string };
+    const body = (await readJsonBody(req, 100_000)) as { status?: string; internalNotes?: string; trashed?: boolean };
+    if (body.trashed !== undefined && typeof body.trashed !== "boolean") throw new HttpError(400, "Invalid trash setting.");
     if (body.status !== undefined) {
       if (!QUOTE_STATUSES.includes(body.status as QuoteRecord["status"])) throw new HttpError(400, "Invalid status.");
       q.status = body.status as QuoteRecord["status"];
     }
     if (body.internalNotes !== undefined) q.internalNotes = String(body.internalNotes).slice(0, 10000);
+    if (body.trashed === true) q.trashedAt ??= new Date().toISOString();
+    if (body.trashed === false) delete q.trashedAt;
     q.updatedAt = new Date().toISOString();
     await store.writeJson(`quotes/${id}.json`, q);
     send(res, 200, q);
+  });
+
+  // Deleting is final, so it only works on quotes that are in the trash. The files stay: saved designs can use them too.
+  route("DELETE", "/api/admin/quotes/:id", async (req, res, [id]) => {
+    requireAdmin(req);
+    const q = await store.readJson<QuoteRecord>(`quotes/${id}.json`);
+    if (!q) throw new HttpError(404, "Quote not found.");
+    if (!q.trashedAt) throw new HttpError(409, "Move this quote to the trash first.");
+    await store.remove(`quotes/${id}.json`);
+    send(res, 200, { ok: true });
+  });
+
+  /** Empties the trash. */
+  route("DELETE", "/api/admin/quotes", async (req, res) => {
+    requireAdmin(req);
+    let deleted = 0;
+    for (const f of await store.list("quotes")) {
+      const q = await store.readJson<QuoteRecord>(`quotes/${f}`);
+      if (!q?.trashedAt) continue;
+      await store.remove(`quotes/${f}`);
+      deleted++;
+    }
+    send(res, 200, { deleted });
   });
 
   route("GET", "/api/admin/catalog", async (req, res) => {

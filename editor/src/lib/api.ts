@@ -121,8 +121,10 @@ export const adminApi = {
   login: (password: string) => request<{ token: string }>(`${API}/admin/login/`, json("POST", { password })),
   quotes: () => adminRequest<{ quotes: AdminQuoteSummary[] }>(`${API}/admin/quotes/`),
   quote: (id: string) => adminRequest<AdminQuote>(`${API}/admin/quotes/${id}/`),
-  updateQuote: (id: string, patch: { status?: string; internalNotes?: string }) =>
+  updateQuote: (id: string, patch: { status?: string; internalNotes?: string; trashed?: boolean }) =>
     adminRequest<AdminQuote>(`${API}/admin/quotes/${id}/`, json("PATCH", patch)),
+  deleteQuote: (id: string) => adminRequest<{ ok: true }>(`${API}/admin/quotes/${id}/`, { method: "DELETE" }),
+  emptyQuoteTrash: () => adminRequest<{ deleted: number }>(`${API}/admin/quotes/`, { method: "DELETE" }),
   catalog: () =>
     adminRequest<{ catalog: ResolvedCatalog; customTemplateIds: string[]; builtinTemplateIds: string[] }>(`${API}/admin/catalog/`),
   saveCatalog: (catalog: unknown) => adminRequest<{ ok: true }>(`${API}/admin/catalog/`, json("PUT", { catalog })),
@@ -140,6 +142,7 @@ export interface AdminQuoteSummary {
   styleName: string;
   dims: string;
   mockup: string;
+  trashed: boolean;
 }
 
 export interface AdminQuote {
@@ -149,6 +152,7 @@ export interface AdminQuote {
   updatedAt: string;
   status: string;
   internalNotes: string;
+  trashedAt?: string;
   projectId?: string;
   customer: { name: string; email: string; phone: string; company: string; country: string; address: string };
   requirements: {

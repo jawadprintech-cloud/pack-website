@@ -252,6 +252,30 @@ describe("API", () => {
     const patched = await (await fetch(`${base}/api/admin/quotes/${id}`, json("PATCH", { status: "quoted", internalNotes: "£1.20/unit" }, auth))).json();
     expect(patched.status).toBe("quoted");
     expect((await fetch(`${base}/api/admin/quotes/${id}`, json("PATCH", { status: "bogus" }, auth))).status).toBe(400);
+
+    // Trash: a quote can only be deleted from the trash, and restoring keeps its status and notes.
+    const quoteUrl = `${base}/api/admin/quotes/${id}`;
+    const inList = async () => (await (await fetch(`${base}/api/admin/quotes`, { headers: auth })).json()).quotes.find((x: { id: string }) => x.id === id);
+    const del = (url: string, headers: Record<string, string> = auth) => fetch(url, { method: "DELETE", headers });
+    expect((await inList()).trashed).toBe(false);
+    expect((await del(quoteUrl, {})).status).toBe(401);
+    expect((await del(`${base}/api/admin/quotes`, {})).status).toBe(401);
+    expect((await del(quoteUrl)).status).toBe(409);
+    expect(await (await del(`${base}/api/admin/quotes`)).json()).toEqual({ deleted: 0 });
+    expect((await fetch(quoteUrl, json("PATCH", { trashed: "yes" }, auth))).status).toBe(400);
+    expect((await (await fetch(quoteUrl, json("PATCH", { trashed: true }, auth))).json()).trashedAt).toBeTruthy();
+    expect((await inList()).trashed).toBe(true);
+    const restored = await (await fetch(quoteUrl, json("PATCH", { trashed: false }, auth))).json();
+    expect(restored).toMatchObject({ status: "quoted", internalNotes: "£1.20/unit" });
+    expect(restored.trashedAt).toBeUndefined();
+    await fetch(quoteUrl, json("PATCH", { trashed: true }, auth));
+    expect((await del(quoteUrl)).status).toBe(200);
+    expect(await inList()).toBeUndefined();
+    expect((await fetch(quoteUrl, { headers: auth })).status).toBe(404);
+    const again = await (await fetch(`${base}/api/quotes`, json("POST", quote))).json();
+    await fetch(`${base}/api/admin/quotes/${again.id}`, json("PATCH", { trashed: true }, auth));
+    expect(await (await del(`${base}/api/admin/quotes`)).json()).toEqual({ deleted: 1 });
+
     const forged = { Authorization: `Bearer ${token.split(".")[0]}.AAAA` };
     expect((await fetch(`${base}/api/admin/quotes`, { headers: forged })).status).toBe(401);
   });
