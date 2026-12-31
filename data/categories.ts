@@ -978,7 +978,7 @@ export const categories: Record<string, CategoryData> = {
 
   "candle-boxes": {
     slug: "candle-boxes",
-    updated: "2026-11-30",
+    updated: "2026-12-31",
     name: "Candle Boxes",
     metaTitle: "Custom Candle Boxes | Wholesale Rates & Free Shipping | Pack Legacy",
     metaDescription: "Custom printed candle boxes for jar, taper and votive candles. Kraft, rigid and corrugated options, no minimum order and free shipping.",
@@ -995,7 +995,6 @@ export const categories: Record<string, CategoryData> = {
     gridIntro: "Pack Legacy offers a wide range of custom candle boxes. Browse below and select the one that suits your needs the most:",
     products: ["luxury-candle-boxes", "candle-window-boxes", "candle-jar-boxes", "two-piece-candle-boxes", "kraft-candle-boxes"],
     customCards: [
-      { name: "Mailer Candle Boxes", img: "/images/mailer-candle-boxes.webp" },
       { name: "Taper Candle Boxes", img: "/images/taper-candle-boxes.webp" },
       { name: "Candle Dust Covers", img: "/images/candle-dust-covers.webp" },
       { name: "Votive Candle Boxes", img: "/images/votive-candle-boxes.webp" },
