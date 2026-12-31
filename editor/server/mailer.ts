@@ -14,7 +14,7 @@ const line = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
 /** Email the quote team about a new request, with links to every production file. */
 export async function sendQuoteEmail(cfg: MailConfig, to: string, q: QuoteRecord, publicUrl?: string): Promise<void> {
   const { createTransport } = await import("nodemailer");
-  const transport = createTransport(cfg.smtpUrl);
+  const transport = createTransport({ url: cfg.smtpUrl, connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 15_000 });
   let from = cfg.from;
   if (!from) {
     try {

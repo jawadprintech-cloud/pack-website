@@ -27,6 +27,8 @@ export interface AppOptions {
   /** SMTP settings; when set, new quotes are emailed to the catalog's quote inbox. */
   mail?: MailConfig;
   publicUrl?: string;
+  /** Runs a task after the response is sent (and keeps the server alive for it). Without it, the response waits. */
+  runAfter?: (task: () => Promise<void>) => void;
   /** Vercel Blob token; when set, browsers upload files straight to Blob. */
   blobToken?: string;
   log?: (msg: string) => void;
@@ -243,11 +245,15 @@ export async function createApp(opts: AppOptions) {
 
   async function emailTeam(q: QuoteRecord, to: string) {
     if (!opts.mail || !to) return;
-    try {
-      await sendQuoteEmail(opts.mail, to, q, opts.publicUrl);
-      log(`Quote ${q.reference} emailed to ${to}`);
-    } catch (e) {
-      log(`Quote email to ${to} failed: ${(e as Error).message}`);
+    // A second try covers a short mailbox hiccup. The request itself is already saved for the admin.
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        await sendQuoteEmail(opts.mail, to, q, opts.publicUrl);
+        log(`Quote ${q.reference} emailed to ${to}`);
+        return;
+      } catch (e) {
+        log(`Quote ${q.reference} email to ${to} failed (try ${attempt} of 2): ${(e as Error).message}`);
+      }
     }
   }
 
@@ -483,8 +489,11 @@ export async function createApp(opts: AppOptions) {
     };
     await store.writeJson(`quotes/${record.id}.json`, record);
     log(`Quote ${record.reference} submitted by ${record.customer.email}`);
-    // Awaited: serverless hosts may freeze the process as soon as the response is sent.
-    await Promise.all([notify(record), emailTeam(record, cat.settings.quoteEmail)]);
+    // Saved, so the customer does not have to wait for the email. Without runAfter it is awaited, because serverless
+    // hosts may freeze the process as soon as the response is sent.
+    const tellTeam = async () => void (await Promise.all([notify(record), emailTeam(record, cat.settings.quoteEmail)]));
+    if (opts.runAfter) opts.runAfter(tellTeam);
+    else await tellTeam();
     send(res, 201, { id: record.id, reference: record.reference });
   });
 

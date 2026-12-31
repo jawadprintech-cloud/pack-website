@@ -135,7 +135,7 @@ export const DEFAULT_CATALOG: Catalog = {
     contactWhatsapp: "",
     contactUrl: "",
     contactHours: "Mon–Fri, 10am–8pm",
-    quoteEmail: "sales@dreamcustomboxes.com",
+    quoteEmail: "sales@packlegacy.com",
   },
   styles: BUILTIN_TEMPLATES.map((t, i) => ({ id: t.id, enabled: true, order: i })),
   materials: [

@@ -242,7 +242,7 @@ describe("API", () => {
     // The quote team is emailed at the default inbox, with replies going to the customer.
     for (let i = 0; i < 50 && !mails.length; i++) await new Promise((r) => setTimeout(r, 50));
     expect(mails).toHaveLength(1);
-    expect(mails[0].to.join()).toContain("sales@dreamcustomboxes.com");
+    expect(mails[0].to.join()).toContain("sales@packlegacy.com");
     const raw = mails[0].data.replace(/=\r\n/g, "");
     expect(raw).toMatch(/^Reply-To: .*jane@example\.com/m);
     expect(raw).toContain(reference);

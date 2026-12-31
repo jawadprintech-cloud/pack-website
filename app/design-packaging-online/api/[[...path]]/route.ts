@@ -5,12 +5,16 @@
 //   EDITOR_DATABASE_URL           Neon Postgres: saved designs, quote requests, catalog (table box_builder_docs)
 //   EDITOR_BLOB_READ_WRITE_TOKEN  Vercel Blob: artwork and print files. Also needed during the build.
 //   EDITOR_ADMIN_PASSWORD         sign-in for /design-packaging-online/admin/; without it the admin is off
-//   EDITOR_SMTP_URL, EDITOR_MAIL_FROM, EDITOR_QUOTE_WEBHOOK_URL   optional: tell the team about new quote requests
+//   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, QUOTE_FROM   the website's mailbox (see app/api/quote/route.ts). New quote
+//                                 requests are emailed through it to the address in the editor's admin → Settings.
+//   EDITOR_SMTP_URL, EDITOR_MAIL_FROM   optional: a different mailbox for the editor
+//   EDITOR_QUOTE_WEBHOOK_URL      optional: also post new quote requests to this address
 // On this computer, without the first two, everything is kept in .editor-data/.
 import type { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";
 import { PassThrough, Readable } from "node:stream";
 import type { ReadableStream as NodeReadableStream } from "node:stream/web";
+import { after } from "next/server";
 import { createApp } from "@/editor/server/app";
 import { BASE_PATH } from "@/editor/server/base";
 import { CloudStorage } from "@/editor/server/cloud-storage";
@@ -20,6 +24,18 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
+/** The mailbox for new quote requests: the editor's own if set, otherwise the one the website's forms use. */
+function mailConfig(env: NodeJS.ProcessEnv) {
+  if (env.EDITOR_SMTP_URL) return { smtpUrl: env.EDITOR_SMTP_URL, from: env.EDITOR_MAIL_FROM };
+  const { SMTP_HOST: host, SMTP_USER: user, SMTP_PASS: pass } = env;
+  if (!(host && user && pass)) return undefined;
+  const port = Number(env.SMTP_PORT || 465);
+  return {
+    smtpUrl: `${port === 465 ? "smtps" : "smtp"}://${encodeURIComponent(user)}:${encodeURIComponent(pass)}@${host.trim()}:${port}`,
+    from: env.EDITOR_MAIL_FROM || `"Pack Legacy Design Editor" <${env.QUOTE_FROM || user}>`,
+  };
+}
+
 async function createInstance() {
   const env = process.env;
   const databaseUrl = env.EDITOR_DATABASE_URL;
@@ -28,11 +44,14 @@ async function createInstance() {
   const cloud = databaseUrl && blobToken;
   const adminPassword = env.EDITOR_ADMIN_PASSWORD || (env.NODE_ENV === "development" ? "admin" : undefined);
   if (!adminPassword) console.warn("[design-editor] EDITOR_ADMIN_PASSWORD is not set: the editor's admin is off.");
+  const mail = mailConfig(env);
+  if (!mail) console.warn("[design-editor] No mailbox is set: quote requests are saved but not emailed.");
   return createApp({
     ...(cloud ? { storage: new CloudStorage(databaseUrl, blobToken), blobToken } : { dataDir: path.resolve(env.EDITOR_DATA_DIR || ".editor-data") }),
     adminPassword,
     webhookUrl: env.EDITOR_QUOTE_WEBHOOK_URL,
-    mail: env.EDITOR_SMTP_URL ? { smtpUrl: env.EDITOR_SMTP_URL, from: env.EDITOR_MAIL_FROM } : undefined,
+    mail,
+    runAfter: (task) => after(task),
     publicUrl: `${SITE_URL}${BASE_PATH}`,
     log: (m) => console.log(`[design-editor] ${m}`),
   });

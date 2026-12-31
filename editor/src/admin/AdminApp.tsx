@@ -8,6 +8,8 @@ import { describePaint } from "../../shared/design";
 import { ListEditor } from "./ListEditor";
 
 type Section = "quotes" | "styles" | "templates" | "options" | "settings";
+/** How often the open quote list checks for new requests. */
+const QUOTES_REFRESH_MS = 5_000;
 const STATUSES = ["new", "in-review", "quoted", "won", "lost", "archived"];
 
 export function AdminApp() {
@@ -122,7 +124,23 @@ function QuoteList({ onError }: { onError: (e: unknown) => void }) {
   const [filter, setFilter] = useState("active");
   const [q, setQ] = useState("");
   useEffect(() => {
-    adminApi.quotes().then((r) => setQuotes(r.quotes)).catch(onError);
+    let open = true;
+    let busy = false;
+    const load = () => {
+      if (busy) return;
+      busy = true;
+      adminApi.quotes().then((r) => open && setQuotes(r.quotes)).catch(onError).finally(() => (busy = false));
+    };
+    // New requests appear by themselves while the page is on screen, and at once when you come back to it.
+    const check = () => document.visibilityState === "visible" && load();
+    load();
+    const timer = setInterval(check, QUOTES_REFRESH_MS);
+    document.addEventListener("visibilitychange", check);
+    return () => {
+      open = false;
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", check);
+    };
   }, [onError]);
   if (!quotes) return <span className="spinner" />;
   const shown = quotes.filter(
