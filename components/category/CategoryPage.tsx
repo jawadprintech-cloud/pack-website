@@ -274,7 +274,7 @@ export default function CategoryPage({ crumb, h1, intro, strong, takeaway, grid,
 
         <section className="cb-section cb-options" aria-label="Materials, printing and finishing options">
           <div className="cb-wrap">
-            <MaterialTabs bag={bag} />
+            <MaterialTabs bag={bag} mailer={crumb === "Mailer Boxes"} />
           </div>
         </section>
 

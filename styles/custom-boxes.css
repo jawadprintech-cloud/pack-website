@@ -219,6 +219,10 @@
 .plcb .cb-tablist button[aria-selected="true"] { background: var(--cb-red); color: #fff; box-shadow: 0 4px 12px rgba(255, 67, 67, 0.25); }
 .plcb .cb-option-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); max-width: 1300px; margin-inline: auto; }
 .plcb .cb-option-grid[hidden] { display: none; }
+/* Three cards (Mailer Boxes): the same card size as a row of four, centred. */
+@media (min-width: 1151px) {
+  .plcb .cb-option-grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 970px; }
+}
 
 /* Card: soft grey panel with a white rim, photo on top, close-up circle on the photo's corner */
 .plcb .cb-option {

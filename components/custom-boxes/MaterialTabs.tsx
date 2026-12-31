@@ -107,8 +107,29 @@ const tabs: Tab[] = [
   },
 ];
 
-/** `bag`: bag category pages, where the "Printing Sides" cards and the tab list name the bag. */
-export default function MaterialTabs({ bag = false }: { bag?: boolean }) {
+/** The Mailer Boxes page's own cards (owner request). Materials: no Rigid Stock, and Corrugated Cardboard is the Premium
+ *  Choice. Material Thickness: no 2mm or 3mm, E-flute and B-flute first, and B-flute is the Most Popular. */
+const MAILER_CARDS: Record<string, { order: string[]; change: Record<string, Partial<Card>> }> = {
+  Materials: {
+    order: ["Cardboard", "Corrugated Cardboard", "Kraft Stock"],
+    change: { "Corrugated Cardboard": { badge: "Premium Choice" } },
+  },
+  "Material Thickness": {
+    order: ["E-flute", "B-flute", "18 pt Cardboard", "24 pt Cardboard", "14 pt Cardboard", "16 pt Cardboard"],
+    change: {
+      "B-flute": { badge: "Most Popular" },
+      "16 pt Cardboard": { badge: undefined, features: [["package", "Retail Ready"], ["printer", "Sharp Print"], ["shield", "Everyday Strength"]] },
+    },
+  },
+};
+const mailerTabs = tabs.map((t) => {
+  const own = MAILER_CARDS[t.label];
+  return own ? { ...t, cards: own.order.flatMap((title) => t.cards.filter((c) => c.title === title).map((c) => ({ ...c, ...own.change[title] }))) } : t;
+});
+
+/** `bag`: bag category pages, where the "Printing Sides" cards and the tab list name the bag. `mailer`: the Mailer Boxes page. */
+export default function MaterialTabs({ bag = false, mailer = false }: { bag?: boolean; mailer?: boolean }) {
+  const shown = mailer ? mailerTabs : tabs;
   const [active, setActive] = useState(0);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -125,7 +146,7 @@ export default function MaterialTabs({ bag = false }: { bag?: boolean }) {
   return (
     <div className="cb-tabs">
       <div className="cb-tablist" role="tablist" aria-label={bag ? "Bag options" : "Box options"} onKeyDown={onKey}>
-        {tabs.map((t, i) => (
+        {shown.map((t, i) => (
           <button
             key={t.label}
             ref={(el) => { buttons.current[i] = el; }}
@@ -141,7 +162,7 @@ export default function MaterialTabs({ bag = false }: { bag?: boolean }) {
           </button>
         ))}
       </div>
-      {tabs.map((t, i) => (
+      {shown.map((t, i) => (
         <div
           key={t.label}
           role="tabpanel"

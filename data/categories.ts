@@ -1431,7 +1431,7 @@ export const categories: Record<string, CategoryData> = {
 
   "mailer-boxes": {
     slug: "mailer-boxes",
-    updated: "2026-11-30",
+    updated: "2026-12-31",
     name: "Mailer Boxes",
     metaTitle: "Custom Mailer Boxes | No Minimum Order | Pack Legacy",
     metaDescription: "Custom printed corrugated mailer boxes for eCommerce, subscriptions and PR kits. Inside printing, inserts, no minimum order and free shipping.",

@@ -38,11 +38,14 @@ const BAG_WORDING: [string, string][] = [
 export const bagQuotePanel = (materials = BAG_MATERIALS) =>
   BAG_WORDING.reduce((html, [box, bag]) => html.replace(box, bag), quotePanelFor(materials)).replace(quoteTickerMarkup, () => bagTickerMarkup);
 
+/** Quote form materials for the Mailer Boxes page and the four mailer products in components/product/ProductPage.tsx (owner's list and order). */
+export const MAILER_MATERIALS = ["E Flute Corrugated", "B Flute Corrugated", "Corrugated Cardboard", "Kraft Stock", "Paperboard"];
+
 /** Category pages whose own quote form lists other materials, keyed by category name (data/categories.ts).
  *  Only the category page itself changes; its products keep their usual materials. */
 export const CATEGORY_PAGE_MATERIALS: Record<string, string[]> = {
   "Custom boxes": ["Grey Chipboard", "Thick Cardstock", "Duplex Chipboard", "Corrugated Cardboard", "Kraft Stock"], // /custom-boxes/
-  "Mailer Boxes": ["Grey Chipboard", "Thick Cardstock", "Duplex Chipboard", "Corrugated Cardboard", "Kraft Stock"], // /mailer-boxes/
+  "Mailer Boxes": MAILER_MATERIALS, // /mailer-boxes/
   "Paper Bags": ["Kraft Paper", "Paperboard", "Cardboard"], // /custom-paper-bags/
   "Candle Boxes": ["Paperboard", "Cardboard", "Kraft", "Corrugated", "Grey Chipboard", "Thick Cardstock", "Duplex Chipboard"], // /candle-boxes/
 };
