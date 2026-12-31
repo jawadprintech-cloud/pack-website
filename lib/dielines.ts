@@ -48,6 +48,7 @@ const PAGE_TEMPLATES = {
   mylarBag: { name: "Mylar Bag", file: "Mylar-Bag-Dieline", img: "", text: "" },
   mylarBagWindow: { name: "Mylar Bag With Window", file: "Mylar-Bag-Window-Dieline", img: "", text: "" },
   coffeeBag: { name: "Coffee Packaging Bag", file: "Coffee-Bag-Dieline", img: "", text: "" },
+  pyramid: { name: "Pyramid Box", file: "Pyramid-Box-Dieline", img: "", text: "" }, // 2026-12-31
 } satisfies Record<string, Dieline>;
 
 const ALL_TEMPLATES = { ...DIELINES, ...PAGE_TEMPLATES };
@@ -135,7 +136,7 @@ const PRODUCT_DIELINE: Record<string, Assignment> = {
   "mylar-bags-with-window": "mylarBagWindow",
   "coffee-packaging-bags": "coffeeBag",
   // Gift
-  "pyramid-boxes": null, // no pyramid template yet
+  "pyramid-boxes": "pyramid", // owner's PDF (2026-12-31)
   "die-cut-boxes": "mailer",
   "custom-blind-boxes": "blindBox", // owner's PDF (2026-12-16)
   // Apparel

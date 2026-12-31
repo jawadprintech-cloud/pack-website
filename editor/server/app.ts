@@ -603,7 +603,7 @@ export async function createApp(opts: AppOptions) {
     ids(c.finishes, "finish");
     ids(c.printOptions, "print option");
     if (!c.materials.some((m) => m.enabled)) throw new HttpError(400, "At least one material must be enabled.");
-    await store.writeJson("catalog.json", c);
+    await store.writeJson("catalog.json", { ...c, quoteInboxMoved: true });
     send(res, 200, { ok: true });
   });
 

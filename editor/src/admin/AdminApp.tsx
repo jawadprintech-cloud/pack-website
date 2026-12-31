@@ -903,7 +903,7 @@ function SettingsEditor({ cat, onChange }: { cat: Catalog; onChange: (c: Catalog
           <label className="field">
             <span>Quote requests inbox</span>
             <input className="input" type="email" value={s.quoteEmail} onChange={(e) => set({ quoteEmail: e.target.value })} />
-            <small>New quote requests are emailed here (needs SMTP_URL on the server) and the address is shown to customers.</small>
+            <small>New quote requests are emailed here. Customers do not see this address.</small>
           </label>
           <label className="field full">
             <span>Quote form introduction</span>

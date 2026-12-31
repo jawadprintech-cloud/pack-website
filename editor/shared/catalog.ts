@@ -94,6 +94,8 @@ export interface Catalog {
   colors: Swatch[];
   fonts: FontOption[];
   printOptions: PrintOption[];
+  /** Set on every save since the inbox moved to quotes@packlegacy.com (see normalizeCatalog). */
+  quoteInboxMoved?: boolean;
 }
 
 export interface ResolvedStyle {
@@ -135,7 +137,7 @@ export const DEFAULT_CATALOG: Catalog = {
     contactWhatsapp: "",
     contactUrl: "",
     contactHours: "Mon–Fri, 10am–8pm",
-    quoteEmail: "sales@packlegacy.com",
+    quoteEmail: "quotes@packlegacy.com",
   },
   styles: BUILTIN_TEMPLATES.map((t, i) => ({ id: t.id, enabled: true, order: i })),
   materials: [
@@ -215,8 +217,12 @@ export const DEFAULT_CATALOG: Catalog = {
 /** Merge stored (partial) catalog data over the defaults so new fields always exist. */
 export function normalizeCatalog(stored: Partial<Catalog> | null | undefined, templates: BoxTemplate[]): Catalog {
   const base = DEFAULT_CATALOG;
+  const settings = { ...base.settings, ...(stored?.settings ?? {}) };
+  // Quote requests moved from sales@ to quotes@ (owner, 2026-12-31). Settings saved before that still hold the old
+  // address; an address saved in Admin → Settings since then is always kept.
+  if (!stored?.quoteInboxMoved && settings.quoteEmail === "sales@packlegacy.com") settings.quoteEmail = base.settings.quoteEmail;
   const c: Catalog = {
-    settings: { ...base.settings, ...(stored?.settings ?? {}) },
+    settings,
     styles: stored?.styles ? stored.styles.map((s) => ({ ...s })) : base.styles.map((s) => ({ ...s })),
     materials: stored?.materials ?? base.materials,
     finishes: stored?.finishes ?? base.finishes,

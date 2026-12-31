@@ -7,7 +7,7 @@
 // - "rigid": the sheets drawn from the box editor (Magnetic Closure, Book …). Their heading ("Magnetic Closure Box Dieline")
 //   is taken out of the page (so it is not found by search or copy either) and the page's name is written in its place,
 //   at the same position and size.
-// - "top": the owner's sheets with only the logo at the top (Blind, Counter Display, Dispenser, Perforated, the bags). The name goes
+// - "top": the owner's sheets with only the logo at the top (Blind, Counter Display, Dispenser, Perforated, the bags) or no logo (Pyramid). The name goes
 //   in the empty top-left corner, above the drawing.
 // - "badge": the owner's Display Box sheet. Its red "Display Box" tab is redrawn with the page's name.
 // A shared file that is not listed here (a new one) keeps its drawing as it is and only gets the page's name as its title.
@@ -49,6 +49,7 @@ const LAYOUTS: Record<string, Layout> = {
   "Mylar-Bag-Dieline": { kind: "top" },
   "Mylar-Bag-Window-Dieline": { kind: "top" },
   "Coffee-Bag-Dieline": { kind: "top" },
+  "Pyramid-Box-Dieline": { kind: "top" },
 };
 
 const INK = rgb(0.0667, 0.0667, 0.0667); // the rigid sheets' heading colour
@@ -83,8 +84,10 @@ function heading(doc: PDFDocument, page: PDFPage, layout: Layout, name: string, 
     page.drawText(title, { x: layout.x, y: layout.y + layout.size * 2.1, size, font: fonts.bold, color: INK });
   } else if (layout.kind === "top") {
     // 596 × 431 pt sheets: the drawings start about 35 pt from the top, the logo about 430 pt from the left.
-    const size = fit(fonts.bold, title, 10, 410 - 18.6);
-    page.drawText(title, { x: 18.6, y: height - 17.7, size, font: fonts.bold, color: INK });
+    // The Pyramid sheet is larger (true size), so its heading is larger in proportion.
+    const k = width / 596;
+    const size = fit(fonts.bold, title, 10 * k, (410 - 18.6) * k);
+    page.drawText(title, { x: 18.6 * k, y: height - 17.7 * k, size, font: fonts.bold, color: INK });
   } else if (layout.kind === "rigid") {
     const x = 34.01;
     // If the heading cannot be taken out (a replaced file), it is covered with white instead.

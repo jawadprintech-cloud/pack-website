@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { createApp } from "../server/app";
 import { BUILTIN_TEMPLATES } from "../shared/templates";
+import { normalizeCatalog } from "../shared/catalog";
 
 let server: Server;
 let base = "";
@@ -242,7 +243,7 @@ describe("API", () => {
     // The quote team is emailed at the default inbox, with replies going to the customer.
     for (let i = 0; i < 50 && !mails.length; i++) await new Promise((r) => setTimeout(r, 50));
     expect(mails).toHaveLength(1);
-    expect(mails[0].to.join()).toContain("sales@packlegacy.com");
+    expect(mails[0].to.join()).toContain("quotes@packlegacy.com");
     const raw = mails[0].data.replace(/=\r\n/g, "");
     expect(raw).toMatch(/^Reply-To: .*jane@example\.com/m);
     expect(raw).toContain(reference);
@@ -289,6 +290,12 @@ describe("API", () => {
     expect((await fetch(`${base}/api/admin/catalog`, json("PUT", { catalog }, auth))).status).toBe(200);
     const pub = await (await fetch(`${base}/api/catalog`)).json();
     expect(pub.settings.companyName).toBe("Acme Packaging");
+
+    // Settings saved before the quote inbox moved switch to the new address; an address chosen since then is kept.
+    const old = { settings: { ...catalog.settings, quoteEmail: "sales@packlegacy.com" } };
+    expect(normalizeCatalog(old, BUILTIN_TEMPLATES).settings.quoteEmail).toBe("quotes@packlegacy.com");
+    expect((await fetch(`${base}/api/admin/catalog`, json("PUT", { catalog: { ...catalog, ...old } }, auth))).status).toBe(200);
+    expect((await (await fetch(`${base}/api/catalog`)).json()).settings.quoteEmail).toBe("sales@packlegacy.com");
     expect(pub.styles.some((s: { id: string }) => s.id === "burger-box")).toBe(false);
 
     const tpl = { ...BUILTIN_TEMPLATES.find((t) => t.id === "reverse-tuck-end")!, id: "straight-tuck", name: "Straight Tuck End" };
